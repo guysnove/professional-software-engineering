@@ -319,3 +319,59 @@
   name: transitive dependency
   chapter: 4
   meaning: Something that your program needs indirectly, because one of its dependencies needs it.
+- id: time-complexity
+  name: time complexity
+  chapter: 5
+  meaning: How the number of steps of a method grows with the size of its input.
+- id: big-o
+  name: Big O
+  chapter: 5
+  meaning: A way to describe growth. It keeps the part that grows fastest and leaves out constant factors.
+- id: n
+  name: n
+  chapter: 5
+  meaning: The size of the input, such as the number of tasks.
+- id: constant-time
+  name: constant time
+  chapter: 5
+  meaning: The work stays the same, however large the input is. Written O(1).
+- id: linear
+  name: linear
+  chapter: 5
+  meaning: The work grows in step with the input. Written O(n).
+- id: logarithm
+  name: logarithm
+  chapter: 5
+  meaning: How often a number can be cut in half until 1 is left.
+- id: quadratic
+  name: quadratic
+  chapter: 5
+  meaning: Twice the input means about four times the work. Written O(n²).
+- id: exponential
+  name: exponential
+  chapter: 5
+  meaning: Each further item doubles the work. Written O(2ⁿ).
+- id: space-complexity
+  name: space complexity
+  chapter: 5
+  meaning: How much extra memory a method needs when its input grows.
+- id: worst-case
+  name: worst case
+  chapter: 5
+  meaning: The input that makes a method do the most work.
+- id: average-case
+  name: average case
+  chapter: 5
+  meaning: What a method needs over many typical inputs.
+- id: amortized
+  name: amortized
+  chapter: 5
+  meaning: Rare expensive calls are spread over the many cheap ones.
+- id: benchmark
+  name: benchmark
+  chapter: 5
+  meaning: A careful measurement of how long a piece of code takes.
+- id: profiler
+  name: profiler
+  chapter: 5
+  meaning: A tool that shows in which methods a running program spends its time.

@@ -255,3 +255,67 @@
 - question: "Explain in one or two sentences why a new arrow can only close a circle if there was already a way in the other direction."
   answer: "Before the new arrow, the graph had no circle, so a new circle must go through this arrow. It is complete only if you can walk from the end of the arrow back to its start."
   read: [10-tasks-that-wait.md, Tasks that wait for each other]
+5:
+- question: Which information is missing in “this method takes 3 seconds”?
+  options: ["The name of the programmer", "The size of the input and the computer", "The number of lines", "The programming language only"]
+  right: 1
+  why: "Without them, nobody can say whether 3 seconds is much, or what will happen with more data."
+  read: [2-count-steps.md, "Count steps, not seconds"]
+- question: The input doubles. What happens to the work of an O(n²) method?
+  options: ["It doubles", "It grows by one step", "It stays the same", "It becomes about four times as much"]
+  right: 3
+  why: "Two times n, squared, is four times n squared."
+  read: [3-big-o.md, Big O]
+- question: What is the Big O of a method with 7n + 300 steps?
+  options: ["O(n)", "O(7n)", "O(300)", "O(n²)"]
+  right: 0
+  why: "The part with n grows, and the constant factor 7 is left out."
+  read: [3-big-o.md, Big O]
+- question: About how often can you cut a million in half until 1 is left?
+  options: ["1,000 times", "500,000 times", "20 times", "6 times"]
+  right: 2
+  why: "2 multiplied by itself 20 times is a little more than a million."
+  read: [4-the-usual-shapes.md, The usual shapes]
+- question: Two loops over the same n items stand one after the other. What is the Big O?
+  options: ["O(n)", "O(n²)", "O(log n)", "O(2ⁿ)"]
+  right: 0
+  why: "They are added: n + n = 2n. The factor 2 is left out."
+  read: [5-find-the-hidden-loop.md, Find the hidden loop]
+- question: Which line hides a loop?
+  options: ["`int x = items[5];`", "`if (list.Contains(x))`", "`count++;`", "`stack.Push(x);`"]
+  right: 1
+  why: "`Contains` on a list reads one item after the other."
+  read: [5-find-the-hidden-loop.md, Find the hidden loop]
+- question: Why is `text += word` in a long loop a bad idea?
+  options: ["It loses the first word", "It works with short words only", "It sorts the words", "Each time, the whole text so far is copied"]
+  right: 3
+  why: "A text never changes in .NET, so a new and longer one is made. A `StringBuilder` avoids this."
+  read: [5-find-the-hidden-loop.md, Find the hidden loop]
+- question: You turn an array around by swapping the ends. How much extra memory do you need?
+  options: ["O(n)", "O(n²)", "O(1)", "O(log n)"]
+  right: 2
+  why: "Two positions are enough, whatever the length of the array is."
+  read: [6-memory-counts-too.md, Memory counts too]
+- question: Strangers send the input of your method. Which case should you plan for?
+  options: ["The worst case", "The best case", "The average case", "No case at all"]
+  right: 0
+  why: "Somebody may look for exactly the input that is slowest."
+  read: [7-best-average-worst.md, "Lucky, usual and unlucky"]
+- question: Which of these gives you a useful measurement?
+  options: ["One run of a Debug build", "The very first call of the method", "Many runs of a Release build, after a warm-up", "A run in which nobody uses the result"]
+  right: 2
+  why: "The other three are traps: translation, missing optimization, and work that may be left out."
+  read: [8-measure-without-fooling-yourself.md, Measure without fooling yourself]
+- question: Building a set costs as much as 120 searches with a loop. When is the set worth it?
+  options: ["For one search", "For many hundreds of searches", "Only if the numbers are sorted", "In no case"]
+  right: 1
+  why: "The preparation is paid once. After about 120 searches, each further search is almost free."
+  read: [9-predict-then-measure.md, "Predict, then measure"]
+- question: What did TaskFlow do wrong at the top of each page?
+  options: ["It showed two numbers", "It asked the database twice", "It counted the wrong tasks", "It loaded all tasks in order to count two numbers"]
+  right: 3
+  why: "The result was right, but the work grew with each task. Counting belongs in the database."
+  read: [10-a-line-on-every-page.md, A small line on every page]
+- question: "Explain in one or two sentences why a benchmark with 10 items can lead to a wrong choice."
+  answer: "With 10 items, the methods are all quick and hardly differ. Their growth, which decides at 40,000 items, cannot be seen at one small size."
+  read: [9-predict-then-measure.md, "Predict, then measure"]

@@ -505,3 +505,135 @@ fewest-coins:
     - {label: "10 with 1, 5, 8", add: "Console.WriteLine(Fewest([1, 5, 8], 10));", say: "gives 2", num: [2], hint: "5 + 5 is better than 8 + 1 + 1."}
     - {label: "6 with 4 and 3", add: "Console.WriteLine(Fewest([4, 3], 6));", say: "gives 2", num: [2], hint: "The greedy plan takes the 4 and cannot pay the rest. But 3 + 3 works."}
     - {label: "3 with only 2", add: 'Console.WriteLine(Fewest([2], 3) is null ? "null" : "a number");', say: "gives null", lines: ["null"], hint: "With coins of 2, nobody can pay 3."}
+pair-sum:
+  chapter: 5
+  title: Two prices for one voucher
+  task: "A customer has a voucher and wants to spend it completely on **two different articles**. `HasPair` says whether two prices add up to the total. This version compares each pair, so it is O(n²). Make it O(n) with a `HashSet<int>`."
+  start: |
+    static bool HasPair(int[] prices, int total)
+    {
+        for (int i = 0; i < prices.Length; i++)
+        {
+            for (int j = i + 1; j < prices.Length; j++)
+            {
+                if (prices[i] + prices[j] == total) return true;
+            }
+        }
+        return false;
+    }
+
+    Console.WriteLine(HasPair([5, 20, 12, 8], 20));
+  hints:
+    - "For each price, there is exactly one partner that fits: `total - price`."
+    - "Keep the prices that you have passed in a set. Is the partner among them?"
+    - "Ask first, and add the price after that. Otherwise an article could be its own partner."
+  solution: 05/TwoSum
+  tests:
+    - {label: "12 + 8", add: "Console.WriteLine(HasPair([5, 20, 12, 8], 20));", say: "gives True", lines: ["True"], hint: "When you reach 8, the partner 12 was already seen."}
+    - {label: "no pair", add: "Console.WriteLine(HasPair([5, 9, 1], 20));", say: "gives False", lines: ["False"], hint: "No two prices make 20."}
+    - {label: "one article is not two", add: "Console.WriteLine(HasPair([10, 3], 20));", say: "gives False", lines: ["False"], hint: "There is only one 10. Look for the partner before you add the price to the set."}
+    - {label: "two equal prices", add: "Console.WriteLine(HasPair([10, 3, 10], 20));", say: "gives True, with a HashSet", lines: ["True"], code: "HashSet\\s*<\\s*int\\s*>", hint: "There are two articles for 10. The task is also to use a `HashSet<int>`."}
+in-both:
+  chapter: 5
+  title: Who is on both lists?
+  task: "`Common` counts how many **different** names are on both lists. This version is O(a × b), and it counts a name twice if it is on the first list twice. Repair both."
+  start: |
+    static int Common(string[] a, string[] b)
+    {
+        int count = 0;
+        foreach (string x in a)
+        {
+            foreach (string y in b)
+            {
+                if (x == y) count++;
+            }
+        }
+        return count;
+    }
+
+    Console.WriteLine(Common(["Ana", "Ben", "Cleo"], ["Ben", "Dan", "Cleo"]));
+  hints:
+    - "Put one list into a set: `var inB = new HashSet<string>(b);`"
+    - "Go through the other list once, and ask the set."
+    - "A second set collects the names that are in both. Its `Count` is the answer."
+  solution: 05/Common
+  tests:
+    - {label: "Ben and Cleo", add: 'Console.WriteLine(Common(["Ana", "Ben", "Cleo"], ["Ben", "Dan", "Cleo"]));', say: "gives 2", num: [2], hint: "Ben and Cleo are on both lists."}
+    - {label: "a name twice on a list", add: 'Console.WriteLine(Common(["Ana", "Ana"], ["Ana"]));', say: "gives 1", num: [1], hint: "Ana is one person. Collect the names in a set."}
+    - {label: "nothing in common", add: 'Console.WriteLine(Common(["Ana"], ["Ben"]));', say: "gives 0", num: [0], hint: "No name is on both lists."}
+    - {label: "It uses a set", add: 'Console.WriteLine(Common([], ["Ben"]));', say: "gives 0, with a HashSet", num: [0], code: "HashSet\\s*<\\s*string\\s*>", hint: "The task is to replace the inner loop by a set."}
+growth-of:
+  chapter: 5
+  title: Read the doubling test
+  task: "You measured a program with n and with 2n items and divided the two times. `GrowthOf` turns this factor into words. Below 1.5 it says `constant or logarithmic`. From 1.5 to below 3 it says `linear or n log n`. From 3 to below 6 it says `quadratic`. From 6 on, it says `faster than quadratic`."
+  start: |
+    static string GrowthOf(double ratio)
+    {
+        return "?";
+    }
+
+    Console.WriteLine(GrowthOf(3.9));
+  hints:
+    - "Four `if` lines or a `switch` expression will do."
+    - "Start with the smallest limit: `if (ratio < 1.5) return \"constant or logarithmic\";`"
+    - "After that, you know that the ratio is at least 1.5, so the next test is just `ratio < 3`."
+  solution: 05/Guess
+  tests:
+    - {label: "1.02", add: "Console.WriteLine(GrowthOf(1.02));", say: "is constant or logarithmic", lines: ["constant or logarithmic"], hint: "The time stayed almost the same."}
+    - {label: "exactly 1.5", add: "Console.WriteLine(GrowthOf(1.5));", say: "is linear or n log n", lines: ["linear or n log n"], hint: "“From 1.5 on” includes 1.5. Use `<` and not `<=`."}
+    - {label: "3.9", add: "Console.WriteLine(GrowthOf(3.9));", say: "is quadratic", lines: ["quadratic"], hint: "Twice the data, about four times the work."}
+    - {label: "8.1", add: "Console.WriteLine(GrowthOf(8.1));", say: "is faster than quadratic", lines: ["faster than quadratic"], hint: "This happens with three loops inside each other."}
+join-words:
+  chapter: 5
+  title: Join words without copying
+  task: "`Join` puts words together, with a comma and a space between them. This version copies the whole text again and again, and it leaves a comma at the end. Use a `StringBuilder`, and get the commas right."
+  start: |
+    static string Join(string[] words)
+    {
+        string text = "";
+        foreach (string word in words)
+        {
+            text += word + ", ";
+        }
+        return text;
+    }
+
+    Console.WriteLine(Join(["bread", "milk", "tea"]));
+  hints:
+    - "`var text = new System.Text.StringBuilder();` and then `text.Append(word);`"
+    - "The comma belongs *before* each word except the first one."
+    - "`if (text.Length > 0) text.Append(\", \");` before you add the word. At the end: `return text.ToString();`"
+  solution: 05/JoinFast
+  tests:
+    - {label: "three words", add: 'Console.WriteLine("[" + Join(["bread", "milk", "tea"]) + "]");', say: "gives [bread, milk, tea]", lines: ["[bread, milk, tea]"], hint: "No comma after the last word."}
+    - {label: "one word", add: 'Console.WriteLine("[" + Join(["bread"]) + "]");', say: "gives [bread]", lines: ["[bread]"], hint: "With one word, there is no comma at all."}
+    - {label: "no words", add: 'Console.WriteLine("[" + Join([]) + "]");', say: "gives []", lines: ["[]"], hint: "Give back an empty text."}
+    - {label: "It uses a StringBuilder", add: 'Console.WriteLine(Join(["a", "b"]));', say: "gives a, b with a StringBuilder", lines: ["a, b"], code: "StringBuilder", hint: "The task is to replace `+=` by a `StringBuilder`."}
+best-days:
+  chapter: 5
+  title: The best days in a row
+  task: "`BestDays` finds the largest sum of sales on `days` days in a row. This version adds up each group from the start, so it is O(n × days). Make it O(n): when the group moves one day further, only two values change."
+  start: |
+    static int BestDays(int[] sales, int days)
+    {
+        int best = int.MinValue;
+        for (int start = 0; start + days <= sales.Length; start++)
+        {
+            int sum = 0;
+            for (int i = start; i < start + days; i++) sum += sales[i];
+            if (sum > best) best = sum;
+        }
+        return best;
+    }
+
+    Console.WriteLine(BestDays([3, 1, 4, 1, 5, 9, 2], 3));
+  hints:
+    - "Add up the first group once. This is the first `best`."
+    - "Moving one day further: the new day comes in, and the oldest day goes out."
+    - "`sum += sales[i] - sales[i - days];` for each `i` from `days` on."
+  solution: 05/Window
+  tests:
+    - {label: "three days", add: "Console.WriteLine(BestDays([3, 1, 4, 1, 5, 9, 2], 3));", say: "gives 16", num: [16], hint: "5 + 9 + 2 = 16 is the best group."}
+    - {label: "the best is at the start", add: "Console.WriteLine(BestDays([9, 9, 1, 1], 2));", say: "gives 18", num: [18], hint: "The first group counts too. Set `best` before you start to move."}
+    - {label: "all days", add: "Console.WriteLine(BestDays([2, 3, 4], 3));", say: "gives 9", num: [9], hint: "There is only one group here."}
+    - {label: "only losses", add: "Console.WriteLine(BestDays([-5, -2, -8], 1));", say: "gives -2, with the oldest day taken out", num: [-2], code: "-=|-\\s*sales\\s*\\[", hint: "The best can be below zero, so do not start with 0. And take out the oldest day in place of adding up again."}

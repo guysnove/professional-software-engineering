@@ -140,3 +140,24 @@ four-plans | Four Plans | 4/9 | merge-sort greedy memo
 dynamic | Keep the Small Answers | 4/9 | memo counterexample
 new-arrow | Does a New Arrow Close a Circle? | 4/10 | cycle bfs
 transitive | Indirect Dependencies | 4/11 | bfs risk
+@ PERF | Efficiency
+does-it-matter | Does Speed Matter Here? | 5/1 | growth right-amount performance
+steps | Counting Steps | 5/2 | does-it-matter
+big-o | Big O | 5/3 | steps
+drop-constants | Keep the Largest Part | 5/3 | big-o
+six-shapes | The Usual Shapes | 5/4 | big-o merge-sort
+logarithm | Logarithm | 5/4 | binary-search
+exponential | Exponential Growth | 5/4 | six-shapes memo
+hidden-loop | Hidden Loops | 5/5 | big-o list-growth
+doubling-test | The Doubling Test | 5/5 | big-o
+extra-memory | Extra Memory | 5/6 | big-o stack-overflow
+time-memory | Buying Time with Memory | 5/6 | extra-memory index-cost
+three-cases | Best, Average, Worst | 5/7 | big-o worst-case
+amortized | Amortized Cost | 5/7 | three-cases list-growth
+warm-up | Warm Up and Repeat | 5/8 | steps
+benchmark | Benchmark | 5/8 | warm-up
+predict-measure | Predict, Then Measure | 5/9 | benchmark six-shapes
+break-even | When Does It Pay Off? | 5/9 | predict-measure time-memory
+count-in-db | Let the Database Count | 5/10 | hidden-loop evidence
+guarded-copy | A Test for Two Copies of a Rule | 5/10 | double-rule limit-test
+look-first | Look Before You Guess | 5/11 | predict-measure debug-method

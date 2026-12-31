@@ -35,3 +35,8 @@ halves: {run: 04/Halves}
 sorting: {run: 04/Sorting}
 stable: {run: 04/Stable}
 coins: {run: 04/Coins}
+steps: {run: 05/Steps}
+dedupe: {run: 05/Dedupe}
+cases: {run: 05/Cases}
+report: {run: 05/Report}
+space: {run: 05/Space}

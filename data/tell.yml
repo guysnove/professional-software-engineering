@@ -119,3 +119,36 @@ ch4-10:
 ch4-11:
   question: "How could eleven lines of code break thousands of projects?"
   points: ["The projects used packages that used other packages.", "The small package was at the end of many of these ways.", "When it was gone, everything that could reach it failed."]
+ch5-1:
+  question: "Name something in a program that may be slow, and something that may not. Why?"
+  points: ["The first one is small and stays small, or it runs rarely.", "The second one grows, or many people wait for it.", "I said how large the data is."]
+ch5-2:
+  question: "Why is “it takes 2 seconds” not a good description of a program?"
+  points: ["The time depends on the computer and on the moment.", "It depends on the size of the input.", "The number of steps and its growth belong to the program itself."]
+ch5-3:
+  question: "Explain to a friend what O(n²) means, without a formula."
+  points: ["It says how the work grows, not how long it takes.", "Twice the data means about four times the work.", "My answer has an example, such as comparing all with all."]
+ch5-4:
+  question: "What is a logarithm good for in this chapter?"
+  points: ["It says how often you can cut a number in half.", "A million needs about 20 cuts.", "That is why binary search is so quick."]
+ch5-5:
+  question: "How can a method with one loop be quadratic?"
+  points: ["A line inside the loop has a loop of its own.", "`Contains` on a list is an example.", "The two are multiplied."]
+ch5-6:
+  question: "Give an example of buying time with memory, and one where you would not do it."
+  points: ["A set, a cache or an index keeps something.", "The program then does not have to search or calculate again.", "With very little memory or very large data, it may not fit."]
+ch5-7:
+  question: "Explain the three cases with the search for your keys."
+  points: ["Best: they are in the first pocket.", "Worst: they are in the last one, or not there at all.", "Average: about half of the pockets."]
+ch5-8:
+  question: "A colleague measured once and says that the new version is faster. What do you ask?"
+  points: ["Was it a Release build?", "Did you warm up and repeat?", "How large was the input, and how much did the results differ?"]
+ch5-9:
+  question: "Why should you write down a prediction before you measure?"
+  points: ["If both agree, you can trust them more.", "If they do not agree, you have something to learn.", "Without a prediction, any number looks right."]
+ch5-10:
+  question: "What was the mistake in the line at the top of the page, although its code was right?"
+  points: ["It needed two numbers and loaded all tasks.", "This happened on each page.", "The work grew with the number of tasks.", "The database can count without sending the tasks."]
+ch5-11:
+  question: "What do the import from lesson 1 and the online game have in common?"
+  points: ["Both check for each item whether it is in a list already.", "The check reads the list again and again.", "It was not noticed while the list was short."]

@@ -414,4 +414,87 @@
       b.append(row(pick("Gone:", Object.keys(pos).reverse().map(k => [k, k]), draw, "left-pad")), g, s); draw("left-pad");
     } };
 
+  /* ---------- chapter 5 ---------- */
+  S.worth = { at: [5, 1], title: "Is it worth your time?", intro: "Four slow places in a shop. Decide for each one.",
+    run: sorter([["y", "Improve it"], ["n", "Leave it"]], [
+      ["The search in the shop compares each word with all 200,000 articles. It runs on each letter that a customer types.", "y", "Large data, many calls, and people are waiting.", { n: "It runs very often, and the list of articles will grow." }],
+      ["Once a night, a report takes 40 seconds. It is read the next morning.", "n", "It is rare, and nobody waits for it. Look again if it grows to hours.", { y: "Who would notice? The report is ready long before anybody reads it." }],
+      ["A menu sorts its nine entries with a slow sort.", "n", "Nine entries take almost no time, and there will hardly be 9,000.", { y: "The amount is small and stays small." }],
+      ["Each order is compared with all earlier orders. Today there are 3,000. Each month there are 2,000 more.", "y", "The work grows with the square of the orders. Today it is quick, next year it is not.", { n: "Think about next year: 27,000 orders, 9 times as many, and about 81 times the work in total." }]]) };
+
+  const SH = [["O(1)", () => 1], ["O(log n)", n => Math.max(1, Math.log2(n))], ["O(n)", n => n], ["O(n log n)", n => n * Math.max(1, Math.log2(n))], ["O(n²)", n => n * n], ["O(2ⁿ)", n => 2 ** n]], big = x => x < 1e6 ? Math.round(x).toLocaleString("en-US") : x < 1e9 ? (x / 1e6).toFixed(x < 1e7 ? 1 : 0) + " million" : x < 1e12 ? (x / 1e9).toFixed(x < 1e10 ? 1 : 0) + " billion" : x < 1e15 ? (x / 1e12).toFixed(x < 1e13 ? 1 : 0) + " trillion" : "a number with " + (Number.isFinite(x) ? Math.floor(Math.log10(x)) + 1 : "more than 300") + " digits";
+  S.shapes = { at: [5, 2], title: "Watch the steps grow", intro: "Move the size n and compare the steps. The bars share one scale, so the longest one is always full.",
+    run(b) {
+      const o = el("div", "bars"), s = say(), F = SH.slice(0, 5), nm = ["once", "halve", "each", "each × halve", "each × each"];
+      const draw = v => { const n = 2 ** v, x = F.map(f => f[1](n)), top = Math.max(...x); o.replaceChildren(...x.map((c, i) => { const r = el("div", "br" + (i === 4 ? " win" : "")), k = el("i"); k.style.width = Math.max(.6, 100 * c / top) + "%"; r.append(el("span", "", `${nm[i]}: ${big(c)}`), k); return r; })); s.textContent = n < 5 ? "For such a small n, the bars are close together." : `For ${n.toLocaleString("en-US")} items, “each × each” does ${big(n)} times the work of “each”.`; };
+      b.append(range("n =", 1, 20, 4, draw, v => (2 ** v).toLocaleString("en-US")), o, s); draw(4);
+    } };
+
+  S.dominant = { at: [5, 3], title: "Which part counts?", intro: "The steps of this method are 3n² + 5n + 20. See how much each part adds when n grows.",
+    run(b) {
+      const g = svg(420, 74, "The three parts of the sum"), s = say(), N = [1, 2, 5, 10, 20, 50, 100, 1000, 10000];
+      const draw = v => { const n = N[v], p = [3 * n * n, 5 * n, 20], t = p[0] + p[1] + p[2]; g.clear(); let x = 6; p.forEach((c, i) => { const w = 408 * c / t; g.add("rect", { x, y: 10, width: w, height: 34, class: ["stale", "warnfill", "db"][i] }); x += w; }); g.add("text", { x: 6, y: 64, class: "soft" }, `3n² = ${p[0].toLocaleString("en-US")},  5n = ${p[1].toLocaleString("en-US")},  and 20`); s.textContent = `For n = ${n.toLocaleString("en-US")}, the part 3n² makes ${100 * p[0] / t > 99.9 ? "more than 99.9" : (100 * p[0] / t).toFixed(1)} percent of all steps.`; };
+      const key = el("p", "key"); key.innerHTML = '<span><i class="stale"></i> 3n²</span> <span><i class="warnfill"></i> 5n</span> <span><i class="db"></i> 20</span>';
+      b.append(range("n =", 0, N.length - 1, 1, draw, v => N[v].toLocaleString("en-US")), g, key, s); draw(1);
+    } };
+
+  S.howlong = { at: [5, 4], title: "How long would it take?", intro: "Choose a family and a size.", tip: "One step is taken as one billionth of a second. Real steps are often slower.",
+    run(b) {
+      let k = 4, v = 6; const o = el("p", "big"), s = say(), N = [10, 20, 30, 50, 100, 1000, 10000, 100000, 1e6, 1e7, 1e9];
+      const t = x => { const q = x / 1e9; return !Number.isFinite(q) || q > 3.15e17 ? "longer than the age of the universe" : q < 1e-6 ? "less than a millionth of a second" : q < 1e-3 ? `${(q * 1e6).toFixed(0)} millionths of a second` : q < 1 ? `${(q * 1e3).toFixed(0)} thousandths of a second` : q < 120 ? `${q.toFixed(1)} seconds` : q < 7200 ? `${(q / 60).toFixed(0)} minutes` : q < 172800 ? `${(q / 3600).toFixed(0)} hours` : q < 6.3e7 ? `${(q / 86400).toFixed(0)} days` : `${Math.round(q / 3.156e7).toLocaleString("en-US")} years`; };
+      const draw = () => { const n = N[v], c = SH[k][1](n), d = SH[k][1](2 * n); o.textContent = t(c); s.textContent = `${SH[k][0]} with ${n.toLocaleString("en-US")} items: ${big(c)} ${c === 1 ? "step" : "steps"}. With twice as many items: ${t(d)}.`; };
+      b.append(row(pick("Family:", SH.map((x, i) => [i, x[0]]), x => { k = +x; draw(); }, 4)), range("n =", 0, N.length - 1, 6, x => { v = x; draw(); }, x => N[x].toLocaleString("en-US")), o, s); draw();
+    } };
+
+  S.loops = { at: [5, 5], title: "What does this loop cost?", intro: "Each line runs inside a loop over n items. What is the Big O of the whole loop?",
+    run: sorter([["n", "O(n)"], ["g", "O(n log n)"], ["q", "O(n²)"]], [
+      ["In the loop: seen.Add(item), where seen is a HashSet.", "n", "One question to a set is O(1) on average, and there are n of them.", { g: "Nothing is cut in half here.", q: "A set does not read all its items." }],
+      ["In the loop: list.Insert(0, item).", "q", "All items in the list move one place, each time.", { n: "One line, but all the others have to move.", g: "The list does not cut anything in half." }],
+      ["In the loop: Array.BinarySearch(prices, item.Price), where prices also has n entries.", "g", "n times a search with log n steps.", { n: "Each search needs log n steps, not one.", q: "Binary search does not read all prices." }],
+      ["In the loop: another loop over the 12 months.", "n", "12 × n. The 12 does not grow.", { g: "12 is a constant, not a logarithm.", q: "The inner loop does not depend on n." }],
+      ["In the loop: text += item.Name.", "q", "Each time, the whole text so far is copied.", { n: "It looks like one step, but the copy gets longer and longer.", g: "Nothing is cut in half here." }]]) };
+
+  S.tradeoff = { at: [5, 6], title: "Is any number twice?", intro: "Choose the size of the list and the memory that is free. Which of the three ways fits?", tip: "Simple figures: a number needs 4 bytes, a set about 17 bytes for each number, and a comparison a billionth of a second.",
+    run(b) {
+      let v = 5, m = 2; const N = [100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8], M = [1, 16, 256, 4096], o = el("div", "cols"), s = say(), mb = x => x < 1024 ? "almost none" : x < 1048576 ? `${Math.round(x / 1024)} KB` : `${Math.round(x / 1048576).toLocaleString("en-US")} MB`, tm = q => q < .001 ? "less than 1 ms" : q < 1 ? `${Math.round(q * 1000)} ms` : q < 120 ? `${q.toFixed(1)} s` : q < 7200 ? `${Math.round(q / 60)} minutes` : `${Math.round(q / 86400 * 10) / 10} days`;
+      const draw = () => { const n = N[v], room = M[m] * 1048576, W = [["Compare each pair", n * n / 2, 0], ["Sort the list itself", 5 * n * Math.log2(n), 0], ["Keep a set", 20 * n, 17 * n]], ok = W.map(w => w[2] <= room), best = W.map((w, i) => ok[i] ? w[1] : Infinity), win = best.indexOf(Math.min(...best)); o.replaceChildren(...W.map(([t, c, r], i) => box(!ok[i] ? "bad" : i === win ? "ok" : "", t, P("Time: " + tm(c / 1e9)), P("Extra memory: " + mb(r) + (ok[i] ? "" : ", too much"))))); s.textContent = `Quickest of those that fit: ${W[win][0].toLowerCase()}.` + (win === 1 ? " But it changes the order of the list." : ""); };
+      b.append(range("Numbers in the list:", 0, 6, 5, x => { v = x; draw(); }, x => N[x].toLocaleString("en-US")), range("Free memory:", 0, 3, 2, x => { m = x; draw(); }, x => `${M[x].toLocaleString("en-US")} MB`), o, s); draw();
+    } };
+
+  S.lucky = { at: [5, 7], title: "The same sort, three kinds of luck", intro: "Insertion sort gets 12 cards. Choose their order, and count how often a card is moved.",
+    run(b) {
+      const g = svg(420, 120, "Twelve bars, from small to large"), s = say(); let A, i, moves, name; const n = 12, K = { sorted: [...Array(n)].map((_, k) => k + 1), back: [...Array(n)].map((_, k) => n - k), mixed: [7, 2, 11, 5, 9, 1, 12, 4, 8, 3, 10, 6], nearly: [1, 2, 4, 3, 5, 6, 7, 9, 8, 10, 11, 12] };
+      const draw = t => { g.clear(); A.forEach((v, k) => g.add("rect", { x: 8 + k * 34, y: 112 - v * 8.6, width: 30, height: v * 8.6, class: k === i - 1 && i > 1 ? "stale" : k < i ? "warnfill" : "hit" })); go.disabled = all.disabled = i >= n; s.textContent = t; };
+      const one = () => { const v = A[i]; let j = i - 1; while (j >= 0 && A[j] > v) { A[j + 1] = A[j]; j--; moves++; } A[j + 1] = v; i++; }, end = () => `Sorted with ${plural(moves, "move")}. ` + (moves < 5 ? "This is the lucky case, close to O(n)." : moves === 66 ? "This is the worst case: 12 × 11 ÷ 2." : "This is in the middle, about half of the worst case."), go = btn("Next card", () => { one(); draw(i < n ? `${plural(moves, "move")} so far.` : end()); }, "btn"), all = btn("Sort all", () => { while (i < n) one(); draw(end()); }, "btn alt");
+      const again = () => { A = [...K[name]]; i = 1; moves = 0; draw("The yellow part on the left is sorted. It starts with one card."); }; name = "mixed"; b.append(row(pick("Order:", [["mixed", "mixed"], ["nearly", "nearly sorted"], ["sorted", "sorted already"], ["back", "backwards"]], v => { name = v; again(); })), row(go, all, btn("Start again", again, "btn alt")), g, s); again();
+    } };
+
+  S.measure = { at: [5, 8], title: "Fall into the traps", intro: "The true time of this method is 100 ns. Switch the traps on and off, and see what the measurement says.", tip: "A made-up model with typical sizes. The disturbances are chosen by a fixed rule, so you get the same picture each time.",
+    run(b) {
+      const g = svg(420, 126, "Measured times"), s = say(); let warm = false, rel = false, many = false;
+      const draw = () => { const base = rel ? 100 : 340, runs = many ? 30 : 1, x = []; for (let i = 0; i < runs; i++) x.push(base * (1 + [.02, .3, .05, .01, .12, .04, .9, .03, .08, .02][(i + 6) % 10] * (many ? 1 : 1)) + (!warm && i === 0 ? 5000 : 0)); const show = many ? [...x].sort((a, c) => a - c)[x.length >> 1] : x[0], top = Math.min(1200, Math.max(...x, 400)); g.clear(); x.forEach((v, i) => { const h = Math.min(100, 100 * v / top); g.add("rect", { x: 10 + i * 13.4, y: 112 - h, width: many ? 11 : 40, height: h, class: v > 1.25 * base ? "stale" : "db" }); }); const y = 112 - 100 * 100 / top; g.add("line", { x1: 6, x2: 414, y1: y, y2: y, class: "l2" }); g.add("text", { x: 412, y: y - 6, "text-anchor": "end", class: "bold" }, "true time"); const off = Math.abs(show - 100) / 100; s.className = "say " + (off < .15 ? "ok" : "bad"); s.textContent = `You report ${Math.round(show).toLocaleString("en-US")} ns. ` + (off < .15 ? "That is close to the truth." : `That is ${(show / 100).toFixed(show > 1000 ? 0 : 1)} times the true value.`) + (many ? " The middle value of 30 runs is shown, so a few disturbed runs do no harm." : " One run cannot show whether it was disturbed."); };
+      b.append(row(check(" Warm up first", false, v => { warm = v; draw(); })), row(check(" Release build", false, v => { rel = v; draw(); })), row(check(" Measure 30 times", false, v => { many = v; draw(); })), g, s); draw();
+    } };
+
+  S.breakeven = { at: [5, 9], title: "When does the set pay off?", intro: "100,000 numbers. A loop needs 0.02 ms for each search. A set needs 2.4 ms to build, and then almost nothing.",
+    run(b) {
+      const g = svg(420, 170, "Total time of both ways"), s = say(), X = q => 40 + q * 370 / 400, Y = t => 140 - t * 125 / 8;
+      const draw = q => { g.clear(); g.add("line", { x1: 40, x2: 412, y1: 140, y2: 140, class: "axis" }); g.add("line", { x1: 40, x2: 40, y1: 12, y2: 140, class: "axis" }); [0, 100, 200, 300, 400].forEach(k => g.add("text", { x: X(k) - (k === 400 ? 10 : 0), y: 160, "text-anchor": "middle", class: "soft" }, k)); g.add("text", { x: 48, y: 22, class: "soft" }, "8 ms"); g.add("line", { x1: X(0), y1: Y(0), x2: X(400), y2: Y(8), class: "l1" }); g.add("line", { x1: X(0), y1: Y(2.4), x2: X(400), y2: Y(2.4), class: "l2" }); g.add("text", { x: X(262), y: Y(6.6), "text-anchor": "end", class: "bold" }, "loop"); g.add("text", { x: X(330), y: Y(2.4) + 20, class: "bold" }, "set"); g.add("circle", { cx: X(q), cy: Y(q * .02), r: 6, class: "dot" }); g.add("circle", { cx: X(q), cy: Y(2.4), r: 6, class: "dot" }); const l = q * .02; s.textContent = `${plural(q, "search").replace("searchs", "searches")}: ${l.toFixed(1)} ms with the loop, 2.4 ms with the set. ` + (Math.abs(l - 2.4) < .05 ? "Both take the same time." : l < 2.4 ? "The loop wins." : "The set wins."); };
+      b.append(range("Searches:", 1, 400, 40, draw), g, s); draw(40);
+    } };
+
+  S.oneline = { at: [5, 10], title: "The price of one line", intro: "Choose how many tasks a user has. Each task has three steps. Compare what travels from the database for each page.",
+    run(b) {
+      const o = el("div", "cols"), s = say(), f = x => x.toLocaleString("en-US"); let n = 1000, p = 100;
+      const draw = () => { o.replaceChildren(box(n > 500 ? "bad" : "", "Load, then count", P(`${f(n)} tasks and ${f(3 * n)} steps`), P("to show 2 numbers")), box("ok", "Let the database count", P("2 numbers"), P("to show 2 numbers"))); s.textContent = `A user opens ${f(p)} pages a day. The first way moves ${f(4 * n * p)} objects, the second ${f(2 * p)} numbers.`; };
+      b.append(range("Tasks:", 0, 80, 10, v => { n = Math.max(10, v * 100); draw(); }, v => f(Math.max(10, v * 100))), range("Pages a day:", 1, 30, 10, v => { p = v * 10; draw(); }, v => v * 10), o, s); draw();
+    } };
+
+  S.shop = { at: [5, 11], title: "The shop grows", intro: "The game compares each new thing with all things before it. Move the number of things that are for sale.", tip: "It assumes 20 million comparisons in a second. The real game had a second slow loop as well.",
+    run(b) {
+      const o = el("div", "cols"), s = say(), f = x => Math.round(x).toLocaleString("en-US"), t = q => q < .1 ? "less than 0.1 seconds" : q < 100 ? `about ${q.toFixed(1)} seconds` : `about ${Math.round(q / 60)} minutes`;
+      const draw = v => { const n = v * 1000, c = n * (n - 1) / 2; o.replaceChildren(box(c > 1e8 ? "bad" : "ok", "Compare with all before", P(`${f(c)} comparisons`), P(t(c / 2e7))), box("ok", "Ask a hash table", P(`about ${f(n)} questions`), P(t(n / 2e7)))); s.textContent = n <= 5000 ? "With so few things, nobody notices the loop." : n < 40000 ? "Players start to complain." : "This is close to the size of the real file."; };
+      b.append(range("Things in the shop:", 1, 63, 5, draw, v => f(v * 1000)), o, s); draw(5);
+    } };
+
 })();
