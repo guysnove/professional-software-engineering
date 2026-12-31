@@ -1,0 +1,113 @@
+# The word list. A word is explained when a reader selects it in a lesson.
+- id: software-engineering
+  name: software engineering
+  chapter: 1
+  meaning: Building software that keeps working, correctly, safely and at a reasonable cost, while people, requirements and time change it.
+- id: quality-attribute
+  name: quality attribute
+  chapter: 1
+  meaning: A property that says how well a program does its job, such as correctness or performance.
+- id: correctness
+  name: correctness
+  chapter: 1
+  meaning: The program does what it should, for every valid input.
+- id: maintainability
+  name: maintainability
+  chapter: 1
+  meaning: How easily people can understand the code and change it safely.
+- id: reliability
+  name: reliability
+  chapter: 1
+  meaning: The program keeps working. If it cannot, it says so clearly and limits the damage.
+- id: performance
+  name: performance
+  chapter: 1
+  meaning: How fast a program is, and how much memory and other resources it needs.
+- id: cache
+  name: cache
+  chapter: 1
+  meaning: A copy of data that is kept for some time, so that the program can answer faster. The copy can be out of date.
+- id: software-development-life-cycle
+  name: software development life cycle
+  chapter: 1
+  meaning: 'The work that a program goes through: understand, design, build, verify, release, operate, maintain and learn, and then again.'
+- id: waterfall
+  name: waterfall
+  chapter: 1
+  meaning: A way of working that goes through all kinds of work once, one after the other. Users see the result near the end.
+- id: iterative
+  name: iterative
+  chapter: 1
+  meaning: Working in many short rounds. Each round delivers something that people can use.
+- id: maintenance
+  name: maintenance
+  chapter: 1
+  meaning: 'The work on a program after its first release: repairs, changes and improvements.'
+- id: decomposition
+  name: decomposition
+  chapter: 1
+  meaning: Dividing a large problem into smaller parts that you can build and test alone.
+- id: functional-requirement
+  name: functional requirement
+  chapter: 1
+  meaning: Something that the system must do.
+- id: non-functional-requirement
+  name: non-functional requirement
+  chapter: 1
+  meaning: How well the system must do something, written so that you can measure it.
+- id: constraint
+  name: constraint
+  chapter: 1
+  meaning: A limit that you must work within.
+- id: assumption
+  name: assumption
+  chapter: 1
+  meaning: Something that people believe, but nobody has checked yet.
+- id: trade-off
+  name: trade-off
+  chapter: 1
+  meaning: A choice in which you get more of one thing and accept less of another.
+- id: decision-matrix
+  name: decision matrix
+  chapter: 1
+  meaning: A table that compares options with scores and weights, so that everyone can see the reasons.
+- id: two-way-door
+  name: two-way door
+  chapter: 1
+  meaning: A decision that is easy to undo.
+- id: one-way-door
+  name: one-way door
+  chapter: 1
+  meaning: A decision that is very hard or impossible to undo.
+- id: decision-record
+  name: decision record
+  chapter: 1
+  meaning: 'A short note about one important decision: why it was needed, the options, the choice and what follows from it. Also called an ADR.'
+- id: evidence
+  name: evidence
+  chapter: 1
+  meaning: Something that others can check, such as a line number or the result of a run.
+- id: defect
+  name: defect
+  chapter: 1
+  meaning: Wrong behavior of a program today. Many people say “bug”.
+- id: design-debt
+  name: design debt
+  chapter: 1
+  meaning: Weak structure that does not give a wrong result by itself, but makes changes slow and risky.
+- id: technical-debt
+  name: technical debt
+  chapter: 1
+  meaning: The extra work that you will have later because of a shortcut that you take now.
+- id: characterization-test
+  name: characterization test
+  chapter: 1
+  meaning: A test that records what the code does today, right or wrong, so that every change becomes visible.
+- id: flag
+  name: flag
+  chapter: 1
+  meaning: A setting that is on or off, and that a program checks to decide what to do.
+- id: blameless-review
+  name: blameless review
+  chapter: 1
+  meaning: Looking at a failure and asking how the system allowed it, without searching for a guilty person.

@@ -1,0 +1,53 @@
+site_name: Professional Software Engineering
+site_description: "A free interactive book for people who know some C#. Learn to build software that keeps working while people, rules and time change it."
+site_author: Guysnove
+# Change these lines if you use another GitHub name or repository name.
+site_url: https://guysnove.github.io/professional-software-engineering/
+repo_url: https://github.com/guysnove/professional-software-engineering
+repo_name: guysnove/professional-software-engineering
+edit_uri: ""
+
+theme:
+  name: material
+  font: false
+  icon: { logo: material/bridge }
+  favicon: assets/icon.svg
+  features: [navigation.tabs, navigation.tabs.sticky, navigation.prune, navigation.top, navigation.footer, navigation.indexes, search.suggest, search.highlight, toc.follow]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Switch to dark }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Switch to light }
+
+hooks: [hooks.py]
+extra_css: [assets/css/book.css]
+extra_javascript: [assets/js/data.js, assets/js/lab.js, assets/js/sims.js, assets/js/book.js, assets/js/graph.js]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.superfences
+  - pymdownx.highlight: { use_pygments: true, anchor_linenums: false }
+  - toc: { permalink: false, toc_depth: 2 }
+
+plugins:
+  - search
+
+# The lessons are not listed here. hooks.py finds them in docs/chapters/.
+nav:
+  - Home: index.md
+  - The book: []
+  - Learning graph: learning-graph.md
+  - TaskFlow: taskflow.md
+  - Experiments: experiments.md
+  - Words: glossary.md
+  - Review: review.md
+  - About: about.md

@@ -1,0 +1,104 @@
+# Exercises that check themselves. Show one in a page with a line such as {{exercise one-rule}}.
+# Each test adds the line in "add" to the end of the reader's program and looks at what this line prints.
+#   has / not: words that must or must not be printed      num: numbers that must be printed
+#   code: the program itself must fit this pattern          hint: shown when this test fails
+one-rule:
+  chapter: 1
+  title: One shipping rule
+  task: "The owner of the shop has decided: shipping is free for a subtotal **above 60**, and costs **4.99** otherwise. Finish `Shipping`, which returns the cost, and `ShippingText`, which returns `FREE` or the cost as text. Write the number 60 only **once** in the whole program."
+  start: |
+    // What does shipping cost?
+    static decimal Shipping(decimal subtotal)
+    {
+        return subtotal > 50m ? 0m : 4.99m;
+    }
+
+    // What does the invoice say about shipping?
+    static string ShippingText(decimal subtotal)
+    {
+        return subtotal > 60m ? "FREE" : "4.99";
+    }
+
+    Console.WriteLine($"Order of 55: pays {Shipping(55m)}, invoice says {ShippingText(55m)}");
+    Console.WriteLine($"Order of 75: pays {Shipping(75m)}, invoice says {ShippingText(75m)}");
+  hints:
+    - "First give `Shipping` the right limit. It is the only place that should know the rule."
+    - "`ShippingText` does not need a limit of its own. It can ask: `decimal cost = Shipping(subtotal);`"
+    - "Then it chooses the text: `return cost == 0m ? \"FREE\" : cost.ToString();`"
+  solution: 01/OneRule
+  tests:
+    - {label: "Shipping(55m)", add: "Console.WriteLine(Shipping(55m));", say: "gives 4.99", num: [4.99], hint: "55 is not above 60, so this customer pays."}
+    - {label: "Shipping(60m)", add: "Console.WriteLine(Shipping(60m));", say: "gives 4.99", num: [4.99], hint: "“Above 60” does not include 60 itself. Use `>` and not `>=`."}
+    - {label: "Shipping(60.01m)", add: "Console.WriteLine(Shipping(60.01m));", say: "gives 0", num: [0], hint: "60.01 is above 60, so shipping is free."}
+    - {label: "ShippingText(60m)", add: "Console.WriteLine(ShippingText(60m));", say: "gives 4.99", has: ["4.99"], not: [FREE], hint: "The text must follow the same rule as the price."}
+    - {label: "ShippingText(75m)", add: "Console.WriteLine(ShippingText(75m));", say: "gives FREE", has: [FREE], hint: "When the cost is 0, the invoice says FREE."}
+    - {label: "The rule is there once", add: "Console.WriteLine(Shipping(1m));", say: "has the number 60 only once", num: [4.99], code: "^(?![\\s\\S]*\\b60(?:\\.0+)?m?\\b[\\s\\S]*\\b60(?:\\.0+)?m?\\b)", hint: "The number 60 is in your program more than once. Let `ShippingText` call `Shipping`."}
+money-right:
+  chapter: 1
+  title: Money that adds up
+  task: "`Total` works out what a customer pays: price × quantity, minus a discount in percent. It uses `double` and does not round. Change it to use **decimal**, and round the result to **cents**. A half cent goes **up**, as in the shop’s rule."
+  start: |
+    static double Total(double price, int quantity, double discountPercent)
+    {
+        double subtotal = price * quantity;
+        double discount = subtotal * discountPercent / 100;
+        return subtotal - discount;
+    }
+
+    Console.WriteLine(Total(12.99, 2, 10));
+  hints:
+    - "Change every `double` to `decimal`, in the first line too. In the last line of the program, write the numbers as `12.99m` and `10m`."
+    - "`Math.Round(amount, 2)` rounds to two decimal places, but it sends a half cent to the nearest *even* digit."
+    - "Say which rounding you want: `Math.Round(subtotal - discount, 2, MidpointRounding.AwayFromZero)`."
+  solution: 01/MoneyRight
+  tests:
+    - {label: "Total(12.99m, 2, 10m)", add: "Console.WriteLine(Total(12.99m, 2, 10m));", say: "gives 23.38", num: [23.38], hint: "The exact result is 23.382. Did you round to two decimal places?"}
+    - {label: "Total(12.99m, 2, 0m)", add: "Console.WriteLine(Total(12.99m, 2, 0m));", say: "gives 25.98", num: [25.98], hint: "Without a discount, the customer pays price × quantity."}
+    - {label: "Total(0.25m, 1, 50m)", add: "Console.WriteLine(Total(0.25m, 1, 50m));", say: "gives 0.13", num: [0.13], hint: "The exact result is 0.125, a half cent. The rule sends it up to 0.13. Use `MidpointRounding.AwayFromZero`."}
+bad-orders:
+  chapter: 1
+  title: No order disappears
+  task: "Write `Check`. It gets the number of an order and the quantity as text. If the quantity is a whole number of at least 1, it returns exactly `ok`. Otherwise it returns a message with the **order number** and the **quantity**, so that a person can find the mistake. It never throws an exception."
+  start: |
+    static string Check(string id, string quantity)
+    {
+        int number = int.Parse(quantity);
+        return "ok";
+    }
+
+    Console.WriteLine(Check("1001", "2"));
+    Console.WriteLine(Check("1005", "one"));
+  hints:
+    - "`int.TryParse(quantity, out int number)` returns false instead of throwing an exception."
+    - "Check two things: is it a number at all, and is it at least 1?"
+    - "A message can look like this: `$\"Order {id}: the quantity '{quantity}' is not a whole number.\"`"
+  solution: 01/BadOrders
+  tests:
+    - {label: 'Check("1001", "2")', add: 'Console.WriteLine(Check("1001", "2"));', say: "gives ok", lines: [ok], hint: "2 is a good quantity."}
+    - {label: 'Check("1005", "one")', add: 'Console.WriteLine(Check("1005", "one"));', say: "names order 1005 and “one”", has: ["1005", one], not: [ok], hint: "The message needs the number of the order and the text that was wrong."}
+    - {label: 'Check("2004", "-3")', add: 'Console.WriteLine(Check("2004", "-3"));', say: "names order 2004 and the -3", has: ["2004", "3"], not: [ok], hint: "Nobody can order -3 lamps. A number that is too small needs a message too."}
+    - {label: 'Check("2005", "0")', add: 'Console.WriteLine(Check("2005", "0"));', say: "names order 2005 and the 0", has: ["2005", "0"], not: [ok], hint: "At least 1 means that 0 is not enough."}
+    - {label: 'Check("2006", "")', add: 'Console.WriteLine(Check("2006", ""));', say: "names order 2006", has: ["2006"], not: [ok], hint: "An empty text is not a number."}
+any-country:
+  chapter: 1
+  title: The same price in every country
+  task: "`ReadPrice` turns text such as `12.99` into a `decimal`. It must give the same result on every computer, whatever its language is. A text with a comma, such as `12,99`, must cause a `FormatException`. It must not become 1299."
+  start: |
+    using System.Globalization;
+
+    static decimal ReadPrice(string text)
+    {
+        return decimal.Parse(text);
+    }
+
+    Console.WriteLine(ReadPrice("12.99"));
+  hints:
+    - "`CultureInfo.InvariantCulture` is a fixed set of rules that does not depend on the computer. Its decimal sign is the point."
+    - "With `InvariantCulture` alone, `12,99` still becomes 1299, because the comma may separate thousands. `NumberStyles` says which signs are allowed."
+    - "`decimal.Parse(text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture)` allows digits and one point. Nothing else."
+  solution: 01/AnyCountry
+  tests:
+    - {label: "12.99 with French settings", add: 'CultureInfo.CurrentCulture = new CultureInfo("fr-FR"); Console.WriteLine(ReadPrice("12.99") == 12.99m ? "right" : "different");', say: "reads 12.99", has: [right], hint: "In French, the decimal sign is a comma. Tell `decimal.Parse` which rules to use."}
+    - {label: "12.99 with German settings", add: 'CultureInfo.CurrentCulture = new CultureInfo("de-DE"); Console.WriteLine(ReadPrice("12.99") == 12.99m ? "right" : "different");', say: "reads 12.99", has: [right], hint: "In German, the point separates thousands, so 12.99 becomes 1299."}
+    - {label: "12,99", add: 'try { Console.WriteLine("accepted as " + ReadPrice("12,99").ToString(CultureInfo.InvariantCulture)); } catch (FormatException) { Console.WriteLine("refused"); }', say: "refuses it", has: [refused], hint: "The comma is still allowed as a sign for thousands. Use `NumberStyles.AllowDecimalPoint`."}
+    - {label: "45", add: 'Console.WriteLine(ReadPrice("45") == 45m ? "right" : "different");', say: "reads 45", has: [right], hint: "A price without cents is fine too."}

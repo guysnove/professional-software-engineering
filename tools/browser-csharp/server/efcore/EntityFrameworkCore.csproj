@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The tiny stand-in for EF Core, compiled once, so that the web exercises start quickly. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>EntityFrameworkCoreForTheBook</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../aspnet/AspNetCore.csproj" />
+    <Compile Include="../../../../data/server/EntityFrameworkCore.cs" />
+    <Using Include="System;System.Collections.Generic;System.IO;System.Linq;System.Threading;System.Threading.Tasks" />
+  </ItemGroup>
+</Project>

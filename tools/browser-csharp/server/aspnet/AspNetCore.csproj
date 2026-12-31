@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The tiny stand-in for ASP.NET Core, compiled once, so that the web exercises start quickly. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>AspNetCoreForTheBook</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../../data/server/AspNetCore.cs" />
+    <Using Include="System;System.Collections.Generic;System.IO;System.Linq;System.Threading;System.Threading.Tasks" />
+  </ItemGroup>
+</Project>

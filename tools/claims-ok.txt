@@ -1,0 +1,253 @@
+A **codebase** is all the code of a project, together with its tests, its settings and its documents.
+A **constraint** is a limit that you must work within.
+A **functional requirement** says what the system must *do*.
+A **non-functional requirement** says how *well* it must do it.
+A **question** is something that only the business can answer.
+A constraint is a known limit that the team must work within.
+A customer waits for an order that was never processed.
+A decision that is very hard or impossible to undo.
+A law may be the reason behind it, but the sentence itself describes what the system must do.
+A limit that you must work within.
+A new colleague must change the page of a task tomorrow and has never seen TaskFlow.
+A page is opened once every second, for one minute.
+A plan with one big step called “clean up”.** Nobody can review it, and nobody knows when it is finished.
+A program that will send bills to 5,000 customers every month for years
+A quality that nobody can check is only a wish.
+A script checks that all servers have the same program The old, unused code was deleted years ago A limit stops all orders after 2 minutes
+A second check of every payment spends time to buy safety.
+A table that compares options with scores and weights, so that everyone can see the reasons.
+A test that records what the code does today, right or wrong, so that every change becomes visible.
+A text with a comma, such as , must cause a .
+A way of working that goes through all kinds of work once, one after the other.
+Accounts, and everyone sees only their own tasks
+After 2 minutes, a limit stops all orders.
+After an accident, which question helps the team most?
+All the code is in one method, Main.
+Always ask the database
+An **assumption** is something that people believe, but nobody has checked.
+And you can stop after any step and still have something better than before.
+Asking a colleague “how does it all work?”** Ask “why does line 33 use ?”
+At the end, put the four cases in order, from the most to the least dangerous.
+Because people misunderstand each other, and they notice it only when they see something real.
+Because the type decimal cannot store the number 34.48
+Believing that blameless means “nobody is responsible”.** The team is responsible for the repair, and each improvement needs a name and a date.
+Believing that reliable means “never fails”.** Machines and networks do fail.
+BrightCart has only 64 lines, so writing it again would be possible.
+But the card asks which number is right, and the code cannot answer that.
+But the old code is gone, so there is nothing for the setting to wake up.
+Can TaskFlow send e-mails at all, and what does it cost?
+Change every to , in the first line too.
+Changing the code before you have run it.** Then you cannot tell old problems from new ones.
+Chapter 9 is all about this.
+Choose an app that you use every day.
+Companies draw the picture in different ways, but you will find the same kinds of work in most of them.
+Constraint.** We must use the company’s e-mail service and stay below its daily limit.
+Debt is not always bad.
+Does everyone want them?
+Does it do what it should, and not only for the one input that you tried?
+Each message usually costs money, and it must be short
+Every round needs building, testing and publishing.
+Every server sends unwanted orders.
+Everyone believes it, but nobody has looked.
+Explain with an example of your own why a program cannot simply have “the best of everything”.
+Findings are not all of the same kind:
+First the business must choose the rule.
+For most larger programs that people use every day, small steps are the safer choice.
+Go back to the old program Now all eight servers have the old program, and the setting is still on.
+Here is a list of such questions for any code that you review:
+How well the system must do something, written so that you can measure it.
+If it cannot, does it say so clearly?
+If it cannot, it says so clearly and limits the damage.
+If it is impossible, the whole plan changes, and it is far better to learn that in week 1 than in month 3.
+If nobody measures the effect, nobody will know whether the project helped.
+If only one of the first three had been different, this accident would probably not have happened in this way.
+If that part turns out to be impossible, the plan changes.
+If the manager says “cost matters more”, you change one weight, and all of you see what happens.
+If the phone numbers are wrong, the best code cannot help.
+In Visual Studio Code, press **Ctrl+Shift+F** (on a Mac, **Cmd+Shift+F**) and search all files for , the name of this address.
+In the Friday story, what would most likely have caught the mistake before Monday?
+It adds something that the system must do.
+It cannot check whether an explanation is good, or whether a fact is still up to date.
+It cannot store numbers below zero, such as refunds
+It does not say how well the sending must work.
+It ends only when the program is switched off.
+It has a number and the conditions, so everyone can measure it and get the same answer.
+It is a known limit from outside, and the design must work within it.
+It is a limit that the team must work within.
+It is not something the new system must do.
+It is saved only in your browser.
+It is the only place that should know the rule.
+It leaves out that every release costs some work too, which is why teams automate their tests and releases.
+It may offer a web API, or a file each night, or nothing at all.
+It must give the same result on every computer, whatever its language is.
+It must not become 1299.
+It names something the system must do.
+It never throws an exception.
+It says how well the sending must work, and you can measure it.
+It says how well the system must work, and you can measure it.
+It says nothing about how well the new system must work.
+It should report that nothing has changed.
+It should say that there is nothing to commit.
+It starts with the tasks of the signed-in user and nobody else’s.
+It stores most decimal fractions, such as 12.99, only approximately
+It works only with dollars and not with euros
+It would be nice to have the most of everything.
+Its program reads a file with orders, works out what each customer must pay, writes an invoice, and pretends to send an e-mail.
+Judging the person.** Write “this method hides errors”, not “you always hide errors”.
+Lines 58 to 60** catch every exception that an order causes, and do nothing with it.
+List every address that shows or changes **projects**.
+Lost orders that nobody notices
+Most decimal fractions, such as 12.99, do not fit exactly, so a tiny error stays.
+Move only one of them, as the developer did on Friday.
+Multiply every score by its weight, and add the results for each option.
+Neither side is best in general.
+Next step Show all steps Who asks?
+Nobody asked how this change could go wrong.
+Nobody can bring it back.
+Nobody can bring the data back.
+Nobody can order -3 lamps.
+Nobody forces this on the project from outside.
+Nobody has checked it.
+Nobody has told you the problem yet.
+Nobody knew that the rule was written in two places.
+Nobody knows that the rule was copied
+Nobody knows whether the result is right.
+Nobody knows yet whether this sentence is true.
+Nobody tested whether Power Peg still worked.
+Not every decision deserves a table.
+Nothing compared the eight servers, and nobody checked the work.
+Nothing is broken, but write it down.
+Nothing is sent anywhere.
+Nothing is wrong for the customer yet.
+Nothing, because a cache has only advantages
+Now it must choose:
+Often you cannot, because more of one quality costs some of another.
+One minute of page views Nobody saw old data.
+One possible order, from the most dangerous:
+Only 5 orders were processed.** The file has 6.
+Only code inside the same class can do it directly.
+Only its own class can call it directly.
+Only the business can say it.
+Only the second one can be checked.
+Other people must be able to understand and change the code.
+People depend on the program every day
+People make mistakes sometimes, so the process must catch them.
+Question for the business Design debt Order 1005 disappears, and nobody is told.
+Read all 64 lines of BrightCart, and list **at least ten**.
+Read every file of the project, from A to Z, until it appears
+Reading every file from top to bottom.** In a large project you will get lost.
+Rules that nobody wrote down get lost, such as the 20% discount.
+SQLite allows only one writer at a time, and its file is hard to share safely between servers.
+Search for every place that uses the page.
+Send real alarms to people who must act
+Since then, every change of the rule costs more care, and one forgotten place makes the invoice wrong.
+So an important skill is to understand code that is not yours, quickly enough to be useful and carefully enough to break nothing.
+Some work is well known and must be approved in fixed steps.
+Somebody must ask the owner of the shop.
+Somebody types the same numbers again every month
+Something that people believe, but nobody has checked yet.
+Something that the system must do.
+TaskFlow asks the database for the task list every time somebody opens the page.
+Text message Text message, or e-mail if there is no mobile number Read in time Cost per month Little work to build Reaches every patient With all weights at 0, nothing matters, so the table cannot help.
+That the page works only at night
+The C# book teaches all of that from zero.
+The CSV reader looks for the first and the last quotation mark, and it splits at every comma before them
+The block took it and did nothing.
+The booking program can export its data only once a night.
+The code cannot tell you.
+The code was never deleted, and the old flag was used for something new.
+The compiler finds almost every place that you forget.
+The customer pays for shipping The customer gets free shipping There is one rule now, so the two cannot disagree.
+The dangerous debt is the kind that nobody has noticed.
+The database migrations must be made again, and we must test details such as dates and upper and lower case.
+The date is read, but never used
+The developer changed only one of them.
+The empty told nobody.
+The exception was caught by an empty catch, and nothing was reported
+The last column matters most.
+The manager would be happy if only half as many were missed in six months.
+The names of the customers were not French, so the program skipped every order
+The negative quantity.** The shop would owe the customer money, and nobody approved it.
+The one that is most uncertain and that the rest depends on
+The one that looks best in a demo
+The page must be very fast, also when the shop has many users
+The price rules cannot be tested alone
+The prices could not be read with French number rules, and the empty catch hid every error
+The program can still give right results, but every change is harder and riskier.
+The program cannot be tested without writing files.
+The program does not fail at all.
+The program does what it should, for every valid input.
+The program ends as if all went well, even when orders failed
+The program keeps working all the time
+The program never needs maintenance
+The program saw a valid number, so nothing failed, and the result was wrong.
+The project may cost at most $8,000 this year.
+The same number of lines, but it pays 300 people every month.
+The same price in every country
+The system must offer it.
+The team cannot change it, and it shapes the design.
+The team must work within it.
+The text must follow the same rule as the price.
+The users can only notice it when they see the program.
+The value of the table is that everyone can see the reasons.
+The yellow part of the line shows every order total for which the two places disagree.
+They are all talking about quality, but about different parts of it.
+They were not meant as alarms, and nobody acted on them.
+Thinking that it cannot happen in a small company.** A small shop can lose orders in the same silent way.
+This model counts time only.
+This one only says:
+This program needs tests, a review by a second person, a record of every payment, and a plan for the day when something fails.
+This sentence says how well it must do it.
+This way, Eli waits for a desk, and nobody in the shop knows.
+Treating every decision the same.** Then you are slow with small things and too quick with the ones that you cannot undo.
+Users can only tell you that something is wrong after they have seen it.
+Usually it means that nobody has found the disadvantage yet.
+We must run and back up a server.
+What is the best repair in the long run?
+Which decision deserves the most care and a written record?
+Which finding has the best evidence?
+Which part matters most depends on the situation.
+Which program needs the most engineering?
+Which quality matters most for it?
+Which sentence describes software engineering best?
+Why did nobody notice that Eli’s order was missing?
+Why did nobody read the e-mails?
+Why was nobody more careful?
+Without saved results, you cannot see what a change really changed.
+Without tests, nobody could see whether a repair changes something else by accident.
+Would any shop owner want this?
+Write the number 60 only **once** in the whole program.
+Writing “it must be fast”
+Written once, it cannot disagree with itself after the next change.
+You are new in a team and must change a feature that you do not know.
+You cannot say yet.
+You have never programmed?** Start with the first book.
+You know all this before you have read a single class.
+You want to see every change, and then decide whether you meant it.
+You will get an old one, with thousands of lines, written by people you may never meet.
+You will meet them again in every part of this book.
+Your progress is saved only in this browser.
+Your progress, your texts and your quiz answers are saved only in your browser.
+cannot be replaced by a real or a fake one
+cannot make a number, so it threw an exception.
+coming back is very hard or impossible.
+does not fit, so the method Details never runs.
+every page is slower now
+every page needs a signed-in user, unless the page says something else.
+is it a number at all, and is it at least 1?
+is not a valid number there, so every order fails, and the empty hides all of it.
+is “which quality matters most *here*, and what will we give up for it?”
+limits every query to the signed-in user, so for Ben this task looks as if it did not exist.
+list the ideas of the book, connect each one to the ideas it needs, and never make a circle
+nobody would notice what else has changed.
+one file, nothing to install.
+quietly assumes that every patient has one.
+security** (Chapter 20), **testability** (Chapters 17 to 19), **scalability**, which means coping with growth (Chapter 27), **observability**, which means seeing what the running program does (Chapter 29), and **usability** for all people, including those who use a keyboard or a screen reader.
+the saved results because they look wrong.** Change them only together with a change that you meant to make.
+there is little data, and all access goes through EF Core.
+“I am the only one who will read this code.”** Perhaps.
+“Nearly all our patients read their e-mails every day.”
+“The booking program exports a file only once a night.”
+“The export file arrives at 2 a.m., and we cannot change that.”
+“Waterfall is always wrong.”** It is a poor fit when you expect to learn a lot on the way.
+“must do”, “how well”, “we can’t change it”

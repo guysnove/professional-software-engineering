@@ -1,0 +1,31 @@
+# The 30 chapters. A chapter appears in the menu as soon as its folder has lessons.
+1: Thinking Like a Software Engineer
+2: Computational Thinking and Algorithms
+3: Fundamental Data Structures
+4: Advanced Data Structures and Algorithms
+5: Algorithm Efficiency and Big O
+6: Understanding Software Requirements
+7: Writing Clean, Maintainable Code
+8: SOLID Principles
+9: Refactoring and Technical Debt
+10: Software Design Patterns
+11: Software Design Fundamentals
+12: Layered and Clean Architecture
+13: Dependency Injection and Service Design
+14: Data Architecture and Transactions
+15: API Design and Integration
+16: Robust Error Handling and Asynchronous Programming
+17: Unit Testing and Testable Code
+18: Integration and End-to-End Testing
+19: Test-Driven Development and Quality Engineering
+20: Secure Software Engineering
+21: Git and Collaborative Development
+22: Agile Software Development
+23: Software Documentation and Technical Communication
+24: Continuous Integration and Continuous Deployment
+25: Containers and Deployment Environments
+26: Performance Engineering
+27: Scalability and Caching
+28: Distributed Systems Fundamentals
+29: Production Monitoring and Maintenance
+30: "Capstone: Engineering a Production-Ready Application"

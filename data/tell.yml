@@ -1,0 +1,28 @@
+# "Explain it yourself". The reader writes first and then compares with the points.
+ch1-1:
+  question: "A friend says: “I can program, so I am a software engineer.” What would you answer in three or four sentences?"
+  points: ["Programming is part of engineering: it makes the program work today.", "Engineering keeps the program working while time passes and things change.", "Other people must be able to understand and change the code.", "How much care you need depends on the risk."]
+ch1-2:
+  question: "Explain with an example of your own why a program cannot simply have “the best of everything”."
+  points: ["Quality has several parts, such as correctness and performance.", "More of one part can cost some of another.", "My example names what you get and also what you give up.", "Which part matters most depends on the situation."]
+ch1-3:
+  question: "Why is the life of a program drawn as a loop and not as a line?"
+  points: ["After the release, the work goes on: people run it, repair it and change it.", "Each round teaches the team something for the next one.", "Short rounds show misunderstandings earlier.", "It ends only when the program is switched off."]
+ch1-4:
+  question: "Explain the difference between a constraint and an assumption, with one example for each."
+  points: ["A constraint is a known limit that the team must work within.", "An assumption is something that people believe but have not checked.", "An assumption that is false can make the project fail, so check it early."]
+ch1-5:
+  question: "Your colleague wants to hold a two-hour meeting about the name of a private method. What do you say, and when would such a meeting be right?"
+  points: ["The name of a private method is easy to change later.", "Small care is enough for decisions that are easy to undo.", "Decisions that are hard to undo deserve time, evidence and a written record."]
+ch1-6:
+  question: "A new colleague must change the page of a task tomorrow and has never seen TaskFlow. Which steps do you recommend for the first hour?"
+  points: ["Read the README and the project file.", "Build it and run the tests before changing anything.", "Follow one request, from the address to the database.", "Search for every place that uses the page.", "Write down answers and open questions."]
+ch1-7:
+  question: "Why is the German run of BrightCart more dangerous than the French run?"
+  points: ["In the French run, no order is processed, so somebody will probably notice soon.", "In the German run, 12.99 is read as 1299.", "The program gives invoices that look normal but are far too high.", "Wrong answers that look right are harder to notice."]
+ch1-8:
+  question: "Why should you first save the behavior of old code, even if you know that some of it is wrong?"
+  points: ["Without saved results, you cannot see what a change really changed.", "The test does not say that the behavior is right. It says what it is today.", "When a result changes, you can ask: did I mean that?"]
+ch1-9:
+  question: "Explain to somebody who does not program why “one person forgot a server” is not a good explanation of the Knight Capital accident."
+  points: ["People make mistakes sometimes, so the process must catch them.", "Old code was still there, and an old setting got a new meaning.", "Nothing compared the eight servers, and nobody checked the work.", "There was no quick and safe way to stop it."]

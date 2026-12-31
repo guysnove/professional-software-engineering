@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
+    <WasmFingerprintAssets>false</WasmFingerprintAssets>
+    <CompressionEnabled>false</CompressionEnabled>
+    <EventSourceSupport>false</EventSourceSupport>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageDownload Include="Microsoft.NETCore.App.Ref" Version="[10.0.0]" />
+  </ItemGroup>
+  <ItemGroup>
+    <Lib Include="System.Runtime;System.Text.Encodings.Web;System.Console;System.Linq;System.Linq.Queryable;System.Linq.Expressions;System.Security.Claims;System.Security.Cryptography;System.Collections;System.Collections.Concurrent;System.Text.Json;System.Text.RegularExpressions;System.Text.Encoding.Extensions;System.Threading;System.Threading.Tasks;System.Threading.Thread;System.Memory;System.Diagnostics.Debug;System.Runtime.Extensions;System.Net.Http;System.Net.Primitives;System.Runtime.InteropServices;System.ComponentModel;System.ComponentModel.Primitives;System.ComponentModel.Annotations;System.ObjectModel;System.Runtime.Numerics;System.Diagnostics.StackTrace;System.Diagnostics.Process" />
+    <TrimmerRootAssembly Include="System.Private.CoreLib;System.Private.Uri;System.Text.Encodings.Web;System.Runtime;System.Linq.Queryable;System.Linq.Expressions;System.Security.Claims;System.Security.Cryptography;System.Console;System.Linq;System.Collections;System.Collections.Concurrent;System.Text.Json;System.Text.RegularExpressions;System.Threading;System.Memory;System.ComponentModel.Annotations;System.ObjectModel;System.Runtime.Numerics;System.Runtime.Extensions;System.Threading.Tasks;System.Diagnostics.Debug;Runner" />
+    <EmbeddedResource Include="@(Lib->'$(HOME)/.nuget/packages/microsoft.netcore.app.ref/10.0.0/ref/net10.0/%(Identity).dll')" LogicalName="ref/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="server/aspnet/bin/Release/net10.0/AspNetCoreForTheBook.dll" LogicalName="server/AspNetCore.dll" />
+    <EmbeddedResource Include="server/efcore/bin/Release/net10.0/EntityFrameworkCoreForTheBook.dll" LogicalName="server/EntityFrameworkCore.dll" />
+    <EmbeddedResource Include="../../data/server/EntityFrameworkCore.cs" LogicalName="server/EntityFrameworkCore.cs" />
+    <EmbeddedResource Include="../../data/server/AspNetCore.cs" LogicalName="server/AspNetCore.cs" />
+    <Compile Remove="server/**" />
+  </ItemGroup>
+</Project>

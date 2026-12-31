@@ -1,0 +1,5 @@
+{
+ "money": "double : 34.480000000000004\ndecimal: 34.48\nten x 0.10 as double  = 0.9999999999999999, equals 1.0? False\nten x 0.10 as decimal = 1.00, equals 1.0? True\nrounded to cents: 36.02\n",
+ "brightcart-start": "BrightCart - Invoice 1001\nCustomer: Ana Silva (VIP)\n  BOOK x2 @ 12.99 = 25.98\n  MUG x1 @ 8.5 = 8.5\n  Subtotal: 34.480000000000004\n  Discount: -3.4480000000000004\n  Shipping: 4.99\n  TOTAL: 36.022000000000006\n\nSending email to ana@example.com...\n",
+ "brightcart-end": "  Subtotal: 55\n  Discount: -0\n  Shipping: 0\n  TOTAL: 55\n\nSending email to fatima@example.com...\nProcessed 5 orders, revenue 270.922\n"
+}

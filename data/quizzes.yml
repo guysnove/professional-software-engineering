@@ -1,0 +1,65 @@
+# The quiz at the end of each chapter. "right" counts from 0. "read" names the lesson to read again.
+1:
+- question: Which sentence describes software engineering best?
+  options: ["Writing code faster than other people", "Using the newest tools", "Keeping software correct and easy to change while people, rules and time change it", "Writing documents and leaving the code to others"]
+  right: 2
+  why: "Engineering includes programming and adds the work that keeps a program useful over its whole life."
+  read: [1-more-than-programming.md, More than programming]
+- question: "“Reminders arrive within 15 minutes of the planned time.” What kind of sentence is this?"
+  options: ["A non-functional requirement", "A functional requirement", "A constraint", "An assumption"]
+  right: 0
+  why: "It says how well the system must work, and you can measure it. The functional requirement is “send a reminder”."
+  read: [4-from-a-wish-to-a-clear-problem.md, From a wish to a clear problem]
+- question: On a computer set to French, BrightCart printed “Processed 0 orders”. What was the cause?
+  options: ["The names of the customers were not French, so the program skipped every order", "The prices could not be read with French number rules, and the empty catch hid every error", "The program needs a French copy of the file with the orders", "The type double does not exist on a French computer"]
+  right: 1
+  why: "Two problems worked together. The dot is not the decimal sign in French, so each price caused an exception. The empty `catch` told nobody."
+  read: [7-examining-brightcart.md, Examining BrightCart]
+- question: On a computer set to German, what did BrightCart do with the price 12.99?
+  options: ["It stopped with a message about the wrong price", "It rounded the price to 13 and went on", "It left out the order and told the owner", "It read it as 1299 and wrote an invoice that was far too high"]
+  right: 3
+  why: "In German, the dot separates thousands. The program saw a valid number, so nothing failed, and the result was wrong."
+  read: [7-examining-brightcart.md, Examining BrightCart]
+- question: "“The booking program exports a file only once a night.” What kind of sentence is this?"
+  options: ["A functional requirement", "A constraint", "A non-functional requirement", "A trade-off"]
+  right: 1
+  why: "It is a limit from outside. The team must work within it."
+  read: [4-from-a-wish-to-a-clear-problem.md, From a wish to a clear problem]
+- question: Which of these decisions is the hardest to undo?
+  options: ["The name of a private method", "The text of a reminder", "Deleting customer data that has no backup", "Which test to write first"]
+  right: 2
+  why: "Nobody can bring the data back. You can change the other three again tomorrow."
+  read: [5-trade-offs-and-decisions.md, Trade-offs and decisions]
+- question: You are new in a team and must change a feature that you do not know. What is a good first step?
+  options: ["Read the README, build the project and run its tests", "Write the feature again in a cleaner way", "Delete the code that looks unused", "Change something and see what breaks"]
+  right: 0
+  why: "Now you know what the project is and whether it works today. After that you can follow the code of the feature."
+  read: [6-reading-code-you-did-not-write.md, Reading code you did not write]
+- question: Why is `double` a poor choice for money?
+  options: ["It is much slower than the other number types", "It cannot store numbers below zero, such as refunds", "It works only with dollars and not with euros", "It stores most decimal fractions, such as 12.99, only approximately"]
+  right: 3
+  why: "Small errors appear, such as 34.480000000000004. A `decimal` stores such amounts exactly."
+  read: [7-examining-brightcart.md, Examining BrightCart]
+- question: What does a characterization test check?
+  options: ["That the code is well written", "That the code still behaves as it did when the test was written", "That the program is fast enough", "That the character of the user is known"]
+  right: 1
+  why: "It records today’s behavior, right or wrong. When a change alters it, the test fails, and you decide whether you meant it."
+  read: [8-a-safe-plan.md, A safe plan for repairs]
+- question: A cache makes a page faster. What does the team usually accept in return?
+  options: ["That some visitors may see old data", "That the page needs no tests", "That the database gets more requests", "That the page works only at night"]
+  right: 0
+  why: "The copy can be out of date until it is renewed. The team decides how long is acceptable."
+  read: [2-what-makes-software-good.md, What makes software good]
+- question: After an accident, which question helps the team most?
+  options: ["Who made the change, and who allowed it?", "Should somebody lose their job because of it?", "How could a wrong change reach the customers without anybody noticing?", "Why was nobody more careful?"]
+  right: 2
+  why: "It looks for a weakness in the process that the team can repair."
+  read: [9-forty-five-minutes.md, "Case study: 45 minutes at Knight Capital"]
+- question: The shop’s free-shipping rule is in the code twice, with two different numbers. What is the best repair in the long run?
+  options: ["Add a comment that explains the difference", "Set both numbers to 60", "Delete the text on the invoice", "Ask the owner for the right rule, write it once, and use it in both places"]
+  right: 3
+  why: "The business decides the rule. Written once, it cannot disagree with itself after the next change."
+  read: [8-a-safe-plan.md, A safe plan for repairs]
+- question: "Explain in your own words: why did the plan for BrightCart start with tests and not with the lost orders?"
+  answer: "Without tests, nobody could see whether a repair changes something else by accident. The tests take little time and make the later steps safer. The lost orders come right after that."
+  read: [8-a-safe-plan.md, A safe plan for repairs]

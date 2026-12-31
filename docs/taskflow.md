@@ -1,0 +1,46 @@
+---
+title: TaskFlow
+hide: [navigation]
+---
+
+# TaskFlow, the app that runs through this book
+
+TaskFlow is a web app for tasks. You add tasks, put them into projects, divide them into steps, and mark them as done.
+{ .lead }
+
+## Where it comes from
+
+You build it step by step in the first book, [C# and ASP.NET Core: From Zero to a Real Web App](https://guysnove.github.io/dotnet-book/). [This page](https://guysnove.github.io/dotnet-book/taskflow/) shows how it grew there. The finished app is **version 1**, and this book starts with it.
+
+| Part | What version 1 has |
+|---|---|
+| Pages | ASP.NET Core MVC with .NET 10 |
+| Data | SQLite, through Entity Framework Core |
+| People | Accounts, and everyone sees only their own tasks |
+| For other programs | A web API |
+| Safety | Security headers, limits for too many requests, protected forms |
+| Checks | 41 automatic tests |
+
+## Get the code
+
+```text
+git clone https://github.com/guysnove/professional-software-engineering.git
+cd professional-software-engineering/code/taskflow-v1
+dotnet test TaskFlow.slnx
+dotnet run --project TaskFlow
+```
+
+The third line runs the tests, and the fourth starts the app. The terminal shows its address. You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+The comments in the code, such as “Chapter 25”, mean the chapters of the first book.
+
+## Where it goes
+
+In this book, TaskFlow becomes a program for a professional team, one part at a time:
+
+1. **Computer science foundations:** faster search, and tasks that depend on each other
+2. **Clean code and design:** clear requirements, and code that is easier to change
+3. **Architecture:** clear layers, careful data and a well-designed API
+4. **Testing, quality and security:** more tests, and a full check of its security
+5. **Teamwork and delivery:** reviews, automatic publishing and containers
+6. **Performance and production:** measured speed, caching, and a clear view of the running app

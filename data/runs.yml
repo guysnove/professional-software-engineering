@@ -1,0 +1,11 @@
+# The results that the lessons show. tools/run_code.py really runs each program and writes data/outputs.json.
+#   lines: which lines of the output the lesson shows, and culture: the language of the computer
+money: {run: 01/Money}
+brightcart-start: {run: 01/BrightCart, lines: 1-10}
+brightcart-end: {run: 01/BrightCart, lines: 43-51}
+# Not shown in a box, but named in the text of lesson 1.7 and 1.8:
+brightcart-french: {run: 01/BrightCart, culture: fr_FR, says: "Processed 0 orders, revenue 0"}
+brightcart-german: {run: 01/BrightCart, culture: de_DE, says: "Processed 5 orders, revenue 23960,4"}
+brightcart-german-ana: {run: 01/BrightCart, culture: de_DE, says: "TOTAL: 2758,4"}
+brightcart-english: {run: 01/BrightCart, culture: en_US, says: "Processed 5 orders, revenue 270.922"}
+pinned: {run: 01/Pinned, says: "Nothing changed. All 6 orders give the same result as before."}
