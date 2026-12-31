@@ -31,5 +31,8 @@
  "dedupe": "1,000 addresses: the list was read   499,500 times, the set was asked 1,000 times (same: True)\n2,000 addresses: the list was read 1,999,000 times, the set was asked 2,000 times (same: True)\n4,000 addresses: the list was read 7,998,000 times, the set was asked 4,000 times (same: True)\n",
  "cases": "search: best 1, average 500.5, worst 1000\ninsertion sort: sorted 0, mixed 251,565, backwards 499,500 moves\n",
  "report": "Move: 2 open, next on day 3\nWebsite: 1 open, next on day 4\nParty: 0 open, next on day -\n15 looks at tasks\n\nMove: 2 open, next on day 3\nWebsite: 1 open, next on day 4\nParty: 0 open, next on day -\n5 looks at tasks\n",
- "space": "in place: 0 bytes, with a copy: 4,000,024 bytes (1,000,000 numbers)\n"
+ "space": "in place: 0 bytes, with a copy: 4,000,024 bytes (1,000,000 numbers)\n",
+ "remind": "ok    due on Thursday: remind: expected True, got True\nok    reminded already: expected False, got False\nok    the date has moved: remind again: expected True, got True\nok    finished: expected False, got False\nok    due on Friday: too early: expected False, got False\nok    due yesterday: too late: expected False, got False\nok    nobody works on it: expected False, got False\n",
+ "lint": "I want to be notified about everything.\n    everything: Really all? Are there exceptions?\nNotifications should be instant.\n    instant: How fast? Give a number.\nTeams should work like in our chat program.\n    like: Like it in which way?\nNobody may see client work of other teams.\nRemind me before things are due.\n    before: How long exactly?\n",
+ "units": "only numbers: 1.70 newton-seconds\nwith a type:  7.56 newton-seconds\n"
 }

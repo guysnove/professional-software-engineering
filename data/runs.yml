@@ -40,3 +40,6 @@ dedupe: {run: 05/Dedupe}
 cases: {run: 05/Cases}
 report: {run: 05/Report}
 space: {run: 05/Space}
+remind: {run: 06/Remind}
+lint: {run: 06/Lint}
+units: {run: 06/Units}

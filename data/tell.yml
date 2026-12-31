@@ -152,3 +152,36 @@ ch5-10:
 ch5-11:
   question: "What do the import from lesson 1 and the online game have in common?"
   points: ["Both check for each item whether it is in a list already.", "The check reads the list again and again.", "It was not noticed while the list was short."]
+ch6-1:
+  question: "Think of a wish that you had for a program or a device. What was the problem behind it?"
+  points: ["The wish was a solution.", "I can say what went wrong for me.", "I found at least one other solution for the same problem."]
+ch6-2:
+  question: "Choose a program that you use. Name four stakeholders who are not users."
+  points: ["Somebody pays for it.", "Somebody runs it or answers questions about it.", "Somebody is affected without using it.", "Perhaps the law has a say."]
+ch6-3:
+  question: "Take “Users can manage photos” and make good requirements from it."
+  points: ["I split it into several lines, such as upload, rename and delete.", "Each line has a cause and an effect.", "I can imagine a test for each line."]
+ch6-4:
+  question: "How do you turn “it must be fast” into something useful?"
+  points: ["Ask what is fast: which page or action.", "Ask for a number, and under which conditions.", "Ask what it is worth, because speed has a price."]
+ch6-5:
+  question: "Why should you cut a story like a cake and not into layers?"
+  points: ["Each slice goes through all layers.", "After each slice, somebody can try something.", "Problems between the layers are found early."]
+ch6-6:
+  question: "Write one example with “Given, when, then” for a coffee machine."
+  points: ["The situation is concrete, such as “the water tank is empty”.", "There is one event.", "Two people would agree on whether the result is right."]
+ch6-7:
+  question: "You buy a ticket at a machine. Name three things that can go differently."
+  points: ["I named the step at which each one happens.", "I said what the machine should do.", "One of them is not the user’s mistake."]
+ch6-8:
+  question: "How do you answer “can you just add this small thing?”"
+  points: ["The wish is welcome and written down.", "I say what it costs.", "We decide together what goes out, or it waits for the next release."]
+ch6-9:
+  question: "Why are unclear sentences more dangerous than wrong ones?"
+  points: ["Nobody notices them, because both people agree.", "Each one builds something else.", "The difference shows up late, when it is expensive."]
+ch6-10:
+  question: "What do you gain when each test carries the id of a requirement?"
+  points: ["You see which requirements have no test.", "You know why a test exists.", "When a requirement changes, you find the tests that change with it."]
+ch6-11:
+  question: "The requirement was right, and the spacecraft was lost. How can that be?"
+  points: ["One program used another unit than the document said.", "Nobody compared the file with the document.", "Doubts were mentioned, but not followed up."]

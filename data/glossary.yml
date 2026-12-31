@@ -375,3 +375,43 @@
   name: profiler
   chapter: 5
   meaning: A tool that shows in which methods a running program spends its time.
+- id: stakeholder
+  name: stakeholder
+  chapter: 6
+  meaning: A person or a group that affects a program or is affected by it.
+- id: user-story
+  name: user story
+  chapter: 6
+  meaning: 'A wish from the view of a person: as a …, I want to …, so that …'
+- id: acceptance-criteria
+  name: acceptance criteria
+  chapter: 6
+  meaning: Concrete statements that say when a story is finished.
+- id: use-case
+  name: use case
+  chapter: 6
+  meaning: A step by step description of how a person reaches a goal, also when something goes differently.
+- id: extension
+  name: extension
+  chapter: 6
+  meaning: 'In a use case: what happens when a step does not go as planned.'
+- id: moscow
+  name: MoSCoW
+  chapter: 6
+  meaning: 'Four levels of priority: must, should, could, won’t.'
+- id: scope
+  name: scope
+  chapter: 6
+  meaning: What belongs to a release.
+- id: scope-creep
+  name: scope creep
+  chapter: 6
+  meaning: The scope grows by many small additions, without a decision.
+- id: ambiguous
+  name: ambiguous
+  chapter: 6
+  meaning: Two sensible people can understand it in two ways.
+- id: traceability
+  name: traceability
+  chapter: 6
+  meaning: A requirement can be followed back to the person who needs it and forward to its tests.

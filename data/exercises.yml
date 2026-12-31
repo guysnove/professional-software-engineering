@@ -637,3 +637,94 @@ best-days:
     - {label: "the best is at the start", add: "Console.WriteLine(BestDays([9, 9, 1, 1], 2));", say: "gives 18", num: [18], hint: "The first group counts too. Set `best` before you start to move."}
     - {label: "all days", add: "Console.WriteLine(BestDays([2, 3, 4], 3));", say: "gives 9", num: [9], hint: "There is only one group here."}
     - {label: "only losses", add: "Console.WriteLine(BestDays([-5, -2, -8], 1));", say: "gives -2, with the oldest day taken out", num: [-2], code: "-=|-\\s*sales\\s*\\[", hint: "The best can be below zero, so do not start with 0. And take out the oldest day in place of adding up again."}
+who-is-notified:
+  chapter: 6
+  title: Who gets a message?
+  task: "Requirement: when a task is given to a user **by somebody else**, that user is notified. `before` and `after` are the person who had the task and the one who has it now. They are `null` if nobody has it. Give back the name of the person who is notified, or `null`. If nothing changed, nobody is notified."
+  start: |
+    static string? WhoIsNotified(string assignedBy, string? before, string? after)
+    {
+        return after;
+    }
+
+    Console.WriteLine(WhoIsNotified("Maya", "Sam", "Lena"));
+  hints:
+    - "Go through the cases: nobody has it now, the same person has it, I gave it to myself, somebody else gave it."
+    - "The first two can share one line: `if (after is null || after == before) return null;`"
+    - "If `after` is the person who assigned it, nobody is notified."
+  solution: 06/Notify
+  tests:
+    - {label: "Maya gives Sam’s task to Lena", add: 'Console.WriteLine(WhoIsNotified("Maya", "Sam", "Lena") ?? "nobody");', say: "notifies Lena", lines: [Lena], hint: "Lena has the task now, and Maya gave it to her."}
+    - {label: "Sam takes a task himself", add: 'Console.WriteLine(WhoIsNotified("Sam", null, "Sam") ?? "nobody");', say: "notifies nobody", lines: [nobody], hint: "The requirement says: by somebody else."}
+    - {label: "nothing changed", add: 'Console.WriteLine(WhoIsNotified("Maya", "Sam", "Sam") ?? "nobody");', say: "notifies nobody", lines: [nobody], hint: "Sam had the task before."}
+    - {label: "nobody has it now", add: 'Console.WriteLine(WhoIsNotified("Maya", "Sam", null) ?? "nobody");', say: "notifies nobody", lines: [nobody], hint: "There is no new person."}
+leave-team:
+  chapter: 6
+  title: Somebody leaves the team
+  task: "The team agreed on these rules, in this order. A person who is not a member: `not a member`. The last member leaves: `the team is deleted`. The lead leaves while others stay: `choose a new lead first`. In all other cases: `ok`. Write `Leave`."
+  start: |
+    static string Leave(string[] members, string lead, string who)
+    {
+        return "ok";
+    }
+
+    Console.WriteLine(Leave(["Maya", "Sam"], "Maya", "Maya"));
+  hints:
+    - "Check the rules in the order in which they are written."
+    - "`members.Contains(who)` tells you whether the person is in the team."
+    - "The last member is also the lead. So check the length before you check the lead."
+  solution: 06/Leave
+  tests:
+    - {label: "a stranger", add: 'Console.WriteLine(Leave(["Maya", "Sam"], "Maya", "Joe"));', say: "gives not a member", lines: ["not a member"], hint: "Joe is not in the list of members."}
+    - {label: "the lead", add: 'Console.WriteLine(Leave(["Maya", "Sam"], "Maya", "Maya"));', say: "gives choose a new lead first", lines: ["choose a new lead first"], hint: "Sam would stay without a lead."}
+    - {label: "the last one", add: 'Console.WriteLine(Leave(["Maya"], "Maya", "Maya"));', say: "gives the team is deleted", lines: ["the team is deleted"], hint: "Maya is alone. This rule comes before the one about the lead."}
+    - {label: "a normal member", add: 'Console.WriteLine(Leave(["Maya", "Sam"], "Maya", "Sam"));', say: "gives ok", lines: [ok], hint: "Sam is a member, not the last one, and not the lead."}
+vague-words:
+  chapter: 6
+  title: Find vague words
+  task: "`Vague` gives back the vague words of a sentence, in small letters and in the order in which they appear. Vague words are: fast, easy, soon, always, instant. Only whole words count, so `breakfast` is not a find. A dot or a comma may follow a word."
+  start: |
+    static List<string> Vague(string sentence)
+    {
+        string[] vague = ["fast", "easy", "soon", "always", "instant"];
+        var found = new List<string>();
+
+        foreach (string word in vague)
+        {
+            if (sentence.Contains(word)) found.Add(word);
+        }
+        return found;
+    }
+
+    Console.WriteLine(string.Join(" ", Vague("It must be fast, and easy to use.")));
+  hints:
+    - "Go through the words of the *sentence*, not through the list of vague words. Then the order is right."
+    - "`sentence.ToLowerInvariant().Split(' ', '.', ',', '!', '?')` cuts it into words."
+    - "`if (vague.Contains(word)) found.Add(word);`"
+  solution: 06/Vague
+  tests:
+    - {label: "fast and easy", add: 'Console.WriteLine(string.Join(" ", Vague("It must be fast, and easy to use.")));', say: "finds fast easy", lines: ["fast easy"], hint: "Cut at the comma too."}
+    - {label: "the order", add: 'Console.WriteLine(string.Join(" ", Vague("Easy to use and always fast")));', say: "finds easy always fast", lines: ["easy always fast"], hint: "The order in the sentence counts, and “Easy” has a capital letter."}
+    - {label: "breakfast", add: 'Console.WriteLine(Vague("Breakfast is served at 8").Count);', say: "finds nothing", num: [0], hint: "“fast” is only a part of the word here."}
+    - {label: "a clear sentence", add: 'Console.WriteLine(Vague("The list is shown within 300 milliseconds.").Count);', say: "finds nothing", num: [0], hint: "There is a number and no vague word."}
+without-test:
+  chapter: 6
+  title: Which requirement has no test?
+  task: "`WithoutTest` gets the ids of all requirements and the ids that are written on the tests. Give back the requirements that no test names, in the order of the list. An id can be on several tests."
+  start: |
+    static List<string> WithoutTest(string[] requirements, string[] testedIds)
+    {
+        return new List<string>();
+    }
+
+    Console.WriteLine(string.Join(" ", WithoutTest(["FR-1", "FR-2", "FR-3"], ["FR-1", "FR-3", "FR-3"])));
+  hints:
+    - "You will ask “is this id among the tested ones?” many times. Which structure answers this quickly?"
+    - "`var tested = new HashSet<string>(testedIds);`"
+    - "Then go through the requirements and keep those that are not in the set."
+  solution: 06/NoTest
+  tests:
+    - {label: "one gap", add: 'Console.WriteLine(string.Join(" ", WithoutTest(["FR-1", "FR-2", "FR-3"], ["FR-1", "FR-3", "FR-3"])));', say: "gives FR-2", lines: ["FR-2"], hint: "FR-1 and FR-3 are on tests."}
+    - {label: "no tests at all", add: 'Console.WriteLine(string.Join(" ", WithoutTest(["FR-1", "FR-2"], [])));', say: "gives FR-1 FR-2", lines: ["FR-1 FR-2"], hint: "All requirements are gaps, in their order."}
+    - {label: "no gap", add: 'Console.WriteLine(WithoutTest(["FR-1"], ["FR-1", "FR-9"]).Count);', say: "gives an empty list", num: [0], hint: "FR-9 is on a test but not in the list. That does not matter here."}
+    - {label: "FR-1 is not FR-10", add: 'Console.WriteLine(string.Join(" ", WithoutTest(["FR-1"], ["FR-10"])));', say: "gives FR-1", lines: ["FR-1"], hint: "Compare whole ids, not parts of them."}

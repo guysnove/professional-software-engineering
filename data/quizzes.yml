@@ -319,3 +319,67 @@
 - question: "Explain in one or two sentences why a benchmark with 10 items can lead to a wrong choice."
   answer: "With 10 items, the methods are all quick and hardly differ. Their growth, which decides at 40,000 items, cannot be seen at one small size."
   read: [9-predict-then-measure.md, "Predict, then measure"]
+6:
+- question: What is the best first step when somebody asks for a feature?
+  options: ["Estimate the time for it", "Ask what happened the last time the problem came up", "Draw the page", "Say that it is not possible"]
+  right: 1
+  why: "A true story leads you to the problem. After that, you can judge whether the feature is the right answer."
+  read: [1-the-problem-behind-the-wish.md, "The problem behind the wish"]
+- question: Which sentence tells you whether the work was a success?
+  options: ["All 12 features on the list are built and released", "The code has 200 tests", "The team is happy with the design of the new pages", "For three months, no date was missed because nobody knew"]
+  right: 3
+  why: "It describes the problem as gone. The others describe the work, not its effect."
+  read: [1-the-problem-behind-the-wish.md, "The problem behind the wish"]
+- question: The studio owner decides about money and privacy, but the details do not interest her. How do you work with her?
+  options: ["Ask her about the decisions that touch money and privacy", "Invite her to each meeting", "Tell her nothing until the release", "Let her test the program"]
+  right: 0
+  why: "She has much influence and little interest. So bring her the few questions that are hers."
+  read: [2-who-has-a-say.md, "Who has a say?"]
+- question: Which one is a good functional requirement?
+  options: ["Notifications", "The program handles teams in a modern way", "When a task is given to a user, that user gets a notification", "Users can do reminders, e-mails, etc."]
+  right: 2
+  why: "It has a cause, an effect and a person, and you can write a test for it."
+  read: [3-what-it-does.md, "What the program does"]
+- question: “It can be reached 99.5 percent of each month” is a…
+  options: ["functional requirement", "non-functional requirement", "user story", "design decision"]
+  right: 1
+  why: "It says how well the program must work, and it has a number that can be measured."
+  read: [4-how-well-it-does-it.md, "How well it does it"]
+- question: What is missing in “As a team lead, I want an overview of all tasks”?
+  options: ["The reason: so that…", "The color of the page", "The name of the database", "The date of the release"]
+  right: 0
+  why: "Without the reason, you cannot tell whether an overview is the best answer."
+  read: [5-small-stories.md, "Small stories"]
+- question: What does “given” mean in “given, when, then”?
+  options: ["The result", "The event", "The situation at the start", "The person who wrote it"]
+  right: 2
+  why: "Given a situation, when something happens, then this is the result."
+  read: [6-examples-that-become-tests.md, "Examples that become tests"]
+- question: A member leaves the team while Maya is choosing him. What is this in a use case?
+  options: ["The main path", "The goal", "A constraint", "An extension"]
+  right: 3
+  why: "It leaves the main path at one step, and the use case says what happens then."
+  read: [7-when-something-goes-differently.md, "When something goes differently"]
+- question: The date and the budget are fixed, and a new wish must come in. What has to be able to move?
+  options: ["The quality", "The scope", "The number of tests", "Nothing"]
+  right: 1
+  why: "Something of about the same size goes out. Otherwise the quality pays for it in silence."
+  read: [8-what-comes-first.md, "What comes first, and what is left out"]
+- question: Which question removes most doubt from “old tasks are deleted”?
+  options: ["Is that clear to everybody in this room?", "Who had this idea, and when?", "Is it urgent?", "Is an open task from January 3 deleted on February 3?"]
+  right: 3
+  why: "A concrete example asks about the age and about open tasks at the same time. “Is that clear?” is answered with yes."
+  read: [9-words-with-two-meanings.md, "Words with two meanings"]
+- question: Why does the list of requirements live next to the code?
+  options: ["A review then sees both change together", "The compiler needs it", "Text files are safer than databases", "So that customers cannot read it"]
+  right: 0
+  why: "A document that lies somewhere else is soon forgotten and out of date."
+  read: [10-from-the-wish-to-the-test.md, "From the wish to the test"]
+- question: What would have helped most to save the Mars Climate Orbiter?
+  options: ["A longer document with more details", "A larger team on Earth", "A test that compares the file with the document", "A faster computer on the spacecraft"]
+  right: 2
+  why: "The document was right. The check was missing."
+  read: [11-lost-near-mars.md, "Case study: lost near Mars"]
+- question: "Explain in one or two sentences why the “Won’t” list is useful, although nothing on it is built."
+  answer: "It records that a wish was heard and that the decision was “not this time”. So the same discussion does not start again, and nobody expects something that will not come."
+  read: [8-what-comes-first.md, "What comes first, and what is left out"]

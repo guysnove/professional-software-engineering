@@ -161,3 +161,22 @@ break-even | When Does It Pay Off? | 5/9 | predict-measure time-memory
 count-in-db | Let the Database Count | 5/10 | hidden-loop evidence
 guarded-copy | A Test for Two Copies of a Rule | 5/10 | double-rule limit-test
 look-first | Look Before You Guess | 5/11 | predict-measure debug-method
+@ REQ | Problems and Requirements
+behind-wish | The Problem Behind the Wish | 6/1 | real-problem
+success-measure | How Will We Know? | 6/1 | behind-wish measurable
+stakeholder | Who Has a Say? | 6/2 | behind-wish
+good-questions | Good Questions | 6/2 | stakeholder
+fr-checklist | Six Questions for a Requirement | 6/3 | functional good-questions
+req-id | A Number for Each Requirement | 6/3 | fr-checklist
+nfr-number | A Number for “How Well” | 6/4 | non-functional measurable
+price-question | What Is It Worth? | 6/4 | nfr-number trade-off
+user-story | User Story | 6/5 | stakeholder functional
+slices | Cut It Like a Cake | 6/5 | user-story decomposition
+given-when-then | Given, When, Then | 6/6 | user-story examples-first
+use-case | Use Case | 6/7 | given-when-then
+extensions | What If It Goes Differently? | 6/7 | use-case edge-case
+moscow | Must, Should, Could, Won’t | 6/8 | req-id right-amount
+scope-creep | Scope Creep | 6/8 | moscow
+ambiguity | Words with Two Meanings | 6/9 | given-when-then
+traceability | From the Wish to the Test | 6/10 | req-id reference-test
+units | Say the Unit | 6/11 | ambiguity traceability

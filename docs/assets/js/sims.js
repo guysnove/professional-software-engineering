@@ -497,4 +497,87 @@
       b.append(range("Things in the shop:", 1, 63, 5, draw, v => f(v * 1000)), o, s); draw(5);
     } };
 
+  /* ---------- chapter 6 ---------- */
+  S.why = { at: [6, 1], title: "Find the problem", intro: "Paul runs a small shop. He says: “I need a dashboard with charts.” Choose your questions, and see where they lead you.",
+    run(b) {
+      const T = [["“I need a dashboard with charts.”", [["Which kind of charts?", "“Round ones, I think.” You now know something about charts, and nothing about Paul’s problem.", 0], ["What would the dashboard help you with?", "“I want to see how the shop is doing.”", 1], ["Shall we build it in blue?", "“Blue is nice.” That did not bring you further.", 0]]],
+        ["“I want to see how the shop is doing.”", [["Do you want to see it each day?", "“Yes, sure.” Almost everybody says yes to this.", 0], ["When did you last miss this information?", "“On Saturday. We ran out of coffee filters, and I noticed it only when a customer complained.”", 2], ["Would a table be better than charts?", "“Maybe.” You are both talking about the solution again.", 0]]],
+        ["“On Saturday we ran out of coffee filters.”", [["How did you find out that they were gone?", "“A customer told me. It is the third time this month.”", 3], ["How many filters does a customer buy?", "“One or two.” That is interesting, but it does not show the problem.", 0], ["Then we build a chart of the filters.", "Too early. You have not found out why nobody noticed.", 0]]]], END = "The problem: Paul finds out too late that an article is running low. A short message such as “only 5 filters left” may help him more than charts. And you can check the success: this month, how often did an article run out unnoticed?";
+      let at = 0, n = 0; const q = el("p", "big"), bs = el("div", "row2"), s = say();
+      const draw = t => { if (at > 2) { q.textContent = "You found it."; bs.replaceChildren(btn("Start again", () => { at = n = 0; draw(""); }, "btn alt")); s.className = "say ok"; s.textContent = `${END} You asked ${plural(n, "question")}.`; return; } q.textContent = T[at][0]; bs.replaceChildren(...T[at][1].map(([x, a, to]) => btn(x, () => { n++; if (to) at = to; draw(a); }, "btn alt"))); s.className = "say"; s.textContent = t || "Choose a question."; };
+      b.append(q, bs, s); draw("");
+    } };
+
+  S.people = { at: [6, 2], title: "How to work with whom", intro: "Move the two sliders for a person, and see what fits. Then try the people from Maya’s studio.",
+    run(b) {
+      let i = 80, p = 80, who = ""; const g = svg(420, 250, "Interest from left to right, influence from bottom to top"), s = say(), A = [["Ask them only when it is needed", "They have little influence and little interest. Look at them again from time to time."], ["Keep them informed", "They care a lot, but do not decide. Tell them what happens and listen to their hints."], ["Ask them about the big decisions", "They can stop the work, but details bore them. Bring them the few questions that are theirs."], ["Work closely with them", "They decide and they care. Talk to them about each important step."]];
+      const draw = () => { const k = (i >= 50 ? 1 : 0) + (p >= 50 ? 2 : 0); g.clear(); [[0, 1], [1, 1], [0, 0], [1, 0]].forEach(([x, y], n) => { g.add("rect", { x: 30 + x * 193, y: 6 + y * 108, width: 189, height: 104, class: n === k ? "warnfill" : "empty" }); const w = [["Ask them only", "when it is needed"], ["Keep them", "informed"], ["Ask about the", "big decisions"], ["Work closely", "with them"]][n]; w.forEach((l, r) => g.add("text", { x: 124 + x * 193, y: 52 + y * 108 + r * 19, "text-anchor": "middle", class: n === k ? "bold ink" : "bold" }, l)); }); g.add("text", { x: 412, y: 242, "text-anchor": "end", class: "soft" }, "more interest →"); g.add("text", { x: 30, y: 242, class: "soft" }, "↑ more influence"); g.add("circle", { cx: 34 + i * 3.74, cy: 214 - p * 2.04, r: 8, class: "dot" }); s.textContent = `${who ? who + ": " : ""}${A[k][0]}. ${A[k][1]}`; };
+      const ri = range("Interest:", 0, 100, 80, v => { i = v; draw(); }), rp = range("Influence:", 0, 100, 80, v => { p = v; draw(); }), set = (n, a, c) => btn(n, () => { who = n; ri.set(a); rp.set(c); }, "mini"); [ri, rp].forEach(r => r.querySelector("input").addEventListener("pointerdown", () => { who = ""; }));
+      b.append(ri, rp, row(set("Maya", 90, 85), set("Studio owner", 25, 90), set("Clients", 85, 20), set("Office next door", 15, 5)), g, s); draw();
+    } };
+
+  S.good = { at: [6, 3], title: "Good enough to build?", intro: "Read each line. If something is wrong, say what.",
+    run: sorter([["o", "Good"], ["m", "More than one"], ["v", "Not clear"], ["d", "Design, not a need"]], [
+      ["When a task is finished, the user who created it gets a notification.", "o", "One cause, one effect, one person. You can write a test for it.", { m: "There is just one effect.", v: "It says when, what and who.", d: "It does not say how it is built." }],
+      ["Users can upload, rename and delete pictures.", "m", "Three requirements. Give each its own line.", { o: "Look at the words between the commas.", v: "Each part is clear, but there are three.", d: "It does not say how it is built." }],
+      ["The overview is clearly arranged.", "v", "For whom, and how would you check it?", { o: "Which test would fail?", m: "There is only one statement, but what does it mean?", d: "It does not name a solution." }],
+      ["Notifications are kept in a table called Notes with four columns.", "d", "This is one way to build it. The need would be: a user can still see a notification after signing in again.", { o: "A user does not need a table.", m: "It is one statement.", v: "It is very clear, but it belongs to the design." }],
+      ["If a search finds nothing, the page says so and shows the searched words.", "o", "It is one situation with one answer, and it can be tested.", { m: "You could split it, but both parts belong to one message.", v: "It says when and what.", d: "It says what the user sees, not how it is made." }]]) };
+
+  S.uptime = { at: [6, 4], title: "What does 99.5 percent mean?", intro: "Choose how much of the time a program must be reachable. See how long it may be down.", tip: "A month is counted as 30 days.",
+    run(b) {
+      const U = [90, 95, 99, 99.5, 99.9, 99.95, 99.99, 99.999], o = el("div", "cols"), s = say(), t = m => m < 1 ? `${Math.round(m * 60)} seconds` : m < 90 ? `${m < 10 ? m.toFixed(1) : Math.round(m)} minutes` : m < 2880 ? `${(m / 60).toFixed(1)} hours` : `${(m / 1440).toFixed(1)} days`;
+      const draw = v => { const d = 1 - U[v] / 100; o.replaceChildren(box("", "In a month", P(t(43200 * d), "big")), box("", "In a year", P(t(525600 * d), "big"))); s.textContent = v < 2 ? "Users would notice this often." : v < 4 ? "Enough for many programs inside a company. A person can repair it during working hours." : v < 6 ? "There is hardly time to wake somebody up. Restarts must happen on their own." : "Now you need spare servers in several places and people on duty day and night. This is very expensive."; };
+      b.append(range("Reachable:", 0, U.length - 1, 3, draw, v => U[v] + " %"), o, s); draw(3);
+    } };
+
+  S.slices = { at: [6, 5], title: "Layers or slices?", intro: "The same work: three features with a page, code and a database. Each box takes one day. Go through the days in both orders.",
+    run(b) {
+      let d = 0; const g = svg(420, 232, "Two plans for nine boxes"), s = say(), F = ["create", "assign", "notify"], L = ["page", "code", "database"];
+      const draw = v => { d = v; g.clear(); [0, 1].forEach(k => { const x0 = 74 + k * 178; g.add("text", { x: x0 + 78, y: 18, "text-anchor": "middle", class: "bold" }, k ? "In slices" : "In layers"); for (let f = 0; f < 3; f++) for (let l = 0; l < 3; l++) { const n = k ? f * 3 + (2 - l) : (2 - l) * 3 + f, done = n < d; g.add("rect", { x: x0 + f * 53, y: 30 + l * 53, width: 50, height: 50, class: done ? "stale" : "empty" }); } F.forEach((t, f) => g.add("text", { x: x0 + 25 + f * 53, y: 206, "text-anchor": "middle", class: "soft" }, t)); }); L.forEach((t, l) => g.add("text", { x: 66, y: 60 + l * 53, "text-anchor": "end", class: "soft" }, t)); const a = d < 7 ? 0 : d - 6, c = Math.floor(d / 3); s.textContent = d === 0 ? "Nothing is built yet." : `After day ${d}, people can use ${plural(a, "feature")} from the layers and ${plural(c, "feature")} from the slices.` + (d === 9 ? " Both plans end with the same program. But with slices, users could try the first feature after day 3." : ""); };
+      b.append(range("Day:", 0, 9, 3, draw), g, s); draw(3);
+    } };
+
+  S.reminder = { at: [6, 6], title: "Will Sam get a reminder today?", intro: "Change the situation. The page applies the rule that the team agreed on.",
+    run(b) {
+      const W = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]; let t = 1, due = 3, done = false, sent = false; const s = say();
+      const draw = () => { let x; if (done) x = [0, "The task is finished. No reminder."]; else if (due < t) x = [0, `${W[due]} is over, so the task is overdue. That is another message, not a reminder.`]; else if (due - t > 2) x = [0, `${W[due]} is ${due - t} days away. That is too early.`]; else if (sent) x = [0, "Sam was already reminded of this date. No second reminder."]; else x = [1, `Sam gets a reminder: ${due === t ? "the task is due today" : `the task is due in ${plural(due - t, "day")}`}.`]; s.className = "say " + (x[0] ? "ok" : ""); s.textContent = x[1]; };
+      b.append(range("Today is", 0, 4, 1, v => { t = v; draw(); }, v => W[v]), range("The task is due on", 0, 4, 3, v => { due = v; draw(); }, v => W[v]), row(check(" The task is finished", false, v => { done = v; draw(); })), row(check(" Sam was already reminded of this date", false, v => { sent = v; draw(); })), s); draw();
+    } };
+
+  S.extensions = { at: [6, 7], title: "What can go differently?", intro: "Maya gives a task to somebody else. Switch on what goes differently, and follow the path.",
+    run(b) {
+      const X = { gone: false, moved: false, mail: false }, ul = el("ul", "trace"), s = say();
+      const draw = () => { const L = [["1", "Maya opens the overview of her team."], ["2", "TaskFlow shows the open tasks, grouped by person."], ["3", "Maya chooses a task of Sam and gives it to Lena."]]; let end = "Lena has the task, and she knows about it."; if (X.gone) { L.push(["3a", "Lena has just left the team. TaskFlow refuses and shows the current members.", "bad"], ["3", "Maya chooses Tom."]); end = "Tom has the task. Maya was not left alone with an error message."; } if (X.moved) { L.push(["3b", "A colleague has just given this task to Ben. TaskFlow shows who has it now.", "bad"]); end = "The task stays with Ben. Without this extension, Maya would have overwritten her colleague’s decision without knowing it."; } else { L.push(["4", `TaskFlow gives the task to ${X.gone ? "Tom" : "Lena"} and shows a notification.`]); if (X.mail) L.push(["4a", `${X.gone ? "Tom" : "Lena"} wants e-mails, so an e-mail is sent as well.`, "now"]); } ul.replaceChildren(...L.map(([n, t, c]) => { const li = el("li", c || ""); li.append(el("b", "", "Step " + n), t); return li; })); s.textContent = end; };
+      [["gone", " Lena has left the team"], ["moved", " Somebody else just moved the task"], ["mail", " The new person wants e-mails"]].forEach(([k, t]) => b.append(row(check(t, false, v => { X[k] = v; draw(); })))); b.append(ul, s); draw();
+    } };
+
+  S.bag = { at: [6, 8], title: "Pack the release", intro: "You have 20 days. Choose what goes in.",
+    run(b) {
+      const I = [["Assign a task", 4, "m"], ["Notify the person", 4, "m"], ["Keep teams private", 6, "m"], ["Overview for the lead", 5, "s"], ["Notify by e-mail", 3, "c"], ["Comments on tasks", 4, "c"], ["Chat", 15, "w"]], K = { m: "must", s: "should", c: "could", w: "won’t" }, on = I.map(() => false), g = svg(420, 50, "The 20 days"), s = say();
+      const draw = () => { const d = I.reduce((a, x, i) => a + (on[i] ? x[1] : 0), 0), miss = I.filter((x, i) => x[2] === "m" && !on[i]); g.clear(); g.add("rect", { x: 4, y: 10, width: 300, height: 26, class: "empty" }); let x = 4; I.forEach((k, i) => { if (on[i]) { const w = Math.min(k[1] * 15, 414 - x); if (w > 0) g.add("rect", { x, y: 10, width: Math.max(1, w - 2), height: 26, class: x + w > 306 ? "stale" : "db" }); x += k[1] * 15; } }); g.add("line", { x1: 304, x2: 304, y1: 2, y2: 46, class: "l2" }); s.className = "say " + (d > 20 || miss.length ? "bad" : "ok"); s.textContent = d > 20 ? `${d} days do not fit into 20. Something has to go out.` : miss.length ? `${d} of 20 days. Still missing, although it is a must: ${miss.map(m => m[0].toLowerCase()).join(", ")}.` : `${d} of 20 days, and all musts are in. ` + (d > 18 ? "Nearly full. A surprise would hurt." : `${20 - d} days are left for surprises or for another wish.`); };
+      I.forEach((x, i) => b.append(row(check(` ${x[0]} (${x[1]} days, ${K[x[2]]})`, false, v => { on[i] = v; draw(); })))); b.append(g, s); draw();
+    } };
+
+  S.meanings = { at: [6, 9], title: "Remind me two days before", intro: "Three developers read the same sentence. Choose the day on which the task is due, and see what each of them built.",
+    run(b) {
+      const W = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], g = svg(420, 150, "Two weeks with the reminders of three developers"), s = say(), R = [["once", d => [d - 2]], ["daily", d => [d - 2, d - 1]], ["working days", d => { let n = 2, x = d; while (n) { x--; if (x % 7 < 5) n--; } return [x]; }]];
+      const draw = v => { const due = 7 + v; g.clear(); for (let i = 3; i < 14; i++) { const x = 96 + (i - 3) * 29.3; g.add("text", { x: x + 13, y: 16, "text-anchor": "middle", class: i === due ? "bold" : "soft" }, W[i % 7]); R.forEach(([, f], r) => g.add("rect", { x, y: 26 + r * 40, width: 27, height: 32, class: i === due ? "db" : f(due).includes(i) ? "stale" : "empty" })); } R.forEach(([n], r) => g.add("text", { x: 90, y: 47 + r * 40, "text-anchor": "end", class: "soft" }, n)); const days = R.map(([, f]) => f(due).map(x => W[x % 7]).join(" and ")); s.textContent = `Due on ${W[v]}. Reminders: ${days[0]}; ${days[1]}; ${days[2]}. ` + (days[0] === days[2] ? "The first and the third agree, by luck." : "All three developers were sure that they had understood it."); };
+      const key = el("p", "key"); key.innerHTML = '<span><i class="stale"></i> reminder</span> <span><i class="db"></i> due</span>'; b.append(range("Due on", 0, 4, 0, draw, v => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][v]), g, key, s); draw(0);
+    } };
+
+  S.thread = { at: [6, 10], title: "Follow the thread", intro: "Choose a question, and see which links answer it.",
+    run(b) {
+      const N = [["A person", "The studio owner: “Strangers must not see client work.”"], ["A requirement", "NFR-PRIV-1: who is not a member gets the answer 404."], ["A task", "Check the membership for each address of a team."], ["The code", "A condition in the class that loads the tasks."], ["A test", "A stranger asks for the page of a team and gets 404."]], Q = [["Why is this condition in the code?", [3, 2, 1, 0], "You go back to the person. Now nobody deletes the condition because it “looks useless”."], ["Is this requirement done?", [1, 2, 3, 4], "You go forward to the test. If it passes, you can say yes. If there is none, you have found a gap."], ["The owner changes her mind. What must we look at?", [0, 1, 2, 3, 4], "You see the requirement, the task, the code and the test before you change the first line."]];
+      const ul = el("ul", "trace"), s = say(), draw = v => { const [, p, t] = Q[v]; ul.replaceChildren(...N.map(([h, x], i) => { const k = p.indexOf(i), li = el("li", k < 0 ? "" : k === p.length - 1 ? "end" : "now"); li.append(el("b", "", h + (k < 0 ? "" : ` (${k + 1})`)), x); return li; })); s.textContent = t; };
+      b.append(row(pick("Question:", Q.map((q, i) => [i, q[0]]), v => draw(+v))), ul, s); draw(0);
+    } };
+
+  S.orbiter = { at: [6, 11], title: "Tiny mistakes add up", intro: "Each push is measured in pound-force seconds, but it is read as newton-seconds. Count the pushes.", tip: "Invented numbers for the pushes, all of the same size. Only the factor 4.45 is real.",
+    run(b) {
+      const g = svg(420, 150, "The real push and the believed one"), s = say(), f = 4.448;
+      const draw = n => { const t = n * f, k = n, X = v => 10 + v * 400 / 180, Y = v => 130 - v * 118 / (180 * f); g.clear(); g.add("line", { x1: 10, x2: 412, y1: 130, y2: 130, class: "axis" }); g.add("line", { x1: X(0), y1: Y(0), x2: X(n), y2: Y(t), class: "l1" }); g.add("line", { x1: X(0), y1: Y(0), x2: X(n), y2: Y(k), class: "l2" }); g.add("circle", { cx: X(n), cy: Y(t), r: 6, class: "dot" }); g.add("circle", { cx: X(n), cy: Y(k), r: 6, class: "dot" }); g.add("text", { x: 14, y: 20, class: "bold" }, "solid line: what really happened"); g.add("text", { x: 14, y: 40, class: "bold" }, "dashed line: what the program believed"); s.textContent = `After ${plural(n, "push").replace("pushs", "pushes")}: in truth ${t.toFixed(0)} newton-seconds, believed ${k}. The difference is ${(t - k).toFixed(0)}` + (n < 15 ? ". Nobody would notice it." : ", and it grows with each push."); };
+      b.append(range("Pushes:", 1, 180, 10, draw), g, s); draw(10);
+    } };
+
 })();

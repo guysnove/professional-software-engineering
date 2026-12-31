@@ -42,6 +42,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [3](chapters/ch03/9-taskflow-learns-to-search.md) | A search box for the task list | 67 | [taskflow-ch03](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch03) |
 | [4](chapters/ch04/10-tasks-that-wait.md) | Tasks that wait for other tasks, without circles | 74 | [taskflow-ch04](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch04) |
 | [5](chapters/ch05/10-a-line-on-every-page.md) | The line at the top of each page no longer loads all tasks | 75 | [taskflow-ch05](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch05) |
+| [6](chapters/ch06/10-from-the-wish-to-the-test.md) | A list of requirements, and a small program that finds those without a test | 76 | [taskflow-ch06](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch06) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

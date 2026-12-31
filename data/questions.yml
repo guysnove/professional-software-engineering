@@ -188,3 +188,36 @@ ch5-10:
 ch5-11:
   - {question: "How did the programmer find the slow place in the game?", options: ["He read the source code", "He used a tool that shows where the time goes", "He tried a faster network"], right: 1, why: "He had no source code. A profiler showed him which methods were busy."}
   - {question: "63,000 things are each compared with all things stored before. About how many comparisons is that?", options: ["63,000", "Two million", "Two billion"], right: 2, why: "63,000 × 63,000 ÷ 2 is about 1.98 billion."}
+ch6-1:
+  - {question: "A customer says: “We need an app for our phones.” What do you ask first?", options: ["Which colors should it have?", "What happened that made you think of this?", "For which phones?"], right: 1, why: "The app is a solution. The story behind it leads you to the problem."}
+  - {question: "Which sentence describes a problem?", options: ["We need a button to export the list.", "The page should ask the server every 30 seconds.", "Clients call us because they do not know where their order is."], right: 2, why: "It says what goes wrong for people today. The other two are solutions."}
+ch6-2:
+  - {question: "Who is a stakeholder of a program for a hospital?", options: ["Nurses, patients, the management and the data protection officer", "Only the people who open it and click in it each day", "Only the person who pays for it in the end"], right: 0, why: "All of them affect the program or are affected by it, even if some never open it."}
+  - {question: "Which question teaches you most?", options: ["Would a search be useful?", "Tell me about the last time you could not find something.", "You want a better search, right?"], right: 1, why: "It asks for something that really happened. The other two nearly answer themselves."}
+ch6-3:
+  - {question: "What is wrong with “Users can create, rename and share teams”?", options: ["It is too long", "It uses no numbers", "It is three requirements in one sentence"], right: 2, why: "They may have different priorities and different tests. Each one gets its own line."}
+  - {question: "Why is a wish that will not be built written into the list?", options: ["So that the same discussion does not come back each week", "So that the list looks longer", "Because each wish must be built at some time"], right: 0, why: "It records a decision. Everybody can see that the wish was heard, and what was decided."}
+ch6-4:
+  - {question: "Which one can be tested?", options: ["The program is easy to use.", "The list of 1,000 tasks is shown within 300 milliseconds.", "The program is as fast as possible."], right: 1, why: "It has a number and a condition, so a measurement can pass or fail."}
+  - {question: "“It must run on our own server.” What is that?", options: ["A functional requirement", "A user story", "A constraint"], right: 2, why: "It is a fact that the solution has to respect. It does not describe what the program does."}
+ch6-5:
+  - {question: "Which part of a user story helps you to find a better solution?", options: ["“so that …”", "“As a …”", "The number of the story"], right: 0, why: "It gives the reason. If you know the reason, you can compare different ideas."}
+  - {question: "Which one is a good first slice?", options: ["All tables of the database, for each feature that is planned", "Assign one task to one person, from the page to the database", "The classes for all features, without any page"], right: 1, why: "Somebody can try it, and it touches each layer. The other two are layers."}
+ch6-6:
+  - {question: "Which criterion is good?", options: ["Reminders work as expected and arrive at the right time.", "Special cases are handled well and without mistakes.", "Given the task is finished, when it is due soon, then there is no reminder."], right: 2, why: "Two people who look at the program would give the same answer: passed or failed."}
+  - {question: "Why do teams write examples before the program?", options: ["Writing them brings up questions while answers are still cheap", "Programs cannot start without them", "Then no tests are needed later"], right: 0, why: "“What if the date moves?” came up while somebody wrote an example, not in the interview."}
+ch6-7:
+  - {question: "At step 4, the connection breaks. Where do you write this?", options: ["In the main path, after step 5", "In an extension called 4a", "Nowhere, because it is rare"], right: 1, why: "An extension has the number of the step at which it leaves the main path."}
+  - {question: "Where do you usually learn most in a use case?", options: ["In the main path", "In its title", "In the extensions"], right: 2, why: "Everybody agrees quickly on the main path. The questions “what if …?” show what nobody had thought of."}
+ch6-8:
+  - {question: "All 30 requirements are marked “Must”. What is the problem?", options: ["When time runs short, nobody has decided what to leave out", "The list is too short for a release of this size", "Developers do not know how to read such a list"], right: 0, why: "The decision is only put off until the last week, when there is no time to think."}
+  - {question: "In the middle of the release, a new wish comes up. What fits the rule of this lesson?", options: ["Refuse it, because the list is closed", "Build it quickly in the evening", "Write it down, say what it costs, and decide what goes out"], right: 2, why: "Changes are welcome. But each one is a decision with a price that everybody can see."}
+ch6-9:
+  - {question: "“Remind me two days before.” The task is due on Monday. What is unclear?", options: ["Which task is meant", "Whether Saturday and Sunday count", "Whether Monday is a day"], right: 1, why: "With calendar days, the reminder comes on Saturday. With working days, it comes on Thursday."}
+  - {question: "A tool finds no suspicious word in a sentence. What does this mean?", options: ["The sentence is clear and can be built", "The sentence is wrong", "It can still be unclear, so a person must read it"], right: 2, why: "The tool knows a few words, and it does not understand the sentence."}
+ch6-10:
+  - {question: "The report says that a test class belongs to no requirement. What do you do?", options: ["Find out what it tests, and add the label or the missing requirement", "Delete it, because obviously nobody needs these tests", "Ignore the report, because the tests pass anyway"], right: 0, why: "Either the label was forgotten, or there is a rule that nobody wrote down. Both are worth knowing."}
+  - {question: "What does a label on a test prove?", options: ["That the program has no mistakes", "That somebody meant to test this requirement", "That the test is complete"], right: 1, why: "The label is a link. Whether the test is good must be judged by a person."}
+ch6-11:
+  - {question: "What was wrong with the requirement for the file?", options: ["It was missing", "It named the wrong unit", "Nothing. Nobody checked that it was followed"], right: 2, why: "It asked for newton-seconds, and that was right. The program wrote another unit."}
+  - {question: "Which name for a parameter is safest?", options: ["`timeoutInSeconds`", "`timeout`", "`t`"], right: 0, why: "It says the unit. With the others, somebody will pass milliseconds one day. A type such as `TimeSpan` is even better."}
