@@ -175,3 +175,59 @@
   name: progress
   chapter: 2
   meaning: 'In a loop: each round brings it closer to its end.'
+- id: data-structure
+  name: data structure
+  chapter: 3
+  meaning: A way of arranging data in memory, so that certain operations are quick and simple.
+- id: address
+  name: address
+  chapter: 3
+  meaning: The number of a cell in memory.
+- id: array
+  name: array
+  chapter: 3
+  meaning: A fixed number of places for items of the same type, side by side in memory.
+- id: linear-search
+  name: linear search
+  chapter: 3
+  meaning: Looking at one item after the other until the value is found or the end is reached.
+- id: capacity
+  name: capacity
+  chapter: 3
+  meaning: How many places the array inside a list has. The count says how many of them are used.
+- id: linked-list
+  name: linked list
+  chapter: 3
+  meaning: A structure in which each item knows where the next one is.
+- id: node
+  name: node
+  chapter: 3
+  meaning: One element of a linked list, a tree or a graph.
+- id: stack
+  name: stack
+  chapter: 3
+  meaning: A structure in which the last item that went in is the first one that comes out.
+- id: queue
+  name: queue
+  chapter: 3
+  meaning: A structure in which the first item that went in is the first one that comes out.
+- id: hash-table
+  name: hash table
+  chapter: 3
+  meaning: An array of buckets. A calculation with the key decides the bucket.
+- id: hash-code
+  name: hash code
+  chapter: 3
+  meaning: A number that is calculated from a key and decides where the entry is stored.
+- id: collision
+  name: collision
+  chapter: 3
+  meaning: Two different keys that land in the same bucket of a hash table.
+- id: inverted-index
+  name: inverted index
+  chapter: 3
+  meaning: A dictionary from each word to the items that contain this word.
+- id: denial-of-service
+  name: denial of service
+  chapter: 3
+  meaning: An attack that keeps a server so busy that other people cannot use it.

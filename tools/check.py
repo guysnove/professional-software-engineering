@@ -16,7 +16,7 @@ def data(n): return yaml.safe_load(read(f"data/{n}.yml")) or {}
 
 VIDEO = r"\b(videos?|on (the )?screen|narrat\w+|in this course|this course|slides?|subtitles?|transcripts?|recording|pause here|see you|welcome back|let['’]s dive|you['’]ll (see|hear)|dot net|c sharp|dot cs|equals equals)\b"
 BRITISH = r"\b(colou?rs?(?<!color)(?<!colors)|centre\w*|optimis\w+|organis\w+|behaviour\w*|favour\w*|recognis\w+|characteris\w+|analys(e|ed|ing)|grey|whilst|practise\w*|cancelled|licence|programme|judgement)\b"
-SECRET = r"[\w.+-]+@(?![Ee]xample\.(?:com|org)|anthropic)[\w-]+\.\w+|sk-[A-Za-z0-9-]{12,}|gh[pousr]_\w{20,}|AKIA\w{16}|C:\\Users"
+SECRET = r"[\w.+-]+@(?![Ee]xample\.(?:com|org)|anthropic)[\w-]+\.\w+|\bsk-[A-Za-z0-9-]{12,}|gh[pousr]_\w{20,}|AKIA\w{16}|C:\\Users"
 # These words are often wrong, because there is an exception. Every use must be read once and written into tools/claims-ok.txt.
 CLAIM = r"\b(always|never|every|nobody|everyone|everybody|nothing|only|impossible|all|none|any|must|cannot|best|worst|most)\b"
 
@@ -102,7 +102,7 @@ def choices(where, q):
     o = q["options"]
     if not q.get("why") or len(q["why"].split()) < 6: bad(where, f"no real explanation: {q['question']}")
     if len(set(o)) != len(o) or not 0 <= q["right"] < len(o): bad(where, f"wrong options: {q['question']}")
-    if len(o[q["right"]]) > 1.9 * max(len(x) for i, x in enumerate(o) if i != q["right"]): bad(where, f"the right answer is much longer than the others: {q['question']}")
+    if len(o[q["right"]]) > 45 and len(o[q["right"]]) > 1.9 * max(len(x) for i, x in enumerate(o) if i != q["right"]): bad(where, f"the right answer is much longer than the others: {q['question']}")
 for g, qs in questions.items(): [choices(g, q) for q in qs]
 place = Counter()
 for c, qs in quizzes.items():

@@ -56,3 +56,33 @@ ch2-9:
 ch2-10:
   question: "Explain to an owner of the player why it froze on this one day and worked again the next day."
   points: ["December 31 was day 366 of a leap year.", "The program compared the days with 365 and went into the loop.", "Inside, it did nothing, because 366 is not more than 366.", "So it went around forever. The next day the number was 367, and it could go on."]
+ch3-1:
+  question: "Why is “which data structure is the best?” not a good question?"
+  points: ["Each structure makes some operations quick and others slow.", "You must first know what the program does with the data.", "My answer gives an example, such as finding by key or taking the newest item."]
+ch3-2:
+  question: "Explain with the cinema why reading by index is quick and searching for a value is slow."
+  points: ["The seat number tells you where to go, so you go there directly.", "In the array, the address is calculated from the index.", "If you look for a person without a number, you must look at each seat."]
+ch3-3:
+  question: "How can a list grow, although the size of an array never changes?"
+  points: ["The list has an array with free room.", "When it is full, it takes an array of twice the size.", "It copies all items and uses the new array.", "This happens rarely, so adding is quick on average."]
+ch3-4:
+  question: "A colleague wants a linked list “because inserting is fast”. What do you ask or say?"
+  points: ["Do you already have the node where you want to insert?", "If not, finding it means walking, and that is O(n).", "The nodes are spread in memory, so reading all of them is slower.", "A list is usually the better start."]
+ch3-5:
+  question: "Explain how Undo and Redo work with two stacks."
+  points: ["Each action goes on the first stack.", "Undo takes the newest action and moves it to the second stack.", "Redo moves it back.", "A new action empties the second stack."]
+ch3-6:
+  question: "How can a queue take items from the front without moving all the others?"
+  points: ["The items stay in their places.", "The position of the front moves on instead.", "After the last place, a position goes back to place 0, as in a circle."]
+ch3-7:
+  question: "Explain to a friend how a dictionary finds an entry without searching through all of them."
+  points: ["It calculates a number from the key.", "The number tells it which bucket to look in.", "Only the few entries in this bucket are compared.", "The same key gives the same bucket each time."]
+ch3-8:
+  question: "When would you use a set, and when a dictionary?"
+  points: ["A set answers: is this item in here?", "A dictionary answers: what belongs to this key?", "Both hold each key at most once and find it quickly."]
+ch3-9:
+  question: "The index was hundreds of times faster in the test. Why is it still the wrong choice for TaskFlow now?"
+  points: ["Building the index costs time and memory.", "TaskFlow would use it for a single search.", "A few hundred titles are searched quickly without it.", "An index must also be kept up to date."]
+ch3-10:
+  question: "How could one small request keep a large server busy?"
+  points: ["The names of the fields were chosen so that they have the same hash code.", "They all land in one bucket.", "Each new name is compared with all the others.", "So the work grows much faster than the size of the request."]

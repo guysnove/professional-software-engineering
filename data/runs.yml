@@ -16,3 +16,11 @@ schedule: {run: 02/Schedule}
 titlekey: {run: 02/TitleKey}
 daystoyear: {run: 02/DaysToYear}
 yearright: {run: 02/YearRight, says: "2008"}
+growing: {run: 03/Growing}
+mylist: {run: 03/MyList}
+chain: {run: 03/Chain}
+brackets: {run: 03/Brackets}
+ring: {run: 03/Ring}
+keys: {run: 03/Keys}
+index: {run: 03/Index}
+sets: {run: 03/Sets}

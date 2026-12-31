@@ -39,6 +39,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | Chapter | What is new | Tests | Code |
 |---|---|---|---|
 | [2](chapters/ch02/9-taskflow-warns-you.md) | A warning when you add a task that you already have | 54 | [taskflow-ch02](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch02) |
+| [3](chapters/ch03/9-taskflow-learns-to-search.md) | A search box for the task list | 67 | [taskflow-ch03](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch03) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

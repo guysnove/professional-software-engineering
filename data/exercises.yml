@@ -246,3 +246,134 @@ year-right:
     - {label: "YearOf(10594)", add: "Console.WriteLine(YearOf(10594));", say: "gives 2009", num: [2009], hint: "January 1, 2009."}
     - {label: "YearOf(366)", add: "Console.WriteLine(YearOf(366));", say: "gives 1980", num: [1980], hint: "1980 is a leap year too, so day 366 is its last day."}
     - {label: "YearOf(1)", add: "Console.WriteLine(YearOf(1));", say: "gives 1980", num: [1980], hint: "The very first day."}
+insert-shift:
+  chapter: 3
+  title: Make room in an array
+  task: "`InsertAt` puts a value into an array at a given index. The first `count` places are used, and at least one place after them is free. All values from `index` on must move one place to the right. Do not use a `List`."
+  start: |
+    static void InsertAt(string[] items, int count, int index, string value)
+    {
+        // Make room first. At which end do you have to start?
+
+        items[index] = value;
+    }
+
+    string[] names = ["Ana", "Ben", "Dan", "", ""];
+    InsertAt(names, 3, 2, "Cat");
+    Console.WriteLine(string.Join(", ", names));
+  hints:
+    - "Dan must move from place 2 to place 3 before Cat can go to place 2."
+    - "If several values move, start with the last one. Otherwise you write over a value that you still need."
+    - "`for (int i = count; i > index; i--) items[i] = items[i - 1];`"
+  solution: 03/InsertShift
+  tests:
+    - {label: "in the middle", add: 'string[] t1 = ["Ana", "Ben", "Dan", "Eva", ""]; InsertAt(t1, 4, 2, "Cat"); Console.WriteLine(string.Join(" ", t1));', say: "gives Ana Ben Cat Dan Eva", lines: ["Ana Ben Cat Dan Eva"], hint: "Dan and Eva both move one place to the right."}
+    - {label: "at the front", add: 'string[] t2 = ["Ben", "Cat", ""]; InsertAt(t2, 2, 0, "Ana"); Console.WriteLine(string.Join(" ", t2));', say: "gives Ana Ben Cat", lines: ["Ana Ben Cat"], hint: "At index 0, all values move. If Ben is there twice, you started at the wrong end."}
+    - {label: "at the end", add: 'string[] t3 = ["Ana", "Ben", ""]; InsertAt(t3, 2, 2, "Cat"); Console.WriteLine(string.Join(" ", t3));', say: "gives Ana Ben Cat", lines: ["Ana Ben Cat"], hint: "Nothing has to move here."}
+    - {label: "into an empty array", add: 'string[] t4 = [""]; InsertAt(t4, 0, 0, "Ana"); Console.WriteLine(string.Join(" ", t4));', say: "gives Ana", lines: [Ana], hint: "There are no values to move."}
+balanced:
+  chapter: 3
+  title: Are the brackets right?
+  task: "`IsBalanced` gives back `true` if all round and square brackets are closed in the right order. This version only **counts** the brackets. Use a `Stack<char>`, so that it also refuses `(a[b)]`."
+  start: |
+    static bool IsBalanced(string text)
+    {
+        int open = 0, closed = 0;
+        foreach (char c in text)
+        {
+            if (c is '(' or '[') open++;
+            if (c is ')' or ']') closed++;
+        }
+        return open == closed;
+    }
+
+    Console.WriteLine(IsBalanced("(a[b])"));
+  hints:
+    - "Push each opening bracket: `var open = new Stack<char>();` and `open.Push(c);`"
+    - "At a closing bracket: if the stack is empty, give back `false`. Otherwise `open.Pop()` must give the partner."
+    - "At the end, nothing may be left: `return open.Count == 0;`"
+  solution: 03/Balanced
+  tests:
+    - {label: "(a[b])", add: 'Console.WriteLine(IsBalanced("(a[b])"));', say: "gives True", lines: ["True"], hint: "Everything is closed in the right order here."}
+    - {label: "(a[b)]", add: 'Console.WriteLine(IsBalanced("(a[b)]"));', say: "gives False", lines: ["False"], hint: "The round bracket closes while the square one is still open. Counting cannot see this."}
+    - {label: ")(", add: 'Console.WriteLine(IsBalanced(")("));', say: "gives False", lines: ["False"], hint: "At the first bracket, nothing is open. Check whether the stack is empty before you pop."}
+    - {label: "((", add: 'Console.WriteLine(IsBalanced("(("));', say: "gives False", lines: ["False"], hint: "Two brackets are still open at the end."}
+    - {label: "a text without brackets", add: 'Console.WriteLine(IsBalanced("hello"));', say: "gives True", lines: ["True"], hint: "Nothing is open, so nothing is wrong."}
+first-repeat:
+  chapter: 3
+  title: The first repeat
+  task: "`FirstRepeat` goes through the numbers from left to right and gives back the first number that it has **seen before**. If there is none, it gives back -1. The version below works, but it searches the whole beginning of the array again and again. Use a `HashSet<int>`, so that one pass is enough."
+  start: |
+    static int FirstRepeat(int[] ids)
+    {
+        for (int i = 0; i < ids.Length; i++)
+        {
+            for (int j = 0; j < i; j++)
+            {
+                if (ids[j] == ids[i]) return ids[i];
+            }
+        }
+        return -1;
+    }
+
+    Console.WriteLine(FirstRepeat([5, 3, 8, 3, 5]));
+  hints:
+    - "Make an empty set before the loop: `var seen = new HashSet<int>();`"
+    - "`seen.Add(id)` gives back `false` if the number is in the set already."
+    - "Inside one `foreach`: `if (!seen.Add(id)) return id;`"
+  solution: 03/FirstRepeat
+  tests:
+    - {label: "5, 3, 8, 3, 5", add: "Console.WriteLine(FirstRepeat([5, 3, 8, 3, 5]));", say: "gives 3", num: [3], hint: "The second 3 comes before the second 5."}
+    - {label: "no repeat", add: "Console.WriteLine(FirstRepeat([1, 2, 3]));", say: "gives -1", num: [-1], hint: "After the loop, nothing was found, so give back -1."}
+    - {label: "an empty array", add: "Console.WriteLine(FirstRepeat([]));", say: "gives -1", num: [-1], hint: "The loop does not run at all."}
+    - {label: "It uses a set", add: "Console.WriteLine(FirstRepeat([7, 7]));", say: "gives 7, with a HashSet", num: [7], code: "HashSet\\s*<\\s*int\\s*>", hint: "The result is right, but the task is to use a `HashSet<int>`."}
+counting:
+  chapter: 3
+  title: Count the words
+  task: "`CountWords` gives back a dictionary: for each word, how often it is in the text. Capitals do not matter, so use small letters as keys. Words are separated by one or more spaces."
+  start: |
+    static Dictionary<string, int> CountWords(string text)
+    {
+        var counts = new Dictionary<string, int>();
+
+        // Go through the words of the text.
+
+        return counts;
+    }
+
+    Console.WriteLine(CountWords("fix login Fix page").Count);
+  hints:
+    - "`text.ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries)` gives you the words."
+    - "For a new word, the count is 1. For a known word, it is one more than before."
+    - "`counts.TryGetValue(word, out int n);` puts 0 into `n` if the word is new. Then: `counts[word] = n + 1;`"
+  solution: 03/Counting
+  tests:
+    - {label: "how often is fix", add: 'Console.WriteLine(CountWords("fix login Fix page")["fix"]);', say: "gives 2", num: [2], hint: "“fix” and “Fix” are the same word. Make the letters small first."}
+    - {label: "how many different words", add: 'Console.WriteLine(CountWords("fix login Fix page").Count);', say: "gives 3", num: [3], hint: "fix, login and page: each word is one key."}
+    - {label: "several spaces", add: 'Console.WriteLine(CountWords("  a   b  ").Count);', say: "gives 2", num: [2], hint: "Do empty pieces between two spaces count as words? They should not."}
+    - {label: "an empty text", add: 'Console.WriteLine(CountWords("").Count);', say: "gives 0", num: [0], hint: "There are no words."}
+back:
+  chapter: 3
+  title: The Back button
+  task: "A browser starts on the page `home`. `PageAfter` gets a list of steps. The step `back` goes to the page before. Any other step opens the page with this name. Give back the page at the end. If there is nothing to go back to, `back` does nothing."
+  start: |
+    static string PageAfter(string[] steps)
+    {
+        string current = "home";
+
+        // Which structure gives you the newest page first?
+
+        return current;
+    }
+
+    Console.WriteLine(PageAfter(["news", "sport", "back"]));
+  hints:
+    - "Keep the pages before the current one in a `Stack<string>`."
+    - "When a page opens, push the *current* page first, and then change `current`."
+    - "For `back`: `if (before.Count > 0) current = before.Pop();`"
+  solution: 03/Back
+  tests:
+    - {label: "news, sport, back", add: 'Console.WriteLine(PageAfter(["news", "sport", "back"]));', say: "gives news", lines: [news], hint: "Before sport, the page was news."}
+    - {label: "news, sport, back, back", add: 'Console.WriteLine(PageAfter(["news", "sport", "back", "back"]));', say: "gives home", lines: [home], hint: "Going back twice leads to the first page, home."}
+    - {label: "only back", add: 'Console.WriteLine(PageAfter(["back"]));', say: "gives home", lines: [home], hint: "There is no page before home. Check that the stack is not empty."}
+    - {label: "back, and then a new page", add: 'Console.WriteLine(PageAfter(["news", "back", "mail", "back"]));', say: "gives home", lines: [home], hint: "After the first back, the page is home. Then mail opens, and back leads to home again."}

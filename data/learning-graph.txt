@@ -95,3 +95,26 @@ warn-not-forbid | Warn, Do Not Forbid | 2/9 | false-match
 known-limits | Known Limits | 2/9 | false-match decision-record
 loop-ends | What Makes a Loop End? | 2/10 | building-blocks trace
 calendar-edges | Edges of the Calendar | 2/10 | limit-test loop-ends
+@ DATA | Data Structures
+operations-first | Which Operations? | 3/1 | goal-first
+memory-row | Memory as a Row of Cells | 3/1 | programming
+reference-copy | References | 3/1 | memory-row
+array | Array | 3/2 | operations-first memory-row
+linear-search | Linear Search | 3/2 | array
+shift | Making Room Costs Moves | 3/2 | array
+list-growth | How a List Grows | 3/3 | array growth
+linked-list | Linked List | 3/4 | reference-copy shift
+neighbors | Neighbors in Memory | 3/4 | memory-row linked-list list-growth
+stack | Stack | 3/5 | list-growth
+queue | Queue | 3/6 | stack
+ring | A Circle in an Array | 3/6 | queue shift
+hash-table | Hash Table | 3/7 | array key
+hash-collision | Collision | 3/7 | hash-table
+good-keys | Good Keys | 3/7 | hash-collision
+set | Set | 3/8 | hash-table linear-search
+choose-structure | Choosing a Structure | 3/8 | set stack queue linked-list
+safe-copy | Give a Copy, Not Your Own List | 3/8 | reference-copy
+inverted-index | Inverted Index | 3/9 | hash-table grouping safe-copy
+index-cost | When Is an Index Worth It? | 3/9 | inverted-index trade-off
+worst-case | Worst Case from Outside | 3/10 | hash-collision risk
+input-limit | Limits for Input | 3/10 | worst-case edge-case

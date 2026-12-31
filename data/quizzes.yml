@@ -127,3 +127,67 @@
 - question: "In one sentence: what makes this loop end? `for (int i = 0; i < list.Count; i++)`"
   answer: "`i` grows by 1 in each round, and when it reaches the number of items, the condition is false. (This is true as long as nothing inside the loop changes `i` or adds items to the list.)"
   read: [10-frozen-for-a-day.md, "Case study: frozen for one day"]
+3:
+- question: What should you know before you choose a data structure?
+  options: ["Which operations the program needs most", "Which structure is the newest in .NET", "How long the names of the variables are", "Which structure your last project used"]
+  right: 0
+  why: "Each structure makes some operations quick. So the operations decide."
+  read: [1-ask-what-you-will-do-with-it.md, Ask what you will do with it]
+- question: Why is reading `items[500000]` from an array so quick?
+  options: ["The array is sorted", "The processor has seen it before", "The program can calculate the address", "The array holds a list of all addresses"]
+  right: 2
+  why: "Start of the array plus index times size: one calculation and one jump."
+  read: [2-arrays.md, Arrays]
+- question: How does a `List<T>` get more room when it is full?
+  options: ["It makes its array longer at the end", "It takes a larger array and copies the items", "It removes the oldest items", "It starts a second list and links the two"]
+  right: 1
+  why: "An array cannot get longer. So the list takes a new one, about twice as large, and copies everything once."
+  read: [3-lists-that-grow.md, Lists that grow]
+- question: What happens if you remove items from a list inside a `foreach` over the same list?
+  options: ["The items are removed quickly and safely", "The loop starts again from the beginning", "The compiler refuses the program", "The program stops with an exception"]
+  right: 3
+  why: "The list notices that it was changed during the loop. `RemoveAll` with a condition is the simple way."
+  read: [3-lists-that-grow.md, Lists that grow]
+- question: What is quick in a linked list?
+  options: ["Reading item number 1,000", "Searching for a value", "Adding a new first item", "Sorting all items by name"]
+  right: 2
+  why: "The new node points to the old first one, and nothing has to move."
+  read: [4-linked-lists.md, Linked lists]
+- question: Which task fits a stack?
+  options: ["Taking back the last move in a game", "Printing documents in the order of arrival", "Finding a customer by number", "Storing the seven days of a week"]
+  right: 0
+  why: "The last move went in last and must come out first."
+  read: [5-stacks.md, Stacks]
+- question: "A queue lives in an array with 5 places. What is `(4 + 1) % 5`, and what does it mean?"
+  options: ["1: one place is still free", "5: the queue must grow", "4: the position stays where it is", "0: the position goes back to the start"]
+  right: 3
+  why: "5 divided by 5 leaves the remainder 0. After the last place comes the first one again."
+  read: [6-queues.md, Queues]
+- question: What decides in which bucket of a hash table an entry is stored?
+  options: ["The size of its value", "The hash code of its key", "The time when it was added", "The length of the longest key"]
+  right: 1
+  why: "The hash code is calculated from the key and folded into the number of buckets."
+  read: [7-hash-tables.md, Hash tables]
+- question: Which of these is a good key for a dictionary?
+  options: ["A record with a shop name and a number, which is never changed", "A list of orders that grows during the day", "An object whose name changes when the user edits it", "The hash code of a text, saved in a file yesterday"]
+  right: 0
+  why: "A record compares its parts and calculates a fitting hash code. And a key must not change while it is in use."
+  read: [7-hash-tables.md, Hash tables]
+- question: You only need to know whether a card number is on the list of blocked cards. What fits best?
+  options: ["A stack", "A linked list", "A queue", "A set"]
+  right: 3
+  why: "A set answers the question “is it in here?” without looking through all numbers."
+  read: [8-sets-and-choosing.md, "Sets, and how to choose"]
+- question: When is an index worth its cost?
+  options: ["When the data changes all the time and is searched once", "When there are fewer than 20 items", "When many searches use the same data", "When memory is very short"]
+  right: 2
+  why: "Building the index is paid once. After that, each search saves time."
+  read: [9-taskflow-learns-to-search.md, TaskFlow learns to search]
+- question: What protects a server against form fields that all collide?
+  options: ["A faster hard disk and more memory in the server", "A limit for the number of fields, and hash codes that nobody can predict", "Longer names for the fields", "A list in place of the hash table"]
+  right: 1
+  why: "The limit keeps the worst case small. The random part makes it very hard to prepare colliding names."
+  read: [10-when-everything-collides.md, "Case study: when everything collides"]
+- question: "Explain in one or two sentences why adding to a list is “O(1) on average” and not simply O(1)."
+  answer: "Most calls of `Add` write one item into a free place. Now and then the array is full, and then one call copies all items. Spread over all calls, that is about one extra step for each."
+  read: [3-lists-that-grow.md, Lists that grow]

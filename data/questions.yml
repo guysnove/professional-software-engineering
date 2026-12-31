@@ -59,3 +59,33 @@ ch2-9:
 ch2-10:
   - {question: "Why did the player work again on January 1?", options: ["Microsoft sent an update during the night", "The battery was full again", "The number of days left was then 367, and the loop could go on and end"], right: 2, why: "With 367 days left, the loop subtracts 366, the days of 2008. One day is left, and the loop ends."}
   - {question: "Which question helps you to find a loop that never ends?", options: ["What gets closer to the end in each round?", "How long are the names in this loop?", "Is this a `for` or a `while` loop?"], right: 0, why: "If there is a state in which nothing gets closer to the end, the loop can go around forever."}
+ch3-1:
+  - {question: "Your program asks again and again: “Which customer has this e-mail address?” Which operation is that?", options: ["By position", "By key", "In order of arrival"], right: 1, why: "The address is a key. You want the customer that belongs to it."}
+  - {question: "What does O(n) say about an operation?", options: ["Its work grows in step with the amount of data", "It takes exactly n seconds", "It is always slow"], right: 0, why: "Twice as much data means about twice as much work. For small amounts, that can still be very quick."}
+ch3-2:
+  - {question: "An array has one million numbers. Which operation needs only one step?", options: ["Find out whether 42 is in it", "Insert a number at the front", "Read the number at index 500,000"], right: 2, why: "The address can be calculated. For the other two, the program looks at many numbers or moves them."}
+  - {question: "A row holds 10 names, with room for one more. You insert a name at index 0. How many names must move?", options: ["10", "1", "5"], right: 0, why: "All names after the new one move one place to the right."}
+ch3-3:
+  - {question: "A list has Count 16 and Capacity 16. You call `Add` once. What happens?", options: ["The program stops with an exception, because it is full", "The list takes a larger array, copies 16 items, and then adds the new one", "The last item in the list is replaced by the new one"], right: 1, why: "This one call is slower. The next 15 calls find free room again."}
+  - {question: "Which of these is slow for a large list?", options: ["`list[5]`", "`list.Add(x)`", "`list.Contains(x)`"], right: 2, why: "`Contains` looks at one item after the other, until it finds the value or reaches the end."}
+ch3-4:
+  - {question: "How do you reach item number 50 in a linked list?", options: ["Walk from node to node", "Calculate its address", "Ask the first node for it directly"], right: 0, why: "Each node knows only its neighbor. There is no shortcut to a position."}
+  - {question: "Adding up all numbers is O(n) in both a list and a linked list. Why was the list faster?", options: ["It has fewer numbers", "Its numbers are neighbors in memory, so many are fetched together", "O(n) means something else for lists"], right: 1, why: "O(n) describes the growth. The time for one step can still be different."}
+ch3-5:
+  - {question: "You push 1, 2 and 3, and then you pop twice. What is left?", options: ["3", "2", "1"], right: 2, why: "The first pop gives 3 and the second gives 2. The 1 went in first, so it is at the bottom."}
+  - {question: "Why is counting opening and closing brackets not enough?", options: ["`(a[b)]` has equal numbers, but the wrong order", "Counting is too slow for long texts", "A text can have more than one kind of letter"], right: 0, why: "The order matters: the bracket that was opened last must be closed first."}
+ch3-6:
+  - {question: "Jobs should be done in the order in which they arrive. Which structure fits?", options: ["A stack", "A queue", "A set"], right: 1, why: "The first job that went in is the first one that comes out."}
+  - {question: "A circle in an array has 8 places. The next free place is 7, and one item is added there. Which place comes next?", options: ["8", "7", "0"], right: 2, why: "(7 + 1) % 8 = 0. There is no place 8, so the position goes back to the start."}
+ch3-7:
+  - {question: "A dictionary has a million entries and good hash codes. About how many keys are compared for one search?", options: ["About one or two", "About 20", "About 500,000"], right: 0, why: "The hash code leads to one bucket, and a bucket holds very few entries."}
+  - {question: "You write your own `Equals` for a key, but not `GetHashCode`. What can happen?", options: ["The program becomes twice as fast", "Nothing, because `GetHashCode` is not used", "An entry is in the dictionary, but it is not found"], right: 2, why: "Two equal keys can then have different hash codes, so the dictionary looks in the wrong bucket."}
+ch3-8:
+  - {question: "You read a million numbers and must skip those that you have seen before. What do you use?", options: ["A `List<int>` and `Contains`", "A `HashSet<int>` and the result of `Add`", "A `Stack<int>` and `Peek`"], right: 1, why: "`Add` says at once whether the number was there. With a list, each check would look through all earlier numbers."}
+  - {question: "A class returns its own `List` from a method. What is the risk?", options: ["A caller can change the data inside the class", "The method cannot be called twice", "The list loses its order"], right: 0, why: "The caller gets a reference to the same list. A copy or a read-only type avoids this."}
+ch3-9:
+  - {question: "Why does TaskFlow not build an index for its search?", options: ["An index often gives wrong results", "C# has no structure that could hold an index", "It would build the index for one search and then throw it away"], right: 2, why: "An index pays off when many questions are asked about the same data. Here, each request loads the tasks anew."}
+  - {question: "The search is “bug login”. Which title matches the rule of TaskFlow?", options: ["Login page: new design", "Fix login bug", "Debug the blog-in page"], right: 1, why: "Both words are whole words of this title. The order does not matter."}
+ch3-10:
+  - {question: "What did the attackers send to the servers?", options: ["A virus in a picture", "Many form fields whose names all have the same hash code", "Millions of requests from many computers"], right: 1, why: "All names landed in one bucket, so the table made a huge number of comparisons."}
+  - {question: "Why does a limit of 1,000 fields help?", options: ["The names get other hash codes", "Attackers cannot count to 1,000", "Even if all 1,000 names collide, the work stays small"], right: 2, why: "1,000 colliding names cause about half a million comparisons. A computer does that very quickly."}
