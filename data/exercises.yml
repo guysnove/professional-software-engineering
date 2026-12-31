@@ -377,3 +377,131 @@ back:
     - {label: "news, sport, back, back", add: 'Console.WriteLine(PageAfter(["news", "sport", "back", "back"]));', say: "gives home", lines: [home], hint: "Going back twice leads to the first page, home."}
     - {label: "only back", add: 'Console.WriteLine(PageAfter(["back"]));', say: "gives home", lines: [home], hint: "There is no page before home. Check that the stack is not empty."}
     - {label: "back, and then a new page", add: 'Console.WriteLine(PageAfter(["news", "back", "mail", "back"]));', say: "gives home", lines: [home], hint: "After the first back, the page is home. Then mail opens, and back leads to home again."}
+recursive-sum:
+  chapter: 4
+  title: Add up with recursion
+  task: "`Total` adds up all numbers of an array. Write it **without a loop**: the total is the first number plus the total of the rest. `numbers[1..]` gives you the rest."
+  start: |
+    static int Total(int[] numbers)
+    {
+        // 1. What is the smallest case?
+        // 2. How does the problem get smaller?
+        return 0;
+    }
+
+    Console.WriteLine(Total([4, 5, 6]));
+  hints:
+    - "The smallest case is an empty array. Its total is 0."
+    - "In any other case, call `Total(numbers[1..])` for the rest."
+    - "`if (numbers.Length == 0) return 0;` and then `return numbers[0] + Total(numbers[1..]);`"
+  solution: 04/Sum
+  tests:
+    - {label: "4, 5, 6", add: "Console.WriteLine(Total([4, 5, 6]));", say: "gives 15", num: [15], hint: "4 plus the total of 5 and 6."}
+    - {label: "one number", add: "Console.WriteLine(Total([7]));", say: "gives 7", num: [7], hint: "7 plus the total of an empty array."}
+    - {label: "an empty array", add: "Console.WriteLine(Total([]));", say: "gives 0", num: [0], hint: "This is the base case."}
+    - {label: "It calls itself", add: "Console.WriteLine(Total([1, 2]));", say: "gives 3, with recursion", num: [3], code: "\\bTotal\\s*\\(\\s*numbers\\s*\\[", hint: "The result is right, but the task is to call `Total` for the rest of the array."}
+first-at-least:
+  chapter: 4
+  title: The first that is large enough
+  task: "The array is sorted. `FirstAtLeast` gives back the index of the first number that is **at least** as large as `wanted`. If there is none, it gives back the length of the array. This version looks at one number after the other. Use binary search."
+  start: |
+    static int FirstAtLeast(int[] sorted, int wanted)
+    {
+        for (int i = 0; i < sorted.Length; i++)
+        {
+            if (sorted[i] >= wanted) return i;
+        }
+        return sorted.Length;
+    }
+
+    Console.WriteLine(FirstAtLeast([10, 20, 30, 40], 25));
+  hints:
+    - "Start with `low = 0` and `high = sorted.Length`. The answer is somewhere from `low` to `high`."
+    - "If `sorted[mid] < wanted`, the answer is to the right: `low = mid + 1`. Otherwise it is at `mid` or to the left: `high = mid`."
+    - "Repeat while `low < high`. At the end, both are the same, and that is the answer."
+  solution: 04/Binary
+  tests:
+    - {label: "between two numbers", add: "Console.WriteLine(FirstAtLeast([10, 20, 30, 40], 25));", say: "gives 2", num: [2], hint: "30 is the first number that is at least 25. Its index is 2."}
+    - {label: "an equal number", add: "Console.WriteLine(FirstAtLeast([10, 20, 20, 20, 30], 20));", say: "gives 1", num: [1], hint: "There are several 20s. The first one is at index 1."}
+    - {label: "larger than all", add: "Console.WriteLine(FirstAtLeast([10, 20], 99));", say: "gives 2", num: [2], hint: "No number is large enough, so give back the length."}
+    - {label: "It cuts in half", add: "Console.WriteLine(FirstAtLeast([1, 3, 5, 7, 9], 6));", say: "gives 3, with a middle", num: [3], code: "/\\s*2|>>\\s*1", hint: "The result is right, but the task is to look at the middle and throw away one half."}
+top-three:
+  chapter: 4
+  title: The best three
+  task: "`TopThree` gives back the three highest scores, the highest first. Do not sort all scores. Use a `PriorityQueue<int, int>` that never holds more than three, with the smallest of them in front."
+  start: |
+    static List<int> TopThree(int[] scores)
+    {
+        var best = new PriorityQueue<int, int>();
+
+        // Go through the scores and keep the best three.
+
+        return new List<int>();
+    }
+
+    Console.WriteLine(string.Join(" ", TopThree([50, 90, 20, 70, 80])));
+  hints:
+    - "Use the score as the item and as the priority: `best.Enqueue(score, score);`"
+    - "If there are more than three now, take one out: `best.Dequeue();` It is the smallest."
+    - "At the end, take them out one by one. They come from small to large, so turn the list around with `Reverse()`."
+  solution: 04/TopThree
+  tests:
+    - {label: "five scores", add: 'Console.WriteLine(string.Join(" ", TopThree([50, 90, 20, 70, 80])));', say: "gives 90 80 70", lines: ["90 80 70"], hint: "The two smallest, 50 and 20, must be gone."}
+    - {label: "equal scores", add: 'Console.WriteLine(string.Join(" ", TopThree([5, 9, 9, 1])));', say: "gives 9 9 5", lines: ["9 9 5"], hint: "Both 9s count."}
+    - {label: "only two scores", add: 'Console.WriteLine(string.Join(" ", TopThree([3, 8])));', say: "gives 8 3", lines: ["8 3"], hint: "With fewer than three scores, give back all of them, the highest first."}
+    - {label: "It uses a priority queue", add: 'Console.WriteLine(string.Join(" ", TopThree([1, 2, 3, 4])));', say: "gives 4 3 2, with Enqueue", lines: ["4 3 2"], code: "\\.Enqueue(Dequeue)?\\s*\\(", hint: "The result is right, but the task is to use the priority queue."}
+affected:
+  chapter: 4
+  title: What breaks?
+  task: "`usedBy` says for each package which other packages use it. If one package is broken, everything that uses it is broken too, and what uses that, and so on. `Affected` counts how many **other** packages are affected. Use a queue and a set."
+  start: |
+    static int Affected(Dictionary<string, string[]> usedBy, string broken)
+    {
+        // Start at the broken package and follow the arrows.
+        return 0;
+    }
+
+    var usedBy = new Dictionary<string, string[]>
+    {
+        ["pad"] = ["lines", "table"],
+        ["lines"] = ["app"],
+        ["table"] = ["app"],
+    };
+    Console.WriteLine(Affected(usedBy, "pad"));
+  hints:
+    - "This is a breadth-first search without a goal: visit everything that can be reached."
+    - "Put the start into a `HashSet` and a `Queue`. While the queue is not empty, take one, and go through its users."
+    - "Some packages are used by nobody and have no entry: `usedBy.GetValueOrDefault(name, [])`. At the end, give back `seen.Count - 1`."
+  solution: 04/Reach
+  tests:
+    - {label: "pad", add: 'Console.WriteLine(Affected(usedBy, "pad"));', say: "gives 3", num: [3], hint: "lines, table and app. The app can be reached in two ways, but it counts once."}
+    - {label: "table", add: 'Console.WriteLine(Affected(usedBy, "table"));', say: "gives 1", num: [1], hint: "Only app uses table."}
+    - {label: "app", add: 'Console.WriteLine(Affected(usedBy, "app"));', say: "gives 0", num: [0], hint: "app has no entry in the dictionary. Nobody uses it."}
+    - {label: "a circle", add: 'Console.WriteLine(Affected(new Dictionary<string, string[]> { ["a"] = ["b"], ["b"] = ["a"] }, "a"));', say: "gives 1", num: [1], hint: "a and b use each other. Remember what you have seen, or the search never ends."}
+fewest-coins:
+  chapter: 4
+  title: The fewest coins
+  task: "`Fewest` gives back the smallest number of coins that pay an amount. If the amount cannot be paid, it gives back `null`. This version is greedy and sometimes wrong. Use a table: `best[a]` is the answer for the amount `a`."
+  start: |
+    static int? Fewest(int[] coins, int amount)
+    {
+        int count = 0;
+        foreach (int coin in coins.OrderDescending())
+        {
+            count += amount / coin;
+            amount %= coin;
+        }
+        return amount == 0 ? count : null;
+    }
+
+    Console.WriteLine(Fewest([1, 3, 4], 6));
+  hints:
+    - "Make the table: `var best = new int?[amount + 1];` and `best[0] = 0;`. All other places are `null` at first."
+    - "For each amount `a` from 1 on, and for each coin that is not larger than `a`: is there an answer for `a - coin`?"
+    - "If there is, `best[a - coin] + 1` is a possible answer for `a`. Keep the smallest one."
+  solution: 04/Coins
+  tests:
+    - {label: "6 with 1, 3, 4", add: "Console.WriteLine(Fewest([1, 3, 4], 6));", say: "gives 2", num: [2], hint: "3 + 3 needs two coins. The greedy plan takes 4 + 1 + 1."}
+    - {label: "10 with 1, 5, 8", add: "Console.WriteLine(Fewest([1, 5, 8], 10));", say: "gives 2", num: [2], hint: "5 + 5 is better than 8 + 1 + 1."}
+    - {label: "6 with 4 and 3", add: "Console.WriteLine(Fewest([4, 3], 6));", say: "gives 2", num: [2], hint: "The greedy plan takes the 4 and cannot pay the rest. But 3 + 3 works."}
+    - {label: "3 with only 2", add: 'Console.WriteLine(Fewest([2], 3) is null ? "null" : "a number");', say: "gives null", lines: ["null"], hint: "With coins of 2, nobody can pay 3."}

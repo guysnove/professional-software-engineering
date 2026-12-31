@@ -314,4 +314,104 @@
       b.append(range("Form fields:", 0, N.length - 1, 5, x => { v = x; draw(); }, x => f(N[x])), check(" Accept at most 1,000 fields", false, x => { lim = x; draw(); }), o, s); draw();
     } };
 
+  /* ---------- chapter 4 ---------- */
+  const treeAt = (g, n, y, lo, hi, put, link) => { if (!n) return; const x = (lo + hi) / 2; [[n.l, lo, x], [n.r, x, hi]].forEach(([k, a, c]) => { if (k) { link(x, y, (a + c) / 2, y + 44); treeAt(g, k, y + 44, a, c, put, link); } }); put(n, x, y); };
+  const disc = (g, x, y, t, cl) => { g.add("circle", { cx: x, cy: y, r: 15, class: cl }); g.add("text", { x, y: y + 5, "text-anchor": "middle", class: cl === "stale" ? "bold w" : cl === "warnfill" ? "bold ink" : "bold" }, t); };
+  const RP = { design: [42, 80], build: [146, 80], test: [256, 32], docs: [256, 128], deploy: [366, 80] };
+  const net = (g, edges, cls = {}, pos = RP) => { g.clear(); edges.forEach(([a, b, bad]) => { let [x1, y1] = pos[a], [x2, y2] = pos[b]; const dx = x2 - x1, dy = y2 - y1, t = Math.min(40 / (Math.abs(dx) || .01), 18 / (Math.abs(dy) || .01)); if (bad) { const my = 158; g.add("polyline", { points: `${x1},${y1 + 18} ${x1},${my} ${x2},${my} ${x2},${y2 + 20}`, class: "badline" }); g.add("polygon", { points: `${x2},${y2 + 18} ${x2 - 6},${y2 + 28} ${x2 + 6},${y2 + 28}`, class: "badhead" }); return; } x1 += dx * t; y1 += dy * t; x2 -= dx * t; y2 -= dy * t; const w = Math.atan2(dy, dx); g.add("line", { x1, y1, x2: x2 - 6 * Math.cos(w), y2: y2 - 6 * Math.sin(w), class: "axis" }); g.add("polygon", { points: `${x2},${y2} ${[.45, -.45].map(d => `${x2 - 10 * Math.cos(w + d)},${y2 - 10 * Math.sin(w + d)}`).join(" ")}`, class: "axisfill" }); }); Object.entries(pos).forEach(([k, [x, y]]) => { const c = cls[k] || "empty"; g.add("rect", { x: x - 40, y: y - 18, width: 80, height: 36, class: c }); g.add("text", { x, y: y + 5, "text-anchor": "middle", class: c === "stale" ? "bold w" : c === "warnfill" ? "bold ink" : "bold" }, k); }); };
+  const PLAN = [["design", "build"], ["build", "test"], ["build", "docs"], ["test", "deploy"], ["docs", "deploy"]];
+
+  S.calls = { at: [4, 1], title: "Watch the calls wait", intro: "Choose a number and go step by step. First the calls pile up. Then the answers come back.",
+    run(b) {
+      let n = 4, k = 0; const o = el("div"), s = say(), fact = x => x <= 1 ? 1 : x * fact(x - 1);
+      const draw = () => { const up = Math.min(k, n), ret = Math.max(0, k - n); o.replaceChildren(); for (let v = ret ? ret + 1 : n - up + 1; v <= n; v++) o.append(P(`Factorial(${v})  ` + (v === 1 ? "knows the answer: 1" : ret && v === ret + 1 ? `gets ${fact(v - 1)}, so ${v} × ${fact(v - 1)} = ${fact(v)}` : `waits for Factorial(${v - 1})`), "plate")); if (!o.children.length) o.append(P(k ? "The stack is empty." : "No call yet.", "small")); go.disabled = k > 2 * n - 1; s.textContent = k === 0 ? `Call Factorial(${n}).` : k < n ? `${plural(k, "call")} on the stack. The top one asks for a smaller factorial.` : k === n ? `${plural(k, "call")} on the stack. This is the deepest point: Factorial(1) needs no other call.` : ret < n ? `Factorial(${ret}) gave back ${fact(ret)} and left the stack.` : `Done: ${n}! = ${fact(n)}. It took ${plural(n, "call")}.`; };
+      const go = btn("Next step", () => { k++; draw(); }, "btn"); b.append(range("Factorial of", 1, 7, 4, v => { n = v; k = 0; draw(); }), row(go, btn("Start again", () => { k = 0; draw(); }, "btn alt")), o, s); draw();
+    } };
+
+  S.fibcalls = { at: [4, 2], title: "How many calls?", intro: "Choose a Fibonacci number. The first method calculates everything again. The second one keeps its answers.", tip: "The time assumes 200 million simple calls in a second. Real computers differ.",
+    run(b) {
+      const o = el("div", "cols"), s = say(), f = x => x.toLocaleString("en-US"), F = [0, 1], C = [1, 1]; for (let i = 2; i <= 60; i++) { F[i] = F[i - 1] + F[i - 2]; C[i] = 1 + C[i - 1] + C[i - 2]; }
+      const time = c => { const t = c / 2e8; return t < .01 ? "less than 0.01 seconds" : t < 120 ? `about ${t < 10 ? t.toFixed(2) : Math.round(t)} seconds` : t < 7200 ? `about ${Math.round(t / 60)} minutes` : `about ${Math.round(t / 3600)} hours`; };
+      const draw = n => { const m = n < 2 ? 1 : 2 * n - 1; o.replaceChildren(box(C[n] > 1e7 ? "bad" : "", "Calculate again", P(`${f(C[n])} calls`), P(time(C[n]))), box("ok", "Keep the answers", P(`${plural(m, "call")}`), P(time(m)))); s.textContent = `Fibonacci number ${n} is ${f(F[n])}. ` + (n > 5 ? `One step further, the first method needs about 1.6 times as many calls. The second needs 2 more.` : "For small numbers, both are quick."); };
+      b.append(range("Number:", 0, 60, 5, draw), o, s); draw(5);
+    } };
+
+  S.bst = { at: [4, 3], title: "Build a search tree", intro: "Add numbers one by one and watch the path that each one takes. Then load the numbers in sorted order.",
+    run(b) {
+      const MIX = [50, 30, 70, 20, 40, 60, 80, 35, 65], SORT = [20, 30, 40, 50, 60]; let root, path, last, wait; const g = svg(420, 226, "A search tree"), s = say();
+      const depth = n => n ? 1 + Math.max(depth(n.l), depth(n.r)) : 0, count = n => n ? 1 + count(n.l) + count(n.r) : 0;
+      const draw = t => { g.clear(); if (!root) g.add("text", { x: 210, y: 100, "text-anchor": "middle", class: "soft" }, "The tree is empty."); treeAt(g, root, 24, 0, 420, (n, x, y) => disc(g, x, y, n.v, n.v === last ? "stale" : path.includes(n.v) ? "warnfill" : "empty"), (a, c, d, e) => g.add("line", { x1: a, y1: c, x2: d, y2: e, class: "axis" })); add.disabled = !wait.length; s.textContent = t; };
+      const put = v => { path = []; last = v; if (!root) { root = { v }; return; } let n = root; while (true) { path.push(n.v); const k = v < n.v ? "l" : "r"; if (!n[k]) { n[k] = { v }; return; } n = n[k]; } };
+      const find = v => { path = []; last = null; let n = root; while (n) { if (n.v === v) { last = v; break; } path.push(n.v); n = v < n.v ? n.l : n.r; } draw(last === v ? `${v} was found with ${plural(path.length + 1, "comparison")}.` : `${v} is not in the tree. ${plural(path.length, "comparison")} showed that.`); };
+      const load = L => { root = null; path = []; last = null; wait = [...L]; draw(`Waiting: ${wait.join(", ")}.`); }; const add = btn("Add the next number", () => { const v = wait.shift(); put(v); draw(`${v} ` + (path.length ? `was compared with ${path.join(", ")}` : "is the root") + `. The tree has ${plural(count(root), "number")} on ${plural(depth(root), "level")}.` + (!wait.length && depth(root) === count(root) && depth(root) > 2 ? " It is just a line." : "")); }, "btn");
+      b.append(row(add, btn("Search for 60", () => find(60), "btn alt"), btn("Search for 25", () => find(25), "btn alt")), row(btn("Mixed numbers", () => load(MIX), "mini"), btn("Sorted numbers", () => load(SORT), "mini")), g, s); load(MIX); add.click(); add.click(); add.click();
+    } };
+
+  S.heap = { at: [4, 4], title: "A heap at work", intro: "Add patients with a number for the urgency, where 1 is the most urgent. Then call the next patient. Watch the way that a number takes.",
+    run(b) {
+      const N = [5, 3, 8, 1, 9, 2, 7, 4, 6, 1]; let A = [], n = 0; const g = svg(420, 180, "A heap"), s = say();
+      const draw = (t, hot = []) => { g.clear(); if (!A.length) g.add("text", { x: 210, y: 80, "text-anchor": "middle", class: "soft" }, "Nobody is waiting."); const node = i => i < A.length ? { v: A[i], i, l: node(2 * i + 1), r: node(2 * i + 2) } : null; treeAt(g, node(0), 24, 0, 420, (k, x, y) => disc(g, x, y, k.v, k.i === hot[0] ? "stale" : hot.includes(k.i) ? "warnfill" : "empty"), (a, c, d, e) => g.add("line", { x1: a, y1: c, x2: d, y2: e, class: "axis" })); add.disabled = A.length > 9; pop.disabled = !A.length; s.textContent = t + (A.length ? ` As an array: ${A.join(", ")}.` : ""); };
+      const add = btn("Add a patient", () => { const v = N[n++ % N.length]; A.push(v); let i = A.length - 1; const way = [i]; while (i > 0 && A[i] < A[(i - 1) >> 1]) { const p = (i - 1) >> 1; [A[i], A[p]] = [A[p], A[i]]; i = p; way.unshift(i); } draw(`${v} was added at the bottom and moved up ${plural(way.length - 1, "level")}.`, way); }, "btn");
+      const pop = btn("Call the next patient", () => { const t = A[0], l = A.pop(); if (!A.length) { draw(`Patient ${t} was called.`); return; } A[0] = l; let i = 0; const way = [0]; while (true) { let c = 2 * i + 1; if (c >= A.length) break; if (c + 1 < A.length && A[c + 1] < A[c]) c++; if (A[i] <= A[c]) break; [A[i], A[c]] = [A[c], A[i]]; i = c; way.unshift(i); } draw(`${t} was called. The last one, ${l}, went to the top and sank ${plural(way.length - 1, "level")}.`, way); }, "btn alt");
+      b.append(row(add, pop), g, s); [1, 2, 3, 4].forEach(() => add.click());
+    } };
+
+  S.explore = { at: [4, 5], title: "Search like a ring of water", intro: "Find the shortest way from Design to another node. Visit the nodes step by step.",
+    run(b) {
+      let goal = "deploy", q, from, done, end; const g = svg(420, 166, "The release plan as a graph"), s = say();
+      const draw = t => { const c = {}; done.forEach(x => { c[x] = "warnfill"; }); if (end) end.forEach(x => { c[x] = "stale"; }); net(g, PLAN, c); go.disabled = !!end; s.textContent = t + (end ? "" : ` In the queue: ${q.join(", ") || "nothing"}.`); };
+      const again = () => { q = ["design"]; from = { design: null }; done = []; end = null; draw(`Looking for ${goal}.`); }, go = btn("Visit the next node", () => { const n = q.shift(); done.push(n); if (n === goal) { end = []; for (let x = n; x; x = from[x]) end.unshift(x); draw(`Found ${goal}: ${end.join(" → ")}. ${plural(end.length - 1, "arrow")}.`); return; } const add = [], old = []; PLAN.filter(e => e[0] === n).forEach(([, t]) => { if (t in from) old.push(t); else { from[t] = n; q.push(t); add.push(t); } }); draw(`Visited ${n}.` + (add.length ? ` New: ${add.join(", ")}.` : "") + (old.length ? ` ${old.join(", ")} was seen already.` : "")); }, "btn");
+      b.append(row(pick("Goal:", [["deploy", "deploy"], ["docs", "docs"], ["test", "test"]], v => { goal = v; again(); })), row(go, btn("Start again", again, "btn alt")), g, s); again();
+    } };
+
+  S.order = { at: [4, 6], title: "Find an order", intro: "Select a task that is ready. Then add the bad rule and try again.",
+    run(b) {
+      let done, bad = false; const g = svg(420, 170, "The release plan"), r = el("div", "row2"), s = say(), names = Object.keys(RP);
+      const draw = t => { const E = bad ? [...PLAN, ["deploy", "build", 1]] : PLAN, W = n => E.filter(e => e[1] === n && !done.includes(e[0])).map(e => e[0]), c = {}; names.forEach(n => { c[n] = done.includes(n) ? "stale" : W(n).length ? "empty" : "warnfill"; }); net(g, E, c); r.replaceChildren(...names.filter(n => !done.includes(n)).map(n => btn(n, () => { const w = W(n); if (w.length) draw(`${n} still waits for ${w.join(" and ")}.`); else { done.push(n); draw(`${n} is done.`); } }, "mini"))); const left = names.filter(n => !done.includes(n)); let x = t; if (!left.length) x = `A good order: ${done.join(", ")}.`; else if (left.every(n => W(n).length)) x = `${t} Now ${left.join(", ")} are left, and each of them waits for another one. There is a circle: build → test → deploy → build.`; s.textContent = x; };
+      const again = () => { done = []; draw("Yellow tasks are ready."); }; b.append(check(" Add the rule “build waits for deploy”", false, v => { bad = v; again(); }), g, r, row(btn("Start again", again, "btn alt")), s); again();
+    } };
+
+  S.halves = { at: [4, 7], title: "Find a number, half by half", intro: "Choose a number to look for. Each step looks at the middle of what is left.",
+    run(b) {
+      const A = [3, 8, 12, 19, 27, 31, 45, 52, 60, 77, 81, 90, 94, 99]; let want = 31, lo, hi, n, hit; const g = svg(420, 60, "Fourteen sorted numbers"), s = say();
+      const draw = (t, mid = -1) => { g.clear(); A.forEach((v, i) => { const x = 4 + i * 29.5, c = i === hit ? "stale" : i === mid ? "warnfill" : i < lo || i > hi ? "hit" : "empty"; g.add("rect", { x, y: 14, width: 28, height: 34, class: c }); g.add("text", { x: x + 14, y: 36, "text-anchor": "middle", class: c === "stale" ? "bold w" : c === "warnfill" ? "bold ink" : c === "hit" ? "soft" : "bold" }, v); }); go.disabled = hit >= 0 || lo > hi; s.textContent = t; };
+      const again = () => { lo = 0; hi = A.length - 1; n = 0; hit = -1; draw(`Looking for ${want}. All 14 places are possible.`); }, go = btn("Look at the middle", () => { const m = lo + ((hi - lo) >> 1); n++; if (A[m] === want) { hit = m; draw(`${want} was found in ${plural(n, "step")}.`); return; } const small = A[m] < want; if (small) lo = m + 1; else hi = m - 1; draw(`${A[m]} is too ${small ? "small" : "large"}, so the ${small ? "left" : "right"} part is out. ` + (lo > hi ? `Nothing is left: ${want} is not there. That took ${plural(n, "step")}.` : `${plural(hi - lo + 1, "place")} left.`), m); }, "btn");
+      b.append(row(pick("Look for:", [[31, "31"], [99, "99"], [3, "3"], [50, "50 (not there)"]], v => { want = +v; again(); })), row(go, btn("Start again", again, "btn alt")), g, s); again();
+    } };
+
+  S.sorts = { at: [4, 8], title: "Two ways to sort", intro: "Compare how often each method looks at two numbers and decides which one is smaller. Change the number of items and their first order.",
+    run(b) {
+      let n = 16, how = "mixed"; const o = el("div", "bars"), s = say(), f = x => x.toLocaleString("en-US");
+      const data = () => { let z = 7; const a = Array.from({ length: n }, (_, i) => i); if (how === "back") return a.reverse(); if (how === "mixed") for (let i = n - 1; i > 0; i--) { z = z * 16807 % 2147483647; const j = z % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const ins = a => { let c = 0; a = [...a]; for (let i = 1; i < a.length; i++) { const v = a[i]; let j = i - 1; while (j >= 0) { c++; if (a[j] <= v) break; a[j + 1] = a[j--]; } a[j + 1] = v; } return c; }, mer = a => { let c = 0; const m = x => { if (x.length < 2) return x; const h = x.length >> 1, l = m(x.slice(0, h)), r = m(x.slice(h)), y = []; let i = 0, j = 0; while (i < l.length && j < r.length) { c++; y.push(l[i] <= r[j] ? l[i++] : r[j++]); } return y.concat(l.slice(i), r.slice(j)); }; m(a); return c; };
+      const draw = () => { const a = data(), x = [["Insertion sort", ins(a)], ["Merge sort", mer(a)]], top = Math.max(...x.map(k => k[1])), low = Math.min(...x.map(k => k[1])); o.replaceChildren(...x.map(([t, c]) => { const r = el("div", "br" + (c === low ? " win" : "")), i = el("i"); i.style.width = Math.max(1, 100 * c / top) + "%"; r.append(el("span", "", `${t}: ${f(c)} comparisons`), i); return r; })); s.textContent = how === "sorted" ? "Sorted already: insertion sort looks at each number once and is done." : x[0][1] > x[1][1] ? `Insertion sort needs ${(x[0][1] / x[1][1]).toFixed(1)} times as many comparisons.` : "For so few items, insertion sort is not worse."; };
+      b.append(range("Items:", 4, 1000, 16, v => { n = v; draw(); }, f), row(pick("First order:", [["mixed", "mixed"], ["sorted", "sorted already"], ["back", "largest first"]], v => { how = v; draw(); })), o, s); draw();
+    } };
+
+  S.coins = { at: [4, 9], title: "Fill the table", intro: "Choose a set of coins. Fill the table from 0 on, and compare it with the greedy plan.",
+    run(b) {
+      const SETS = [[1, 3, 4], [1, 5, 8], [2, 5]]; let c = SETS[0], n; const t = el("div", "nodes"), s = say(), best = [], last = [];
+      const greedy = a => { let k = 0; [...c].reverse().forEach(x => { k += Math.floor(a / x); a %= x; }); return a ? null : k; }, way = a => { const w = []; while (a) { w.push(last[a]); a -= last[a]; } return w.join(" + "); };
+      const draw = m => { t.replaceChildren(...best.slice(0, n + 1).map((v, a) => el("span", "node" + (a === n ? " now" : ""), `${a}: ${v == null ? "–" : v}`))); go.disabled = n >= 12; s.textContent = m; };
+      const again = () => { best.length = last.length = 0; best[0] = 0; for (let a = 1; a <= 12; a++) { best[a] = null; c.forEach(x => { if (x <= a && best[a - x] != null && (best[a] == null || best[a - x] + 1 < best[a])) { best[a] = best[a - x] + 1; last[a] = x; } }); } n = 0; draw("The amount 0 needs 0 coins."); };
+      const go = btn("Next amount", () => { n++; const tr = c.filter(x => x <= n && best[n - x] != null).map(x => `${x} and the answer for ${n - x}`), g = greedy(n); draw(best[n] == null ? `${n} cannot be paid with these coins.` : `${n}: take ${tr.join(", or ")}. Best: ${way(n)}, so ${plural(best[n], "coin")}.` + (g !== best[n] ? ` The greedy plan ${g == null ? "finds no way" : `needs ${g}`}.` : "")); }, "btn");
+      b.append(row(pick("Coins:", SETS.map((x, i) => [i, x.join(", ")]), v => { c = SETS[v]; again(); })), row(go, btn("Start again", again, "btn alt")), t, s); again();
+    } };
+
+  S.waits = { at: [4, 10], title: "May this task wait for that one?", intro: "Choose two tasks. The page looks for a way that already leads from the first task to the second.", tip: "The arrows mean “must be done before”.",
+    run(b) {
+      let E, a = "build", w = "deploy"; const names = Object.keys(RP), g = svg(420, 166, "The release plan"), s = say(), opt = names.map(n => [n, n]);
+      const path = (x, y) => { const from = { [x]: null }, q = [x]; while (q.length) { const n = q.shift(); if (n === y) { const p = []; for (let k = n; k; k = from[k]) p.unshift(k); return p; } E.filter(e => e[0] === n).forEach(([, t]) => { if (!(t in from)) { from[t] = n; q.push(t); } }); } return null; };
+      const draw = (t, p = [], c = "") => { net(g, E, Object.fromEntries(p.map(x => [x, "warnfill"]))); s.className = "say " + c; s.textContent = t; };
+      const ask = btn("Add the arrow", () => { if (a === w) return draw(`${a} cannot wait for itself.`, [a], "bad"); if (E.some(e => e[0] === w && e[1] === a)) return draw(`${a} already waits for ${w}.`, [a, w]); const p = path(a, w); if (p) return draw(`Refused. There is a way already: ${p.join(" → ")}. The new arrow ${w} → ${a} would close the circle.`, p, "bad"); E.push([w, a]); draw(`Added: ${a} waits for ${w}. No way led from ${a} to ${w}, so there is no circle.`, [a, w], "ok"); }, "btn");
+      const again = () => { E = PLAN.map(e => [...e]); draw("Choose two tasks and add an arrow."); }; b.append(row(pick("Task:", opt, v => { a = v; }, a), pick("waits for:", opt, v => { w = v; }, w)), row(ask, btn("Start again", again, "btn alt")), g, s); again();
+    } };
+
+  S.leftpad = { at: [4, 11], title: "Take one package away", intro: "The arrows mean “needs”. Choose a package that disappears, and see what breaks.", tip: "A small, simplified example. Real projects often have hundreds of packages.",
+    run(b) {
+      const pos = { app: [46, 80], "build tool": [160, 32], charts: [160, 128], lines: [270, 80], "left-pad": [374, 32], colors: [374, 128] }, E = [["app", "build tool"], ["app", "charts"], ["build tool", "lines"], ["lines", "left-pad"], ["charts", "colors"], ["charts", "lines"]], g = svg(420, 166, "Packages that need each other"), s = say();
+      const draw = x => { const hit = new Set([x]); let more = true; while (more) { more = false; E.forEach(([a, c]) => { if (hit.has(c) && !hit.has(a)) { hit.add(a); more = true; } }); } const c = {}; hit.forEach(k => { c[k] = "warnfill"; }); c[x] = "stale"; net(g, E, c, pos); hit.delete(x); s.textContent = hit.size ? `${x} is gone. It breaks: ${[...hit].join(", ")}. ` + (E.some(e => e[0] === "app" && e[1] === x) ? "The app uses it directly." : "The app does not even name it in its own list.") : `Nothing else needs ${x}.`; };
+      b.append(row(pick("Gone:", Object.keys(pos).reverse().map(k => [k, k]), draw, "left-pad")), g, s); draw("left-pad");
+    } };
+
 })();

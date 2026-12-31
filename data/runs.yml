@@ -24,3 +24,14 @@ ring: {run: 03/Ring}
 keys: {run: 03/Keys}
 index: {run: 03/Index}
 sets: {run: 03/Sets}
+folders: {run: 04/Folders}
+memo: {run: 04/Memo}
+tree: {run: 04/Tree}
+heap: {run: 04/Heap}
+urgent: {run: 04/Urgent}
+path: {run: 04/Path}
+plan: {run: 04/Plan}
+halves: {run: 04/Halves}
+sorting: {run: 04/Sorting}
+stable: {run: 04/Stable}
+coins: {run: 04/Coins}

@@ -191,3 +191,67 @@
 - question: "Explain in one or two sentences why adding to a list is “O(1) on average” and not simply O(1)."
   answer: "Most calls of `Add` write one item into a free place. Now and then the array is full, and then one call copies all items. Spread over all calls, that is about one extra step for each."
   read: [3-lists-that-grow.md, Lists that grow]
+4:
+- question: A recursive method has no base case. What happens when you call it?
+  options: ["The compiler refuses to build it", "It runs once and then stops without an error", "It calls itself until the stack is full, and the program ends", "It changes into a loop"]
+  right: 2
+  why: "Each call opens another one. Sooner or later there is no room for more."
+  read: [1-methods-that-call-themselves.md, Methods that call themselves]
+- question: Why does .NET refuse JSON that is nested very deeply?
+  options: ["Deep JSON is always wrong", "So that a stranger cannot fill the stack", "To save space on the disk", "Because lists cannot hold lists"]
+  right: 1
+  why: "A limit turns a dead server into a clear error message for one request."
+  read: [2-when-recursion-goes-too-far.md, When recursion goes too far]
+- question: You read a search tree “left side, node, right side”. In which order do the keys come?
+  options: ["From small to large", "In the order in which they were added", "From large to small", "The root comes first"]
+  right: 0
+  why: "All smaller keys are on the left and all larger keys are on the right, at each node."
+  read: [3-search-trees.md, Search trees]
+- question: Why do `SortedSet` and `SortedDictionary` stay quick, even with sorted input?
+  options: ["They mix the input first", "They use a hash code", "They keep all items in one array", "They rearrange nodes, so that no side gets too deep"]
+  right: 3
+  why: "They are balanced trees. Their number of levels stays small."
+  read: [3-search-trees.md, Search trees]
+- question: A new value is added to a heap. What happens first?
+  options: ["It goes to the root", "It goes to the next free place at the bottom", "The heap is sorted", "It replaces the largest value"]
+  right: 1
+  why: "Then it moves up as long as it is smaller than its parent."
+  read: [4-most-urgent-first.md, The most urgent first]
+- question: Which structure does breadth-first search use, so that near nodes are visited before far ones?
+  options: ["A queue", "A stack", "A heap", "A sorted list"]
+  right: 0
+  why: "What was found first is visited first, so the search moves outward step by step."
+  read: [5-graphs.md, "Graphs: things and connections"]
+- question: When does a graph with arrows have a topological order?
+  options: ["When it has a root", "When it has fewer than 100 nodes", "When it has no circle", "When each node has one arrow"]
+  right: 2
+  why: "In a circle, each node waits for another one, so none of them can come first."
+  read: [6-circles-and-order.md, "Circles, and a good order"]
+- question: What must be true before you can use binary search?
+  options: ["The values are all different", "The number of values is even", "The values are numbers", "The data is sorted"]
+  right: 3
+  why: "Only then can one look at the middle rule out a whole half."
+  read: [7-half-at-a-time.md, Half at a time]
+- question: Why did the mistake in Java’s binary search stay hidden for about nine years?
+  options: ["It only shows with extremely large arrays", "Nobody used the method", "It was hidden by a second mistake", "It appeared only on one kind of computer"]
+  right: 0
+  why: "The sum of two positions became too large for an `int` only when there were about a billion items."
+  read: [7-half-at-a-time.md, Half at a time]
+- question: You have 40,000 items to sort in a real program. What do you do?
+  options: ["Write a merge sort", "Write an insertion sort", "Use the sort that .NET has", "Put them into a stack"]
+  right: 2
+  why: "It is tested, quick, and it does not take you any time. Write your own sort only in order to learn."
+  read: [8-sorting.md, Sorting]
+- question: TaskFlow stores the pair “task and the task it waits for” as the key of the table. What does this prevent?
+  options: ["Circles of three tasks", "The same pair stored twice", "Tasks without a title", "Two users with the same task"]
+  right: 1
+  why: "A key can be in a table only once. The database itself takes care of it. Circles need the search."
+  read: [10-tasks-that-wait.md, Tasks that wait for each other]
+- question: What is a transitive dependency?
+  options: ["A package that is no longer updated", "A package that you use only in tests", "A package that costs money", "A package that you need because another package needs it"]
+  right: 3
+  why: "You did not choose it yourself, but it runs in your program."
+  read: [11-eleven-lines.md, "Case study: eleven lines of code"]
+- question: "Explain in one or two sentences why a new arrow can only close a circle if there was already a way in the other direction."
+  answer: "Before the new arrow, the graph had no circle, so a new circle must go through this arrow. It is complete only if you can walk from the end of the arrow back to its start."
+  read: [10-tasks-that-wait.md, Tasks that wait for each other]

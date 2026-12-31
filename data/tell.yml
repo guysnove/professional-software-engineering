@@ -86,3 +86,36 @@ ch3-9:
 ch3-10:
   question: "How could one small request keep a large server busy?"
   points: ["The names of the fields were chosen so that they have the same hash code.", "They all land in one bucket.", "Each new name is compared with all the others.", "So the work grows much faster than the size of the request."]
+ch4-1:
+  question: "Explain recursion to a friend with the example of folders inside folders."
+  points: ["The size of a folder is its files plus the sizes of its inner folders.", "Each inner folder is the same question again, only smaller.", "A folder without inner folders ends the chain."]
+ch4-2:
+  question: "What are the two ways in which recursion can go wrong, and what helps?"
+  points: ["Too many open calls fill the stack, and the program ends.", "A limit helps, or a stack of your own.", "The same small problems are solved again and again.", "Keeping the answers helps."]
+ch4-3:
+  question: "Why can a search tree find a value quickly, and when can it not?"
+  points: ["Smaller keys are on the left, and larger keys are on the right.", "Each comparison rules out one whole side.", "If the keys arrive sorted, a simple tree becomes a line.", "Balanced trees avoid that."]
+ch4-4:
+  question: "Explain why a heap is less work than a sorted list."
+  points: ["You need just the most urgent item, not the order of all.", "A new item moves up along one path.", "The other items stay where they are."]
+ch4-5:
+  question: "Find a graph in your own life. What are the nodes, and what are the edges?"
+  points: ["I named the things that are the nodes.", "I named the connection between them.", "I said whether the connection has a direction.", "I asked a question that the graph can answer."]
+ch4-6:
+  question: "How do you find an order for many tasks, and how do you notice a circle?"
+  points: ["Count for each task what it waits for.", "Take a task that waits for nothing, and make the count of the next ones smaller.", "If no task is ready but some are left, there is a circle."]
+ch4-7:
+  question: "Explain with the phone book why a million entries need only 20 steps."
+  points: ["The entries are sorted.", "Each look at the middle rules out one half.", "A million can be cut in half about 20 times."]
+ch4-8:
+  question: "What does “stable” mean for a sort, and when does a user notice it?"
+  points: ["Equal items keep the order that they had.", "A user notices it when she sorts a table by a second column.", "`OrderBy` is stable, and `Array.Sort` is not."]
+ch4-9:
+  question: "Why does the table find 3 + 3, when the greedy plan finds 4 + 1 + 1?"
+  points: ["The greedy plan takes the 4 and never goes back.", "The table tries each coin as the last one.", "It knows the best answers for all smaller amounts already."]
+ch4-10:
+  question: "Why is one search enough to know whether a new arrow makes a circle?"
+  points: ["There was no circle before.", "So a new circle must use the new arrow.", "It is closed if there is already a way from the end of the arrow back to its start."]
+ch4-11:
+  question: "How could eleven lines of code break thousands of projects?"
+  points: ["The projects used packages that used other packages.", "The small package was at the end of many of these ways.", "When it was gone, everything that could reach it failed."]

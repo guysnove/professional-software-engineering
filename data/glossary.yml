@@ -231,3 +231,91 @@
   name: denial of service
   chapter: 3
   meaning: An attack that keeps a server so busy that other people cannot use it.
+- id: recursion
+  name: recursion
+  chapter: 4
+  meaning: A method solves a problem by calling itself for a smaller part of the same problem.
+- id: base-case
+  name: base case
+  chapter: 4
+  meaning: The smallest problem of a recursive method, which it answers without another call.
+- id: stack-overflow
+  name: stack overflow
+  chapter: 4
+  meaning: The error when there are too many open method calls. It ends a .NET program.
+- id: memoization
+  name: memoization
+  chapter: 4
+  meaning: Keeping the answers of a method, so that the same question is not calculated twice.
+- id: tree
+  name: tree
+  chapter: 4
+  meaning: Nodes with one root. Every other node has exactly one parent.
+- id: root
+  name: root
+  chapter: 4
+  meaning: The node at the top of a tree. It has no parent.
+- id: leaf
+  name: leaf
+  chapter: 4
+  meaning: A node of a tree without children.
+- id: binary-search-tree
+  name: binary search tree
+  chapter: 4
+  meaning: A tree in which smaller keys are on the left of a node and larger keys on the right.
+- id: balanced-tree
+  name: balanced tree
+  chapter: 4
+  meaning: A tree that rearranges its nodes, so that no side gets too deep.
+- id: heap
+  name: heap
+  chapter: 4
+  meaning: A tree in which no node is larger than its children, so the smallest value is on top.
+- id: priority-queue
+  name: priority queue
+  chapter: 4
+  meaning: A structure that gives you the item with the best priority first.
+- id: graph
+  name: graph
+  chapter: 4
+  meaning: Things (nodes) and connections between them (edges).
+- id: edge
+  name: edge
+  chapter: 4
+  meaning: A connection between two nodes of a graph. It can have a direction.
+- id: breadth-first-search
+  name: breadth-first search
+  chapter: 4
+  meaning: A search through a graph that visits near nodes before far ones.
+- id: depth-first-search
+  name: depth-first search
+  chapter: 4
+  meaning: A search through a graph that follows one way as deep as it goes before it turns back.
+- id: topological-order
+  name: topological order
+  chapter: 4
+  meaning: An order in which each thing comes after the things that it waits for.
+- id: circle
+  name: circle
+  chapter: 4
+  meaning: A way in a graph that leads back to its start. Also called a cycle.
+- id: binary-search
+  name: binary search
+  chapter: 4
+  meaning: A search in sorted data that throws away half of the rest in each step.
+- id: merge-sort
+  name: merge sort
+  chapter: 4
+  meaning: Cut the items in half, sort each half in the same way, and merge the two sorted halves.
+- id: stable-sort
+  name: stable sort
+  chapter: 4
+  meaning: A sort that keeps the order of equal items.
+- id: dynamic-programming
+  name: dynamic programming
+  chapter: 4
+  meaning: Solving all smaller problems first and keeping their answers for the larger ones.
+- id: transitive-dependency
+  name: transitive dependency
+  chapter: 4
+  meaning: Something that your program needs indirectly, because one of its dependencies needs it.

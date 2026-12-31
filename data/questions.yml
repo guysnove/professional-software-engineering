@@ -89,3 +89,36 @@ ch3-9:
 ch3-10:
   - {question: "What did the attackers send to the servers?", options: ["A virus in a picture", "Many form fields whose names all have the same hash code", "Millions of requests from many computers"], right: 1, why: "All names landed in one bucket, so the table made a huge number of comparisons."}
   - {question: "Why does a limit of 1,000 fields help?", options: ["The names get other hash codes", "Attackers cannot count to 1,000", "Even if all 1,000 names collide, the work stays small"], right: 2, why: "1,000 colliding names cause about half a million comparisons. A computer does that very quickly."}
+ch4-1:
+  - {question: "What is the base case of a recursive method?", options: ["The first call of the method", "The case that it answers without calling itself", "The call with the largest number"], right: 1, why: "The base case ends the chain of calls. Without it, the method would call itself until the stack is full."}
+  - {question: "`Factorial(5)` is called. How many calls are open when `Factorial(1)` gives back its answer?", options: ["One", "Two", "Five"], right: 2, why: "The calls for 5, 4, 3 and 2 are still waiting, and the call for 1 is running."}
+ch4-2:
+  - {question: "A web server runs into a stack overflow. What happens?", options: ["The whole program ends", "This one user sees an error page", "`catch` handles it"], right: 0, why: "In .NET, a stack overflow cannot be caught. The process ends, for all users."}
+  - {question: "Why is the short Fibonacci method so slow?", options: ["Adding large numbers is slow", "The stack is too small", "It calculates the same numbers again and again"], right: 2, why: "Each call splits into two, and many of these smaller problems are the same ones."}
+ch4-3:
+  - {question: "You search for 40 in a search tree. The root is 50. What do you know after one comparison?", options: ["40 is in the tree", "40 can only be on the left side", "40 is a leaf"], right: 1, why: "40 is smaller than 50, and everything smaller is on the left. Whether it is there at all, you do not know yet."}
+  - {question: "Numbers arrive in sorted order and go into a simple search tree. What do you get?", options: ["A long line, which is slow to search", "A tree with very few levels", "An error message"], right: 0, why: "Each number is larger than all before it, so it goes to the right each time."}
+ch4-4:
+  - {question: "What does a heap with the smallest value on top promise?", options: ["All values are sorted", "The largest value is at the end", "The smallest value is at the root"], right: 2, why: "No node is larger than its children. This says nothing about the order of the others."}
+  - {question: "In .NET’s `PriorityQueue`, task A has the priority 1 and task B has the priority 5. Which one comes out first?", options: ["A", "B", "The one that was added first"], right: 0, why: "The smallest priority comes out first. The time of adding does not matter here."}
+ch4-5:
+  - {question: "You want to know which people can open a document through their groups. What are the edges?", options: ["The people", "The pages of the document", "“is a member of” and “is shared with”"], right: 2, why: "People, groups and documents are the nodes. The edges are the connections between them."}
+  - {question: "Why does breadth-first search keep a set of the nodes that it has seen?", options: ["So that it does not go around in circles", "So that the nodes stay sorted", "Because a queue cannot hold more than one node"], right: 0, why: "In a graph with a circle, it would visit the same nodes again and again."}
+ch4-6:
+  - {question: "Two different ways lead from Build to Deploy. Is that a circle?", options: ["Yes, because Deploy is reached twice", "No, because no way leads back to Build", "Yes, if the ways have the same length"], right: 1, why: "A circle leads back to its start. Two ways to the same goal are fine."}
+  - {question: "The method runs out of ready tasks, but three tasks are left. What does this mean?", options: ["These tasks are already done", "The queue was too small", "There is a circle among the tasks that are left"], right: 2, why: "Each task that is left waits for another one that is left. So following the waiting leads around in a circle."}
+ch4-7:
+  - {question: "A sorted list grows from 1 million to 2 million items. How many more steps can binary search need?", options: ["One", "One million", "Twenty"], right: 0, why: "The first step throws away half of the 2 million. Then the situation is the same as before."}
+  - {question: "You use binary search on a list that is not sorted. What happens?", options: ["It stops the program with an exception", "It may say “not found”, although the value is there", "It sorts the list first and then searches it"], right: 1, why: "It throws away halves because it believes that they are sorted. Nothing warns you."}
+ch4-8:
+  - {question: "What does merge sort do with two sorted halves?", options: ["It sorts them once more with another method", "It puts one half behind the other", "It takes the smaller of the two front items, again and again"], right: 2, why: "Both halves are sorted, so the smallest item that is left is at the front of one of them."}
+  - {question: "Records with the same date must keep their order. Which one do you use?", options: ["`Array.Sort`", "`OrderBy`", "`List.Sort`"], right: 1, why: "`OrderBy` is stable. The other two may change the order of equal items."}
+ch4-9:
+  - {question: "Merge sort cuts the list, sorts both parts and joins them. Which plan is that?", options: ["Divide and conquer", "Greedy", "Try everything"], right: 0, why: "It solves the parts in the same way and then joins the answers."}
+  - {question: "When does keeping the small answers help?", options: ["When each small problem is needed only once", "When the same small problems come again and again", "When there is very little memory"], right: 1, why: "Then a look into the table replaces a calculation."}
+ch4-10:
+  - {question: "Somebody adds “A waits for B”. When does this close a circle?", options: ["When A has another task that it waits for", "When both are due on the same day", "When B already waits for A, directly or through others"], right: 2, why: "Then each of the two would wait for the other, and neither could start."}
+  - {question: "Why is the search for circles in a class without a database?", options: ["It can be tested with a few numbers, without any setup", "Databases cannot store pairs", "The class is then shorter than ten lines"], right: 0, why: "The tests only need pairs of numbers. No database has to be started and filled."}
+ch4-11:
+  - {question: "Your app uses package A. A uses B, and B uses C. C disappears. What happens to your app?", options: ["Nothing, because you do not use C", "Its next build can fail", "Only A has a problem"], right: 1, why: "Your app reaches C over A and B. It is a transitive dependency."}
+  - {question: "Which package is a good reason to take on a dependency?", options: ["One that adds spaces to a text", "One that checks whether a number is even", "One that encrypts data"], right: 2, why: "Encryption is hard to get right. The other two are one line in C#."}

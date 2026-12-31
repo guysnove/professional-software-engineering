@@ -118,3 +118,25 @@ inverted-index | Inverted Index | 3/9 | hash-table grouping safe-copy
 index-cost | When Is an Index Worth It? | 3/9 | inverted-index trade-off
 worst-case | Worst Case from Outside | 3/10 | hash-collision risk
 input-limit | Limits for Input | 3/10 | worst-case edge-case
+@ DATA | Data Structures
+recursion | Recursion | 4/1 | stack decomposition
+stack-overflow | Stack Overflow | 4/2 | recursion input-limit
+memo | Keep the Answers | 4/2 | recursion key
+tree | Tree | 4/3 | recursion linked-list
+search-tree | Search Tree | 4/3 | tree
+balanced | Balanced Tree | 4/3 | search-tree worst-case
+heap | Heap | 4/4 | tree list-growth
+priority-queue | Priority Queue | 4/4 | heap queue
+graph | Graph | 4/5 | tree hash-table
+@ ALGO | Computational Thinking and Algorithms
+bfs | Breadth-First Search | 4/5 | graph queue set
+topo-order | A Good Order | 4/6 | graph queue step-order
+cycle | Circle | 4/6 | graph recursion
+binary-search | Binary Search | 4/7 | linear-search
+overflow-mid | Sums That Are Too Large | 4/7 | binary-search limit-test
+merge-sort | Merge Sort | 4/8 | recursion binary-search
+stable-sort | Stable Sort | 4/8 | merge-sort
+four-plans | Four Plans | 4/9 | merge-sort greedy memo
+dynamic | Keep the Small Answers | 4/9 | memo counterexample
+new-arrow | Does a New Arrow Close a Circle? | 4/10 | cycle bfs
+transitive | Indirect Dependencies | 4/11 | bfs risk

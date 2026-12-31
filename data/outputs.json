@@ -15,5 +15,16 @@
  "ring": "ok    first out: expected A, got A\nok    then: expected B, got B\nok    then: expected C, got C\nok    then: expected D, got D\n",
  "keys": "Good hash code: 0 comparisons to add 2,000 keys\nAlways 42:      1,999,000 comparisons to add 2,000 keys\nStill correct:  key 1234 gives 1234\n",
  "index": "login: 1, 2\nbug:   1, 3\nok    tasks with login after that: expected 2, got 2\n",
- "sets": "Add LOGIN again: False, so there are still 3 words\nAre all wanted words in the title? True\nAnd with page? False\n7 came before\n3 came before\n"
+ "sets": "Add LOGIN again: False, so there are still 3 words\nAre all wanted words in the title? True\nAnd with page? False\n7 came before\n3 came before\n",
+ "folders": "ok    3 factorial: expected 6, got 6\nok    20 factorial: expected 2432902008176640000, got 2432902008176640000\nok    size of home: expected 1000, got 1000\n",
+ "memo": "Fib(10) =      55         177 calls, or 19 with a memory   (same answer: True)\nFib(20) =   6,765      21,891 calls, or 39 with a memory   (same answer: True)\nFib(30) = 832,040   2,692,537 calls, or 59 with a memory   (same answer: True)\n",
+ "tree": "ok    sorted: expected 20 30 40 50 60 70 80, got 20 30 40 50 60 70 80\nok    60 is there: expected True, got True\nok    65 is not: expected False, got False\nok    add 60 again: expected False, got False\nok    height, mixed order: expected 3, got 3\nok    height, sorted order: expected 7, got 7\n",
+ "heap": "ok    smallest first: expected 1 1 3 5 8 9, got 1 1 3 5 8 9\n",
+ "urgent": "priority 1, due 2026-11-18: Renew license\npriority 1, due 2026-11-19: Fix login bug\npriority 2, due 2026-11-20: Write report\npriority 3, due 2026-11-30: Plan team lunch\n",
+ "path": "design -> build -> test -> deploy\nno path\n",
+ "plan": "design, build, test, docs, deploy\nno order is possible\n",
+ "halves": "ok    first: expected 0, got 0\nok    last: expected 9, got 9\nok    in the middle: expected 5, got 5\nok    between two values: expected -1, got -1\nok    an empty array: expected -1, got -1\n(low + high) / 2       = -397483648\nlow + (high - low) / 2 = 1750000000\n",
+ "sorting": "by insertion: 3 5 9 10 27 38 43 82\nby merging:   3 5 9 10 27 38 43 82\n",
+ "stable": "OrderBy:    3 6 9 12 15 18 21 24 27 30 33 36 39\nArray.Sort: 30 18 24 15 27 12 21 9 39 33 6 36 3\n",
+ "coins": "6 with coins 1, 3, 4: 2\n63 with US coins:     6\n3 with coins of 2:    not possible\n0 with coins 1, 3, 4: 0\n"
 }
