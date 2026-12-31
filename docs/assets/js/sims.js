@@ -660,4 +660,73 @@
       b.append(range("Functions in the program:", 0, 5, 2, draw, v => f([5, 20, 100, 500, 2000, 10000][v])), o, s); draw(2);
     } };
 
+  /* ---------- chapter 8 ---------- */
+  S.coupling = { at: [8, 1], title: "Cut the class loose", intro: "Choose for each helper how the class gets it. See what a test needs.",
+    run(b) {
+      const H = [["the date", "it must be run on Black Friday"], ["the card gateway", "it moves real money"], ["the mailer", "it writes to real customers"], ["the stock", "it disturbs all other tests"]], on = H.map(() => false), o = el("div", "servers"), s = say();
+      const draw = () => { o.replaceChildren(...H.map(([n], i) => { const d = el("div", "srv" + (on[i] ? " two" : " bad")); d.append(el("b", "", n), el("span", "", on[i] ? "is handed in" : "is built in")); return d; })); const L = H.filter((h, i) => !on[i]).map(h => h[1]); s.className = "say " + (L.length ? "bad" : "ok"); s.textContent = L.length ? `A test of this class has a problem: ${L.join(", ")}.` : "A test can choose the day, use a stand-in for the card and the mail, and has a stock of its own. It takes a few thousandths of a second."; };
+      H.forEach(([n], i) => b.append(row(check(` Hand in ${n}`, false, v => { on[i] = v; draw(); })))); b.append(o, s); draw();
+    } };
+
+  S.whoasks = { at: [8, 2], title: "Who wants the change?", intro: "Choose a wish. See which classes must be opened in each version.",
+    run(b) {
+      const C = ["OrderService", "PriceCalculator", "Stock", "Gateway", "Notifier"], W = [["The owner: 15 percent for gold customers", [1]], ["The payment company: a new way to sign in", [3]], ["The office: a friendlier mail", [4]], ["The warehouse: count reserved goods too", [2]], ["The owner: send the mail before charging the card", [0]]], o = el("div", "cols"), s = say();
+      const draw = v => { const [, h] = W[v]; o.replaceChildren(box("bad", "Everything in one class", P("OrderProcessor"), P("The code for cards, prices, stock and mail is all in this file, so all of it must be tested again.", "small")), box("ok", "One reason for each class", ...C.map((c, i) => P((h.includes(i) ? "✎ " : "– ") + c, h.includes(i) ? "" : "small")))); s.textContent = `In the second version, only ${C[h[0]]} is opened.` + (h[0] === 0 ? " The order of the steps is its only job. (Is this a good wish? Then people get a mail although their card may be declined.)" : ""); };
+      b.append(row(pick("Wish:", W.map((w, i) => [i, w[0]]), v => draw(+v))), o, s); draw(0);
+    } };
+
+  S.sockets = { at: [8, 3], title: "Plug in the discounts", intro: "One mug costs 10.00. Choose the number of mugs, and switch the discounts on and off. The calculator goes through them from top to bottom.",
+    run(b) {
+      let n = 3; const D = [["Gold customer: 10 percent", t => t * .9], ["Black Friday: 20 percent", t => t * .8], ["Coupon: 5.00 off, from 20.00 on", t => t >= 20 ? t - 5 : t], ["From 10 pieces on: 5 percent", t => n >= 10 ? t * .95 : t]], on = [true, false, false, false], ul = el("ul", "pipe"), s = say(); let turn = false;
+      const draw = () => { let t = n * 10; const L = [["", `${plural(n, "mug")}`, t]], ix = turn ? [3, 2, 1, 0] : [0, 1, 2, 3]; ix.forEach(i => { if (on[i]) { t = D[i][1](t); L.push(["", D[i][0], t]); } }); ul.replaceChildren(...L.map(([, a, c], i) => { const li = el("li", "step" + (i === L.length - 1 ? " hot" : "")); li.append(el("span", "grow", a), el("strong", "", c.toFixed(2))); return li; })); s.textContent = `Total: ${t.toFixed(2)}. ` + (on.filter(Boolean).length ? `${plural(on.filter(Boolean).length, "class").replace("classs", "classes")} in the list, and the calculator is the same for all of them.` : "The list is empty, and the calculator still works.") + (on[2] && on.filter(Boolean).length > 1 ? " Turn the order around and compare." : ""); };
+      b.append(range("Mugs:", 1, 12, 3, v => { n = v; draw(); })); D.forEach(([t], i) => b.append(row(check(" " + t, on[i], v => { on[i] = v; draw(); })))); b.append(row(check(" Turn the order of the list around", false, v => { turn = v; draw(); })), ul, s); draw();
+    } };
+
+  S.promises = { at: [8, 4], title: "Does it keep the promise?", intro: "Each card says what the parent type promises and what the subclass does.",
+    run: sorter([["k", "Keeps it"], ["b", "Breaks it"]], [
+      ["Parent: Save stores the text. Subclass: Save stores the text in two places.", "k", "The caller gets what was promised, and a second copy on top.", { b: "Is anything missing for the caller?" }],
+      ["Parent: Send delivers any text. Subclass: Send throws an exception for more than 160 characters.", "b", "It asks for more than the parent did. A caller with a long text crashes.", { k: "What happens to a caller who sends 200 characters?" }],
+      ["Parent: Next gives back the next number, larger than the one before. Subclass: the numbers go up in steps of 10.", "k", "10, 20, 30: each one is larger than the one before. That was the promise.", { b: "Nobody had promised steps of 1." }],
+      ["Parent: Find gives back the task, or null if it is not there. Subclass: Find throws an exception if it is not there.", "b", "Callers check for null. They do not expect an exception.", { k: "A caller that checks for null is not prepared for this." }],
+      ["Parent: Delete removes the file. Subclass: Delete does nothing, because the disk is read-only.", "b", "The caller believes that the file is gone. It is the most dangerous kind.", { k: "There is no crash, but is the file gone?" }]]) };
+
+  S.keyring = { at: [8, 5], title: "How large is the ring?", intro: "Put methods into one large interface. The order service needs only two of them, Charge and SendMail.",
+    run(b) {
+      const g = svg(420, 96, "Methods of the interface"), s = say(); const draw = n => { g.clear(); for (let i = 0; i < n; i++) g.add("rect", { x: 6 + (i % 12) * 34, y: 10 + Math.floor(i / 12) * 42, width: 30, height: 34, class: i < 2 ? "stale" : "hit" }); s.textContent = n === 2 ? "Both methods are used. A stand-in for a test needs 2 methods." : `A stand-in needs ${n} methods, and ${n - 2} of them are of no use to this test. If one of the ${n - 2} changes, the stand-in must change too.`; };
+      const key = el("p", "key"); key.innerHTML = '<span><i class="stale"></i> used by the order service</span> <span><i class="hit"></i> not used</span>'; b.append(range("Methods:", 2, 24, 7, draw), g, key, s); draw(7);
+    } };
+
+  S.plug = { at: [8, 6], title: "Three ways to get a helper", intro: "Choose how the class gets its payment gateway, and what you want to do.",
+    run(b) {
+      let w = "n", q = "t"; const pre = el("pre"), s = say(), C = { n: "class OrderService\n{\n    public void Place(Order order)\n    {\n        var gateway = new CardGateway();", r: "class OrderService\n{\n    public void Place(Order order)\n    {\n        var gateway = Services.Get<IPaymentGateway>();", c: "class OrderService(IPaymentGateway gateway)\n{\n    public void Place(Order order)\n    {" }, A = { nt: [0, "Not possible. The class makes the real gateway itself, so the test moves real money."], rt: [1, "Possible, if you know that you must register a stand-in first. If you forget it, the test fails while it runs, and you have to find out why."], ct: [2, "Easy: new OrderService(new FakeGateway()). If you forget it, the program does not compile."], ns: [0, "You must read the whole class to find out that it needs a gateway."], rs: [0, "You must read the whole class here too. From outside, it looks as if it needed nothing."], cs: [2, "The first line tells you."], nc: [0, "You must edit this class, and each other class that makes a gateway."], rc: [2, "You change the one place where it is registered."], cc: [2, "You change the one place where the parts are put together."] };
+      const draw = () => { pre.textContent = C[w]; const [k, t] = A[w + q]; s.className = "say " + ["bad", "", "ok"][k]; s.textContent = t; };
+      b.append(row(pick("The class", [["n", "makes it itself"], ["r", "asks a register"], ["c", "gets it handed in"]], v => { w = v; draw(); })), row(pick("I want to", [["t", "write a test"], ["s", "see what the class needs"], ["c", "change the company"]], v => { q = v; draw(); })), pre, s); draw();
+    } };
+
+  S.fakes = { at: [8, 7], title: "Place an order with stand-ins", intro: "Change the situation and place the order. The stand-ins remember what happened. There are 3 mugs in stock.",
+    run(b) {
+      let n = 2, no = false; const o = el("div", "cols"), s = say(); const draw = () => { const L = ["Is it in stock?"]; let ch = [], left = 3, mail = 0, r; if (n > 3) r = "refused: not enough mugs"; else { L.push("Work out the price", "Charge the card"); if (no) r = "refused: the card was declined"; else { ch = [n * 10]; left = 3 - n; mail = 1; L.push("Take the mugs", "Tell the customer"); r = "placed"; } } o.replaceChildren(box("", "Steps", ...L.map((x, i) => P(`${i + 1}. ${x}`, "small"))), box("", "What the stand-ins saw", P(`Charges: ${ch.length ? ch.map(x => x.toFixed(2)).join(", ") : "none"}`), P(`Mugs left: ${left}`), P(`Messages: ${mail}`))); s.className = "say " + (r === "placed" ? "ok" : ""); s.textContent = `The order was ${r}. ` + (r === "placed" ? "Check each effect in the test." : "Check in the test that nothing else happened: no charge, all 3 mugs still there, no message."); };
+      b.append(range("Mugs:", 1, 5, 2, v => { n = v; draw(); }), row(check(" The card will be declined", false, v => { no = v; draw(); })), o, s); draw();
+    } };
+
+  S.wrap = { at: [8, 8], title: "Count the classes", intro: "Choose how many kinds of message there are, and how many extras each of them can have.",
+    run(b) {
+      let k = 2, e = 1; const X = ["a log", "quiet at night", "a second try", "a limit per day"], o = el("div", "cols"), s = say(); const draw = () => { const i = k * 2 ** e, c = k + e; o.replaceChildren(box(i > 12 ? "bad" : "", "With inheritance", P(`${k} × ${"2 × ".repeat(Math.max(0, e - 1))}${e ? "2" : "1"} = ${plural(i, "class").replace("classs", "classes")}`)), box("ok", "With wrappers", P(`${k} + ${e} = ${plural(c, "class").replace("classs", "classes")}`))); s.textContent = (e ? `Extras: ${X.slice(0, e).join(", ")}. ` : "Without extras, both ways are the same. ") + (e ? `One more extra would make ${i * 2} classes on the left and ${c + 1} on the right.` : ""); };
+      b.append(range("Kinds of message:", 1, 6, 2, v => { k = v; draw(); }), range("Extras:", 0, 4, 1, v => { e = v; draw(); }), o, s); draw();
+    } };
+
+  S.doors = { at: [8, 9], title: "Try both doors", intro: "Choose a date, a door and a version of TaskFlow. Today is November 18, 2026.",
+    run(b) {
+      const D = [["2020-01-15", "p"], ["2026-11-18", ""], ["2027-03-01", ""], ["2031-11-18", ""], ["2031-11-19", "f"], ["2062-11-18", "f"]]; let d = 0, door = "a", now = false; const s = say(), R = { p: "A new task can’t be due in the past.", f: "The date is more than five years away. Please check the year." };
+      const draw = () => { const k = D[d][1], asked = now || (door === "f" && k !== "f"), no = k && asked; s.className = "say " + (k ? no ? "ok" : "bad" : "ok"); s.textContent = no ? `Refused: “${R[k]}”` : k ? `Accepted, and this is wrong. ${door === "a" && k === "p" ? "The rule stood only in the method for the form." : "This rule did not exist yet."}` : "Accepted. This date is fine."; };
+      b.append(range("Due:", 0, 5, 0, v => { d = v; draw(); }, v => D[v][0]), row(pick("Door:", [["a", "the API"], ["f", "the form"]], v => { door = v; draw(); })), row(check(" With the rules in classes of their own", false, v => { now = v; draw(); })), s); draw();
+    } };
+
+  S.openstack = { at: [8, 10], title: "A stack with too many doors", intro: "A pile of three plates. Use the methods of a stack, and then the ones that came along from the parent class.",
+    run(b) {
+      let A, n; const o = el("div"), s = say(), draw = t => { o.replaceChildren(...[...A].reverse().map((x, i) => P((i ? "" : "top: ") + x, "plate"))); if (!A.length) o.append(P("empty", "small")); [pop, bot].forEach(k => { k.disabled = !A.length; }); mid.disabled = A.length < 2; push.disabled = A.length > 7; s.textContent = t; };
+      const again = () => { A = ["plate 1", "plate 2", "plate 3"]; n = 4; draw("Three plates, and number 3 is on top."); }, push = btn("push", () => { A.push(`plate ${n++}`); draw("A new plate on top, as it should be."); }, "btn"), pop = btn("pop", () => { const x = A.pop(); draw(`${x} was on top and is gone, as it should be.`); }, "btn"), mid = btn("insert in the middle", () => { A.splice(1, 0, `plate ${n++}`); draw("A plate appeared in the middle. No stack should allow this, but the method was inherited."); }, "btn alt"), bot = btn("remove at the bottom", () => { const x = A.shift(); draw(`${x} was pulled out from the bottom. The promise “last in, first out” is worth nothing any more.`); }, "btn alt");
+      b.append(P("From the stack itself:", "small"), row(push, pop), P("Inherited from the list:", "small"), row(mid, bot), o, s, row(btn("Start again", again, "btn alt"))); again();
+    } };
+
 })();

@@ -198,3 +198,17 @@ style-file | Style as a File | 7/9 | names
 zero-warnings | Keep Warnings at Zero | 7/9 | style-file
 enough-abstraction | Enough, Not Too Much | 7/10 | look-alike right-amount abstraction
 global-state | Global Variables | 7/11 | pure complexity-number
+@ DESIGN | Design
+cohesion | Cohesion | 8/1 | concerns
+coupling | Coupling | 8/1 | cohesion global-state
+srp | One Reason to Change | 8/2 | cohesion stakeholder
+ocp | Add, Do Not Edit | 8/3 | srp enough-abstraction
+lsp | Keep the Promise | 8/4 | ocp
+isp | Ask for Little | 8/5 | lsp safe-copy
+dip | Let the Details Fit You | 8/6 | isp coupling
+injection | Hand It In | 8/6 | dip pure
+comp-root | One Place Puts It Together | 8/7 | injection
+fake | Fake | 8/7 | injection
+composition | Wrap, Do Not Inherit | 8/8 | lsp injection
+two-doors | Two Doors, One Set of Rules | 8/9 | srp ocp guarded-copy
+public-promise | Public Means Promised | 8/10 | lsp composition

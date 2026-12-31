@@ -459,3 +459,47 @@
   name: global variable
   chapter: 7
   meaning: A variable that can be read and changed from everywhere in the program.
+- id: cohesion
+  name: cohesion
+  chapter: 8
+  meaning: How well the parts of a class belong together. High is good.
+- id: coupling
+  name: coupling
+  chapter: 8
+  meaning: How much a class depends on others. Low is good.
+- id: single-responsibility
+  name: single responsibility
+  chapter: 8
+  meaning: A class has one reason to change.
+- id: open-closed
+  name: open/closed
+  chapter: 8
+  meaning: New behavior comes as new code, without editing the code that works.
+- id: liskov-substitution
+  name: Liskov substitution
+  chapter: 8
+  meaning: A subtype keeps all promises of its parent type.
+- id: interface-segregation
+  name: interface segregation
+  chapter: 8
+  meaning: Several small interfaces are better than one large one.
+- id: dependency-inversion
+  name: dependency inversion
+  chapter: 8
+  meaning: Business rules and details both depend on an interface that is written for the business.
+- id: dependency-injection
+  name: dependency injection
+  chapter: 8
+  meaning: A class gets its helpers from outside and does not make them itself.
+- id: composition-root
+  name: composition root
+  chapter: 8
+  meaning: The one place in a program where the real parts are chosen and put together.
+- id: fake
+  name: fake
+  chapter: 8
+  meaning: A simple stand-in for a real part in a test.
+- id: composition
+  name: composition
+  chapter: 8
+  meaning: A class has another one inside and uses it.

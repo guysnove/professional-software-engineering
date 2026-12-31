@@ -218,3 +218,33 @@ ch7-10:
 ch7-11:
   question: "What do the clock in our summary and thousands of global variables have in common?"
   points: ["The code depends on something that you cannot see in its parameters.", "The result can change without a visible reason.", "It is hard to test."]
+ch8-1:
+  question: "Explain cohesion and coupling with things in a kitchen."
+  points: ["High cohesion: things that belong together are in one drawer.", "Low coupling: you can exchange the kettle without rebuilding the stove.", "My example shows both, and says which should be high and which low."]
+ch8-2:
+  question: "Think of a class that you know. Who would ask for changes in it?"
+  points: ["I named the people or groups.", "I said whether they want different things.", "If there are several, I have an idea where to cut."]
+ch8-3:
+  question: "What does the power strip have to do with the discounts?"
+  points: ["New things can be plugged in without opening the wall.", "The calculator knows only the shape of the plug, the interface.", "The other discounts and the payment are not touched."]
+ch8-4:
+  question: "Why is an exception in `Refund` worse than having no `Refund` at all?"
+  points: ["The class promises something that it cannot do.", "Older code trusts the promise and stops while the program runs.", "Without the promise, the compiler finds the mistake."]
+ch8-5:
+  question: "Why do you give your neighbor one key and not the whole ring?"
+  points: ["She needs only one.", "Changes to the others do not concern her.", "In code: a class depends only on the methods that it uses."]
+ch8-6:
+  question: "What is inverted in “dependency inversion”?"
+  points: ["Before, the business code pointed at the detail.", "Now the detail points at an interface of the business.", "So the detail can be exchanged."]
+ch8-7:
+  question: "How can you test that a card was *not* charged?"
+  points: ["The gateway is handed in, so a test can use a fake.", "The fake remembers each charge.", "The test checks that the list is empty."]
+ch8-8:
+  question: "Explain the difference between breeding a waterproof sheep and wearing a raincoat, in code."
+  points: ["Inheritance: a new class for each combination.", "Composition: a wrapper that works with anything inside.", "Wrappers can be combined, and taken off again."]
+ch8-9:
+  question: "How did moving the rules out of the form uncover a mistake?"
+  points: ["Each rule got a name and a class of its own.", "So the question came up who else should use it.", "The API had never checked the date."]
+ch8-10:
+  question: "Why should you think longer about a public class than about a private one?"
+  points: ["Others build on what is public.", "You do not know who they are.", "Taking something away breaks their programs.", "Private things can be changed on any day."]

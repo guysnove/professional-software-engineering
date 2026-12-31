@@ -254,3 +254,33 @@ ch7-10:
 ch7-11:
   - {question: "Why are many global variables a problem?", options: ["They cannot hold numbers", "Any part of the program may have changed them", "They are not allowed in C"], right: 1, why: "If a value is wrong, you have to look everywhere. With parameters, you see where it comes from."}
   - {question: "What does this case study say about the cause of the accident?", options: ["It was proved that a variable caused it", "The pedals were the only cause", "It is disputed, and the lesson is about the state of the code"], right: 2, why: "Experts criticized the code, and the jury decided against the company. The exact cause of the accidents remained disputed."}
+ch8-1:
+  - {question: "A class prints labels, calculates taxes and backs up files. What is low here?", options: ["The coupling", "The cohesion", "The speed"], right: 1, why: "The parts do not belong together. An honest name for this class would need two “and”."}
+  - {question: "Which change makes the order processor easier to test?", options: ["Give it a shorter name", "Move `DateTime.Now` into a private method", "Hand the date in from outside"], right: 2, why: "Then a test can choose the day. The private method would still ask the real clock."}
+ch8-2:
+  - {question: "How do you find out how many reasons to change a class has?", options: ["Ask who would want a change in it, and why", "Count its lines", "Count its methods"], right: 0, why: "Different people with different wishes mean different reasons. The size does not tell you this."}
+  - {question: "`OrderService` checks, charges, saves and notifies. Does it break the first principle?", options: ["Yes, because it does four things", "Yes, because it has no interface", "No, it only keeps the steps in order"], right: 2, why: "The details of each step live in other classes. Keeping the order of the steps is one job."}
+ch8-3:
+  - {question: "The shop wants a discount for students. What do you do in the new version?", options: ["Edit `PriceCalculator`", "Add a class and put it into the list", "Copy the whole shop"], right: 1, why: "The calculator works with each discount that keeps the promise of `IDiscount`."}
+  - {question: "When is a good moment to make a part open for new cases?", options: ["When the second or third case arrives", "Before the first line of code", "Only after five years"], right: 0, why: "By then you can see what really varies. Before that, you would be guessing."}
+ch8-4:
+  - {question: "`ReadOnlyTaskList` inherits from `TaskList`, and its `Add` throws an exception. What do you think?", options: ["Fine, if it is documented", "It breaks a promise of `TaskList`", "Fine, because it compiles"], right: 1, why: "A method that works with `TaskList` may call `Add`. A smaller interface for reading would be honest."}
+  - {question: "What is the right question before you inherit?", options: ["Is it a kind of X in daily language?", "Does it save me some lines?", "Can it keep all promises of X?"], right: 2, why: "A square is a rectangle in geometry, but it cannot keep the promise that width and height are independent."}
+ch8-5:
+  - {question: "A method goes through a list once and prints it. Which parameter type asks for least?", options: ["`IEnumerable<string>`", "`List<string>`", "`IList<string>`"], right: 0, why: "It promises only that you can go through the items. Lists, arrays and queries all fit."}
+  - {question: "Why are small interfaces good for tests?", options: ["They run faster", "Tests can only use one interface", "A stand-in needs only one or two methods"], right: 2, why: "With a large interface, the stand-in needs all methods, also those that the test does not care about."}
+ch8-6:
+  - {question: "Who should decide what the interface for payments looks like?", options: ["The payment company", "The code of the shop that uses it", "The compiler"], right: 1, why: "It is written in the words of the business. Then a small class translates it for each company."}
+  - {question: "Which `new` in a business class is a warning sign?", options: ["`new List<string>()`", "`new OrderResult(true)`", "`new SmtpClient(server)`"], right: 2, why: "It talks to the world outside. The other two are only data and tools."}
+ch8-7:
+  - {question: "What does a fake do in a test?", options: ["It keeps the promise of the real part, without its costs", "It makes the test pass each time", "It checks the real payment company"], right: 0, why: "It is simple and quick, and it can remember what it was asked to do."}
+  - {question: "An interface has one class behind it, and no test uses a fake for it. What should you ask?", options: ["How many methods can we add?", "What is it for?", "Can it have a longer name?"], right: 1, why: "An interface earns its place through a real variation or through a test. This one has neither."}
+ch8-8:
+  - {question: "How does `Logged` add a log to any kind of message?", options: ["It inherits from all kinds", "It copies their code", "It has a notifier inside and passes the call on"], right: 2, why: "It knows only the interface, so any notifier can be inside, even one that is written next year."}
+  - {question: "When is inheritance a good choice?", options: ["When a framework is made for it, such as `Controller` in ASP.NET Core", "When you need two methods of another class", "Whenever two classes look similar"], right: 0, why: "Then the parent class was designed to be extended. For a few methods, put the other class into a field."}
+ch8-9:
+  - {question: "Why could the API accept a task that was due in 2020?", options: ["The API uses another calendar", "The rule was written inside the method for the form", "The database was full"], right: 1, why: "The rule stood at one door only. The code behind the other door never asked it."}
+  - {question: "What changed in the checker when the rule “at most five years” came?", options: ["A new `if`", "Its name", "Nothing"], right: 2, why: "It asks all rules in the list, and it does not know them by name. The new rule is one more entry."}
+ch8-10:
+  - {question: "Why can nobody repair `Stack` in Java?", options: ["Many programs use the methods that it has inherited", "The source code was lost many years ago", "It is too slow for the computers of today"], right: 0, why: "If the methods disappeared, these programs would stop working. A public method is a promise."}
+  - {question: "What did .NET do about the promise of `IList<T>` that arrays cannot keep?", options: ["It removed arrays", "It added smaller interfaces for reading", "It made arrays grow"], right: 1, why: "`IReadOnlyList<T>` promises only reading, and an array can keep that. The old interface stayed."}

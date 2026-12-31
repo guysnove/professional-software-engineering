@@ -447,3 +447,67 @@
 - question: "Explain in one or two sentences why two similar pieces of code should sometimes stay separate."
   answer: "They may look alike by chance and change for different reasons. If you join them, each special wish of one side makes the shared code more complicated for the other."
   read: [4-say-it-once.md, "Say it once"]
+8:
+- question: What do we want?
+  options: ["Low cohesion and high coupling", "High cohesion and high coupling", "High cohesion and low coupling", "Low cohesion and low coupling"]
+  right: 2
+  why: "What is inside a class belongs together, and the class depends on as little as possible."
+  read: [1-glued-together.md, "Glued together"]
+- question: Why do two tests disturb each other when the stock is `static`?
+  options: ["Both take from the same stock", "`static` fields are slow", "Tests cannot read `static` fields", "The stock is deleted after each test"]
+  right: 0
+  why: "There is one stock for the whole program. What the first test takes is missing in the second."
+  read: [1-glued-together.md, "Glued together"]
+- question: Which class has a single responsibility?
+  options: ["It makes invoices and sends them", "It stores users and calculates salaries", "It reads files and draws charts", "It calculates prices, with ten methods for different cases"]
+  right: 3
+  why: "All ten methods serve one purpose, and the same people ask for changes. The number of methods does not matter."
+  read: [2-one-reason-to-change.md, "S: one reason to change"]
+- question: What does “closed” mean in open/closed?
+  options: ["Nobody may read the code", "New cases do not need changes in the code that works", "The class is `sealed`", "Mistakes may not be repaired"]
+  right: 1
+  why: "New behavior comes as a new class. A mistake is still repaired where it is."
+  read: [3-add-do-not-edit.md, "O: add, do not edit"]
+- question: Which one breaks the promise of its parent type?
+  options: ["A method that is faster than the parent’s", "A class with one more method", "An `override` of `Save` that silently saves nothing", "A class with a longer name"]
+  right: 2
+  why: "The caller believes that the data is safe. This is even worse than an exception."
+  read: [4-keep-the-promise.md, "L: keep the promise"]
+- question: An interface has 23 methods, and your class uses one. What helps?
+  options: ["A small interface with this one method", "A class with 23 empty methods", "A longer documentation", "Inheriting from the interface twice"]
+  right: 0
+  why: "Then your class does not have to change when the other 22 do."
+  read: [5-ask-for-little.md, "I: ask for little"]
+- question: What does dependency injection mean?
+  options: ["A class makes its helpers in the constructor", "A class gets its helpers from outside", "All helpers are `static`", "The compiler chooses the helpers"]
+  right: 1
+  why: "The usual place is a parameter of the constructor, where everybody can see it."
+  read: [6-let-the-details-fit.md, "D: let the details fit you"]
+- question: Where are the real parts of a program chosen and put together?
+  options: ["In each class that needs them", "In the tests", "In the database", "In one place, the composition root"]
+  right: 3
+  why: "In TaskFlow, this is `Program.cs`. A test uses other parts and leaves the classes as they are."
+  read: [7-plug-it-together.md, "Plug it together, and test it"]
+- question: Five kinds of message can each be logged, delayed, or both. How many classes do you need with wrappers?
+  options: ["20", "7", "10", "5"]
+  right: 1
+  why: "Five kinds and two wrappers. With inheritance, you would need 5 × 2 × 2 = 20."
+  read: [8-wrap-it.md, "Wrap it, do not inherit it"]
+- question: Why do the rules for a new task not belong into the method for the form?
+  options: ["The method would be too slow for the users", "Forms cannot check dates", "Tasks also come in through other doors", "Rules must be written in SQL, in the database"]
+  right: 2
+  why: "In TaskFlow, the API had never checked the date. Now both doors ask the same rules."
+  read: [9-two-doors.md, "Two doors, one set of rules"]
+- question: Why is a `public` method in a library so hard to remove?
+  options: ["Strangers may use it, and their programs would break", "The compiler forbids it", "It takes much time to delete", "Public methods are stored in the database"]
+  right: 0
+  why: "You do not know who calls it. In your own program, you can find all callers and change them."
+  read: [10-promises-to-millions.md, "Case study: promises to millions of strangers"]
+- question: When should you leave the five principles in the box?
+  options: ["When the code is changed each week", "When a test would cost money", "When five people work on it", "When a small script is used once and thrown away"]
+  right: 3
+  why: "The principles pay off when code changes or must be tested. A script for one evening has neither need."
+  read: [7-plug-it-together.md, "Plug it together, and test it"]
+- question: "Explain in one or two sentences why a class that is hard to test usually has a design problem."
+  answer: "It is tied to things such as a server, the clock or shared data, and nobody can exchange them. A test only shows this first; later, each other user of the class has the same trouble."
+  read: [1-glued-together.md, "Glued together"]

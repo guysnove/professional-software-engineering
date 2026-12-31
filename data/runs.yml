@@ -46,3 +46,9 @@ units: {run: 06/Units}
 before: {run: 07/Before}
 after: {run: 07/After}
 clock: {run: 07/Clock}
+shop: {run: 08/Shop}
+promise: {run: 08/Promise}
+square: {run: 08/Square}
+wrap: {run: 08/Wrap}
+fixedlist: {run: 08/FixedList}
+tangled: {run: 08/Tangled}

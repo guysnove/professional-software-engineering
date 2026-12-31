@@ -37,5 +37,11 @@
  "units": "only numbers: 1.70 newton-seconds\nwith a type:  7.56 newton-seconds\n",
  "before": "OVERDUE (2)\n  ! Send invoices (high, 2 days late)\n  ! Book the venue (low, 1 day late)\nDUE SOON (2)\n  - Brochure (high, tomorrow)\n  - Logo for Acme (medium, today)\n1 other open task.\n1 done.\n",
  "after": "OVERDUE (2)\n  ! Send invoices (high, 2 days late)\n  ! Book the venue (low, 1 day late)\nDUE SOON (2)\n  - Brochure (high, tomorrow)\n  - Logo for Acme (medium, today)\n1 other open task.\n1 done.\n",
- "clock": "looks at the clock:  True\nlooks at the day:    False\n"
+ "clock": "looks at the clock:  True\nlooks at the day:    False\n",
+ "shop": "ok    gold on Black Friday: expected 14.40, got 14.40\nok    mugs left: expected 8, got 8\nok    one message: expected 1, got 1\nok    card declined: expected the card was declined, got the card was declined\nok    no mug was taken: expected 8, got 8\nok    no message to Ben: expected 1, got 1\nok    no caps: expected not enough CAP, got not enough CAP\nok    the card was not touched: expected 1, got 1\n",
+ "promise": "With a promise that is too large:\n  card: refunded 10\n  stopped: A gift card can't be refunded.\nWith two small promises:\n  Card: refunded 10\n  GiftCard: give a voucher\n",
+ "square": "rectangle: 20\nsquare:    16\n",
+ "wrap": "log: telling Ana\nmail to Ana\ntext message to Ana\n",
+ "fixedlist": "changed: 10, 2, 3\nIsReadOnly: True\nAdd: Collection was of a fixed size.\n",
+ "tangled": "  (real money moves)\n  (a real mail to Ana)\nAna: paid\nBen: not enough CAP\n"
 }

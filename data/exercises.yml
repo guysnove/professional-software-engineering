@@ -836,3 +836,139 @@ pure-greeting:
     - {label: "12 o’clock", add: 'Console.WriteLine(Greeting("Ana", 12));', say: "says Good afternoon", lines: ["Good afternoon, Ana!"], hint: "Before 12 is morning, so 12 is afternoon."}
     - {label: "18 o’clock", add: 'Console.WriteLine(Greeting("Ben", 18));', say: "says Good evening", lines: ["Good evening, Ben!"], hint: "Before 18 is afternoon, so 18 is evening."}
     - {label: "The method has no clock", add: 'Console.WriteLine(Greeting("Ben", 0));', say: "says Good morning, without DateTime.Now in the method", lines: ["Good morning, Ben!"], code: "^(?![\\s\\S]*int\\s+hour\\s*=\\s*DateTime)", hint: "The method must use the hour that it gets."}
+bulk-discount:
+  chapter: 8
+  title: One more discount
+  task: "From 10 pieces on, the shop gives 5 percent off. Finish the class `BulkDiscount`. Do not change `Total`: it works with every discount."
+  start: |
+    static decimal Total(int count, decimal price, List<IDiscount> discounts)
+    {
+        decimal total = count * price;
+        foreach (IDiscount d in discounts) total = d.Apply(count, total);
+        return total;
+    }
+
+    Console.WriteLine(Total(10, 2m, [new BulkDiscount()]));
+
+    interface IDiscount { decimal Apply(int count, decimal total); }
+
+    class BulkDiscount : IDiscount
+    {
+        public decimal Apply(int count, decimal total)
+        {
+            return total;
+        }
+    }
+  hints:
+    - "`Apply` gets the total so far and gives back the new one."
+    - "“From 10 pieces on” includes 10."
+    - "`return count >= 10 ? total * 0.95m : total;`"
+  solution: 08/Bulk
+  tests:
+    - {label: "10 pieces for 2.00", add: "Console.WriteLine(Total(10, 2m, [new BulkDiscount()]) == 19m);", say: "cost 19.00", lines: ["True"], hint: "20.00 minus 5 percent is 19.00."}
+    - {label: "9 pieces for 2.00", add: "Console.WriteLine(Total(9, 2m, [new BulkDiscount()]) == 18m);", say: "cost 18.00", lines: ["True"], hint: "Below 10 pieces, the total stays as it is."}
+    - {label: "without any discount", add: "Console.WriteLine(Total(100, 1m, []) == 100m);", say: "is 100.00", lines: ["True"], hint: "`Total` must not know anything about 10 pieces."}
+    - {label: "the discount twice", add: "Console.WriteLine(Total(10, 10m, [new BulkDiscount(), new BulkDiscount()]) == 90.25m);", say: "is 90.25", lines: ["True"], hint: "100 × 0.95 × 0.95. Each discount works on the total that it gets."}
+honest-archive:
+  chapter: 8
+  title: An honest archive
+  task: "`Archive` says that it is an `IStore`, but it cannot add anything. Divide the interface: `IReadOnlyStore` promises only `Find`, and `IStore` promises `Find` and `Add`. `Archive` should promise only what it can do. `Folder` can do both."
+  start: |
+    IStore store = new Archive(["contract", "invoice"]);
+    Console.WriteLine(store.Find("invoice"));
+
+    interface IStore
+    {
+        string Find(string name);
+        void Add(string name);
+    }
+
+    class Archive(string[] names) : IStore
+    {
+        public string Find(string name) => names.Contains(name) ? $"found {name}" : "not found";
+        public void Add(string name) => throw new NotSupportedException("An archive can't change.");
+    }
+
+    class Folder : IStore
+    {
+        readonly List<string> names = new();
+        public string Find(string name) => names.Contains(name) ? $"found {name}" : "not found";
+        public void Add(string name) => names.Add(name);
+    }
+  hints:
+    - "One interface can build on another: `interface IStore : IReadOnlyStore { void Add(string name); }`"
+    - "`class Archive(string[] names) : IReadOnlyStore`, and then it needs no `Add` at all."
+    - "In the first line of the program, the type of the variable must change too."
+  solution: 08/Readable
+  tests:
+    - {label: "the archive is an IReadOnlyStore", add: 'Console.WriteLine(new Archive(["a"]) is IReadOnlyStore);', say: "gives True", lines: ["True"], hint: "Make an interface `IReadOnlyStore` with `Find`, and let `Archive` promise it."}
+    - {label: "the archive does not promise Add", add: 'Console.WriteLine(typeof(IStore).IsAssignableFrom(typeof(Archive)));', say: "gives False", lines: ["False"], hint: "`Archive` must not be an `IStore` any more."}
+    - {label: "the folder can do both", add: 'IStore f = new Folder(); f.Add("plan"); Console.WriteLine(f.Find("plan"));', say: "gives found plan", lines: ["found plan"], hint: "`IStore` still promises `Find` and `Add`."}
+    - {label: "the folder is also an IReadOnlyStore", add: 'IReadOnlyStore f = new Folder(); Console.WriteLine(f.Find("plan"));', say: "gives not found", lines: ["not found"], hint: "If `IStore` builds on `IReadOnlyStore`, a folder can be used wherever somebody only reads."}
+quiet-at-night:
+  chapter: 8
+  title: Quiet at night
+  task: "Between 22:00 and 7:00, no message should arrive. Do not change `Phone`. Finish the class `QuietAtNight`, which has another notifier inside. From hour 7 to 21, it passes the message on. At other hours, it does nothing."
+  start: |
+    var phone = new Phone();
+    INotifier notifier = new QuietAtNight(phone, 23);
+    notifier.Send("hello");
+    Console.WriteLine(phone.Messages.Count);
+
+    interface INotifier { void Send(string text); }
+
+    class Phone : INotifier
+    {
+        public List<string> Messages { get; } = new();
+        public void Send(string text) => Messages.Add(text);
+    }
+
+    class QuietAtNight(INotifier inner, int hour) : INotifier
+    {
+        public void Send(string text)
+        {
+        }
+    }
+  hints:
+    - "During the day: `inner.Send(text);`"
+    - "The hour 7 is day already, and 22 is night already."
+    - "`if (hour is >= 7 and < 22) inner.Send(text);`"
+  solution: 08/Quiet
+  tests:
+    - {label: "at 12", add: 'var p1 = new Phone(); new QuietAtNight(p1, 12).Send("a"); Console.WriteLine(p1.Messages.Count);', say: "1 message arrives", num: [1], hint: "Pass the message on to `inner`."}
+    - {label: "at 23", add: 'var p2 = new Phone(); new QuietAtNight(p2, 23).Send("a"); Console.WriteLine(p2.Messages.Count);', say: "no message arrives", num: [0], hint: "23 is night."}
+    - {label: "at 7 and at 22", add: 'var p3 = new Phone(); new QuietAtNight(p3, 7).Send("a"); new QuietAtNight(p3, 22).Send("b"); Console.WriteLine(string.Join(" ", p3.Messages));', say: "only the first one arrives", lines: ["a"], hint: "Look at the edges: 7 is day, 22 is night."}
+    - {label: "wrapped twice", add: 'var p4 = new Phone(); new QuietAtNight(new QuietAtNight(p4, 12), 12).Send("a"); Console.WriteLine(p4.Messages.Count);', say: "1 message arrives", num: [1], hint: "It must work with any notifier inside, also with another `QuietAtNight`."}
+card-fake:
+  chapter: 8
+  title: A stand-in for the payment company
+  task: "Write the fake for a test. If `Decline` is `true`, `Charge` gives back `false` and remembers nothing. Otherwise it adds the amount to the list `Charged` and gives back `true`."
+  start: |
+    var gateway = new FakeGateway();
+    Console.WriteLine(Checkout(gateway, "4242", 25m));
+
+    static string Checkout(IPaymentGateway gateway, string card, decimal total) =>
+        total <= 0 ? "nothing to pay" : gateway.Charge(card, total) ? "paid" : "declined";
+
+    interface IPaymentGateway { bool Charge(string card, decimal amount); }
+
+    class FakeGateway : IPaymentGateway
+    {
+        public bool Decline { get; set; }
+        public List<decimal> Charged { get; } = new();
+
+        public bool Charge(string card, decimal amount)
+        {
+            return false;
+        }
+    }
+  hints:
+    - "Deal with the special case first: `if (Decline) return false;`"
+    - "Then remember the amount: `Charged.Add(amount);`"
+    - "At the end: `return true;`"
+  solution: 08/CardFake
+  tests:
+    - {label: "a normal payment", add: 'Console.WriteLine(Checkout(new FakeGateway(), "4242", 25m));', say: "gives paid", lines: [paid], hint: "Without `Decline`, the card is accepted."}
+    - {label: "a declined card", add: 'var g1 = new FakeGateway { Decline = true }; Console.WriteLine(Checkout(g1, "4242", 25m) + " " + g1.Charged.Count);', say: "gives declined, and nothing was charged", lines: ["declined 0"], hint: "If the card is declined, the list stays empty."}
+    - {label: "what was charged", add: 'var g2 = new FakeGateway(); Checkout(g2, "4242", 25m); Checkout(g2, "4242", 5m); Console.WriteLine(g2.Charged.Sum() == 30m);', say: "is 30.00 together", lines: ["True"], hint: "Remember each amount in the list."}
+    - {label: "nothing to pay", add: 'var g3 = new FakeGateway(); Console.WriteLine(Checkout(g3, "4242", 0m) + " " + g3.Charged.Count);', say: "does not touch the card", lines: ["nothing to pay 0"], hint: "`Checkout` does not even ask the gateway here."}

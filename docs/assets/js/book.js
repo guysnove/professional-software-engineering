@@ -32,6 +32,8 @@
     const plain = t => t.replace(/[\u0001\u0002\u0003\u0004]/g, ""), hasWord = (t, w) => new RegExp("(^|[^\\p{L}\\p{N}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "(?![\\p{L}\\p{N}])", "iu").test(t), near = (ns, x) => ns.some(v => Math.abs(v - x) < 1e-6), rows_ = t => t.split("\n").map(l => l.trim()).filter(Boolean);
     const numbers = t => (t.match(/(?<![\p{L}\d.,])-?(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?/gu) || []).map(x => Number(x.replace(/,/g, "")));
     const run = (ns, s) => ns.some((_, i) => s.every((x, k) => Math.abs((ns[i + k] ?? NaN) - x) < 1e-6)), MARK = "===check===", SAY = `\nConsole.WriteLine("\\n${MARK}");\n`;
+  /* The lines of a test must stand before the first class of the program: C# wants it so. They get no line of their own, so the line numbers of mistakes stay right. */
+  const withTest = (code, test) => { const m = /^(?:(?:public|internal|sealed|abstract|static|partial|readonly|file)\s+)*(?:class|record|interface|enum|struct)\b/m.exec(code); return m ? code.slice(0, m.index) + test.replace(/\n/g, " ") + " " + code.slice(m.index) : code + test + "\n"; };
     $$(".exercise").forEach(box => {
       const d = JSON.parse($("script", box).textContent), id = box.dataset.id, files = { ...d.start }, names = Object.keys(files), title = $("h4", box), badge = el("span", "solved", "solved"), byCall = d.tests.some(t => t.add || t.main); let shown = 0, busy = false;
       const keep = v => { const s = store.get("work", {}); if (v) s[id] = names.length > 1 ? { ...files } : files[names[0]]; else delete s[id]; store.set("work", s); res.replaceChildren(); };
@@ -66,7 +68,7 @@
         try {
           if (byCall) { const r = await runCSharp(d.tests[0].main ? { ...files, "Program.cs": "Console.WriteLine();\n" } : files, "", false, 1), errs = r.problems.filter(p => p.error); if (errs.length) { broken(errs); free(); return; } }
           for (const t of d.tests) {
-            const r = await runCSharp({ ...files, "Program.cs": t.main ? t.main.replace("§", SAY) : t.add ? mine + SAY + t.add + "\n" : mine }, (t.type || []).map(x => x + "\n").join(""), false, 1), errs = r.problems.filter(p => p.error);
+            const r = await runCSharp({ ...files, "Program.cs": t.main ? t.main.replace("§", SAY) : t.add ? withTest(mine, SAY + t.add) : mine }, (t.type || []).map(x => x + "\n").join(""), false, 1), errs = r.problems.filter(p => p.error);
             if (errs.length && !byCall) { broken(errs); free(); return; }
             rows.push(errs.length ? { t, ok: false, out: "", note: `The test could not use your code. The compiler says: ${errs[0].message.replace(/\.?$/, ".")} Check the names and the parameters.` } : judge(t, r));
           }
