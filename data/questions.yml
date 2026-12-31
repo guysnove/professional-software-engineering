@@ -155,3 +155,36 @@ ch5-10:
 ch5-11:
   - {question: "How did the programmer find the slow place in the game?", options: ["He read the source code", "He used a tool that shows where the time goes", "He tried a faster network"], right: 1, why: "He had no source code. A profiler showed him which methods were busy."}
   - {question: "63,000 things are each compared with all things stored before. About how many comparisons is that?", options: ["63,000", "Two million", "Two billion"], right: 2, why: "63,000 × 63,000 ÷ 2 is about 1.98 billion."}
+ch5-1:
+  - {question: "A method sorts the seven days of a week very slowly. Should you improve it?", options: ["Yes, slow code is always a mistake", "No, seven stays seven, and nobody will notice", "Yes, but only in the summer"], right: 1, why: "The amount is small and stays small. Your time is better spent elsewhere."}
+  - {question: "An import takes 1 ms for 1,000 rows and 158 ms for 10,000. What is the problem?", options: ["The computer is too old", "The time grows much faster than the data", "10,000 rows are too many for any computer"], right: 1, why: "Ten times the data took more than 100 times as long. The shape of the code causes this."}
+ch5-2:
+  - {question: "Why do we count steps and not seconds?", options: ["The steps do not depend on the computer", "Seconds cannot be measured", "Steps are always smaller numbers"], right: 0, why: "The same program with the same input makes the same steps everywhere. The seconds differ."}
+  - {question: "A loop halves the rest each time until 1 is left. About how many steps for n = 1,000?", options: ["500", "1,000", "10"], right: 2, why: "1,000 can be cut in half about ten times: 500, 250, 125, and so on."}
+ch5-3:
+  - {question: "A method needs 2n² + 1,000n + 50 steps. What is its Big O?", options: ["O(2n²)", "O(n²)", "O(n)"], right: 1, why: "Keep the part that grows fastest, 2n², and leave out the constant factor 2."}
+  - {question: "What does O(1) say about a method?", options: ["Its work does not grow with the data", "It takes one second", "It is the quickest possible method"], right: 0, why: "It can still be slow, such as one call over a slow network. But it does not get slower with more data."}
+ch5-4:
+  - {question: "Which family does good sorting belong to?", options: ["O(log n)", "O(n²)", "O(n log n)"], right: 2, why: "There are about log n levels, and on each level all n items are touched once."}
+  - {question: "A program tries each selection of 25 articles. Now there are 26. What happens to the work?", options: ["It doubles", "It grows by 4 percent", "It stays the same"], right: 0, why: "The new article can be in or out, for each selection that existed before."}
+ch5-5:
+  - {question: "A loop over n tasks contains `done.Contains(task.Id)`. `done` is a list with d items. What is the Big O?", options: ["O(n)", "O(n + d)", "O(n × d)"], right: 2, why: "`Contains` reads up to d items, and it is called n times."}
+  - {question: "A loop over n items contains a loop that always runs 100 times. What is the Big O?", options: ["O(n²)", "O(n)", "O(100)"], right: 1, why: "100 × n grows like n. The inner loop does not depend on n."}
+ch5-6:
+  - {question: "A recursive method goes n levels deep and uses no array. How much extra memory does it need?", options: ["O(n), for the open calls", "None at all", "O(1), for one number"], right: 0, why: "Each open call needs room on the stack, and n of them are open at the deepest point."}
+  - {question: "What do a cache, an index and a set of seen values have in common?", options: ["They sort the data", "They use memory in order to save time", "They only work with numbers"], right: 1, why: "All three keep something, so that the program does not have to do the work again."}
+ch5-7:
+  - {question: "You promise a customer: “The answer comes within 2 seconds.” Which case must you look at?", options: ["The best case", "The average case", "The worst case"], right: 2, why: "A promise must also hold on an unlucky day."}
+  - {question: "Why is `list.Add` called amortized O(1)?", options: ["The rare expensive calls are spread over many cheap ones", "It never copies any of the items", "It is quick if you are lucky with the data"], right: 0, why: "All copies for n items together stay below 2n steps. That holds without any luck."}
+ch5-8:
+  - {question: "Why is the first call of a method often much slower?", options: ["The data must be sorted first", ".NET translates the method at its first call", "The computer has to start up"], right: 1, why: "The translation into instructions for the processor happens once. Later calls use the result."}
+  - {question: "The old method takes 105 ns with an error of 25. The new one takes 100 ns with an error of 20. What do you say?", options: ["The new one is faster", "The old one needs more memory", "There is no clear difference"], right: 2, why: "The difference is smaller than the uncertainty of the numbers."}
+ch5-9:
+  - {question: "What can analysis tell you that a benchmark cannot?", options: ["How long one call takes on your computer", "What happens at sizes that you have not tried", "How much memory was used in this run"], right: 1, why: "A benchmark covers the sizes that you ran. The growth covers the others too."}
+  - {question: "You must answer one single question about an unsorted list. What is usually quickest?", options: ["Build a set and ask it", "Sort the list and use binary search", "Look at one item after the other"], right: 2, why: "Building or sorting costs more than one pass. It pays off after many questions."}
+ch5-10:
+  - {question: "Why did the empty form get slower with more tasks?", options: ["A line at the top of the page loaded all tasks", "The form had too many fields", "The browser stored all tasks"], right: 0, why: "The line needed two numbers, but it loaded each task with its project and its steps."}
+  - {question: "The rule for “overdue” is now in two places. What protects it?", options: ["A comment in the code", "The database", "A test that compares both versions"], right: 2, why: "If somebody changes just one of them, the test fails."}
+ch5-11:
+  - {question: "How did the programmer find the slow place in the game?", options: ["He read the source code", "He used a tool that shows where the time goes", "He tried a faster network"], right: 1, why: "He had no source code. A profiler showed him which methods were busy."}
+  - {question: "63,000 things are each compared with all things stored before. About how many comparisons is that?", options: ["63,000", "Two million", "Two billion"], right: 2, why: "63,000 × 63,000 ÷ 2 is about 1.98 billion."}
