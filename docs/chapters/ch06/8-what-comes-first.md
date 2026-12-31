@@ -3,7 +3,7 @@ chapter: 6
 lesson: 8
 needs:
   - "6.3 a list of requirements"
-  - "1.6 the riskiest part first"
+  - "1.4 the riskiest part first"
 ---
 
 # What comes first, and what is left out

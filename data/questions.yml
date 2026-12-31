@@ -221,3 +221,36 @@ ch6-10:
 ch6-11:
   - {question: "What was wrong with the requirement for the file?", options: ["It was missing", "It named the wrong unit", "Nothing. Nobody checked that it was followed"], right: 2, why: "It asked for newton-seconds, and that was right. The program wrote another unit."}
   - {question: "Which name for a parameter is safest?", options: ["`timeoutInSeconds`", "`timeout`", "`t`"], right: 0, why: "It says the unit. With the others, somebody will pass milliseconds one day. A type such as `TimeSpan` is even better."}
+ch7-1:
+  - {question: "Why is unclear code expensive, even if it works?", options: ["It always runs slowly", "Each later change starts with reading it", "It needs more memory"], right: 1, why: "Most work on a program is done after its first release, and each piece of it starts with understanding the code."}
+  - {question: "When is quick and messy code a sensible choice?", options: ["When you try out whether anybody wants the feature", "When the program will be used for years", "When many people will change it"], right: 0, why: "An experiment may be thrown away. If it stays, clean it up before you build on it."}
+ch7-2:
+  - {question: "Which is the best name for a method that says whether a task can be started now?", options: ["`Check`", "`TaskFlag`", "`CanStart`"], right: 2, why: "It reads like a question: `if (task.CanStart())`. The other two do not say what the answer means."}
+  - {question: "You can only think of the name `ValidateAndSaveAndSend`. What does it tell you?", options: ["The method does too much", "The name is too short", "Methods should have no names"], right: 0, why: "Each “and” is a job. Cut the method, and each part gets a simple name."}
+ch7-3:
+  - {question: "What does a guard clause do?", options: ["It protects the program with a password", "It repeats a loop until all is right", "It handles a special case at the start and leaves"], right: 2, why: "After it, the rest of the method can forget the special case, and it is not nested."}
+  - {question: "A method has two `if`, one `foreach` and one `||`. What is its cyclomatic complexity?", options: ["4", "5", "3"], right: 1, why: "It is 1 plus one for each decision: 1 + 2 + 1 + 1 = 5."}
+ch7-4:
+  - {question: "Two methods have three equal lines. One writes invoices, the other writes birthday cards. What do you do?", options: ["Put the lines into a shared method at once", "Leave them, because they will change for different reasons", "Delete one of the methods"], right: 1, why: "They look alike by chance. If they are joined, each special wish for the cards will disturb the invoices."}
+  - {question: "What should be in one place only?", options: ["Each line of code", "Each variable name", "Each piece of knowledge, such as a rule"], right: 2, why: "When the rule changes, there must be exactly one place to change."}
+ch7-5:
+  - {question: "Which function is pure?", options: ["One that adds up the prices it gets", "One that reads the current time", "One that saves an order"], right: 0, why: "The same prices give the same sum each time, and nothing outside changes."}
+  - {question: "Why should a method get the date as a parameter?", options: ["It makes the program faster, because the clock is slow", "The clock of a computer is often wrong", "Then a test can choose the day, and the need is visible"], right: 2, why: "A hidden look at the clock makes the result depend on when you call it."}
+ch7-6:
+  - {question: "What is a code smell?", options: ["A mistake that the compiler finds", "A sign that is worth a closer look", "Code that is older than a year"], right: 1, why: "It often points to a problem, but not in each case. You look and decide."}
+  - {question: "What is wrong with `Send(mail, true, false)`?", options: ["The reader cannot tell what true and false mean", "Methods may have only one parameter", "`true` must be written with a capital letter"], right: 0, why: "Name them in the call, such as `urgent: true`, or use a small record with named properties."}
+ch7-7:
+  - {question: "What does a characterization test check?", options: ["What the code should do according to the requirements", "How fast the code is", "What the code does now"], right: 2, why: "It holds on to the present behavior, so that you notice when a clean-up changes it."}
+  - {question: "While you clean up, you discover a mistake. What do you do?", options: ["Finish the clean-up step, then repair it as a change of its own", "Repair it in the same step, to save time", "Ignore it, because it was there before"], right: 0, why: "If both happen together, nobody can see which change altered the result."}
+ch7-8:
+  - {question: "Which comment is worth keeping?", options: ["`// loop over all tasks`", "`// The bank rounds down here, so we do the same`", "`// variable for the name`"], right: 1, why: "It gives a reason that the code cannot show. The others repeat what you can read."}
+  - {question: "A comment explains what a long condition means. What is usually better?", options: ["A longer comment", "No comment and no change", "A method or a variable with a good name"], right: 2, why: "The name says the same, and it stays with the code when it is moved or changed."}
+ch7-9:
+  - {question: "A tool reports 50 warnings of one kind. What comes first?", options: ["Read what the rule means, and decide whether it fits", "Repair all 50 at once, so that the list is empty", "Switch off the tool"], right: 0, why: "Perhaps the rule does not fit, as with the names of our tests. Then the setting changes, and not the code."}
+  - {question: "Why should the number of warnings be zero?", options: ["The program is faster without warnings", "Each new warning is then noticed at once", "Customers can see the number"], right: 1, why: "In a list of 86, nobody notices the 87th."}
+ch7-10:
+  - {question: "There is an interface with exactly one class behind it. What do you ask?", options: ["Who will ever need another one?", "Why is it not two interfaces?", "Can we add a factory as well?"], right: 0, why: "If there is a real answer, such as a test or a planned second version, it is fine. If not, it only adds a file."}
+  - {question: "What does YAGNI advise?", options: ["Write no comments that nobody has asked for", "Never change old code that still works", "Build what you need today, not what you might need one day"], right: 2, why: "The future usually looks different from what you prepared for. Clean code can be changed when the need is real."}
+ch7-11:
+  - {question: "Why are many global variables a problem?", options: ["They cannot hold numbers", "Any part of the program may have changed them", "They are not allowed in C"], right: 1, why: "If a value is wrong, you have to look everywhere. With parameters, you see where it comes from."}
+  - {question: "What does this case study say about the cause of the accident?", options: ["It was proved that a variable caused it", "The pedals were the only cause", "It is disputed, and the lesson is about the state of the code"], right: 2, why: "Experts criticized the code, and the jury decided against the company. The exact cause of the accidents remained disputed."}

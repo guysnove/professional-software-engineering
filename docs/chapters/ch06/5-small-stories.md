@@ -3,7 +3,7 @@ chapter: 6
 lesson: 5
 needs:
   - "6.3 functional requirements"
-  - "1.6 cutting a problem into parts"
+  - "1.4 cutting a problem into parts"
 ---
 
 # Small stories

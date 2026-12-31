@@ -2,7 +2,7 @@
 chapter: 6
 lesson: 3
 needs:
-  - "1.5 functional requirements"
+  - "1.4 functional requirements"
   - "6.2 stakeholders"
 ---
 

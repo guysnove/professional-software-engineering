@@ -383,3 +383,67 @@
 - question: "Explain in one or two sentences why the “Won’t” list is useful, although nothing on it is built."
   answer: "It records that a wish was heard and that the decision was “not this time”. So the same discussion does not start again, and nobody expects something that will not come."
   read: [8-what-comes-first.md, "What comes first, and what is left out"]
+7:
+- question: What is the best reason for clean code?
+  options: ["It runs faster", "It looks better in a presentation", "The next person can change it safely", "It needs no tests"]
+  right: 2
+  why: "Programs change for years. Each change is cheaper and safer when the code is easy to understand."
+  read: [1-code-is-read.md, "Code is read more often than it is written"]
+- question: Which name is best for a `bool` that says whether finished tasks are shown?
+  options: ["`includeDone`", "`flag`", "`b`", "`doneTasksBooleanValue`"]
+  right: 0
+  why: "It says what “true” switches on, and it is not longer than necessary."
+  read: [2-names.md, "Names"]
+- question: What is the sign of a method with too many jobs?
+  options: ["It has a name of two words", "It returns a value", "It is called from two places", "You need several “and” to describe it"]
+  right: 3
+  why: "Each “and” is a candidate for a method of its own."
+  read: [3-one-job-each.md, "One job for each method"]
+- question: What does “do not repeat yourself” speak about?
+  options: ["Lines that look the same", "Knowledge, such as a rule or a limit", "Names of variables", "Tests"]
+  right: 1
+  why: "Two equal lines can be chance. A rule in two places will one day be changed in only one."
+  read: [4-say-it-once.md, "Say it once"]
+- question: Why is a pure function easy to test?
+  options: ["The same input gives the same result", "It has no parameters", "It is always short", "It tests itself"]
+  right: 0
+  why: "No database, no clock and no preparation are necessary."
+  read: [5-keep-things-apart.md, "Keep things apart"]
+- question: What is `AddDays(2)` in the middle of a method?
+  options: ["A pure function", "A guard clause", "A magic number", "A characterization test"]
+  right: 2
+  why: "The reader has to guess what 2 means. A constant such as `DueSoonDays` says it."
+  read: [6-signs-of-trouble.md, "Signs of trouble"]
+- question: Which method follows “ask or do, but not both”?
+  options: ["`IsOverdueAndNotify`", "`GetTasksAndDeleteOld`", "`CheckAndRepair`", "`IsOverdue`"]
+  right: 3
+  why: "It only answers a question. You can call it as often as you like."
+  read: [6-signs-of-trouble.md, "Signs of trouble"]
+- question: What do you do first before you clean up an old method?
+  options: ["Delete it", "Write a test that knows its present result", "Rename the file", "Ask for a larger computer"]
+  right: 1
+  why: "Otherwise you cannot tell whether your changes altered what it does."
+  read: [7-clean-it-up.md, "Clean it up without breaking it"]
+- question: Which comment helps the next reader most?
+  options: ["`// adds the tax to the price and returns it`", "`// changed by Tom`", "`// The tax office wants whole cents, rounded down`", "`// do not touch!!!`"]
+  right: 2
+  why: "It gives the reason for something that looks strange. The last one gives a warning without a reason."
+  read: [8-comments.md, "Comments"]
+- question: A rule of an analyzer does not fit your project. What is the best way?
+  options: ["Switch it off in the shared file, with the reason next to it", "Ignore the warning in silence", "Change all code to please the tool", "Remove the tool"]
+  right: 0
+  why: "Then it is a decision that everybody can see and question."
+  read: [9-let-tools-help.md, "Let tools take care of the style"]
+- question: Which one is a sign of too much abstraction?
+  options: ["A constant with a name", "A method with one job", "A test for each rule", "Five files for one simple thing"]
+  right: 3
+  why: "An abstraction should save the reader some work. Here it creates more."
+  read: [10-too-much-of-a-good-thing.md, "Too much of a good thing"]
+- question: Why is a function with a complexity above 50 a risk?
+  options: ["The compiler refuses it", "Hardly anybody can test all the ways through it", "It uses too many global variables", "It is always wrong"]
+  right: 1
+  why: "You would need about 50 tests to go each way once. So nobody knows for sure what it does in each case."
+  read: [11-eleven-thousand-variables.md, "Case study: eleven thousand variables"]
+- question: "Explain in one or two sentences why two similar pieces of code should sometimes stay separate."
+  answer: "They may look alike by chance and change for different reasons. If you join them, each special wish of one side makes the shared code more complicated for the other."
+  read: [4-say-it-once.md, "Say it once"]

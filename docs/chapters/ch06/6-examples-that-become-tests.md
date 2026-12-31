@@ -3,7 +3,7 @@ chapter: 6
 lesson: 6
 needs:
   - "6.5 user stories"
-  - "2.1 examples before the program"
+  - "2.3 examples before the program"
 ---
 
 # Examples that become tests

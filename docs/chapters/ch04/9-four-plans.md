@@ -2,7 +2,7 @@
 chapter: 4
 lesson: 9
 needs:
-  - "2.7 taking the largest coin first can go wrong"
+  - "2.8 taking the largest coin first can go wrong"
   - "4.2 keep an answer and use it again"
   - "4.8 merge sort"
 ---
@@ -15,9 +15,9 @@ You have seen a good number of algorithms now. You do not have to remember each 
 
 | Plan | The idea | Where you saw it |
 |---|---|---|
-| **Try everything** | Check each possibility | Compare all pairs of customers (2.6), linear search |
+| **Try everything** | Check each possibility | Compare all pairs of customers (2.4), linear search |
 | **Divide and conquer** | Cut the problem, solve the parts, join the answers | Merge sort, binary search |
-| **Greedy** | Take what looks best now, and do not go back | The largest coin first (2.7) |
+| **Greedy** | Take what looks best now, and do not go back | The largest coin first (2.8) |
 | **Keep the small answers** | Solve each small problem once, and build larger answers from them | Fibonacci with a memory |
 
 The fourth plan has a strange name: **dynamic programming**.

@@ -180,3 +180,21 @@ scope-creep | Scope Creep | 6/8 | moscow
 ambiguity | Words with Two Meanings | 6/9 | given-when-then
 traceability | From the Wish to the Test | 6/10 | req-id reference-test
 units | Say the Unit | 6/11 | ambiguity traceability
+@ CODE | Reading and Reviewing Code
+read-often | Code Is Read Often | 7/1 | maintainability technical-debt
+names | Good Names | 7/2 | read-often
+one-job | One Job for Each Method | 7/3 | names decomposition
+guard | Special Cases First | 7/3 | one-job edge-case
+complexity-number | Cyclomatic Complexity | 7/3 | one-job measurable
+dry | Say It Once | 7/4 | double-rule one-job
+look-alike | Alike, but Not the Same | 7/4 | dry
+concerns | Keep Things Apart | 7/5 | one-job
+pure | Pure Function | 7/5 | concerns given-when-then
+smells | Code Smells | 7/6 | dry complexity-number
+ask-or-do | Ask or Do | 7/6 | pure
+clean-steps | Clean Up in Small Steps | 7/7 | smells characterization small-steps
+why-comments | Comments Say Why | 7/8 | names
+style-file | Style as a File | 7/9 | names
+zero-warnings | Keep Warnings at Zero | 7/9 | style-file
+enough-abstraction | Enough, Not Too Much | 7/10 | look-alike right-amount abstraction
+global-state | Global Variables | 7/11 | pure complexity-number

@@ -415,3 +415,47 @@
   name: traceability
   chapter: 6
   meaning: A requirement can be followed back to the person who needs it and forward to its tests.
+- id: maintainable
+  name: maintainable
+  chapter: 7
+  meaning: Somebody who did not write the code can understand, change and test it without great effort.
+- id: guard-clause
+  name: guard clause
+  chapter: 7
+  meaning: A check at the start of a method that handles a special case and leaves at once.
+- id: cyclomatic-complexity
+  name: cyclomatic complexity
+  chapter: 7
+  meaning: 'A number for how many ways lead through a method: 1 plus one for each decision.'
+- id: dry
+  name: DRY
+  chapter: 7
+  meaning: '“Don’t repeat yourself”: each piece of knowledge has one place.'
+- id: separation-of-concerns
+  name: separation of concerns
+  chapter: 7
+  meaning: Each part of the code takes care of one matter.
+- id: pure-function
+  name: pure function
+  chapter: 7
+  meaning: A function that gives the same result for the same input and changes nothing outside.
+- id: code-smell
+  name: code smell
+  chapter: 7
+  meaning: A sign on the surface that often points to a deeper problem.
+- id: magic-number
+  name: magic number
+  chapter: 7
+  meaning: A number in the code whose meaning nobody can see.
+- id: analyzer
+  name: analyzer
+  chapter: 7
+  meaning: A tool that checks the code while it is compiled and gives hints and warnings.
+- id: yagni
+  name: YAGNI
+  chapter: 7
+  meaning: '“You aren’t gonna need it”: build what is needed today.'
+- id: global-variable
+  name: global variable
+  chapter: 7
+  meaning: A variable that can be read and changed from everywhere in the program.

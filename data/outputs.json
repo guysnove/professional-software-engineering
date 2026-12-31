@@ -34,5 +34,8 @@
  "space": "in place: 0 bytes, with a copy: 4,000,024 bytes (1,000,000 numbers)\n",
  "remind": "ok    due on Thursday: remind: expected True, got True\nok    reminded already: expected False, got False\nok    the date has moved: remind again: expected True, got True\nok    finished: expected False, got False\nok    due on Friday: too early: expected False, got False\nok    due yesterday: too late: expected False, got False\nok    nobody works on it: expected False, got False\n",
  "lint": "I want to be notified about everything.\n    everything: Really all? Are there exceptions?\nNotifications should be instant.\n    instant: How fast? Give a number.\nTeams should work like in our chat program.\n    like: Like it in which way?\nNobody may see client work of other teams.\nRemind me before things are due.\n    before: How long exactly?\n",
- "units": "only numbers: 1.70 newton-seconds\nwith a type:  7.56 newton-seconds\n"
+ "units": "only numbers: 1.70 newton-seconds\nwith a type:  7.56 newton-seconds\n",
+ "before": "OVERDUE (2)\n  ! Send invoices (high, 2 days late)\n  ! Book the venue (low, 1 day late)\nDUE SOON (2)\n  - Brochure (high, tomorrow)\n  - Logo for Acme (medium, today)\n1 other open task.\n1 done.\n",
+ "after": "OVERDUE (2)\n  ! Send invoices (high, 2 days late)\n  ! Book the venue (low, 1 day late)\nDUE SOON (2)\n  - Brochure (high, tomorrow)\n  - Logo for Acme (medium, today)\n1 other open task.\n1 done.\n",
+ "clock": "looks at the clock:  True\nlooks at the day:    False\n"
 }

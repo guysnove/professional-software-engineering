@@ -580,4 +580,84 @@
       b.append(range("Pushes:", 1, 180, 10, draw), g, s); draw(10);
     } };
 
+  /* ---------- chapter 7 ---------- */
+  S.readcost = { at: [7, 1], title: "What does a method cost?", intro: "A method is written once and read many times. Compare quick and careful writing.", tip: "Simple assumptions: quick writing takes 1 hour, careful writing takes the time that you choose. Each reading takes 20 minutes for unclear code and 5 for clear code.",
+    run(b) {
+      let n = 10, w = 2; const o = el("div", "bars"), s = say(), h = m => m < 60 ? `${m} minutes` : `${(m / 60).toFixed(1)} hours`;
+      const draw = () => { const a = 60 + 20 * n, c = 60 * w + 5 * n, top = Math.max(a, c); o.replaceChildren(...[["Quick and unclear", a], ["Careful and clear", c]].map(([t, v]) => { const r = el("div", "br" + (v === Math.min(a, c) ? " win" : "")), i = el("i"); i.style.width = 100 * v / top + "%"; r.append(el("span", "", `${t}: ${h(v)} in total`), i); return r; })); const even = Math.ceil((60 * w - 60) / 15); s.textContent = a === c ? "Both cost the same." : c < a ? `Careful writing has paid off. It did so after about ${plural(Math.max(1, even), "reading")}.` : `Not yet. After about ${plural(even, "reading")}, careful writing pays off.`; };
+      b.append(range("How often is it read?", 0, 40, 10, v => { n = v; draw(); }), range("Hours for careful writing:", 1, 5, 2, v => { w = v; draw(); }), o, s); draw();
+    } };
+
+  S.names = { at: [7, 2], title: "Find the right name", intro: "Which name helps the next reader most?",
+    run(b) {
+      const Q = [["A bool: has the user confirmed the e-mail address?", ["emailFlag", "isEmailConfirmed", "check2"], 1, "It reads like a question, and you know what “true” means."], ["A list of tasks that nobody works on yet", ["unassignedTasks", "taskList", "tmp"], 0, "It says which tasks they are. That it is a list, the editor knows."], ["A number: seconds until the next try", ["time", "secondsUntilRetry", "x"], 1, "The unit is in the name. Remember the spacecraft."], ["A method that calculates the price with tax", ["DoPrice", "HandleData", "PriceWithTax"], 2, "The name of the result is enough. “Do” and “Handle” say nothing."], ["The position in a loop of two lines", ["currentIndexOfTheLoopVariable", "i", "theIndex"], 1, "In a tiny loop, everybody knows what i is."]]; let k = 0, first = 0, miss = false;
+      const p = el("p", "big"), r = el("div", "row2"), s = say(); const draw = () => { if (k === Q.length) { p.textContent = "Done."; r.replaceChildren(btn("Start again", () => { k = first = 0; s.textContent = "Choose a name."; draw(); }, "btn alt")); s.textContent += ` ${first} of ${Q.length} were right on the first try.`; return; } const [t, o, ok, why] = Q[k]; miss = false; p.textContent = t; r.replaceChildren(...o.map((x, i) => btn(x, () => { if (i === ok) { if (!miss) first++; s.className = "say ok"; s.textContent = `${x}: ${why}`; k++; draw(); } else { miss = true; s.className = "say"; s.textContent = `“${x}” does not tell the reader enough, or it tells too much. Try another one.`; } }, "btn alt"))); };
+      b.append(p, r, s); s.textContent = "Choose a name."; draw();
+    } };
+
+  S.guards = { at: [7, 3], title: "Straighten the arrow", intro: "Turn the questions around one by one, and watch the important line move to the left.",
+    run(b) {
+      const pre = el("pre"), s = say(), Q = [["task != null", "task is null"], ["!task.Done", "task.Done"], ["task.Due != null", "task.Due is null"]];
+      const draw = n => { const L = Q.slice(0, n).map(q => `if (${q[1]}) return;`); if (n) L.push(""); Q.slice(n).forEach((q, i) => { L.push("    ".repeat(i) + `if (${q[0]})`, "    ".repeat(i) + "{"); }); L.push("    ".repeat(3 - n) + "Remind(task);"); for (let i = 2 - n; i >= 0; i--) L.push("    ".repeat(i) + "}"); pre.textContent = L.join("\n"); s.textContent = `${L.filter(Boolean).length} lines. Remind(task) is nested ${plural(3 - n, "level")} deep. ` + (n === 3 ? "The special cases are done first, and the normal case stands alone." : ""); };
+      b.append(range("Guard clauses:", 0, 3, 0, draw), pre, s); draw(0);
+    } };
+
+  S.drift = { at: [7, 4], title: "Two places, one rule", intro: "The page and the e-mail both show what is “due soon”. Change the rule. In the first program, it is written in both places. In the second, both read the same constant.",
+    run(b) {
+      let page = 2, mail = 2, one = false; const o = el("div", "cols"), s = say(), D = ["today", "tomorrow", "in 2 days", "in 3 days", "in 4 days", "in 5 days"];
+      const draw = () => { const f = (t, n) => box(page === mail ? "ok" : "bad", t, ...D.map((d, i) => P(`${i <= n ? "✓" : "–"} due ${d}`, "small"))); o.replaceChildren(f("The page says “soon”", page), f("The e-mail says “soon”", mail)); s.className = "say " + (page === mail ? "ok" : "bad"); s.textContent = page === mail ? `Both say the same: within ${plural(page, "day")}.` : `For a task that is due in ${plural(Math.min(page, mail) + 1, "day")}, the page and the e-mail disagree. Your users will notice it before you do.`; };
+      const a = range("Days in the code of the page:", 0, 5, 2, v => { page = v; if (one) c.set(v); draw(); }), c = range("Days in the code of the e-mail:", 0, 5, 2, v => { mail = v; draw(); });
+      b.append(row(check(" Both use one constant", false, v => { one = v; c.querySelector("input").disabled = v; if (v) c.set(page); draw(); })), a, c, o, s); draw();
+    } };
+
+  S.clock = { at: [7, 5], title: "The hidden guest", intro: "You ask for the summary of a certain day. The real date is November 18. Choose the day, and compare which days count as “soon”.",
+    run(b) {
+      const g = svg(420, 124, "Days from November 8 to November 21"), s = say(), X = d => 6 + (d - 8) * 29.3;
+      const draw = v => { g.clear(); for (let d = 8; d <= 21; d++) { g.add("text", { x: X(d) + 13, y: 16, "text-anchor": "middle", class: d === 18 ? "bold" : "soft" }, d); g.add("rect", { x: X(d), y: 24, width: 27, height: 34, class: d === v ? "db" : d > v && d <= 20 ? "stale" : "empty" }); g.add("rect", { x: X(d), y: 80, width: 27, height: 34, class: d === v ? "db" : d > v && d <= v + 2 ? "stale" : "empty" }); } g.add("text", { x: 6, y: 74, class: "soft" }, "above: with the hidden clock, below: with the given day"); const x = Math.max(0, 20 - v); s.className = "say " + (v === 18 ? "ok" : "bad"); s.textContent = v === 18 ? "You ask for today, so both agree. This is the only day on which people tested it." : `For November ${v}, the method with the clock counts ${plural(x, "day")} after it as “soon”. It should be 2.`; };
+      const key = el("p", "key"); key.innerHTML = '<span><i class="db"></i> the day you asked for</span> <span><i class="stale"></i> also “soon”</span>'; b.append(range("Summary for November", 8, 19, 18, draw), g, key, s); draw(18);
+    } };
+
+  S.smells = { at: [7, 6], title: "What do you notice?", intro: "Name the sign of trouble in each line.",
+    run: sorter([["m", "Magic number"], ["r", "Repeated knowledge"], ["b", "Unclear true or false"], ["q", "A question that also acts"]], [
+      ["if (retries > 3) { ... }", "m", "Why three? A constant such as MaxRetries would say what it means.", { r: "It would be, if the 3 were in several files too.", b: "There is no parameter here.", q: "The condition changes nothing." }],
+      ["OpenDoor(true, false);", "b", "Nobody can tell what is true and what is false here.", { m: "There is no number.", r: "Nothing is written twice.", q: "It does something, and it does not claim to be a question." }],
+      ["bool IsValid(order)   // also saves the order", "q", "Somebody will call it twice and wonder about the second order.", { m: "There is no number.", r: "Nothing is written twice.", b: "The problem is what happens inside." }],
+      ["The text “at most 80 characters” in the page, and the check title.Length > 80 in the code", "r", "When the limit changes, one of them will be forgotten.", { m: "80 has no name either, but there is a worse problem: it is in two places.", b: "There is no parameter.", q: "The check changes nothing." }]]) };
+
+  S.steps = { at: [7, 7], title: "Step by step, with a net", intro: "Make the steps one by one. Decide how often you run the test. In one of the steps, a mistake slips in.",
+    run(b) {
+      const N = ["Rename the variables", "Loops become Where", "One method for the order", "One method for both sections", "A name for the number 2"]; let done, bad, each = true; const ul = el("ul", "trace"), s = say(); let wrong = 2;
+      const draw = t => { ul.replaceChildren(...N.map((x, i) => { const li = el("li", i < done ? i === bad ? "bad" : "now" : ""); li.append(el("b", "", `Step ${i + 1}`), x); return li; })); go.disabled = done === 5 || (bad >= 0 && each); fix.disabled = !(bad >= 0 && (each || done === 5)); s.textContent = t; };
+      const again = () => { done = 0; bad = -1; wrong = 2; draw("The old result is written down in a test."); }, go = btn("Next step", () => { const i = done++; if (i === wrong) bad = i; if (each) draw(bad === i ? "The test fails. Only the last step can be the cause: “medium” got the wrong place in the order." : "The test passes. Go on."); else draw(done < 5 ? "You did not run the test." : bad >= 0 ? "Now you run the test, and it fails. Five steps could be the cause." : "The test passes."); }, "btn"), fix = btn("Find and repair the mistake", () => { const n = each ? 1 : 5; bad = -1; wrong = -1; draw(`Repaired. You had to look at ${plural(n, "step")}.` + (done === 5 ? " All steps are done, and the result is the old one." : " The test passes again.")); }, "btn alt");
+      b.append(row(check(" Run the test after each step", true, v => { each = v; again(); })), row(go, fix, btn("Start again", again, "btn alt")), ul, s); again();
+    } };
+
+  S.comments = { at: [7, 8], title: "Keep it or not?", intro: "Decide for each comment.",
+    run: sorter([["k", "Keep"], ["d", "Delete"], ["n", "Turn into a name"]], [
+      ["// The API of the bank accepts at most 50 payments in one call.", "k", "A fact from outside. The code alone cannot tell you why it stops at 50.", { d: "Then the next person wonders about the 50.", n: "A constant with a name is good too, but the reason should stay." }],
+      ["// set the name\\ncustomer.Name = name;".replace("\\n", "  "), "d", "The line says exactly the same.", { k: "What does it tell you that the line does not?", n: "The names are fine already." }],
+      ["// is it a working day? — above the line: if (d != Saturday && d != Sunday && !holidays.Contains(d))", "n", "if (IsWorkingDay(d)) needs no comment, and other places can use it too.", { k: "It helps, but a name can say the same and cannot get lost.", d: "Then the reader has to work out the condition." }],
+      ["// Sorted twice on purpose: the second sort keeps the order of the first one.", "k", "Without it, somebody will delete the first sort as “unnecessary”.", { d: "It looks strange, so the reason is needed.", n: "A name cannot explain why this is done." }]]) };
+
+  S.triage = { at: [7, 9], title: "87 warnings", intro: "Decide for each group. The best answer depends on the project, and these are TaskFlow’s warnings.",
+    run: sorter([["r", "Repair the code"], ["o", "Switch off, with a reason"], ["h", "Only a hint"]], [
+      ["50 names of tests contain an underscore, such as Search_ShowsOnlyMatchingTasks.", "o", "The names are like this on purpose. So the rule is off, but only for tests.", { r: "You could, but the names would be harder to read.", h: "Then 50 hints would stay in the editor for something that you want." }],
+      ["2 places look into a dictionary twice for the same key.", "r", "It is a small change, and the new code is shorter and clearer.", { o: "The rule is right here.", h: "It takes two minutes to repair." }],
+      ["13 log lines could be written in a faster way. TaskFlow writes a line now and then.", "h", "The rule is right for very busy programs. Perhaps TaskFlow is one some day.", { r: "The faster way is harder to read, and nobody would notice the gain.", o: "Possible. But a hint keeps the idea alive." }],
+      ["A number is turned into text without saying which country’s rules apply. The text goes into the sign-in cookie.", "r", "An id in a cookie must look the same everywhere, whatever the language of the server is.", { o: "It would work on most servers. On some, it would not.", h: "Data that programs exchange should not depend on a language." }]]) };
+
+  S.balance = { at: [7, 10], title: "How many parts?", intro: "The same summary, cut into more and more parts. Move the slider.", tip: "The two costs are drawn by hand to show the idea. They are not measured.",
+    run(b) {
+      const g = svg(420, 150, "Two costs for the reader"), s = say(), A = v => 100 / v, B = v => 4.2 * v, X = v => 14 + (v - 1) * 20.7, Y = c => 128 - c * 1.1;
+      const line = (f, c) => { const p = []; for (let v = 1; v <= 20; v += .5) p.push(`${X(v)},${Y(f(v))}`); g.add("polyline", { points: p.join(" "), class: c, fill: "none" }); };
+      const draw = v => { g.clear(); g.add("line", { x1: 14, x2: 412, y1: 128, y2: 128, class: "axis" }); line(A, "l1"); line(B, "l2"); g.add("circle", { cx: X(v), cy: Y(A(v)), r: 6, class: "dot" }); g.add("circle", { cx: X(v), cy: Y(B(v)), r: 6, class: "dot" }); g.add("text", { x: 66, y: 22, class: "bold" }, "size of each part"); g.add("text", { x: 340, y: 22, "text-anchor": "end", class: "bold" }, "jumping around"); g.add("text", { x: 412, y: 146, "text-anchor": "end", class: "soft" }, "more parts →"); s.textContent = v < 3 ? "One huge method. You must keep everything in mind at once." : v < 9 ? "A handful of parts with good names. You read the first one and look up the others when you need them." : v < 14 ? "Now you jump more than you read." : "Interfaces, factories, a class for each line. Each part is simple, and nobody sees the whole any more."; };
+      b.append(range("Parts:", 1, 20, 1, draw), g, s); draw(1);
+    } };
+
+  S.globals = { at: [7, 11], title: "Who changed it?", intro: "A value is wrong. How many places do you have to look at? Compare a global variable with a parameter.",
+    run(b) {
+      const o = el("div", "cols"), s = say(), f = x => x.toLocaleString("en-US"); const draw = v => { const n = [5, 20, 100, 500, 2000, 10000][v]; o.replaceChildren(box(n > 50 ? "bad" : "", "Global variable", P(`${f(n)} functions could have changed it`)), box("ok", "Parameter", P("1 place: the call that handed it in"))); s.textContent = n <= 20 ? "In a tiny program, you can still keep an eye on it." : `With 5 minutes for each function, looking at all of them would take ${n * 5 < 960 ? Math.round(n / 12) + " hours" : f(Math.round(n * 5 / 480)) + " working days"}.`; };
+      b.append(range("Functions in the program:", 0, 5, 2, draw, v => f([5, 20, 100, 500, 2000, 10000][v])), o, s); draw(2);
+    } };
+
 })();

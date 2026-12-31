@@ -728,3 +728,111 @@ without-test:
     - {label: "no tests at all", add: 'Console.WriteLine(string.Join(" ", WithoutTest(["FR-1", "FR-2"], [])));', say: "gives FR-1 FR-2", lines: ["FR-1 FR-2"], hint: "All requirements are gaps, in their order."}
     - {label: "no gap", add: 'Console.WriteLine(WithoutTest(["FR-1"], ["FR-1", "FR-9"]).Count);', say: "gives an empty list", num: [0], hint: "FR-9 is on a test but not in the list. That does not matter here."}
     - {label: "FR-1 is not FR-10", add: 'Console.WriteLine(string.Join(" ", WithoutTest(["FR-1"], ["FR-10"])));', say: "gives FR-1", lines: ["FR-1"], hint: "Compare whole ids, not parts of them."}
+guard-clauses:
+  chapter: 7
+  title: Turn the arrow around
+  task: "`Message` works, but its shape is an arrow: `if` in `if` in `if`. Write it with guard clauses, so that there is no `else` and no `if` inside another one. The answers must stay the same."
+  start: |
+    static string Message(string? title, bool done, int? daysLeft)
+    {
+        if (!string.IsNullOrWhiteSpace(title))
+        {
+            if (!done)
+            {
+                if (daysLeft != null)
+                {
+                    if (daysLeft >= 0) { return $"{title}: {daysLeft} days left"; }
+                    else { return $"{title}: late"; }
+                }
+                else { return $"{title}: no date"; }
+            }
+            else { return $"{title}: done"; }
+        }
+        else { return "no task"; }
+    }
+
+    Console.WriteLine(Message("Report", false, 3));
+  hints:
+    - "Start with the last `else`: `if (string.IsNullOrWhiteSpace(title)) return \"no task\";`"
+    - "Next: `if (done) return ...;` and then `if (daysLeft is null) return ...;`"
+    - "What is left has a date. One more `if` for late tasks, and then the normal case."
+  solution: 07/Guards
+  tests:
+    - {label: "no title", add: 'Console.WriteLine(Message("", false, 3));', say: "gives no task", lines: ["no task"], hint: "This check comes first."}
+    - {label: "done and late", add: 'Console.WriteLine(Message("Report", true, -2));', say: "gives Report: done", lines: ["Report: done"], hint: "A finished task is not late. Check `done` before the days."}
+    - {label: "no date", add: 'Console.WriteLine(Message("Report", false, null));', say: "gives Report: no date", lines: ["Report: no date"], hint: "`daysLeft` can be `null`."}
+    - {label: "late, and no else", add: 'Console.WriteLine(Message("Report", false, -1));', say: "gives Report: late, without else", lines: ["Report: late"], code: "^(?![\\s\\S]*\\belse\\b)", hint: "The result must stay the same, and there should be no `else` any more."}
+one-ranking:
+  chapter: 7
+  title: One home for the order
+  task: "The order of the priorities is written in two places, and one of them ignores capitals while the other does not. Write one method `Rank` that both use. Capitals do not matter. An unknown priority must stop the program with an `ArgumentException`."
+  start: |
+    static string[] Sorted(string[] priorities) =>
+        priorities.OrderBy(p => p == "High" ? 0 : p == "Medium" ? 1 : 2).ToArray();
+
+    static bool MoreUrgent(string a, string b)
+    {
+        int x = a.ToLower() == "high" ? 0 : a.ToLower() == "medium" ? 1 : 2;
+        int y = b.ToLower() == "high" ? 0 : b.ToLower() == "medium" ? 1 : 2;
+        return x < y;
+    }
+
+    Console.WriteLine(string.Join(" ", Sorted(["Low", "High", "Medium"])));
+    Console.WriteLine(MoreUrgent("High", "Low"));
+  hints:
+    - "`static int Rank(string priority) => priority.ToLowerInvariant() switch { ... };`"
+    - "The last line of the `switch` is for all other texts: `_ => throw new ArgumentException(...)`."
+    - "Then: `priorities.OrderBy(Rank).ToArray()` and `Rank(a) < Rank(b)`."
+  solution: 07/Rank
+  tests:
+    - {label: "sorted", add: 'Console.WriteLine(string.Join(" ", Sorted(["Low", "High", "Medium"])));', say: "gives High Medium Low", lines: ["High Medium Low"], hint: "High comes first."}
+    - {label: "small letters", add: 'Console.WriteLine(string.Join(" ", Sorted(["low", "high"])));', say: "gives high low", lines: ["high low"], hint: "In the old version, `Sorted` did not know small letters."}
+    - {label: "more urgent", add: 'Console.WriteLine(MoreUrgent("MEDIUM", "low"));', say: "gives True", lines: ["True"], hint: "Medium is more urgent than low, whatever the capitals."}
+    - {label: "a typing mistake", add: 'try { MoreUrgent("Hihg", "Low"); Console.WriteLine("nothing happened"); } catch (ArgumentException) { Console.WriteLine("refused"); }', say: "is refused", lines: [refused], hint: "The old version silently took “Hihg” for low. Throw an `ArgumentException`."}
+no-magic:
+  chapter: 7
+  title: What do these numbers mean?
+  task: "This method calculates a price, but nobody knows what 10, 0.9 and 0.95 mean. The rules are: from 10 pieces on, there is a discount of 10 percent. Members get 5 percent. **Both are added**, so together 15 percent. The code does something slightly different. Give the numbers names with `const`, and repair it."
+  start: |
+    static decimal Total(decimal price, int count, bool b)
+    {
+        decimal x = price * count;
+        if (count > 10) x = x * 0.9m;
+        if (b) x = x * 0.95m;
+        return x;
+    }
+
+    Console.WriteLine(Total(2.00m, 10, true));
+  hints:
+    - "“From 10 pieces on” includes 10 itself."
+    - "0.9 × 0.95 is 0.855, not 0.85. Add up the discounts first: 0.10 + 0.05."
+    - "`const decimal BulkDiscount = 0.10m, MemberDiscount = 0.05m;` and at the end `price * count * (1 - discount)`."
+  solution: 07/Price
+  tests:
+    - {label: "10 pieces, member", add: "Console.WriteLine(Total(2.00m, 10, true) == 17.00m);", say: "costs 17.00", lines: ["True"], hint: "20.00 minus 15 percent is 17.00."}
+    - {label: "9 pieces, no member", add: "Console.WriteLine(Total(2.00m, 9, false) == 18.00m);", say: "costs 18.00", lines: ["True"], hint: "There is no discount here."}
+    - {label: "exactly 10 pieces", add: "Console.WriteLine(Total(1.00m, 10, false) == 9.00m);", say: "costs 9.00", lines: ["True"], hint: "`>` leaves out 10. Use `>=`."}
+    - {label: "The numbers have names", add: "Console.WriteLine(Total(1.00m, 1, true) == 0.95m);", say: "costs 0.95, with constants", lines: ["True"], code: "\\bconst\\s+(decimal|int)\\s+\\w{4,}", hint: "Use `const` with names that say what the numbers mean."}
+pure-greeting:
+  chapter: 7
+  title: Take the clock out
+  task: "`Greeting` reads the clock itself, so a test gives another result in the afternoon. Hand the hour in as a second parameter: `Greeting(name, hour)`. Before 12 it is morning, before 18 it is afternoon, and after that it is evening."
+  start: |
+    static string Greeting(string name)
+    {
+        int hour = DateTime.Now.Hour;
+        string part = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+        return $"Good {part}, {name}!";
+    }
+
+    Console.WriteLine(Greeting("Ana"));
+  hints:
+    - "The list of parameters becomes `(string name, int hour)`."
+    - "Remove the line with `DateTime.Now`."
+    - "The caller now says the hour: `Greeting(\"Ana\", DateTime.Now.Hour)`, or a fixed one such as 9."
+  solution: 07/Pure
+  tests:
+    - {label: "9 o’clock", add: 'Console.WriteLine(Greeting("Ana", 9));', say: "says Good morning", lines: ["Good morning, Ana!"], hint: "Give the method a second parameter for the hour."}
+    - {label: "12 o’clock", add: 'Console.WriteLine(Greeting("Ana", 12));', say: "says Good afternoon", lines: ["Good afternoon, Ana!"], hint: "Before 12 is morning, so 12 is afternoon."}
+    - {label: "18 o’clock", add: 'Console.WriteLine(Greeting("Ben", 18));', say: "says Good evening", lines: ["Good evening, Ben!"], hint: "Before 18 is afternoon, so 18 is evening."}
+    - {label: "The method has no clock", add: 'Console.WriteLine(Greeting("Ben", 0));', say: "says Good morning, without DateTime.Now in the method", lines: ["Good morning, Ben!"], code: "^(?![\\s\\S]*int\\s+hour\\s*=\\s*DateTime)", hint: "The method must use the hour that it gets."}

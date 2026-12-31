@@ -2,7 +2,7 @@
 chapter: 6
 lesson: 4
 needs:
-  - "1.5 non-functional requirements"
+  - "1.4 non-functional requirements"
   - "5.10 a page must not get slower with more tasks"
 ---
 

@@ -43,3 +43,6 @@ space: {run: 05/Space}
 remind: {run: 06/Remind}
 lint: {run: 06/Lint}
 units: {run: 06/Units}
+before: {run: 07/Before}
+after: {run: 07/After}
+clock: {run: 07/Clock}

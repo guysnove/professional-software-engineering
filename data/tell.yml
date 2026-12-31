@@ -185,3 +185,36 @@ ch6-10:
 ch6-11:
   question: "The requirement was right, and the spacecraft was lost. How can that be?"
   points: ["One program used another unit than the document said.", "Nobody compared the file with the document.", "Doubts were mentioned, but not followed up."]
+ch7-1:
+  question: "Explain to a manager why cleaning up code is worth money."
+  points: ["Each change starts with reading the code.", "Unclear code makes each change slower.", "It hides mistakes.", "The gain is spread over many later changes."]
+ch7-2:
+  question: "Look at a program of yours. Which name would a stranger not understand?"
+  points: ["I found a name that says too little.", "I know a better one that says what it is for.", "I considered whether the method does too much."]
+ch7-3:
+  question: "What does the sentence with “and” tell you about a method?"
+  points: ["Each “and” may be a job of its own.", "A method with one job has a simple name.", "The first method can then tell the story, and the small ones know the details."]
+ch7-4:
+  question: "When is repetition harmful, and when is it fine?"
+  points: ["Harmful: the same rule in two places, because one of them will be forgotten.", "Fine: lines that look alike but change for different reasons.", "In tests, some repetition makes reading easier."]
+ch7-5:
+  question: "Why did nobody notice the mistake with the clock?"
+  points: ["The method used the day that it was given and the real clock.", "When both are the same day, the result is right.", "Only a question about another day shows the difference."]
+ch7-6:
+  question: "Name two smells and what you would do about them."
+  points: ["I described the sign and the problem that may be behind it.", "I have a repair for each one.", "I also said when I would leave it."]
+ch7-7:
+  question: "Describe how you clean up a messy method safely."
+  points: ["First, write down with a test what it does now.", "Then change one small thing at a time.", "Run the test after each step.", "Repair mistakes separately."]
+ch7-8:
+  question: "What is the difference between a useful and a useless comment?"
+  points: ["A useless one repeats what the code says.", "A useful one gives a reason or a warning.", "If a name can say it, a name is better."]
+ch7-9:
+  question: "Why did we not simply repair all 87 warnings?"
+  points: ["A tool does not know the project.", "Some rules did not fit, such as the one for the names of tests.", "For each rule, we decided and wrote down the reason."]
+ch7-10:
+  question: "How can “clean” code become harder to read than messy code?"
+  points: ["Many small types and files for a simple thing.", "The reader has to jump around.", "Abstractions for a future that never comes."]
+ch7-11:
+  question: "What do the clock in our summary and thousands of global variables have in common?"
+  points: ["The code depends on something that you cannot see in its parameters.", "The result can change without a visible reason.", "It is hard to test."]
