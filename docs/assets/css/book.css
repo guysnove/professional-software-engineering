@@ -176,3 +176,5 @@ select,input,.md-typeset code,.md-typeset pre,.mono,.con,.vars,.ed,.ed pre,.ed t
 /* explain it yourself */
 .tell{max-width:37rem;background:var(--sheet);padding:.6rem 1.1rem .8rem;margin:1.4rem 0}.tell textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border:1px solid var(--soft);background:var(--page);color:var(--ink);border-radius:3px}.md-typeset .tell ul{list-style:none;margin:0;padding:0}.md-typeset .tell li{margin:0}.tell label{display:flex;gap:.6rem;align-items:flex-start;padding:.3rem 0;cursor:pointer}.tell input{margin-top:.4em;accent-color:var(--good);flex:none}.tell .res:empty{display:none}
 @media(max-width:600px){.md-typeset table:not([class]){font-size:.72rem}.md-typeset table:not([class]) :is(th,td){padding:.55em .6em;min-width:0}.md-typeset table:not([class]) td code{overflow-wrap:anywhere}}
+.plot .empty{fill:var(--page);stroke:var(--line)}.srv.two{border-color:var(--brand)}.srv b{overflow-wrap:anywhere}.tbl tr.hit td{background:var(--goodbg)}.tbl tr.miss td{background:var(--badbg)}
+.md-typeset .trace li,.md-typeset .pipe li{margin-left:0!important}.md-typeset :is(.trace,.pipe){margin-left:0!important}

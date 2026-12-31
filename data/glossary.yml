@@ -111,3 +111,67 @@
   name: blameless review
   chapter: 1
   meaning: Looking at a failure and asking how the system allowed it, without searching for a guilty person.
+- id: computational-thinking
+  name: computational thinking
+  chapter: 2
+  meaning: Describing a problem and its solution so exactly that a computer, or a person who does not guess, could carry it out.
+- id: pattern-recognition
+  name: pattern recognition
+  chapter: 2
+  meaning: Noticing that a new problem is like one that you have solved before.
+- id: abstraction
+  name: abstraction
+  chapter: 2
+  meaning: Keeping what matters for a question and leaving out the rest.
+- id: algorithm
+  name: algorithm
+  chapter: 2
+  meaning: A list of exact steps that turns an input into an output, and that comes to an end.
+- id: sequence
+  name: sequence
+  chapter: 2
+  meaning: Doing one step after the other.
+- id: selection
+  name: selection
+  chapter: 2
+  meaning: Choosing between steps, for example with `if` and `else`.
+- id: iteration
+  name: iteration
+  chapter: 2
+  meaning: Repeating steps, for example with a loop.
+- id: key
+  name: key
+  chapter: 2
+  meaning: A short value, such as a tidy e-mail address, that stands for a record when you compare or look for it.
+- id: pseudocode
+  name: pseudocode
+  chapter: 2
+  meaning: An algorithm written for people, in plain words and with a few shapes from programming.
+- id: flowchart
+  name: flowchart
+  chapter: 2
+  meaning: A drawing of an algorithm. Boxes are actions, and diamonds are questions.
+- id: trace-table
+  name: trace table
+  chapter: 2
+  meaning: A table that shows the values of the variables at each step of an algorithm.
+- id: logical-mistake
+  name: logical mistake
+  chapter: 2
+  meaning: A mistake in the thinking. The code runs, but it does something else than you meant.
+- id: edge-case
+  name: edge case
+  chapter: 2
+  meaning: An input at the edge of what is allowed, or just outside it.
+- id: counterexample
+  name: counterexample
+  chapter: 2
+  meaning: An example that shows that a rule does not always hold, or that two rules differ.
+- id: greedy-algorithm
+  name: greedy algorithm
+  chapter: 2
+  meaning: An algorithm that takes what looks best at each step and never goes back.
+- id: progress
+  name: progress
+  chapter: 2
+  meaning: 'In a loop: each round brings it closer to its end.'

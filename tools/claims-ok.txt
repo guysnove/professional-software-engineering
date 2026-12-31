@@ -1,74 +1,160 @@
+(This is true as long as nothing inside the loop changes or adds items to the list.)
+7 must be refused and 8 must be accepted.
 A **codebase** is all the code of a project, together with its tests, its settings and its documents.
 A **constraint** is a limit that you must work within.
 A **functional requirement** says what the system must *do*.
+A **greedy algorithm** takes what looks best at each step, and it never goes back to change a choice.
 A **non-functional requirement** says how *well* it must do it.
 A **question** is something that only the business can answer.
+A checklist that pilots go through before a flight is a good example, and it needs no computer at all.
 A constraint is a known limit that the team must work within.
+A customer is never compared with the same customer, and no pair is compared twice.
 A customer waits for an order that was never processed.
 A decision that is very hard or impossible to undo.
+A dictionary cannot have a text such as a title as its key
+A dictionary cannot hold names
+A dictionary needs a database, and the matcher has none
+A failing test is best.
+A frozen device says nothing.
 A law may be the reason behind it, but the sentence itself describes what the system must do.
 A limit that you must work within.
+A method that finds the largest number in a list cannot give a right answer for an empty list, since there is no largest number.
 A new colleague must change the page of a task tomorrow and has never seen TaskFlow.
 A page is opened once every second, for one minute.
 A plan with one big step called “clean up”.** Nobody can review it, and nobody knows when it is finished.
 A program that will send bills to 5,000 customers every month for years
 A quality that nobody can check is only a wish.
-A script checks that all servers have the same program The old, unused code was deleted years ago A limit stops all orders after 2 minutes
+A record without an address matches nobody.
+A script checks that all servers have the same program The old, unused code was deleted years ago A limit stops all orders after 2 minutes Which way of thinking is this?
 A second check of every payment spends time to buy safety.
+A table of comparisons, i down and j across Next comparison Show all Start again Sort the customers into pigeonholes Take one customer at a time.
 A table that compares options with scores and weights, so that everyone can see the reasons.
+A test on an ordinary day would never have shown it.
+A test that only says “it found some duplicates”
 A test that records what the code does today, right or wrong, so that every change becomes visible.
 A text with a comma, such as , must cause a .
+A title in TaskFlow must have 3 to 80 characters.
+A title with one letter and six spaces is 7 characters long as typed, but only 1 character long when it is tidy.
 A way of working that goes through all kinds of work once, one after the other.
+A wrong in place of gives a wrong answer only at exactly 100.
 Accounts, and everyone sees only their own tasks
 After 2 minutes, a limit stops all orders.
 After an accident, which question helps the team most?
+All five keys are right.
+All pairs with earlier customers have been compared already, and itself is not a partner.
+All results stay the same.
 All the code is in one method, Main.
+All the tests of a program
 Always ask the database
 An **assumption** is something that people believe, but nobody has checked.
+An algorithm has exact steps and must end.
+An algorithm must come to an end.
+An algorithm that takes what looks best at each step and never goes back.
+An empty key matches nobody.
+An example that shows that a rule does not always hold, or that two rules differ.
+An order of 50, nothing special An order of 1,000 Exactly 100 Exactly 100, VIP customer An order of 0.05 with WELCOME10 An order of 100 with “ welcome10 ”
+An order of 80 with WELCOME20 An empty basket, VIP customer Find the best order yourself Move the jobs up and down.
 And you can stop after any step and still have something better than before.
+Another order has only one late job, and that one is very late.
+Any rule, also “these two names are similar”
+Arguing about the best rule without a goal.** Two people can both be right, for two different goals.
 Asking a colleague “how does it all work?”** Ask “why does line 33 use ?”
 At the end, put the four cases in order, from the most to the least dangerous.
+Awkward examples show decisions that nobody has made yet.
 Because people misunderstand each other, and they notice it only when they see something real.
 Because the type decimal cannot store the number 34.48
+Because there is only one new title to look for.
+Before you wrote this line, nobody had thought about a missing address.
 Believing that blameless means “nobody is responsible”.** The team is responsible for the repair, and each improvement needs a name and a date.
 Believing that reliable means “never fails”.** Machines and networks do fail.
+Both work with any programming language, and some of the best work here happens on paper.
 BrightCart has only 64 lines, so writing it again would be possible.
+But 3 + 3 needs only **two**.
 But the card asks which number is right, and the code cannot answer that.
 But the old code is gone, so there is nothing for the setting to wake up.
 Can TaskFlow send e-mails at all, and what does it cost?
 Change every to , in the first line too.
 Changing the code before you have run it.** Then you cannot tell old problems from new ones.
+Changing the title itself.** The key is only for comparing.
 Chapter 9 is all about this.
 Choose an app that you use every day.
+Choose “Only two jobs”
+Choosing only examples that work.** Look for the missing value, the double value and the strange one.
 Companies draw the picture in different ways, but you will find the same kinds of work in most of them.
 Constraint.** We must use the company’s e-mail service and stay below its daily limit.
+Could two people follow this instruction and always get the same result?
 Debt is not always bad.
+December 30, 2008 December 31, 2008 January 1, 2009 Next round The loop ends Nothing has changed.
+Do not only ask “does it crash?”.
 Does everyone want them?
+Does it always come to an end?
 Does it do what it should, and not only for the one input that you tried?
 Each message usually costs money, and it must be short
+Earliest deadline first keeps the worst delay small, but every job is late.
+Earliest deadline first keeps the worst delay small.
+Edge cases.** Tabs and new lines, a title with only spaces, a title that is too long as typed but short enough when it is tidy.
+Empty keys match nobody.
+Every 100th one repeats an earlier address in another spelling.
+Every comparison is one square The row is i and the column is j.
+Every diamond needs a way out for “yes”
+Every pair With 10 customers, the difference does not matter.
 Every round needs building, testing and publishing.
 Every server sends unwanted orders.
+Every single step was correct.
+Every step is there, but the **order** is wrong.
 Everyone believes it, but nobody has looked.
+Everyone who follows it gets the same list.
 Explain with an example of your own why a program cannot simply have “the best of everything”.
+Explain with the post office why pigeonholes need so much less work than comparing every pair.
+Filling a dictionary would mean going through all tasks anyway.
+Find an input that always gives the wrong total.
+Find the smallest number of tests that catches all five.
 Findings are not all of the same kind:
 First the business must choose the rule.
+For a user without any jobs, the page would have crashed.
 For most larger programs that people use every day, small steps are the safer choice.
+For the question “is this customer in the list twice?”, you look only at the e-mail address.
+For this question, a job is only a name, a number of hours, and a deadline.
+Forbidding what you should only question.** The user may know something that the program does not.
+Forgetting the empty list** in every place that uses , , or .
 Go back to the old program Now all eight servers have the old program, and the setting is still on.
+Greedy algorithms are short and fast, and sometimes they are proven to be best.
 Here is a list of such questions for any code that you review:
+Here is “compare everybody with everybody”.
+Here, the number of days must get smaller in *each* round.
+How can you avoid comparing every pair in a list of 100,000 customers?
+How does the work of “compare every pair”
+How many comparisons does “compare every pair”
+How many times as many comparisons does “every pair”
+How small can you make the worst delay?
 How well the system must do something, written so that you can measure it.
 If it cannot, does it say so clearly?
 If it cannot, it says so clearly and limits the damage.
+If it does matter after all, the answer will be wrong.
 If it is impossible, the whole plan changes, and it is far better to learn that in week 1 than in month 3.
 If nobody measures the effect, nobody will know whether the project helped.
+If nothing is late, or if there are no jobs, it returns 0.
 If only one of the first three had been different, this accident would probably not have happened in this way.
 If that part turns out to be impossible, the plan changes.
 If the manager says “cost matters more”, you change one weight, and all of you see what happens.
 If the phone numbers are wrong, the best code cannot help.
+If there is a state in which nothing gets closer to the end, the loop can go around forever.
+If you cannot find such a sentence, look closer.
+If you cannot solve an example by hand, you are not ready to write the program.
+In Chapter 1, a VIP customer got 20% off, and nobody knew whether that was right.
 In Visual Studio Code, press **Ctrl+Shift+F** (on a Mac, **Cmd+Shift+F**) and search all files for , the name of this address.
+In practice, most services do not.
 In the Friday story, what would most likely have caught the mistake before Monday?
+In the extra round, starts behind the end of the list, so the inner loop never runs and nothing is read.
+In the first version, nothing removes it any more.
+Inside, it did nothing, because 366 is not more than 366.
+Is the output right for *every* allowed input?
 It adds something that the system must do.
 It cannot check whether an explanation is good, or whether a fact is still up to date.
+It cannot know why somebody wants the same task twice.
+It cannot pay 6
 It cannot store numbers below zero, such as refunds
+It comes to an end, and it is right for every allowed input.
 It does not say how well the sending must work.
 It ends only when the program is switched off.
 It has a number and the conditions, so everyone can measure it and get the same answer.
@@ -76,32 +162,48 @@ It is a known limit from outside, and the design must work within it.
 It is a limit that the team must work within.
 It is not something the new system must do.
 It is saved only in your browser.
+It is the most common kind of customer
 It is the only place that should know the rule.
 It leaves out that every release costs some work too, which is why teams automate their tests and releases.
+It looks for one title only, and filling a dictionary means going through all tasks anyway
 It may offer a web API, or a file each night, or nothing at all.
+It must also say what comes in, what comes out, and when it ends.
 It must give the same result on every computer, whatever its language is.
 It must not become 1299.
+It must not pass the rule “3 to 80 characters”.
+It must still work after your repair.
 It names something the system must do.
 It never throws an exception.
+It only puts the jobs one after the other.
 It says how well the sending must work, and you can measure it.
 It says how well the system must work, and you can measure it.
 It says nothing about how well the new system must work.
 It should report that nothing has changed.
 It should say that there is nothing to commit.
+It showed a decision that nobody had made yet
 It starts with the tasks of the signed-in user and nobody else’s.
 It stores most decimal fractions, such as 12.99, only approximately
+It takes 4 first and never goes back.
 It works only with dollars and not with euros
 It would be nice to have the most of everything.
 Its program reads a file with orders, works out what each customer must pay, writes an invoice, and pretends to send an e-mail.
 Judging the person.** Write “this method hides errors”, not “you always hide errors”.
+Keep the *worst* delay as small as possible
+Keep the worst delay so far in a variable that starts at 0.
+Letting the program decide.** If nobody has said what an empty basket gives, ask.
+Lines 34 to 38** make a new pigeonhole if there is none for this key.
 Lines 58 to 60** catch every exception that an order causes, and do nothing with it.
 List every address that shows or changes **projects**.
+Look back.** Is it right for all inputs?
 Lost orders that nobody notices
 Most decimal fractions, such as 12.99, do not fit exactly, so a tiny error stays.
+Most lines have a direct partner in C#:
 Move only one of them, as the developer did on Friday.
 Multiply every score by its weight, and add the results for each option.
 Neither side is best in general.
 Next step Show all steps Who asks?
+No swap made the worst delay larger.
+No**, so do nothing
 Nobody asked how this change could go wrong.
 Nobody can bring it back.
 Nobody can bring the data back.
@@ -115,45 +217,81 @@ Nobody knows whether the result is right.
 Nobody knows yet whether this sentence is true.
 Nobody tested whether Power Peg still worked.
 Not every decision deserves a table.
+Not for every question.
 Nothing compared the eight servers, and nobody checked the work.
+Nothing has changed, so nothing will ever change.
 Nothing is broken, but write it down.
+Nothing is compared with an older problem here.
+Nothing is divided here.
+Nothing is left out here.
+Nothing is missed in this list.
 Nothing is sent anywhere.
 Nothing is wrong for the customer yet.
+Nothing stops, and nobody is warned.
 Nothing, because a cache has only advantages
 Now it must choose:
+Now somebody must decide.
+Often nobody has decided that yet.
 Often you cannot, because more of one quality costs some of another.
+On every February 29
+On the last day of a leap year, this version never ends.
+On which day did the loop in the music player never end?
+One customer cannot be a duplicate.
 One minute of page views Nobody saw old data.
+One person does all of them, one after the other, and all of them can start now.
 One possible order, from the most dangerous:
 Only 5 orders were processed.** The file has 6.
+Only a test of the whole method finds this.
+Only a test of the whole method with an awkward title can find it.
 Only code inside the same class can do it directly.
+Only exactly at 100 do they differ.
 Only its own class can call it directly.
 Only the business can say it.
+Only the order has changed.
+Only the order was wrong.
 Only the second one can be checked.
+Only when equal things have equal keys
 Other people must be able to understand and change the code.
+Pattern recognition.** This is “choose the best one by a rule”, like finding the cheapest flight.
 People depend on the program every day
 People make mistakes sometimes, so the process must catch them.
+Pigeonholes are always slower than pairs
 Question for the business Design debt Order 1005 disappears, and nobody is told.
 Read all 64 lines of BrightCart, and list **at least ten**.
 Read every file of the project, from A to Z, until it appears
 Reading every file from top to bottom.** In a large project you will get lost.
+Remove marks only at the end.
+Repairing only the number.** Changing to ends the loop, but then December 31 becomes day 0 of the next year.
 Rules that nobody wrote down get lost, such as the 20% discount.
 SQLite allows only one writer at a time, and its file is hard to share safely between servers.
 Search for every place that uses the page.
 Send real alarms to people who must act
 Since then, every change of the rule costs more care, and one forgotten place makes the invoice wrong.
+Skip only letters that you have not skipped at the start already.
+So a new rule needs only one new line.
 So an important skill is to understand code that is not yours, quickly enough to be useful and carefully enough to break nothing.
+So either it says “the list must not be empty”, or it says what happens in that case.
+So that nobody is compared with themselves, and no pair comes twice
+So the 20% was a defect after all.
 Some work is well known and must be approved in fixed steps.
 Somebody must ask the owner of the shop.
+Somebody must turn them into something exact.
 Somebody types the same numbers again every month
 Something that people believe, but nobody has checked yet.
 Something that the system must do.
+Take only two jobs:
 TaskFlow asks the database for the task list every time somebody opens the page.
+Testing only in the middle.** 50, 60 and 70 all test the same thing.
 Text message Text message, or e-mail if there is no mobile number Read in time Cost per month Little work to build Reaches every patient With all weights at 0, nothing matters, so the table cannot help.
+That is more than 365, so the loop went on, but not more than 366, so it did nothing.
 That the page works only at night
 The C# book teaches all of that from zero.
 The CSV reader looks for the first and the last quotation mark, and it splits at every comma before them
+The VIP rule must still work for small orders.
 The block took it and did nothing.
 The booking program can export its data only once a night.
+The case nobody thought of
+The check loads all tasks of the user to compare one title.
 The code cannot tell you.
 The code was never deleted, and the old flag was used for something new.
 The compiler finds almost every place that you forget.
@@ -161,13 +299,17 @@ The customer pays for shipping The customer gets free shipping There is one rule
 The dangerous debt is the kind that nobody has noticed.
 The database migrations must be made again, and we must test details such as dates and upper and lower case.
 The date is read, but never used
+The description must forbid it or say what happens.
 The developer changed only one of them.
 The empty told nobody.
 The exception was caught by an empty catch, and nothing was reported
+The largest value of nothing does not exist, so throws an exception.
 The last column matters most.
 The manager would be happy if only half as many were missed in six months.
+The mistake shows itself only on the last day of a leap year.
 The names of the customers were not French, so the program skipped every order
 The negative quantity.** The shop would owe the customer money, and nobody approved it.
+The number 365 in the condition is not right for every year.
 The one that is most uncertain and that the rest depends on
 The one that looks best in a demo
 The page must be very fast, also when the shop has many users
@@ -180,10 +322,13 @@ The program does what it should, for every valid input.
 The program ends as if all went well, even when orders failed
 The program keeps working all the time
 The program never needs maintenance
+The program runs without any message, but it answers another question than the one you asked.
 The program saw a valid number, so nothing failed, and the result was wrong.
 The project may cost at most $8,000 this year.
+The result is never below 0.
 The same number of lines, but it pays 300 people every month.
 The same price in every country
+The smallest worst delay
 The system must offer it.
 The team cannot change it, and it shapes the design.
 The team must work within it.
@@ -191,61 +336,108 @@ The text must follow the same rule as the price.
 The users can only notice it when they see the program.
 The value of the table is that everyone can see the reasons.
 The yellow part of the line shows every order total for which the two places disagree.
+Then compare every pair, but only inside each pigeonhole.
+Then give the steps to somebody else, and let them follow the steps without any questions.
+Then they compare every pair, but only inside each small group.
+There is no error and no warning, only a wrong number.
+There is nothing to compare, so we skip it.
+There is nothing to compare.
 They are all talking about quality, but about different parts of it.
+They show decisions that nobody has made yet
 They were not meant as alarms, and nobody acted on them.
 Thinking that it cannot happen in a small company.** A small shop can lose orders in the same silent way.
+This is one of the best ways to test a clever algorithm.
 This model counts time only.
 This one only says:
 This program needs tests, a review by a second person, a record of every payment, and a plan for the day when something fails.
 This sentence says how well it must do it.
 This way, Eli waits for a desk, and nobody in the shop knows.
+To see that two names are similar, you must compare them.
+To skip the first customer, who is always new
 Treating every decision the same.** Then you are slow with small things and too quick with the ones that you cannot undo.
+Two coins, 3 and 3, would be better, so this greedy rule is not always best.
+Two customers match if their postal codes are equal **and** their names differ by at most one letter (one more, one less, or one changed).
+Two letters for the same person end up together, although nobody ever compared the two letters.
 Users can only tell you that something is wrong after they have seen it.
 Usually it means that nobody has found the disadvantage yet.
+We must agree what “the same customer”
 We must run and back up a server.
 What is the best repair in the long run?
+When is 3, there is no position left for , so the inner loop does nothing.
 Which decision deserves the most care and a written record?
 Which finding has the best evidence?
+Which pair of tests checks the limit best?
 Which part matters most depends on the situation.
 Which program needs the most engineering?
 Which quality matters most for it?
+Which question helps you to find a loop that never ends?
 Which sentence describes software engineering best?
+Which tasks count?** Only your own open tasks.
+Which test is most likely to find a wrong ?
+Why did nobody find this before the players were sold?
 Why did nobody notice that Eli’s order was missing?
 Why did nobody read the e-mails?
+Why must an algorithm say what input is allowed?
+Why should you test an order of exactly 100, and not only one of 50 and one of 200?
 Why was nobody more careful?
+With every pair, twice as many letters mean about four times as much work.
+Without jobs, nothing can be late.
 Without saved results, you cannot see what a change really changed.
 Without tests, nobody could see whether a repair changes something else by accident.
 Would any shop owner want this?
+Write pseudocode for a method that says whether two names differ by at most one letter.
+Write report Fix login bug Reply to client Prepare demo Long and urgent Short, no hurry Big and urgent The plan as bars over time But there A morning with four jobs Only two jobs One big job and three small ones Shortest first Earliest deadline first The same steps in another order TaskFlow turns a title into a key with these steps.
 Write the number 60 only **once** in the whole program.
 Writing “it must be fast”
 Written once, it cannot disagree with itself after the next change.
 You are new in a team and must change a feature that you do not know.
+You can compare everybody with everybody, as when you ask whether two people in a class share a birthday.
 You cannot say yet.
+You could remove all pairs in which both customers are the same one.
 You have never programmed?** Start with the first book.
 You know all this before you have read a single class.
+You must pay 6 with as few coins as possible.
 You want to see every change, and then decide whether you meant it.
 You will get an old one, with thousands of lines, written by people you may never meet.
 You will meet them again in every part of this book.
+You will not always use them in this order, and you often go back and forth.
 Your progress is saved only in this browser.
 Your progress, your texts and your quiz answers are saved only in your browser.
+a proof, or a test against a slow program that tries every possibility.
+an empty title, and a title that has only spaces.
 cannot be replaced by a real or a fake one
 cannot make a number, so it threw an exception.
+choose the best one by a rule.”
 coming back is very hard or impossible.
+could give pairs, groups, or only a number.
 does not fit, so the method Details never runs.
 every page is slower now
 every page needs a signed-in user, unless the page says something else.
+go through the choices and keep the best one.
 is it a number at all, and is it at least 1?
 is not a valid number there, so every order fails, and the empty hides all of it.
 is “which quality matters most *here*, and what will we give up for it?”
+keep the worst delay small?
 limits every query to the signed-in user, so for Ben this task looks as if it did not exist.
 list the ideas of the book, connect each one to the ideas it needs, and never make a circle
+make all letters small, remove extra spaces, remove the marks at the end.
+makes all letters small, and it does so in the same way on every computer.
 nobody would notice what else has changed.
+nothing, one, exactly at the limit, all the same, strange, very many.
 one file, nothing to install.
+one worker, one job at a time, and all jobs ready at the start.
+only makes sense for a given input.
+proven to be best for, with one worker and all jobs ready?
 quietly assumes that every patient has one.
+returns only the tasks of the signed-in user, as you saw in Chapter 1.
 security** (Chapter 20), **testability** (Chapters 17 to 19), **scalability**, which means coping with growth (Chapter 27), **observability**, which means seeing what the running program does (Chapter 29), and **usability** for all people, including those who use a keyboard or a screen reader.
+something must be dropped, moved or given to somebody else.
 the saved results because they look wrong.** Change them only together with a change that you meant to make.
 there is little data, and all access goes through EF Core.
+to code that does it correctly, for every kind of list?
+use only what matters, such as dates and prices.
 “I am the only one who will read this code.”** Perhaps.
+“It happens only once in four years.”** On that day, it happens to all affected devices at the same time.
 “Nearly all our patients read their e-mails every day.”
 “The booking program exports a file only once a night.”
 “The export file arrives at 2 a.m., and we cannot change that.”

@@ -64,3 +64,34 @@ small-steps | Small, Safe Steps | 1/8 | characterization rewrite-repair decompos
 @ OPS | Running Software
 dead-code | Old, Unused Code | 1/9 | technical-debt
 blameless | Blameless Review | 1/9 | evidence reliability
+
+@ ALGO | Computational Thinking and Algorithms
+comp-thinking | Computational Thinking | 2/1 | decomposition
+pattern | Pattern Recognition | 2/1 | comp-thinking
+abstraction | Abstraction | 2/1 | comp-thinking
+algorithm | Algorithm | 2/2 | comp-thinking
+exact-step | Exact Steps | 2/2 | algorithm assumption
+building-blocks | Sequence, Selection, Iteration | 2/2 | algorithm
+examples-first | Examples First | 2/3 | real-problem algorithm
+false-match | Wrong Match or Missed Match | 2/3 | examples-first risk
+key | Key for Comparing | 2/3 | abstraction false-match
+pseudocode | Pseudocode | 2/4 | exact-step building-blocks
+flowchart | Flowchart | 2/4 | building-blocks
+trace | Tracing by Hand | 2/4 | pseudocode
+all-pairs | Compare Every Pair | 2/4 | pseudocode key
+logical-mistake | Logical Mistake | 2/5 | trace correctness
+debug-method | A Method for Finding Mistakes | 2/5 | logical-mistake evidence
+grouping | Pigeonholes | 2/6 | key pattern
+growth | How the Work Grows | 2/6 | all-pairs grouping performance
+reference-test | Test Against the Simple Version | 2/6 | growth correctness
+edge-case | Edge Case | 2/7 | exact-step fail-question
+limit-test | Tests at the Limit | 2/7 | edge-case
+largest-wins | Keep the Best So Far | 2/7 | building-blocks double-rule
+goal-first | Best for Which Goal? | 2/8 | trade-off algorithm
+greedy | Greedy Algorithm | 2/8 | goal-first largest-wins
+counterexample | Counterexample | 2/8 | goal-first examples-first
+step-order | The Order of Steps | 2/9 | building-blocks trace key
+warn-not-forbid | Warn, Do Not Forbid | 2/9 | false-match
+known-limits | Known Limits | 2/9 | false-match decision-record
+loop-ends | What Makes a Loop End? | 2/10 | building-blocks trace
+calendar-edges | Edges of the Calendar | 2/10 | limit-test loop-ends

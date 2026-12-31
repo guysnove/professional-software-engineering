@@ -102,3 +102,147 @@ any-country:
     - {label: "12.99 with German settings", add: 'CultureInfo.CurrentCulture = new CultureInfo("de-DE"); Console.WriteLine(ReadPrice("12.99") == 12.99m ? "right" : "different");', say: "reads 12.99", has: [right], hint: "In German, the point separates thousands, so 12.99 becomes 1299."}
     - {label: "12,99", add: 'try { Console.WriteLine("accepted as " + ReadPrice("12,99").ToString(CultureInfo.InvariantCulture)); } catch (FormatException) { Console.WriteLine("refused"); }', say: "refuses it", has: [refused], hint: "The comma is still allowed as a sign for thousands. Use `NumberStyles.AllowDecimalPoint`."}
     - {label: "45", add: 'Console.WriteLine(ReadPrice("45") == 45m ? "right" : "different");', say: "reads 45", has: [right], hint: "A price without cents is fine too."}
+pairs-once:
+  chapter: 2
+  title: Each pair once
+  task: "`CountPairs` counts how many pairs of equal keys are in the list. Empty keys match nobody. The program has **one** mistake. Find it by tracing a list with a single key, and repair the cause."
+  start: |
+    static int CountPairs(string[] keys)
+    {
+        int pairs = 0;
+        for (int i = 0; i < keys.Length; i++)
+        {
+            for (int j = 0; j < keys.Length; j++)
+            {
+                if (keys[i] != "" && keys[i] == keys[j]) pairs++;
+            }
+        }
+        return pairs;
+    }
+
+    Console.WriteLine(CountPairs(["ana", "ben", "ana", "chloe", "ben"]));
+  hints:
+    - "Take the list `[\"ana\"]`. Which values do `i` and `j` have? What is compared with what?"
+    - "`j` starts at 0. So each key is also compared with itself, and each pair is counted twice."
+    - "Start the inner loop after `i`: `for (int j = i + 1; j < keys.Length; j++)`."
+  solution: 02/PairsOnce
+  tests:
+    - {label: "one key", add: 'Console.WriteLine(CountPairs(["ana"]));', say: "gives 0", num: [0], hint: "One customer cannot be a duplicate. Is the key compared with itself?"}
+    - {label: "an empty list", add: "Console.WriteLine(CountPairs([]));", say: "gives 0", num: [0], hint: "There is nothing to compare."}
+    - {label: "ana, ben, ana", add: 'Console.WriteLine(CountPairs(["ana", "ben", "ana"]));', say: "gives 1", num: [1], hint: "The pair is counted once, not as “1 and 3” and again as “3 and 1”."}
+    - {label: "three times ana", add: 'Console.WriteLine(CountPairs(["ana", "ana", "ana"]));', say: "gives 3", num: [3], hint: "Three equal keys make three pairs: 1 and 2, 1 and 3, 2 and 3."}
+    - {label: "two empty keys", add: 'Console.WriteLine(CountPairs(["", ""]));', say: "gives 0", num: [0], hint: "An empty key matches nobody. Keep the check `keys[i] != \"\"`."}
+new-rule:
+  chapter: 2
+  title: A new rule for very large orders
+  task: "The owner adds a rule: orders of **250 or more** get **12%**. The other rules stay: VIP customers 10%, orders of 100 or more 5%, and the largest one counts. Add the new rule to `Rate`, which returns the rate as a number such as 0.05. Before you start, write down the three amounts that you would test."
+  start: |
+    static decimal Rate(decimal subtotal, bool isVip)
+    {
+        decimal best = 0m;
+        if (isVip) best = Math.Max(best, 0.10m);
+        if (subtotal >= 100m) best = Math.Max(best, 0.05m);
+        return best;
+    }
+
+    Console.WriteLine(Rate(300m, true));
+  hints:
+    - "The new limit is 250. Test 249.99, 250 and 250.01."
+    - "The new line looks like the line for 100: a condition, and then `Math.Max`."
+    - "`if (subtotal >= 250m) best = Math.Max(best, 0.12m);`"
+  solution: 02/NewRule
+  tests:
+    - {label: "Rate(249.99m, false)", add: "Console.WriteLine(Rate(249.99m, false));", say: "gives 0.05", num: [0.05], hint: "249.99 is below the new limit, so the old rule still counts."}
+    - {label: "Rate(250m, false)", add: "Console.WriteLine(Rate(250m, false));", say: "gives 0.12", num: [0.12], hint: "“250 or more” includes exactly 250."}
+    - {label: "Rate(300m, true)", add: "Console.WriteLine(Rate(300m, true));", say: "gives 0.12", num: [0.12], hint: "10% and 12% both apply. The largest one counts. They are not added."}
+    - {label: "Rate(50m, true)", add: "Console.WriteLine(Rate(50m, true));", say: "gives 0.10", num: [0.10], hint: "The VIP rule must still work for small orders."}
+    - {label: "Rate(99.99m, false)", add: "Console.WriteLine(Rate(99.99m, false));", say: "gives 0", num: [0], hint: "Below 100 and not a VIP: no rule applies."}
+worst-lateness:
+  chapter: 2
+  title: The worst delay
+  task: "Jobs are done one after another, in the given order. `hours` holds the length of each job and `deadlines` its deadline. `WorstLateness` returns the **largest delay** in hours. If nothing is late, or if there are no jobs, it returns 0."
+  start: |
+    static int WorstLateness(int[] hours, int[] deadlines)
+    {
+        int now = 0;      // when the job before this one ended
+
+        // Go through the jobs. When does each one end? How late is it?
+
+        return 0;
+    }
+
+    Console.WriteLine(WorstLateness([4, 2, 1, 3], [8, 3, 6, 7]));
+  hints:
+    - "Trace the first two jobs on paper. The first one ends after 4 hours, and the second one after 4 + 2 = 6."
+    - "Keep the worst delay so far in a variable that starts at 0. Compare each new delay with it, as with `best` in the discounts."
+    - "Inside the loop: `now += hours[i];` and `worst = Math.Max(worst, now - deadlines[i]);`"
+  solution: 02/WorstLateness
+  tests:
+    - {label: "the four jobs of lesson 8", add: "Console.WriteLine(WorstLateness([4, 2, 1, 3], [8, 3, 6, 7]));", say: "gives 3", num: [3], hint: "The jobs end after 4, 6, 7 and 10 hours. The delays are 0, 3, 1 and 3."}
+    - {label: "nothing is late", add: "Console.WriteLine(WorstLateness([1, 1], [5, 9]));", say: "gives 0", num: [0], hint: "A job that is early has no delay. The result is never below 0."}
+    - {label: "exactly on time", add: "Console.WriteLine(WorstLateness([3], [3]));", say: "gives 0", num: [0], hint: "A job that ends exactly at its deadline is not late."}
+    - {label: "no jobs", add: "Console.WriteLine(WorstLateness([], []));", say: "gives 0", num: [0], hint: "Without jobs, nothing can be late."}
+    - {label: "a small delay after a large one", add: "Console.WriteLine(WorstLateness([5, 1], [1, 5]));", say: "gives 4", num: [4], hint: "The delays are 4 and 1. Keep the largest one, not the last one."}
+key-in-order:
+  chapter: 2
+  title: The key of a title
+  task: "`Key` prepares a title for comparing: small letters, one space between words, no spaces at the ends, and no `.`, `!` or `?` at the end. Every step is there, but the **order** is wrong. Repair it."
+  start: |
+    static string Key(string title)
+    {
+        string text = title.ToLowerInvariant();
+        string[] words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Join(' ', words).TrimEnd('.', '!', '?');
+    }
+
+    Console.WriteLine($"[{Key("Buy milk !")}]");
+  hints:
+    - "Run it, and look at the brackets. What is left between `milk` and `]`?"
+    - "Remove the marks at the end first. After that, `Split` and `Join` can remove the space that is left over."
+    - "But `\"Buy milk! \"` ends with a space, and then `TrimEnd` finds no mark. Use `Trim()` before `TrimEnd`."
+  solution: 02/KeyInOrder
+  tests:
+    - {label: "Buy milk, space, mark", add: 'Console.WriteLine("[" + Key("Buy milk !") + "]");', say: "gives [buy milk]", lines: ["[buy milk]"], hint: "A space is left over at the end. Which step should come later?"}
+    - {label: "a space after the mark", add: 'Console.WriteLine("[" + Key("Buy milk! ") + "]");', say: "gives [buy milk]", lines: ["[buy milk]"], hint: "The title ends with a space, so the mark is not at the end yet. Remove the outer spaces first."}
+    - {label: "many spaces", add: 'Console.WriteLine("[" + Key("  Buy   MILK ") + "]");', say: "gives [buy milk]", lines: ["[buy milk]"], hint: "Several spaces between two words become one."}
+    - {label: "v1.0 release", add: 'Console.WriteLine("[" + Key("v1.0 release") + "]");', say: "gives [v1.0 release]", lines: ["[v1.0 release]"], hint: "A dot in the middle stays. Remove marks only at the end."}
+    - {label: "only spaces", add: 'Console.WriteLine("[" + Key("   ") + "]");', say: "gives []", lines: ["[]"], hint: "A title without words has an empty key."}
+year-right:
+  chapter: 2
+  title: A loop that ends
+  task: "Day 1 is January 1, 1980. `YearOf` finds the year for a number of days. On the last day of a leap year, this version never ends. Repair the loop, so that each round makes progress. `DateTime.IsLeapYear(year)` tells you whether a year is a leap year."
+  start: |
+    static int YearOf(int days)
+    {
+        int year = 1980;
+        while (days > 365)
+        {
+            if (DateTime.IsLeapYear(year))
+            {
+                if (days > 366)
+                {
+                    days -= 366;
+                    year += 1;
+                }
+            }
+            else
+            {
+                days -= 365;
+                year += 1;
+            }
+        }
+        return year;
+    }
+
+    Console.WriteLine(YearOf(10592));   // December 30, 2008
+  hints:
+    - "The number 365 in the condition is not right for every year. What should it be compared with?"
+    - "Write a small method: `static int DaysIn(int year) => DateTime.IsLeapYear(year) ? 366 : 365;`"
+    - "Then the whole loop is `while (days > DaysIn(year)) { days -= DaysIn(year); year += 1; }`."
+  solution: 02/YearRight
+  tests:
+    - {label: "YearOf(10592)", add: "Console.WriteLine(YearOf(10592));", say: "gives 2008", num: [2008], hint: "December 30, 2008. It must still work after your repair."}
+    - {label: "YearOf(10593)", add: "Console.WriteLine(YearOf(10593));", say: "gives 2008", num: [2008], hint: "December 31, 2008. 366 days are left, and 2008 has 366 days. So this day still belongs to 2008."}
+    - {label: "YearOf(10594)", add: "Console.WriteLine(YearOf(10594));", say: "gives 2009", num: [2009], hint: "January 1, 2009."}
+    - {label: "YearOf(366)", add: "Console.WriteLine(YearOf(366));", say: "gives 1980", num: [1980], hint: "1980 is a leap year too, so day 366 is its last day."}
+    - {label: "YearOf(1)", add: "Console.WriteLine(YearOf(1));", say: "gives 1980", num: [1980], hint: "The very first day."}

@@ -16,7 +16,7 @@ def data(n): return yaml.safe_load(read(f"data/{n}.yml")) or {}
 
 VIDEO = r"\b(videos?|on (the )?screen|narrat\w+|in this course|this course|slides?|subtitles?|transcripts?|recording|pause here|see you|welcome back|let['’]s dive|you['’]ll (see|hear)|dot net|c sharp|dot cs|equals equals)\b"
 BRITISH = r"\b(colou?rs?(?<!color)(?<!colors)|centre\w*|optimis\w+|organis\w+|behaviour\w*|favour\w*|recognis\w+|characteris\w+|analys(e|ed|ing)|grey|whilst|practise\w*|cancelled|licence|programme|judgement)\b"
-SECRET = r"[\w.+-]+@(?![Ee]xample\.com|anthropic)[\w-]+\.\w+|sk-[A-Za-z0-9-]{12,}|gh[pousr]_\w{20,}|AKIA\w{16}|C:\\Users"
+SECRET = r"[\w.+-]+@(?![Ee]xample\.(?:com|org)|anthropic)[\w-]+\.\w+|sk-[A-Za-z0-9-]{12,}|gh[pousr]_\w{20,}|AKIA\w{16}|C:\\Users"
 # These words are often wrong, because there is an exception. Every use must be read once and written into tools/claims-ok.txt.
 CLAIM = r"\b(always|never|every|nobody|everyone|everybody|nothing|only|impossible|all|none|any|must|cannot|best|worst|most)\b"
 
@@ -40,10 +40,10 @@ for n, w in texts.items():
         for m in re.finditer(VIDEO, w, re.I): bad(n, f"sounds like a video: “{w[max(0, m.start() - 30):m.end() + 20].strip()}”")
     for m in re.finditer(BRITISH, w, re.I): bad(n, f"British spelling: {m[0]}")
     for m in re.finditer(r"\b(\w+) \1\b", w):
-        if m[1] not in ("had", "that"): bad(n, f"word twice: {m[0]}")
+        if m[1] not in ("had", "that", "no", "yes"): bad(n, f"word twice: {m[0]}")
     for m in re.finditer(r"\bTODO\b|lorem|\w ,|\w \.(?=\s|$)|“[^”\n]*\n\n", w): bad(n, f"check this mark: “{w[max(0, m.start() - 20):m.end() + 10].strip()}”")
     for m in re.finditer(r"\b(a) (?=[aeio]\w)|\b(an) (?=[bcdfgjklmnpqrstvwxyz])", w, re.I):
-        if not re.match(r"(one|eu|SDK|ADR|MVC|HT|and |or )", w[m.end():m.end() + 6], re.I): bad(n, f"a or an: “{m[0]}{w[m.end():m.end() + 8]}”")
+        if not re.match(r"(one|eu|equals|SDK|ADR|MVC|HT|and |or )", w[m.end():m.end() + 6], re.I): bad(n, f"a or an: “{m[0]}{w[m.end():m.end() + 8]}”")
 for p in glob.glob("docs/**/*.md", recursive=True) + glob.glob("data/*") + glob.glob("docs/assets/js/*.js") + glob.glob("code/**/*.*", recursive=True) + glob.glob("*.*"):
     if os.path.isfile(p) and not p.endswith((".ico", ".woff2", ".png", ".webp")):
         for m in re.finditer(SECRET, read(p)): bad(p, f"looks like private data: {m[0]}")
@@ -74,7 +74,7 @@ for p in pages:
     if (meta["chapter"], meta["lesson"]) != (c, l): bad(n, "chapter or lesson number does not fit the file name")
     body = t.split("---\n", 2)[2]; start = body.split("\n## ")[0]
     if len(start.split()) < 35: bad(n, "no motivation before the first heading")
-    for what, rx in {"a definition": r"^::: rule ", "common mistakes": r"^::: mistakes", "a quick check": r"^\{\{ask ", "explain it yourself": r"^## Explain it yourself\n\n\{\{tell ", "an experiment or a program": r"^\{\{(sim|code) ", "an example or a reason": r"^::: (example|why)"}.items():
+    for what, rx in {"a definition or a main idea": r"^::: (rule|idea) ", "common mistakes": r"^::: mistakes", "a quick check": r"^\{\{ask ", "explain it yourself": r"^## Explain it yourself\n\n\{\{tell ", "an experiment or a program": r"^\{\{(sim|code) ", "an example or a reason": r"^::: (example|why)"}.items():
         if not re.search(rx, t, re.M): bad(n, f"has no {what}")
     if t.count("\n::: ") != len(re.findall(r"^:::$", t, re.M)): bad(n, "a box is not closed")
     if not meta.get("needs"): bad(n, "does not say what to know before")

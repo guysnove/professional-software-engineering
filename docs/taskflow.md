@@ -32,7 +32,15 @@ dotnet run --project TaskFlow
 
 The third line runs the tests, and the fourth starts the app. The terminal shows its address. You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-The comments in the code, such as “Chapter 25”, mean the chapters of the first book.
+Other comments, such as “Chapter 25”, mean the chapters of the first book.
+
+## What this book has added
+
+| Chapter | What is new | Tests | Code |
+|---|---|---|---|
+| [2](chapters/ch02/9-taskflow-warns-you.md) | A warning when you add a task that you already have | 54 | [taskflow-ch02](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch02) |
+
+New lines in the code have a comment such as “Book 2, chapter 2”.
 
 ## Where it goes
 

@@ -26,3 +26,33 @@ ch1-8:
 ch1-9:
   question: "Explain to somebody who does not program why “one person forgot a server” is not a good explanation of the Knight Capital accident."
   points: ["People make mistakes sometimes, so the process must catch them.", "Old code was still there, and an old setting got a new meaning.", "Nothing compared the eight servers, and nobody checked the work.", "There was no quick and safe way to stop it."]
+ch2-1:
+  question: "Explain the four techniques to a friend, with the example of planning a trip."
+  points: ["Decomposition: divide it, for example into travel, place to sleep and activities.", "Pattern recognition: notice what is like an earlier trip.", "Abstraction: use only what matters, such as dates and prices.", "Algorithm design: write exact steps that somebody else could follow."]
+ch2-2:
+  question: "Why is a cooking recipe usually not an algorithm? How could you turn it into one?"
+  points: ["It leaves things open, such as “to taste” or “until golden”.", "A cook can decide with experience. A computer cannot.", "You need exact amounts, times and conditions.", "It must also say what comes in, what comes out, and when it ends."]
+ch2-3:
+  question: "A colleague wants to start with the loop at once. How do you explain that five lines of text come first?"
+  points: ["We must agree what “the same customer” means.", "Awkward examples show decisions that nobody has made yet.", "The text says what comes in, what comes out, and what is not included.", "It is cheaper to change five lines of text than finished code."]
+ch2-4:
+  question: "What does tracing by hand give you that reading the code does not?"
+  points: ["You see the value of each variable at each step.", "You follow what is written, not what you meant.", "You know what the program should do, so you notice where it does something else."]
+ch2-5:
+  question: "Describe how you would look for a mistake in a program that gives a wrong total."
+  points: ["Find an input that always gives the wrong total.", "Make this input as small as possible.", "Say what should come out, and compare.", "Trace it until the value is not what you expect.", "Repair the cause and keep the test."]
+ch2-6:
+  question: "Explain with the post office why pigeonholes need so much less work than comparing every pair."
+  points: ["Each letter is handled once.", "The key shows directly where it belongs.", "Letters are not compared with each other.", "With every pair, twice as many letters mean about four times as much work."]
+ch2-7:
+  question: "Why should you test an order of exactly 100, and not only one of 50 and one of 200?"
+  points: ["Something changes at the limit, so mistakes are likely there.", "A wrong `>` in place of `>=` gives a wrong answer only at exactly 100.", "50 and 200 give the right answer even with this mistake."]
+ch2-8:
+  question: "Two colleagues argue: “shortest first” or “earliest deadline first”? How do you help them?"
+  points: ["First ask what the goal is.", "Shortest first is good for finishing early on average.", "Earliest deadline first keeps the worst delay small.", "A small example can show where the two differ."]
+ch2-9:
+  question: "How can a method be wrong although each of its steps is right?"
+  points: ["The steps depend on each other, so their order matters.", "One step can leave something behind that an earlier step should have removed.", "Only a test of the whole method finds this."]
+ch2-10:
+  question: "Explain to an owner of the player why it froze on this one day and worked again the next day."
+  points: ["December 31 was day 366 of a leap year.", "The program compared the days with 365 and went into the loop.", "Inside, it did nothing, because 366 is not more than 366.", "So it went around forever. The next day the number was 367, and it could go on."]

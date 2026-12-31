@@ -206,7 +206,7 @@ def read_book():
     book = {}
     for n, title in load("book.yml").items():
         ls = []
-        for f in sorted((ROOT / f"docs/chapters/ch{n:02d}").glob("[0-9]-*.md")):
+        for f in sorted((ROOT / f"docs/chapters/ch{n:02d}").glob("[0-9]*-*.md"), key=lambda f: int(f.name.split("-")[0])):
             t = f.read_text(encoding="utf-8"); words = len(re.findall(r"\w+", t.split("---", 2)[2])); more = 3 * len(re.findall(r"^\{\{(?:sim|exercise|tell) ", t, re.M))
             ls.append((f.name, re.search(r"^# (.+)$", t, re.M)[1], round(words / 170 + more)))
         book[n] = {"title": title, "lessons": ls}

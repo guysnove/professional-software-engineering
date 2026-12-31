@@ -9,3 +9,10 @@ brightcart-german: {run: 01/BrightCart, culture: de_DE, says: "Processed 5 order
 brightcart-german-ana: {run: 01/BrightCart, culture: de_DE, says: "TOTAL: 2758,4"}
 brightcart-english: {run: 01/BrightCart, culture: en_US, says: "Processed 5 orders, revenue 270.922"}
 pinned: {run: 01/Pinned, says: "Nothing changed. All 6 orders give the same result as before."}
+duplicates: {run: 02/Duplicates}
+groups: {run: 02/Groups}
+discount: {run: 02/Discount}
+schedule: {run: 02/Schedule}
+titlekey: {run: 02/TitleKey}
+daystoyear: {run: 02/DaysToYear}
+yearright: {run: 02/YearRight, says: "2008"}

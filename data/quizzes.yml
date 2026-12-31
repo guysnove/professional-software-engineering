@@ -63,3 +63,67 @@
 - question: "Explain in your own words: why did the plan for BrightCart start with tests and not with the lost orders?"
   answer: "Without tests, nobody could see whether a repair changes something else by accident. The tests take little time and make the later steps safer. The lost orders come right after that."
   read: [8-a-safe-plan.md, A safe plan for repairs]
+2:
+- question: Which list names the four techniques of computational thinking?
+  options: ["Divide the problem, recognize patterns, leave out details, write exact steps", "Plan the program, build it, test it, release it", "Read the input, store it, process it, print the output", "Read the task, guess the answer, type the code, run it"]
+  right: 0
+  why: "They are often called decomposition, pattern recognition, abstraction and algorithm design."
+  read: [1-four-ways-to-think.md, Four ways to think]
+- question: Which of these belongs to the definition of an algorithm?
+  options: ["It is written in C#", "It uses at least one loop", "It comes to an end", "It is the fastest solution"]
+  right: 2
+  why: "An algorithm has exact steps and must end. The language and the speed do not matter for the definition."
+  read: [2-what-an-algorithm-is.md, What an algorithm is]
+- question: What is a good reason to write down awkward examples before you program?
+  options: ["They make the program run faster", "They show decisions that nobody has made yet", "The compiler needs them", "They replace the tests"]
+  right: 1
+  why: "The customer without an address is such an example. Somebody had to decide what should happen."
+  read: [3-understand-before-you-solve.md, Understand before you solve]
+- question: How many comparisons does “compare every pair” make for 10 customers?
+  options: ["10", "20", "100", "45"]
+  right: 3
+  why: "10 × 9 ÷ 2 = 45. The number 100 would also compare customers with themselves, and count each pair twice."
+  read: [4-pseudocode-and-tracing.md, Pseudocode and tracing by hand]
+- question: "What does a trace table show?"
+  options: ["How long each line takes", "Who changed each line", "The value of each variable, step by step", "All the tests of a program"]
+  right: 2
+  why: "You follow the algorithm by hand and write down the values in each row."
+  read: [4-pseudocode-and-tracing.md, Pseudocode and tracing by hand]
+- question: A test fails. You are not sure whether the test or the code is wrong. What do you do?
+  options: ["Trace a small example by hand and decide", "Change the test, because that is quicker", "Delete the test", "Run it again until it passes"]
+  right: 0
+  why: "Your trace tells you what the result should be. Then you know which of the two to change."
+  read: [5-code-that-runs-and-is-wrong.md, Code that runs and is wrong]
+- question: The shop grows from 1,000 to 10,000 customers. How many times as many comparisons does “every pair” need, roughly?
+  options: ["10", "20", "1,000", "100"]
+  right: 3
+  why: "10 times as many customers mean about 10 × 10 = 100 times as many pairs."
+  read: [6-a-faster-way.md, A faster way]
+- question: You have written a fast and clever version of a simple algorithm. How can you test it well?
+  options: ["Measure whether it is really faster than before", "Compare its results with those of the simple version, on many inputs", "Ask a colleague whether the code looks elegant", "Test it with one typical input from the shop"]
+  right: 1
+  why: "The simple version is easy to trust. If the two disagree, one of them has a mistake."
+  read: [6-a-faster-way.md, A faster way]
+- question: "The rule is: a password needs at least 8 characters. Which pair of tests checks the limit best?"
+  options: ["4 and 20 characters", "8 and 9 characters", "7 and 8 characters", "1 and 100 characters"]
+  right: 2
+  why: "7 must be refused and 8 must be accepted. The rule changes between these two."
+  read: [7-the-edges.md, The edges]
+- question: Coins are worth 1, 3 and 4. A greedy rule takes the largest coin that fits. How many coins does it use for 6?
+  options: ["Three: 4, 1 and 1", "Two: 3 and 3", "Six: only ones", "It cannot pay 6"]
+  right: 0
+  why: "It takes 4 first and never goes back. Two coins, 3 and 3, would be better, so this greedy rule is not always best."
+  read: [8-what-does-best-mean.md, "What does “best” mean?"]
+- question: Why does the title matcher of TaskFlow not build a dictionary?
+  options: ["A dictionary cannot have a text such as a title as its key", "A dictionary needs a database, and the matcher has none", "A dictionary treats capitals and small letters as equal", "It looks for one title only, and filling a dictionary means going through all tasks anyway"]
+  right: 3
+  why: "A dictionary helps when you ask many times. For a single question, one pass through the list is enough."
+  read: [9-taskflow-warns-you.md, TaskFlow warns you]
+- question: On which day did the loop in the music player never end?
+  options: ["On every February 29", "On the last day of a leap year", "On January 1 of each year", "On each day after the year 2008"]
+  right: 1
+  why: "366 days were left. That is more than 365, so the loop went on, but not more than 366, so it did nothing."
+  read: [10-frozen-for-a-day.md, "Case study: frozen for one day"]
+- question: "In one sentence: what makes this loop end? `for (int i = 0; i < list.Count; i++)`"
+  answer: "`i` grows by 1 in each round, and when it reaches the number of items, the condition is false. (This is true as long as nothing inside the loop changes `i` or adds items to the list.)"
+  read: [10-frozen-for-a-day.md, "Case study: frozen for one day"]

@@ -4,14 +4,14 @@ A free interactive book. It continues [C# and ASP.NET Core: From Zero to a Real 
 
 **Read it here: https://guysnove.github.io/professional-software-engineering/**
 
-The book is growing. Chapter 1 of 30 is ready.
+The book is growing. Chapters 1 and 2 of 30 are ready.
 
 ## What is inside
 
 | Folder or file | What it holds |
 |---|---|
 | `docs/chapters/` | The text, one file for each lesson |
-| `code/` | The programs of the book, and TaskFlow version 1 in `code/taskflow-v1/` |
+| `code/` | The programs of the book, and TaskFlow version 1 in `code/taskflow-v1/`, and after chapter 2 in `code/taskflow-ch02/` |
 | `data/` | Chapter names, quizzes, questions, exercises, words and the learning graph |
 | `figures/` | The drawings |
 | `docs/assets/js/sims.js` | The experiments |
