@@ -729,4 +729,76 @@
       b.append(P("From the stack itself:", "small"), row(push, pop), P("Inherited from the list:", "small"), row(mid, bot), o, s, row(btn("Start again", again, "btn alt"))); again();
     } };
 
+  /* ---------- chapter 9 ---------- */
+  S.isit = { at: [9, 1], title: "Refactoring or not?", intro: "Decide for each change.",
+    run: sorter([["r", "Refactoring"], ["c", "Changes the result"]], [
+      ["You give the variable x the name daysLate.", "r", "Nobody outside can notice it.", { c: "Which user or program could see the difference?" }],
+      ["You notice that the discount is missing for children, and add it.", "c", "A useful repair. It changes prices, so it gets a step and a test of its own.", { r: "Children pay another price afterwards." }],
+      ["Two methods contain the same rule. You put it into one place, and both ask it.", "r", "If both copies did the same, no result changes.", { c: "Do the callers get other answers? No." }],
+      ["Two methods contain nearly the same rule: one says >, the other says >=. You put it into one place.", "c", "For one value, one of the callers now gets another answer. First decide which rule is right.", { r: "Look closely: the two copies were not equal." }],
+      ["The list is loaded in one query and not in a hundred. The same rows come back in the same order.", "r", "The result is the same. It is faster too, so measure it.", { c: "The same rows in the same order: what could a user notice, except the speed?" }]]) };
+
+  S.net = { at: [9, 2], title: "How tight is the net?", intro: "Somebody makes a slip in the new version: weight >= 20 in place of weight > 20. Choose your test weights, and see whether the net notices it.",
+    run(b) {
+      const W = [1, 5, 10, 19.99, 20, 20.01, 25, 35], on = W.map((_, i) => i === 1 || i === 6), g = svg(420, 70, "Test weights"), r = el("div", "row2"), s = say(); let m = 40;
+      const draw = () => { g.clear(); g.add("line", { x1: 10, x2: 410, y1: 36, y2: 36, class: "axis" }); const X = w => w > 19 && w < 21 ? 200 + (w - 20) * 2500 : 10 + w * 10.5 + (w > 21 ? 20 : -10 * (w / 20)); W.forEach((w, i) => { g.add("circle", { cx: X(w), cy: 36, r: 7, class: on[i] ? "stale" : "hit" }); g.add("text", { x: X(w), y: 60, "text-anchor": "middle", class: "soft" }, w); }); const n = on.filter(Boolean).length, hit = on[4]; s.className = "say " + (hit ? "ok" : "bad"); s.textContent = !n ? "Without test weights, there is no net." : hit ? `The slip is found. Only the weight 20 shows it: the old version adds no surcharge, the new one adds 10.` : `${plural(n, "weight")}, and the slip slips through. Old and new give the same answers for all of them.`; };
+      W.forEach((w, i) => r.append(check(` ${w} kg`, on[i], v => { on[i] = v; draw(); }))); b.append(r, g, s); draw();
+    } };
+
+  S.extract = { at: [9, 3], title: "Extract a method, step by step", intro: "Go through the steps, and watch both places.",
+    run(b) {
+      const F = [["double total = BasePrice(...);\n\n// heavy parcels cost more\nif (weight > 20)\n{\n    total = total + 10;\n}\n\nreturn total;", "", "Find lines that do one job. The comment marks the place."],
+        ["double total = BasePrice(...);\n\n// heavy parcels cost more\nif (weight > 20)\n{\n    total = total + 10;\n}\n\nreturn total;", "static ... AddHeavySurcharge(...)\n{\n    if (weight > 20)\n    {\n        total = total + 10;\n    }\n}", "Copy the lines into a new method. Its name says what the comment said."],
+        ["double total = BasePrice(...);\n\n// heavy parcels cost more\nif (weight > 20)\n{\n    total = total + 10;\n}\n\nreturn total;", "static double AddHeavySurcharge(double total, double weight)\n{\n    if (weight > 20)\n    {\n        total = total + 10;\n    }\n    return total;\n}", "The lines read total and weight, so both become parameters. They change total, so it is given back."],
+        ["double total = BasePrice(...);\ntotal = AddHeavySurcharge(total, weight);\nreturn total;", "static double AddHeavySurcharge(double total, double weight)\n{\n    if (weight > 20)\n    {\n        total = total + 10;\n    }\n    return total;\n}", "Put the call where the lines were. The comment is gone, because the name says the same."],
+        ["double total = BasePrice(...);\ntotal = AddHeavySurcharge(total, weight);\nreturn total;", "static double AddHeavySurcharge(double total, double weight)\n{\n    if (weight > 20)\n    {\n        total = total + 10;\n    }\n    return total;\n}", "Run the tests. All answers are the same: save the step in Git."]], a = el("pre"), c = el("pre"), s = say();
+      const draw = v => { const f = F[v - 1]; a.textContent = f[0]; c.textContent = f[1] || "// (no new method yet)"; s.textContent = f[2]; }; b.append(range("Step:", 1, 5, 1, draw), a, c, s); draw(1);
+    } };
+
+  S.hats = { at: [9, 4], title: "Which hat are you wearing?", intro: "Four changes were made in the coupon code. Decide which ones go into this step, and run the comparison.", tip: "The numbers come from the program in lesson 7. If the first change that alters results is in, it covers the same cases as before.",
+    run(b) {
+      const C = [["Replace “== true” by nothing", 0], ["Turn the chain of ifs into a switch", 0], ["Give the number 30 a name", 0], ["Let “half” count like “HALF”", 1560]], on = C.map(() => false), s = say(); const run = btn("Compare 11,520 answers", () => { const n = on.filter(Boolean).length, d = C.reduce((a, c, i) => a + (on[i] ? c[1] : 0), 0); s.className = "say " + (d ? "bad" : "ok"); s.textContent = !n ? "Nothing has changed yet: 11,520 the same, 0 different." : d ? `${(11520 - d).toLocaleString("en-US")} the same, ${d.toLocaleString("en-US")} different. ` + (n > 1 ? "The step mixes two hats. If you did not know the answer already, you would now have to search all changes for the cause." : "This is a change for the feature hat. Ask the owner first.") : `11,520 the same, 0 different. ${n === 1 ? "This change belongs" : "These changes belong"} to the refactoring hat.`; }, "btn");
+      C.forEach(([t], i) => b.append(row(check(" " + t, false, v => { on[i] = v; s.className = "say"; s.textContent = "Not compared yet."; })))); b.append(row(run), s); s.textContent = "Not compared yet.";
+    } };
+
+  S.zones = { at: [9, 5], title: "Work with the price list", intro: "The table holds the prices, and there is one calculation. Choose a country and a weight.",
+    run(b) {
+      const Z = [["US, CA", 5, 1.2, "3-5 days", 15, 2.5, "1-2 days"], ["UK, DE, FR", 9, 2, "5-8 days", 25, 4, "2-3 days"], ["all others", 20, 3.5, "10-15 days"]]; let c = 0, w = 5, e = false; const t = el("table", "tbl"), s = say();
+      const draw = () => { const h = el("tr"); ["Zone", "Standard", "Express"].forEach(x => h.append(el("th", "", x))); t.replaceChildren(h, ...Z.map((z, i) => { const r = el("tr", i === c ? "hit" : ""); r.append(el("td", "", z[0]), el("td", "", `${z[1]} + ${z[2]} × kg`), el("td", "", z[4] ? `${z[4]} + ${z[5]} × kg` : "–")); return r; })); const z = Z[c], a = e ? z[4] : z[1], p = e ? z[5] : z[2]; s.textContent = a == null ? "There is no express in this row, so the answer is: not available." : `${a} + ${p} × ${w} = ${(a + p * w).toFixed(2)}, ${e ? z[6] : z[3]}. The same line of code for each row.`; };
+      b.append(row(pick("Country:", [[0, "US"], [1, "DE"], [2, "JP"]], v => { c = +v; draw(); })), range("Weight:", 1, 20, 5, v => { w = v; draw(); }, v => v + " kg"), row(check(" Express", false, v => { e = v; draw(); })), t, s); draw();
+    } };
+
+  S.parallel = { at: [9, 6], title: "Add, move, remove", intro: "Six places call the old method. Move them one by one. When may you delete it?",
+    run(b) {
+      let add = false, moved = 0, gone = false, dead = false; const o = el("div", "servers"), s = say();
+      const draw = t => { o.replaceChildren(...[..."ABCDEF"].map((c, i) => { const d = el("div", "srv" + (dead && i >= moved ? " bad" : i < moved ? " two" : "")); d.append(el("b", "", "Caller " + c), el("span", "", i < moved ? "asks the new method" : dead ? "does not work" : "asks the old method")); return d; })); a.disabled = add; m.disabled = !add || moved === 6 || dead; r.disabled = gone || dead; s.className = "say " + (dead ? "bad" : "ok"); s.textContent = t; };
+      const a = btn("Add the new method", () => { add = true; draw("Both methods exist. The old one asks the new one. The program works."); }, "btn"), m = btn("Move the next caller", () => { moved++; draw(moved < 6 ? `${plural(6 - moved, "caller")} still ${moved === 5 ? "uses" : "use"} the old method. The program works, and you could release it now.` : "Nobody uses the old method any more."); }, "btn"), r = btn("Delete the old method", () => { if (moved < 6) { dead = true; draw(`Too early. ${plural(6 - moved, "caller")} ${moved === 5 ? "is" : "are"} broken. Undo it.`); } else { gone = true; draw("Done. One method, one way, and there was no day on which the program did not work."); } }, "btn alt"), again = () => { add = gone = dead = false; moved = 0; draw("All callers use the old method."); }; b.append(row(a, m, r, btn("Start again", again, "btn alt")), o, s); again();
+    } };
+
+  S.cent = { at: [9, 7], title: "Where does the cent come from?", intro: "Choose a value with three digits after the point. See how double and decimal are rounded to cents.", tip: "The second line shows the value that a double really stores, with 17 digits.",
+    run(b) {
+      const o = el("div", "cols"), s = say(); const draw = k => { const v = k * 10 + 5, t = `${Math.floor(v / 1000)}.${String(v % 1000).padStart(3, "0")}`, d = Number(t), real = d.toPrecision(20), dd = Number(real.slice(0, 19)), cents = Math.floor(v / 10), ev = cents % 2 ? cents + 1 : cents, x = BigInt(Math.round(d * 2 ** 45)) * 1000n, y = BigInt(v) * (2n ** 45n), dc = x > y ? cents + 1 : x < y ? cents : ev, f = c => (c / 100).toFixed(2); o.replaceChildren(box("", "As a double", P(d.toPrecision(17)), P(`${x > y ? "a bit above" : x < y ? "a bit below" : "exactly in"} the middle → ${f(dc)}`)), box("", "As a decimal", P(t), P(`exactly in the middle, to the even digit → ${f(ev)}`))); s.className = "say " + (dc === ev ? "ok" : "bad"); s.textContent = dc === ev ? "Here, both give the same result." : "One cent of difference. Nobody made a mistake in the arithmetic. The two types store the number differently."; };
+      b.append(range("Value:", 100, 260, 102, draw, k => { const v = k * 10 + 5; return `${Math.floor(v / 1000)}.${String(v % 1000).padStart(3, "0")}`; }), o, s); draw(102);
+    } };
+
+  S.payback = { at: [9, 8], title: "Does the repair pay off?", intro: "Compare what a debt costs in a year with what the repair costs.",
+    run(b) {
+      let i = 1, n = 6, r = 4; const g = svg(420, 150, "Costs over a year"), s = say(), X = m => 34 + m * 31, Y = d => 128 - Math.min(116, d * 116 / 30);
+      const draw = () => { g.clear(); g.add("line", { x1: 34, x2: 408, y1: 128, y2: 128, class: "axis" }); g.add("line", { x1: 34, x2: 34, y1: 10, y2: 128, class: "axis" }); [0, 6, 12].forEach(m => g.add("text", { x: X(m) - (m === 12 ? 14 : 0), y: 146, "text-anchor": "middle", class: "soft" }, m ? `month ${m}` : "today")); const y = i * n; g.add("line", { x1: X(0), y1: Y(0), x2: X(y > 30 ? 12 * 30 / y : 12), y2: Y(Math.min(30, y)), class: "l1" }); g.add("line", { x1: X(0), y1: Y(r), x2: X(12), y2: Y(r), class: "l2" }); const k = y ? 12 * r / y : 99; s.textContent = `Interest: ${plural(y, "day")} a year (solid line). Repair: ${plural(r, "day")} (dashed line). ` + (k <= 12 ? `The repair has paid off after about ${k < 1 ? "a few weeks" : plural(Math.ceil(k), "month")}.` : y ? `It would take ${(k / 12).toFixed(1)} years to pay off. Accept it for now, and write it down.` : "Nobody touches this code, so the debt costs nothing."); };
+      b.append(range("Extra days for each change:", 0, 5, 1, v => { i = v; draw(); }), range("Changes a year:", 0, 24, 6, v => { n = v; draw(); }), range("Days for the repair:", 1, 25, 4, v => { r = v; draw(); }), g, s); draw();
+    } };
+
+  S.slip = { at: [9, 9], title: "Find the slip", intro: "The task list, sorted by priority, before and after the move. Choose which version of the new line is used.",
+    run(b) {
+      const T = [["Write report", 0, 0], ["Call supplier", 0, 0], ["Login report", 0, 1], ["Fix the login", 1, 0], ["Plan team lunch", 2, 0]], N = ["High", "Medium", "Low"], o = el("div", "cols"), s = say(); let v = "a";
+      const old = [...T].sort((x, y) => x[2] - y[2] || x[1] - y[1]), draw = () => { const now = [...T].sort((x, y) => v === "a" ? x[1] - y[1] : x[2] - y[2] || x[1] - y[1]), f = (t, L, c) => box("", t, ...L.map((x, i) => P(`${c && old[i] !== x ? "≠ " : ""}${x[0]} (${N[x[1]]}${x[2] ? ", done" : ""})`, "small"))); o.replaceChildren(f("Approved", old), f("Received", now, 1)); const d = now.filter((x, i) => x !== old[i]).length; s.className = "say " + (d ? "bad" : "ok"); s.textContent = d ? `${d} rows are different. “Login report” is done and stands among the open tasks.` : "No difference. Finished tasks come last, as before."; };
+      b.append(row(pick("The new line:", [["a", "OrderBy(priority)"], ["b", "OrderBy(done), then priority"]], x => { v = x; draw(); })), o, s); draw();
+    } };
+
+  S.rewrite = { at: [9, 10], title: "Two ways to a new program", intro: "An old program has ten parts. Compare what the users have after some months.", tip: "Simple assumptions: replacing one part takes 2 months. The rewrite needs 2 months for each part too, and can be used when all ten are ready.",
+    run(b) {
+      const g = svg(420, 116, "Ten parts of the program in both ways"), s = say(); const draw = m => { g.clear(); const a = Math.floor(m / 2); [0, 1].forEach(k => { g.add("text", { x: 6, y: 18 + k * 56, class: "bold" }, k ? "Part by part" : "Start again from nothing"); for (let i = 0; i < 10; i++) { const live = k ? i < a : a >= 10; g.add("rect", { x: 6 + i * 41, y: 26 + k * 56, width: 38, height: 24, class: live ? "stale" : "hit" }); } }); s.textContent = m === 0 ? "Users have ten old parts in both cases." : a < 10 ? `After ${plural(m, "month")}, the users have ${plural(a, "new part")} in the second way. In the first way, ${plural(a, "part")} ${a === 1 ? "is" : "are"} written, and nobody can use ${a === 1 ? "it" : "them"} yet.` : "Now both are new. In the first way, all mistakes show up in the same week."; };
+      const key = el("p", "key"); key.innerHTML = '<span><i class="stale"></i> new, and in use</span> <span><i class="hit"></i> old, still in use</span>'; b.append(range("Months:", 0, 20, 6, draw), g, key, s); draw(6);
+    } };
+
 })();

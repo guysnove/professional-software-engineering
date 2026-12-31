@@ -511,3 +511,67 @@
 - question: "Explain in one or two sentences why a class that is hard to test usually has a design problem."
   answer: "It is tied to things such as a server, the clock or shared data, and nobody can exchange them. A test only shows this first; later, each other user of the class has the same trouble."
   read: [1-glued-together.md, "Glued together"]
+9:
+- question: Which one is a refactoring?
+  options: ["Repairing a wrong tax rate", "Adding a coupon", "Splitting a long method, with the same results as before", "Making the text of an error friendlier"]
+  right: 2
+  why: "Only the structure changes. The other three change something that a user can notice."
+  read: [1-change-without-changing.md, "Change without changing"]
+- question: What do you need before you refactor old code?
+  options: ["A net that shows whether the results stay the same", "A newer version of the programming language", "The person who wrote the code years ago", "A free week without any other work"]
+  right: 0
+  why: "Without it, you only hope that nothing has changed."
+  read: [2-build-the-net.md, "First build the net"]
+- question: How do you choose the inputs for a golden master?
+  options: ["A few numbers, chosen by chance", "Only the cases that customers use most", "The orders of the three largest customers", "Many combinations, also at the edges of the rules"]
+  right: 3
+  why: "Slips such as `>` in place of `>=` only show at the edges."
+  read: [2-build-the-net.md, "First build the net"]
+- question: You find a mistake in the old code while you clean up. What do you do with it?
+  options: ["Repair it in the same step", "Keep it for now, and write it down as a question", "Delete the method", "Tell nobody"]
+  right: 1
+  why: "Somebody may rely on it. Whether it is changed is a decision, and it gets a step of its own."
+  read: [2-build-the-net.md, "First build the net"]
+- question: What comes first?
+  options: ["Give all numbers names", "Simplify all conditions", "Cut the method into pieces, without changing them", "Turn the code into a table"]
+  right: 2
+  why: "Then each ugly part is in a box with a label, and you can clean them one by one."
+  read: [3-named-pieces.md, "Cut it into named pieces"]
+- question: “While I am here, I will just let the coupon work with small letters too.” What is this?
+  options: ["Changing hats without noticing", "Extract Method", "A good refactoring", "A parallel change"]
+  right: 0
+  why: "The result changes. In our example, it changed 1,560 of 11,520 prices."
+  read: [4-one-hat-at-a-time.md, "One hat at a time"]
+- question: Why must a parallel change have a third phase?
+  options: ["The compiler demands it after some time", "The new way works only after it", "The callers need it to find the new way", "Otherwise two ways stay, and both need care"]
+  right: 3
+  why: "Two ways to do the same thing confuse each new reader."
+  read: [6-rebuild-while-open.md, "Rebuild while the shop is open"]
+- question: 32.675 became 32.67 with `double` and 32.68 with `decimal`. Why?
+  options: ["`decimal` always rounds up", "The `double` was a tiny bit smaller than 32.675", "`double` cuts off all digits", "The weight was different"]
+  right: 1
+  why: "Most decimal fractions cannot be stored exactly in a `double`."
+  read: [7-one-cent.md, "One cent"]
+- question: What is the interest of a technical debt?
+  options: ["The cost of the repair", "The salary of the developer", "The extra cost in each change as long as it stays", "The age of the code"]
+  right: 2
+  why: "It decides whether the repair pays off."
+  read: [8-debt-and-interest.md, "Debt and interest"]
+- question: Where should you look first for debt that is worth paying?
+  options: ["In code that is complicated and changes often", "In the oldest file", "In the longest file", "In the tests"]
+  right: 0
+  why: "There you pay interest each week. Complicated code that nobody touches costs little."
+  read: [8-debt-and-interest.md, "Debt and interest"]
+- question: What did the approved file of TaskFlow show when we read it for the first time?
+  options: ["That the test was wrong", "That a search for “report” does not find “reports”", "That the database was empty", "That the order was random"]
+  right: 1
+  why: "It was no mistake of the refactoring, but a question for the users. Reading the file is worth it."
+  read: [9-the-largest-class.md, "TaskFlow’s largest class"]
+- question: What is meant by a strangler fig in software?
+  options: ["A mistake that slowly uses up all the memory", "A tool that finds and deletes code that is not used", "A new program that is written next to the old one for years", "New code that replaces an old program part by part"]
+  right: 3
+  why: "It works on each day, and each new part is used as soon as it is ready."
+  read: [10-never-from-scratch.md, "Case study: starting again from nothing"]
+- question: "Explain in one or two sentences why a golden master is a better net than your own memory."
+  answer: "It asks the old code itself and compares thousands of answers in a moment, also for cases that you would not have thought of. We guessed 75.65 for one parcel, and the code said 99.88."
+  read: [2-build-the-net.md, "First build the net"]

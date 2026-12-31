@@ -972,3 +972,134 @@ card-fake:
     - {label: "a declined card", add: 'var g1 = new FakeGateway { Decline = true }; Console.WriteLine(Checkout(g1, "4242", 25m) + " " + g1.Charged.Count);', say: "gives declined, and nothing was charged", lines: ["declined 0"], hint: "If the card is declined, the list stays empty."}
     - {label: "what was charged", add: 'var g2 = new FakeGateway(); Checkout(g2, "4242", 25m); Checkout(g2, "4242", 5m); Console.WriteLine(g2.Charged.Sum() == 30m);', say: "is 30.00 together", lines: ["True"], hint: "Remember each amount in the list."}
     - {label: "nothing to pay", add: 'var g3 = new FakeGateway(); Console.WriteLine(Checkout(g3, "4242", 0m) + " " + g3.Charged.Count);', say: "does not touch the card", lines: ["nothing to pay 0"], hint: "`Checkout` does not even ask the gateway here."}
+differences:
+  chapter: 9
+  title: Build a net
+  task: "`Differences` gets the old version and the new version of a calculation, and a list of inputs. Give back for how many inputs the two answers are **different**."
+  start: |
+    static int Differences(Func<int, int> before, Func<int, int> now, int[] inputs)
+    {
+        return 0;
+    }
+
+    Console.WriteLine(Differences(x => x * 2, x => x + x, [1, 2, 3]));
+  hints:
+    - "`before(x)` gives you the old answer, and `now(x)` the new one."
+    - "Go through all inputs and count the cases in which the two are not equal."
+    - "`if (before(x) != now(x)) count++;`"
+  solution: 09/Differences
+  tests:
+    - {label: "two ways to double", add: "Console.WriteLine(Differences(x => x * 2, x => x + x, [1, 2, 3, 100]));", say: "give 0 differences", num: [0], hint: "Both calculate the same."}
+    - {label: "a mistake at the edge", add: "Console.WriteLine(Differences(x => x > 20 ? 1 : 0, x => x >= 20 ? 1 : 0, [18, 19, 20, 21, 22]));", say: "gives 1 difference", num: [1], hint: "Only for 20, the answers are different."}
+    - {label: "everything is different", add: "Console.WriteLine(Differences(x => x, x => -x - 1, [0, 1, 2]));", say: "gives 3 differences", num: [3], hint: "Count each input for which the answers differ."}
+    - {label: "no inputs", add: "Console.WriteLine(Differences(x => 1, x => 2, []));", say: "gives 0 differences", num: [0], hint: "Without inputs, nothing can be compared. So choose your inputs well."}
+extract-base:
+  chapter: 9
+  title: Take out the base price
+  task: "`Fee` calculates what a visitor pays for the pool. Take the part that depends on the age out into a method `BaseFee(int age)`. All results stay the same."
+  start: |
+    static decimal Fee(int age, bool student, bool evening)
+    {
+        decimal fee = 0;
+        if (age < 6)
+        {
+            fee = 0;
+        }
+        else
+        {
+            if (age < 18)
+            {
+                fee = 5;
+            }
+            else
+            {
+                fee = 9;
+            }
+        }
+        if (student == true)
+        {
+            fee = fee - 2;
+        }
+        if (evening == true)
+        {
+            fee = fee + 1;
+        }
+        return fee;
+    }
+
+    Console.WriteLine(Fee(30, true, false));
+  hints:
+    - "The new method: `static decimal BaseFee(int age)`. Copy the first part into it, and give the fee back."
+    - "In `Fee`, the first line becomes `decimal fee = BaseFee(age);`."
+    - "A child of 4 who is a student pays -2. Strange, but this is what the program does today. Keep it, and write it down as a question."
+  solution: 09/Fee
+  tests:
+    - {label: "BaseFee for 5, 6 and 18", add: 'Console.WriteLine($"{BaseFee(5)} {BaseFee(6)} {BaseFee(18)}");', say: "gives 0 5 9", lines: ["0 5 9"], hint: "The page looks for a method `BaseFee(int age)`. Look at the edges 6 and 18."}
+    - {label: "an adult student", add: "Console.WriteLine(Fee(30, true, false));", say: "pays 7", num: [7], hint: "9 minus 2."}
+    - {label: "a child in the evening", add: "Console.WriteLine(Fee(10, false, true));", say: "pays 6", num: [6], hint: "5 plus 1."}
+    - {label: "the strange case", add: "Console.WriteLine(Fee(4, true, false));", say: "still gives -2", num: [-2], hint: "It looks wrong, and perhaps it is. But a refactoring keeps it. Ask before you change it."}
+days-table:
+  chapter: 9
+  title: Turn it into a table
+  task: "`Days` says how long a parcel takes. Replace the chain of `if` by a `Dictionary<string, int>`. Countries that are not in the table need 20 days."
+  start: |
+    static int Days(string country)
+    {
+        if (country == "US") return 2;
+        if (country == "CA") return 4;
+        if (country == "DE") return 7;
+        if (country == "FR") return 7;
+        if (country == "JP") return 12;
+        return 20;
+    }
+
+    Console.WriteLine(Days("CA"));
+  hints:
+    - '`var days = new Dictionary<string, int> { ["US"] = 2, ... };`'
+    - "`days[country]` throws an exception for an unknown country. You need the way with a usual value."
+    - "`return days.GetValueOrDefault(country, 20);`"
+  solution: 09/Table
+  tests:
+    - {label: "Canada", add: 'Console.WriteLine(Days("CA"));', say: "needs 4 days", num: [4], hint: "Look at the row for CA."}
+    - {label: "Japan", add: 'Console.WriteLine(Days("JP"));', say: "needs 12 days", num: [12], hint: "Look at the row for JP."}
+    - {label: "an unknown country", add: 'Console.WriteLine(Days("BR"));', say: "needs 20 days", num: [20], hint: "Brazil is not in the table. Use `GetValueOrDefault`."}
+    - {label: "It uses a table", add: 'Console.WriteLine(Days("DE") + Days("FR"));', say: "gives 14, with a Dictionary", num: [14], code: "Dictionary\\s*<", hint: "The results are right. The task is to replace the chain of `if`."}
+keep-behavior:
+  chapter: 9
+  title: Shorter, but the same
+  task: "Make this method short and clear: at most two `if` or `?:` in total. Each result must stay exactly the same, also the strange one for a title of spaces."
+  start: |
+    static string Label(string name, string? title, int stars)
+    {
+        string text = "";
+        if (title != null)
+        {
+            if (title != "")
+            {
+                text = text + title;
+                text = text + " ";
+            }
+        }
+        text = text + name;
+        if (stars > 0)
+        {
+            text = text + " ";
+            for (int i = 0; i < stars; i++)
+            {
+                text = text + "*";
+            }
+        }
+        return text;
+    }
+
+    Console.WriteLine(Label("Ana", "Dr.", 2));
+  hints:
+    - "`title is null or \"\"` replaces the two nested `if`."
+    - "`new string('*', stars)` makes a text of stars."
+    - "`string.IsNullOrWhiteSpace(title)` would change the result for a title of spaces. Do not use it here."
+  solution: 09/Keep
+  tests:
+    - {label: "with title and stars", add: 'Console.WriteLine("[" + Label("Ana", "Dr.", 2) + "]");', say: "gives [Dr. Ana **]", lines: ["[Dr. Ana **]"], hint: "There is one space between the parts."}
+    - {label: "only a name", add: 'Console.WriteLine("[" + Label("Ben", null, 0) + "]");', say: "gives [Ben]", lines: ["[Ben]"], hint: "No space before or after the name."}
+    - {label: "a title of one space", add: 'Console.WriteLine("[" + Label("Ben", " ", 0) + "]");', say: "gives [  Ben], with two spaces", lines: ["[  Ben]"], hint: "Today, a title of one space is kept. Keep it, although it looks wrong."}
+    - {label: "It is shorter", add: 'Console.WriteLine("[" + Label("Eva", "", 1) + "]");', say: "gives [Eva *], without a loop", lines: ["[Eva *]"], code: "^(?![\\s\\S]*\\bfor\\b)", hint: "The result is right. Now replace the loop."}

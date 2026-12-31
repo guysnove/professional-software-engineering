@@ -248,3 +248,33 @@ ch8-9:
 ch8-10:
   question: "Why should you think longer about a public class than about a private one?"
   points: ["Others build on what is public.", "You do not know who they are.", "Taking something away breaks their programs.", "Private things can be changed on any day."]
+ch9-1:
+  question: "Explain refactoring to somebody who does not write programs."
+  points: ["The inside is put in order.", "From outside, nothing changes.", "I have a comparison, such as new cables in an old house.", "It makes later changes cheaper."]
+ch9-2:
+  question: "You must change a method that has no tests and that nobody understands. How do you begin?"
+  points: ["First record what it does today.", "Choose many inputs, also at the edges.", "Compare each new version with the record.", "Write strange things down, and keep them for now."]
+ch9-3:
+  question: "Describe the steps of Extract Method."
+  points: ["Find lines that do one job.", "Copy them into a method with a good name.", "Hand in what they read, and give back what they change.", "Put in the call, and run the tests."]
+ch9-4:
+  question: "What are the two hats, and why do you wear only one?"
+  points: ["One is for changing the structure.", "The other is for changing what the program does.", "If you mix them, you cannot tell whether a difference was intended."]
+ch9-5:
+  question: "How do you recognize code that wants to be a table?"
+  points: ["The same calculation appears several times.", "Only the values are different.", "New cases mean copying and changing numbers."]
+ch9-6:
+  question: "How can you change a method that thirty places call, without breaking the program?"
+  points: ["Add the new way next to the old one.", "The old one asks the new one.", "Move the callers one by one.", "Delete the old way at the end."]
+ch9-7:
+  question: "Why can a better type be a change that you must announce?"
+  points: ["The result can differ, even if only by a cent.", "Customers and other programs can see it.", "Somebody should decide it, and it gets a step of its own."]
+ch9-8:
+  question: "What are repair and interest? Give an example."
+  points: ["Repair: the cost of fixing it now.", "Interest: the extra cost in each change until then.", "My example has numbers or at least “each month”.", "I can say whether I would pay it."]
+ch9-9:
+  question: "How did the golden master find the slip in the order of the tasks?"
+  points: ["It had recorded what 240 addresses showed before.", "After the move, six of them were different.", "A finished task stood among the open ones.", "The old code had sorted by “done” first."]
+ch9-10:
+  question: "Your team wants to rewrite an old program. Which questions do you ask?"
+  points: ["What is the real problem, and is it everywhere or in one part?", "Can the users wait so long?", "Do we know all the special cases?", "Can we replace it part by part?"]

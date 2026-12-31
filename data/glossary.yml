@@ -503,3 +503,35 @@
   name: composition
   chapter: 8
   meaning: A class has another one inside and uses it.
+- id: refactoring
+  name: refactoring
+  chapter: 9
+  meaning: Changing the structure of code without changing what it does.
+- id: golden-master
+  name: golden master
+  chapter: 9
+  meaning: A record of all answers of the old code for many inputs. Each new version is compared with it.
+- id: seam
+  name: seam
+  chapter: 9
+  meaning: A place where a test can replace something without rewriting the code around it.
+- id: extract-method
+  name: Extract Method
+  chapter: 9
+  meaning: Putting some lines that do one job into a method of their own, with a good name.
+- id: parallel-change
+  name: parallel change
+  chapter: 9
+  meaning: Add the new way next to the old one, move the callers, and then remove the old way.
+- id: interest
+  name: interest
+  chapter: 9
+  meaning: What a technical debt costs in each change, as long as it stays.
+- id: hotspot
+  name: hotspot
+  chapter: 9
+  meaning: Code that is complicated and changes often.
+- id: strangler-fig
+  name: strangler fig
+  chapter: 9
+  meaning: Replacing an old program part by part, until nothing asks the old one any more.

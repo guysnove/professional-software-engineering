@@ -43,5 +43,9 @@
  "square": "rectangle: 20\nsquare:    16\n",
  "wrap": "log: telling Ana\nmail to Ana\ntext message to Ana\n",
  "fixedlist": "changed: 10, 2, 3\nIsReadOnly: True\nAdd: Collection was of a fixed size.\n",
- "tangled": "  (real money moves)\n  (a real mail to Ana)\nAna: paid\nBen: not enough CAP\n"
+ "tangled": "  (real money moves)\n  (a real mail to Ana)\nAna: paid\nBen: not enough CAP\n",
+ "legacy": "Total: 8.00 (3-5 days)\nTotal: 31.50 (2-3 days)\nFree shipping (5-8 days)\nExpress is not available for BR\n",
+ "clean": "Answer { Total = 35, Days = 2-3 days, Problem =  }\nAnswer { Total = 0, Days = , Problem = Express is not available for BR }\nTotal: 35.00 (2-3 days)\n",
+ "compare": "cleaned up: 11,520 the same, 0 different\ncoupons ignore capitals: 9,960 the same, 1,560 different\n    first: US -1 kg, coupon half, 0 items: Total: 3.80 (3-5 days) -> Total: 1.90 (3-5 days)\ndecimal in place of double: 11,392 the same, 128 different\n    first: US 7.3 kg, coupon none, 11 items: Total: 32.67 (1-2 days) -> Total: 32.68 (1-2 days)\n",
+ "cent": "as double:  32.674999999999997 is rounded to 32.67\nas decimal: 32.675 is rounded to 32.68\n"
 }

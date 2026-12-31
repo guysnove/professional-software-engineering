@@ -212,3 +212,16 @@ fake | Fake | 8/7 | injection
 composition | Wrap, Do Not Inherit | 8/8 | lsp injection
 two-doors | Two Doors, One Set of Rules | 8/9 | srp ocp guarded-copy
 public-promise | Public Means Promised | 8/10 | lsp composition
+@ CHANGE | Changing Code Safely
+refactoring | Change Without Changing | 9/1 | clean-steps
+golden-master | Golden Master | 9/2 | refactoring characterization limit-test
+seam | Seam | 9/2 | golden-master injection
+extract | Extract Method | 9/3 | refactoring one-job
+two-hats | One Hat at a Time | 9/4 | extract golden-master
+code-to-data | Code Becomes Data | 9/5 | dry two-hats
+parallel-change | Add, Move, Remove | 9/6 | extract srp
+one-cent | A Better Type Can Change the Result | 9/7 | golden-master money-type
+interest | Repair and Interest | 9/8 | technical-debt price-question
+hotspot | Hotspot | 9/8 | interest complexity-number
+approve-file | Read Before You Approve | 9/9 | golden-master
+strangler | Part by Part | 9/10 | parallel-change rewrite-repair

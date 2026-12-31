@@ -1,0 +1,53 @@
+using Microsoft.Extensions.Time.Testing;
+using TaskFlow.Models;
+using TaskFlow.Services;
+
+namespace TaskFlow.Tests.Unit;
+
+// Book 2, chapter 8: each rule alone, without a web request and without a database.
+public class NewTaskRulesTests
+{
+    private readonly FakeTimeProvider _clock = new(new DateTimeOffset(2026, 11, 18, 9, 0, 0, TimeSpan.Zero));
+
+    [Theory, Trait("Req", "FR-TASK-3")]
+    [InlineData("2026-11-17", false)]
+    [InlineData("2026-11-18", true)]
+    [InlineData(null, true)]
+    public async Task NotInThePast(string? due, bool fine) =>
+        Assert.Equal(fine, await new DueNotInPastRule(_clock).CheckAsync(Due(due)) is null);
+
+    [Theory, Trait("Req", "FR-TASK-4")]
+    [InlineData("2031-11-18", true)]
+    [InlineData("2031-11-19", false)]
+    [InlineData(null, true)]
+    public async Task WithinFiveYears(string? due, bool fine) =>
+        Assert.Equal(fine, await new DueWithinFiveYearsRule(_clock).CheckAsync(Due(due)) is null);
+
+    [Fact, Trait("Req", "FR-DUP-1")]
+    public async Task WarningsAreAsked_OnlyWithoutErrors()
+    {
+        var error = new Complains(isWarning: false);
+        var warning = new Complains(isWarning: true);
+
+        var problems = await new NewTaskChecker([warning, error]).ProblemsAsync(new TaskInput(), withWarnings: true);
+
+        Assert.False(Assert.Single(problems).IsWarning);
+        Assert.Equal(0, warning.Asked);
+    }
+
+    // A rule that exists only in this test. The checker works with it, because it knows only the interface.
+    private sealed class Complains(bool isWarning) : INewTaskRule
+    {
+        public int Asked { get; private set; }
+        public bool IsWarning => isWarning;
+
+        public Task<RuleProblem?> CheckAsync(TaskInput input)
+        {
+            Asked++;
+            return Task.FromResult<RuleProblem?>(new RuleProblem("Title", "no", isWarning));
+        }
+    }
+
+    private static TaskInput Due(string? date) =>
+        new() { Title = "Test", Due = date is null ? null : DateOnly.ParseExact(date, "yyyy-MM-dd") };
+}
