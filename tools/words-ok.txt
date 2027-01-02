@@ -264,3 +264,17 @@ iso
 iec
 int
 lions
+equifax
+shostack
+xss
+httponly
+owasp
+csrf
+https
+sha
+dependabot
+samesite
+hiv
+spoofing
+stride
+log4j

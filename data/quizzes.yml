@@ -1215,3 +1215,67 @@
 - question: "Explain in one or two sentences why 100 percent coverage does not prove that the tests are good."
   answer: "Coverage only says that each line ran during the tests. Whether anybody looked at the results, and whether the tests would notice a mistake, shows up only if you make a mistake on purpose."
   read: [6-who-tests-the-tests.md, "Who tests the tests?"]
+20:
+- question: Which of these can an attacker **not** simply invent?
+  options: ["The value of a hidden field", "A cookie that the server has encrypted", "The address", "A header"]
+  right: 1
+  why: "He can send any cookie, but without the key, he cannot make a valid one. Everything else is only text."
+  read: [1-a-visitor-with-a-plan.md, "A visitor with a plan"]
+- question: What is a threat model?
+  options: ["A list of all known attackers", "A program that attacks others", "An insurance", "A plan for what can go wrong"]
+  right: 3
+  why: "Two pages are enough for a beginning."
+  read: [2-four-questions.md, "Four questions"]
+- question: "`' OR 1=1 --` was typed into a search. What does `--` do there?"
+  options: ["It makes the rest a comment", "It deletes the whole table", "It subtracts twice", "It ends the program"]
+  right: 0
+  why: "So the closing quotation mark of the program no longer bothers."
+  read: [3-text-that-commands.md, "Text that turns into a command"]
+- question: Which line in Razor should make you suspicious?
+  options: ["`@task.Title`", "`<label asp-for=\"Title\">`", "`@Html.Raw(task.Title)`", "`@Model.Count`"]
+  right: 2
+  why: "It puts the text into the page without encoding it."
+  read: [4-a-script-in-the-name.md, "A script in the name"]
+- question: What stands in first place on the OWASP list of 2025?
+  options: ["Weak passwords", "Broken access control", "Old browsers", "Too few tests"]
+  right: 1
+  why: "“May *you* do *this*?” is forgotten more often than anything else."
+  read: [5-somebody-elses-number.md, "Somebody else’s number"]
+- question: What does the anti-forgery token prove?
+  options: ["That the form comes from our own page", "That the password is right", "That the user is a human", "That the page is new"]
+  right: 0
+  why: "A strange page cannot read it, so it cannot send it along."
+  read: [6-the-loyal-browser.md, "The browser is loyal, also to the wrong person"]
+- question: What is salt good for?
+  options: ["It makes the hash shorter", "It encrypts the password", "It is a second password", "Equal passwords get different hashes"]
+  right: 3
+  why: "So nobody can calculate one table for all users in advance."
+  read: [7-passwords-and-keys.md, "Passwords and other secrets"]
+- question: Where does the password of the mail server belong during development?
+  options: ["Into `appsettings.json`", "Into a comment", "Into the user secrets", "Into the README"]
+  right: 2
+  why: "They lie in your user folder, outside the project, and are not committed."
+  read: [7-passwords-and-keys.md, "Passwords and other secrets"]
+- question: What was the hardest question for many companies after the hole in Log4j?
+  options: ["“Who is to blame?”", "“Where do we use it at all?”", "“What does it cost?”", "“What is a log?”"]
+  right: 1
+  why: "It had often come along with another library."
+  read: [8-the-code-of-others.md, "The code of others"]
+- question: Why should even a wrong password not be written into the log?
+  options: ["It may be almost the right one", "It is too long for a line", "Logs cannot store it", "It slows down the sign-in"]
+  right: 0
+  why: "And the log is read by more people than the database."
+  read: [9-what-the-log-tells.md, "What the log tells, and to whom"]
+- question: What did we do after repairing the title of a task?
+  options: ["Nothing more", "We deleted the test again", "We made titles shorter", "We looked at projects and steps"]
+  right: 3
+  why: "The same mistake likes to live next door."
+  read: [10-five-findings.md, "TaskFlow: five findings"]
+- question: What should you ask about a protection that never reports anything?
+  options: ["Whether it costs too much", "Whether it can be switched off", "Whether it still works", "Whether it is pretty"]
+  right: 2
+  why: "At Equifax, it had been broken for many months."
+  read: [11-seventy-six-days.md, "Case study: seventy-six days"]
+- question: "Explain in one or two sentences why it is not enough to check that somebody is signed in."
+  answer: "It only says who the person is. For each thing, the program must also ask whether this person may do this with it. Otherwise, each user can reach the data of all others by changing a number."
+  read: [5-somebody-elses-number.md, "Somebody else’s number"]

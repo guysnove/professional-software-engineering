@@ -635,3 +635,36 @@ ch19-9:
 ch19-10:
   - {question: "Why did the program work for years, and not in Ariane 5?", options: ["It had been changed", "The conditions were different", "The computer was older"], right: 1, why: "The new rocket was faster, and the number became too large."}
   - {question: "Why did the spare computer not help?", options: ["It was switched off", "Nobody had installed it", "It ran the same program"], right: 2, why: "So it made the same mistake at the same time."}
+ch20-1:
+  - {question: "A button for deleting is hidden for normal users. Is the function protected?", options: ["No, the request can be sent anyway", "Yes, nobody can click it", "Yes, if it is well hidden"], right: 0, why: "An attacker does not use your page. He writes the request himself."}
+  - {question: "What does “closed from the beginning” mean?", options: ["The site opens at nine", "Whoever forgets something has a closed door", "All pages are secret"], right: 1, why: "A forgotten page is then an annoyance, and no hole."}
+ch20-2:
+  - {question: "What do you look for in the drawing of your program?", options: ["Beautiful colors", "The longest arrow", "Places where data crosses a border"], right: 2, why: "There, something that you do not control meets something that you do."}
+  - {question: "You decide not to do anything about a danger. Is this allowed?", options: ["Yes, if it is written down with a reason", "No, never", "Yes, if nobody notices"], right: 0, why: "Accepting is a decision. Forgetting is not."}
+ch20-3:
+  - {question: "How do you protect a search against SQL injection?", options: ["Forbid quotation marks", "Hand over the words as a parameter", "Write the command in capital letters"], right: 1, why: "Then the words are only ever a value, whatever they contain."}
+  - {question: "What do all attacks of this family have in common?", options: ["They need a fast computer", "They come at night", "Data ends up where commands are read"], right: 2, why: "So keep the two apart, in SQL, in pages, and everywhere else."}
+ch20-4:
+  - {question: "When do you make `<` harmless for a page?", options: ["When the text goes out into the page", "When the text comes in", "Once a week"], right: 0, why: "What is dangerous depends on where the text goes."}
+  - {question: "What is the Content-Security-Policy good for?", options: ["It encodes the text", "It is a second wall", "It makes the page faster"], right: 1, why: "The browser then ignores scripts that are in the middle of the page."}
+ch20-5:
+  - {question: "Ben is signed in and opens `/tasks/17`, which belongs to Ana. What was forgotten if he sees it?", options: ["To ask who he is", "To encrypt the address", "To ask whose task it is"], right: 2, why: "Being a guest does not open every room."}
+  - {question: "How do you find such a hole with a test?", options: ["Ana creates it, and Ben tries it", "Ana looks at her own task", "With a very long title"], right: 0, why: "As the owner, everything works. Only somebody else shows the hole."}
+ch20-6:
+  - {question: "Why does a strange page succeed in sending a form in Ana’s name?", options: ["It knows her password", "The browser sends her cookie along", "TaskFlow is too slow"], right: 1, why: "Loyal as it is, it does so for each request to TaskFlow."}
+  - {question: "What does the mark `HttpOnly` do?", options: ["It encrypts the cookie", "It deletes the cookie in the evening", "No script can read the cookie"], right: 2, why: "So even a script that has got in cannot carry it away."}
+ch20-7:
+  - {question: "Why should the hash for passwords be slow?", options: ["Guessing billions of them then takes too long", "So that the server has a rest", "Slow is more exact"], right: 0, why: "A user does not notice a tenth of a second. A thief does, billions of times."}
+  - {question: "A key was in a public repository. What do you do first?", options: ["Delete the commit", "Make the key worthless", "Wait and see"], right: 1, why: "Somebody may have it already. Only a new key helps."}
+ch20-8:
+  - {question: "What was wrong with our old check for packages?", options: ["It was too slow", "It knew no packages", "It reported holes and did not fail"], right: 2, why: "The automatic build looks only at whether it ended well."}
+  - {question: "Why should you update packages in small steps?", options: ["Large jumps break more at once", "Small ones are cheaper", "Otherwise, the license expires"], right: 0, why: "And if a hole becomes known, the step to the repaired version is small."}
+ch20-9:
+  - {question: "What belongs into the log if somebody deletes a task?", options: ["The title and the notes", "The numbers of the user and the task", "Nothing"], right: 1, why: "With the numbers, those who are allowed to can find out the rest."}
+  - {question: "A title contains a line break and an invented line. What is the danger?", options: ["The title is too long", "The page looks ugly", "The log shows something that never happened"], right: 2, why: "Whoever reads it quickly, or with a program, believes it."}
+ch20-10:
+  - {question: "How could two administrators come into being?", options: ["Both looked before one of them was saved", "The rule was missing", "Somebody had guessed the password"], right: 0, why: "Look, wait, write: the pattern from Chapter 14."}
+  - {question: "A test that plays an attacker is green at once. What do you do with it?", options: ["Delete it", "Keep it as a guard", "Make it slower"], right: 1, why: "It makes sure that the protection stays."}
+ch20-11:
+  - {question: "Why did the device that checked the traffic not notice anything?", options: ["The strangers were too quick", "It was switched off on purpose", "Its certificate had expired"], right: 2, why: "And nobody had noticed that it had stopped checking."}
+  - {question: "How do we make sure that an update is not forgotten?", options: ["The build fails", "We send an e-mail", "One person is responsible"], right: 0, why: "Nobody has to read or forward anything."}

@@ -2101,3 +2101,82 @@ build-a-gate:
     - {label: "just below", add: 'Console.WriteLine($"{Passes(749, 1000, 75)} {Passes(2, 3, 67)}");', say: "False False", lines: ["False False"], hint: "Do not round. Two of three are 66.67 percent."}
     - {label: "nothing to test", add: 'Console.WriteLine(Passes(0, 0, 75));', say: "passes, and does not crash", lines: ["True"], hint: "Ask about `all == 0` before you divide."}
     - {label: "a very large project", add: 'Console.WriteLine(Passes(30_000_000, 40_000_000, 75));', say: "True", lines: ["True"], hint: "100 times 30 million does not fit into an int. Calculate with long."}
+encode-it:
+  chapter: 20
+  title: Make it harmless
+  task: "Write `Encode`, which makes a text harmless for a page: `&` becomes `&amp;`, `<` becomes `&lt;`, `>` becomes `&gt;`, `\"` becomes `&quot;`, and `'` becomes `&#39;`. (In a real program, use `WebUtility.HtmlEncode`. Here, you should see how it works.) Be careful with the order!"
+  start: |
+    static string Encode(string text)
+    {
+        return text.Replace("<", "&lt;");
+    }
+
+    Console.WriteLine(Encode("<b>Tom & Jerry</b>"));
+  hints:
+    - "Five times `Replace`, one after the other."
+    - "If you replace `<` first and `&` afterward, `&lt;` turns into `&amp;lt;`. So `&` has to come first."
+  solution: 20/Encode
+  tests:
+    - {label: "a script", add: 'Console.WriteLine(Encode("<script>alert(1)</script>"));', say: "is only text now", lines: ["&lt;script&gt;alert(1)&lt;/script&gt;"], hint: "Replace both < and >."}
+    - {label: "the order", add: 'Console.WriteLine(Encode("a < b & c"));', say: "a &lt; b &amp; c", lines: ["a &lt; b &amp; c"], hint: "Replace & first. Otherwise, you encode your own work a second time."}
+    - {label: "leaving an attribute", add: 'Console.WriteLine(Encode("\" onclick=\"steal()"));', say: "the quotation marks are encoded, too", lines: ["&quot; onclick=&quot;steal()"], hint: "With a quotation mark, somebody can end an attribute and begin a new one."}
+    - {label: "Mr. O’Brien", add: 'Console.WriteLine(Encode("O''Brien"));', say: "O&#39;Brien", lines: ["O&#39;Brien"], hint: "The simple quotation mark becomes &#39;."}
+safe-return:
+  chapter: 20
+  title: Only back to our own site
+  task: "`SafeReturn` gets the address to which somebody should go after signing in. Give it back if it is an address on our own site: it begins with a single `/`. Otherwise, give back `\"/\"`. Watch out for `//evil.example` and `/\\evil.example`: browsers understand both as another site."
+  start: |
+    static string SafeReturn(string? url)
+    {
+        return url ?? "/";
+    }
+
+    Console.WriteLine(SafeReturn("/tasks/3"));
+  hints:
+    - "First: is there anything at all, and does it begin with `/`?"
+    - "Then the second character: neither `/` nor `\\`. In C#, a backslash in a text is written `\"\\\\\"`."
+  solution: 20/SafeReturn
+  tests:
+    - {label: "our own pages", add: 'Console.WriteLine($"{SafeReturn("/tasks/3")} {SafeReturn("/")}");', say: "stay", lines: ["/tasks/3 /"], hint: "A single slash at the beginning is fine, also if nothing follows."}
+    - {label: "another site, openly", add: 'Console.WriteLine($"{SafeReturn("https://evil.example")} {SafeReturn("evil.example")}");', say: "back to the home page", lines: ["/ /"], hint: "It must begin with a slash."}
+    - {label: "two slashes, and a slash with a backslash", add: 'Console.WriteLine($"{SafeReturn("//evil.example")} {SafeReturn("/\\evil.example")}");', say: "both are refused", lines: ["/ /"], hint: "Look at the second character."}
+    - {label: "nothing at all", add: 'Console.WriteLine($"{SafeReturn(null)} {SafeReturn("")}");', say: "the home page, and no crash", lines: ["/ /"], hint: "Ask about null and an empty text first."}
+mask-it:
+  chapter: 20
+  title: Recognizable, but not readable
+  task: "For the log, `Mask` hides an e-mail address: the first character stays, then come three stars, and the part from `@` on stays. If it is no address (no `@`, or nothing in front of it), give back only three stars, so that nothing gets through."
+  start: |
+    static string Mask(string email)
+    {
+        return email;
+    }
+
+    Console.WriteLine(Mask("ana@example.com"));
+  hints:
+    - "`int at = email.LastIndexOf('@');`, and from there on: `email[at..]`"
+    - "If `at` is smaller than 1, there is nothing in front of it: `return \"***\";`"
+  solution: 20/Mask
+  tests:
+    - {label: "a normal address", add: 'Console.WriteLine(Mask("ana@example.com"));', say: "a***@example.com", lines: ["a***@example.com"], hint: "First character, three stars, and the rest from @ on."}
+    - {label: "a short and a long one look the same", add: 'Console.WriteLine($"{Mask("b@example.com")} {Mask("benjamin.franklin@example.com")}");', say: "the length is not given away", lines: ["b***@example.com b***@example.com"], hint: "Always three stars, no matter how many characters were there."}
+    - {label: "somebody has typed the password into the field", add: 'Console.WriteLine($"{Mask("sunshine11")} {Mask("@home")}");', say: "nothing gets through", lines: ["*** ***"], hint: "If it does not look like an address, hide everything."}
+who-may:
+  chapter: 20
+  title: Who may do what?
+  task: "Give back the right status. Nobody signed in (`user` is `null`): 401. The action `accounts` (the list of all accounts): 200 for administrators, otherwise 403. All other actions concern one thing with an `owner`: 200 for the owner, and 404 for everybody else, **also for the administrator**."
+  start: |
+    static int WhoMay(string? user, bool isAdmin, string action, string owner)
+    {
+        return 200;
+    }
+
+    Console.WriteLine(WhoMay("ana", false, "read", "ana"));
+  hints:
+    - "From the outside to the inside: first who it is, then the special action, then the owner."
+    - "Being an administrator is no reason to read private tasks. As few rights as possible."
+  solution: 20/WhoMay
+  tests:
+    - {label: "nobody is signed in", add: 'Console.WriteLine($"{WhoMay(null, false, "read", "ana")} {WhoMay(null, true, "accounts", "")}");', say: "401, twice", lines: ["401 401"], hint: "Without a user, nothing else counts."}
+    - {label: "the list of accounts", add: 'Console.WriteLine($"{WhoMay("ana", false, "accounts", "")} {WhoMay("eve", true, "accounts", "")}");', say: "403 for Ana, 200 for the administrator", lines: ["403 200"], hint: "Everybody knows that this page exists. So 403 is fine."}
+    - {label: "my task, and somebody else’s", add: 'Console.WriteLine($"{WhoMay("ana", false, "delete", "ana")} {WhoMay("ben", false, "read", "ana")}");', say: "200 and 404", lines: ["200 404"], hint: "Compare the user with the owner."}
+    - {label: "the administrator and Ana’s task", add: 'Console.WriteLine(WhoMay("eve", true, "read", "ana"));', say: "404: private stays private", num: [404], hint: "The role gives access to the list of accounts, and to nothing else."}

@@ -344,3 +344,15 @@ gate | Gates and Floors | 19/7 | quality-numbers style-file
 rule-first | A Rule, Test-First | 19/8 | example-list look-yourself
 survivors | Survivors Are Questions | 19/9 | mutation rule-first
 old-conditions | It Has Always Worked | 19/10 | gate independent
+@ SEC | Security
+attacker-eyes | A Visitor with a Plan | 20/1 | say-no
+threat-model | Four Questions | 20/2 | attacker-eyes risk
+text-command | Text Becomes a Command | 20/3 | attacker-eyes
+xss | A Script in the Name | 20/4 | text-command
+access-control | Somebody Else’s Number | 20/5 | attacker-eyes behind-answer
+second-proof | A Second Proof | 20/6 | access-control
+secrets | Passwords and Keys | 20/7 | attacker-eyes
+package-gate | A Gate for Packages | 20/8 | gate
+log-privacy | What the Log Tells | 20/9 | text-command catch-place
+findings | A Finding Becomes a Test | 20/10 | threat-model look-write bug-test
+silent-guard | A Guard Who Is Silent | 20/11 | package-gate secrets

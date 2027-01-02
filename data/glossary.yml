@@ -903,3 +903,51 @@
   name: definition of done
   chapter: 19
   meaning: 'A list on which a team has agreed: when is something really finished?'
+- id: threat-model
+  name: threat model
+  chapter: 20
+  meaning: A short document about what can go wrong with a program, and what protects it.
+- id: trust-boundary
+  name: trust boundary
+  chapter: 20
+  meaning: The place where data passes from something you do not control to something you do.
+- id: injection
+  name: injection
+  chapter: 20
+  meaning: An attack in which a text from outside is carried out as a command.
+- id: cross-site-scripting-xss
+  name: cross-site scripting (XSS)
+  chapter: 20
+  meaning: An attack in which a foreign script runs in your page.
+- id: cross-site-request-forgery-csrf
+  name: cross-site request forgery (CSRF)
+  chapter: 20
+  meaning: An attack in which a strange page sends a request in the name of a user who is signed in.
+- id: encoding
+  name: encoding
+  chapter: 20
+  meaning: Translating special characters so that they are shown and not carried out.
+- id: authentication
+  name: authentication
+  chapter: 20
+  meaning: Finding out who somebody is.
+- id: authorization
+  name: authorization
+  chapter: 20
+  meaning: Finding out whether somebody may do a certain thing.
+- id: hash
+  name: hash
+  chapter: 20
+  meaning: A fingerprint of a text that cannot be calculated backward.
+- id: salt
+  name: salt
+  chapter: 20
+  meaning: A random piece of text that is added to each password before hashing.
+- id: vulnerability
+  name: vulnerability
+  chapter: 20
+  meaning: A hole through which somebody can do something that should not be possible.
+- id: owasp
+  name: OWASP
+  chapter: 20
+  meaning: A foundation that collects knowledge about the security of web programs.

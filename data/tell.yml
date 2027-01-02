@@ -599,3 +599,36 @@ ch19-9:
 ch19-10:
   question: "What do you learn from the forty seconds of Ariane 5?"
   points: ["Code is tested for its old conditions.", "Nobody had tried out the new flight path.", "The calculation was not needed any more.", "The reason was not written down."]
+ch20-1:
+  question: "Why should you not trust anything that comes from the browser?"
+  points: ["The request can be written by hand.", "Hidden fields and buttons are only hints.", "So check on the server.", "Closed from the beginning."]
+ch20-2:
+  question: "Explain the four questions with the mountain tour."
+  points: ["Where do we go: a drawing with borders.", "What can go wrong: six kinds.", "What do we do: repair, leave out, hand over, accept.", "Was it good: a test for each danger."]
+ch20-3:
+  question: "What is SQL injection, and what helps against it?"
+  points: ["A text from outside is pasted into a command.", "It ends the text and adds its own command.", "Parameters keep value and command apart.", "Forbidding characters is not enough."]
+ch20-4:
+  question: "How can a name do harm in a page?"
+  points: ["It contains a script, and the browser runs it.", "It has all rights of the page.", "Encode when it goes out.", "A header as a second wall."]
+ch20-5:
+  question: "What is the difference between “Who are you?” and “May you do this?”"
+  points: ["The first is asked once, at the sign-in.", "The second is asked for each thing, each time.", "Example: the hotel with the key card.", "Test it as somebody else."]
+ch20-6:
+  question: "How does a strange page manage to delete something in Ana’s name, and how is it prevented?"
+  points: ["The browser sends the cookie along.", "A secret in our own form is missing there.", "SameSite: the cookie stays at home.", "A GET changes nothing."]
+ch20-7:
+  question: "How do you treat the passwords of your users, and how your own keys?"
+  points: ["Users: only recognize, never read.", "A slow hash with salt.", "Own keys: outside the project.", "If one got out: make it worthless at once."]
+ch20-8:
+  question: "Why can a hole in your program be in code that you have never seen?"
+  points: ["Packages bring along other packages.", "They run with all rights of the program.", "The build compares them with a list of known holes.", "And it has to fail."]
+ch20-9:
+  question: "What belongs into a log, and what does not?"
+  points: ["Who, what, when, and whether it worked.", "Numbers in place of texts.", "No passwords, not even wrong ones.", "No line breaks from outside."]
+ch20-10:
+  question: "Tell somebody about the two administrators."
+  points: ["The first account gets special rights.", "Two register at the same moment.", "Both look, and nobody is there yet.", "Looking and writing became one unit."]
+ch20-11:
+  question: "What went wrong at Equifax, apart from the hole itself?"
+  points: ["The message did not reach the right people.", "Passwords lay in a file.", "The guard had been asleep for months.", "A process depended on one person."]

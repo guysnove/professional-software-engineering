@@ -102,3 +102,7 @@ nowandthen: {run: 18/NowAndThen}
 parking: {run: 19/Parking}
 mutants: {run: 19/Mutants}
 rocket: {run: 19/Rocket}
+sql: {run: 20/Sql}
+html: {run: 20/Html}
+notes: {run: 20/Notes}
+salt: {run: 20/Salt}
