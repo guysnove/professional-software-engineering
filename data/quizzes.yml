@@ -1407,3 +1407,67 @@
 - question: "Explain in one or two sentences why a team finishes more if it begins less at once."
   answer: "If many things are in progress, each one gets only a little time and waits for the rest. With few things at once, each one is finished sooner, and the others can already use it."
   read: [4-begin-less-finish-more.md, "Begin less, finish more"]
+23:
+- question: What makes a text short?
+  options: ["Small letters", "Knowing for whom it is", "Abbreviations", "Leaving out the verbs"]
+  right: 1
+  why: "You can then leave out everything that this reader does not need."
+  read: [1-who-reads-this.md, "Who reads this?"]
+- question: Somebody wants to know what a certain setting means exactly. What does he need?
+  options: ["A lesson", "An explanation of the history", "A longer README", "Something to look up"]
+  right: 3
+  why: "He is working, and wants one fact, quickly."
+  read: [2-four-kinds.md, "Four kinds"]
+- question: How does a README get sick?
+  options: ["Each person only adds something", "It is too short", "It is read too often", "It is stored in Git"]
+  right: 0
+  why: "In the end, nobody finds the command for starting any more."
+  read: [3-the-front-door.md, "The front door"]
+- question: Which sentence in instructions is the most helpful one?
+  options: ["“This is very simple.”", "“Run the tests.”", "“The last line begins with Passed!”", "“As usual.”"]
+  right: 2
+  why: "So you know whether you may go on."
+  read: [4-word-for-word.md, "Word for word"]
+- question: You have changed the behavior of a page. When do you change the document?
+  options: ["In the same pull request", "At the end of the year", "If somebody complains", "Before each release"]
+  right: 0
+  why: "Then both are right, or both are not there yet."
+  read: [5-the-road-that-ends.md, "The road that ends"]
+- question: Where does the link to the heading “Who, what, why?” lead?
+  options: ["`#Who,what,why?`", "`#who-what-why`", "`#who_what_why`", "`#1`"]
+  right: 1
+  why: "Small letters, hyphens instead of spaces, and no punctuation."
+  read: [5-the-road-that-ends.md, "The road that ends"]
+- question: For whom does TaskFlow write comments with three slashes?
+  options: ["For the compiler", "For all classes", "For the tests", "For those who call the API"]
+  right: 3
+  why: "They cannot see the code. The others can."
+  read: [6-the-code-tells-it-itself.md, "The code tells it itself"]
+- question: What does a picture on the first level show?
+  options: ["All classes", "The tables of the database", "The program as one box, and what is around it", "The folders"]
+  right: 2
+  why: "Everybody can read it, even without knowing anything about programming."
+  read: [7-from-far-and-near.md, "From far and near"]
+- question: A proposal describes only one way. What is it?
+  options: ["An announcement", "A good proposal", "A decision record", "A test"]
+  right: 0
+  why: "Without a second way, there is nothing to compare."
+  read: [8-before-it-is-built.md, "Before it is built"]
+- question: In a report, it says “human error”. What do you do?
+  options: ["Nothing, it is clear", "Find out the name", "Ask what made the error possible", "Delete it"]
+  right: 2
+  why: "People will make mistakes again. What can be changed is what happens then."
+  read: [9-what-happened.md, "What happened?"]
+- question: Which first sentence is the best one for a customer?
+  options: ["“We worked hard on many topics.”", "“The release moves to Tuesday.”", "“There was a race condition.”", "“As you know …”"]
+  right: 1
+  why: "After it, she can stop reading, and knows what matters."
+  read: [10-in-other-words.md, "In other words"]
+- question: A program shows 20 harmless warnings a day. What happens with the one that is serious?
+  options: ["It stands out", "It is read twice", "It repairs itself", "It is clicked away, too"]
+  right: 3
+  why: "The harmless ones have taught people to do so."
+  read: [12-malfunction-54.md, "Case study: Malfunction 54"]
+- question: "Explain in one or two sentences what a test can find out about a document, and what it cannot."
+  answer: "A test can find out that something is missing or broken: a setting without an explanation, or a link that leads nowhere. It cannot find out whether a sentence is true or can be understood. For this, you need a reader."
+  read: [11-the-house-without-a-door.md, "TaskFlow: the house without a door"]

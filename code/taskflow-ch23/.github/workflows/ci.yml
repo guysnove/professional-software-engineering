@@ -1,0 +1,25 @@
+# Continuous integration (Chapter 28): GitHub runs this on every push and pull request.
+name: build-and-test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # get the code
+      - uses: actions/setup-dotnet@v4        # install the .NET SDK
+        with:
+          dotnet-version: '10.0.x'
+      - run: sh tools/hooks/test.sh                            # Book 2, chapter 21
+      - run: dotnet run tools/links.cs                          # Book 2, chapter 23: does each link in the documents lead somewhere?
+      - run: dotnet restore                                     # Book 2, chapter 20: fails if a package has a known security hole
+      - run: dotnet format --verify-no-changes --no-restore      # Book 2, chapter 7: the agreed style
+      - run: dotnet build --no-restore -warnaserror             # Book 2, chapter 7: a new warning stops the build
+      - run: dotnet test --no-build --filter "Category!=E2E&Category!=Growth"
+      - run: dotnet run tools/coverage.cs --floor 75            # Book 2, chapter 19: a floor, and not a goal
+      - run: pwsh TaskFlow.Tests/bin/Debug/net10.0/playwright.ps1 install --with-deps chromium     # Book 2, chapter 18: a browser
+      - run: dotnet test --no-build --filter "Category=E2E"     # slow, so only if all others are green

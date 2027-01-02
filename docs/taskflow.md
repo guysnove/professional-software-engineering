@@ -59,6 +59,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [20](chapters/ch20/10-five-findings.md) | A security review with five findings, and tests that play an attacker | 231 | [taskflow-ch20](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch20) |
 | [21](chapters/ch21/10-is-today-overdue.md) | Agreements for working together, a check for commit messages, and a list of the overdue tasks | 234 | [taskflow-ch21](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch21) |
 | [22](chapters/ch22/10-a-plan-for-the-teams.md) | How we plan, a plan for the teams, and a program that plays through when it will be finished | 234 | [taskflow-ch22](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch22) |
+| [23](chapters/ch23/11-the-house-without-a-door.md) | A README, a map of all documents, instructions that were tried out, and checks for links and missing pages | 240 | [taskflow-ch23](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch23) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

@@ -698,3 +698,39 @@ ch22-10:
 ch22-11:
   question: "What was different in the second half of Sentinel?"
   points: ["A small team at the FBI itself.", "Something to show every two weeks.", "It was late, too, but it was noticed before the start.", "The task itself had not become easier."]
+ch23-1:
+  question: "Explain why the same fact sometimes needs several texts."
+  points: ["Each reader wants to do something else.", "Each text gets short, because the rest is missing.", "Code says what, but not why.", "Wrong ones are worse than none."]
+ch23-2:
+  question: "Name the four kinds of documents, with an example of each."
+  points: ["A lesson: take me by the hand.", "Instructions: how do I do X?", "Something to look up: what exactly is Y?", "An explanation: why is it like this?"]
+ch23-3:
+  question: "What belongs in a README, and what does not?"
+  points: ["What it is, and for whom.", "A few commands that really work.", "Links to the rest.", "Nothing that nobody needs in the first five minutes."]
+ch23-4:
+  question: "How do you find out whether instructions are good?"
+  points: ["Somebody follows them word for word.", "On a computer on which nothing was prepared.", "After each step: what should you see?", "What is missing goes onto the page, and not only into an answer."]
+ch23-5:
+  question: "How do documents stay true?"
+  points: ["Same repository, same pull request.", "A program follows each link.", "A test finds what is missing.", "A reviewer asks: where does it say so?"]
+ch23-6:
+  question: "What do you have made from the code, and what do you write yourself?"
+  points: ["Addresses, fields and answers come from the code.", "Three slashes: a text for both.", "By hand: how to begin, examples, reasons.", "No comment that only repeats the name."]
+ch23-7:
+  question: "What makes a good picture of a program?"
+  points: ["It answers one question.", "One level: the world, what is running, what is inside.", "Each arrow has a word.", "As text, so that anybody can change it."]
+ch23-8:
+  question: "What is in a good proposal?"
+  points: ["In short: what, why, what it costs.", "The problem with facts.", "At least two ways against the same questions.", "What could go wrong, and whether we can go back."]
+ch23-9:
+  question: "How do you write a report about a failure?"
+  points: ["In short, and who noticed what.", "The times, written down while it happened.", "Ask why several times, and not who.", "At most three changes, with a name and a date."]
+ch23-10:
+  question: "How do you explain something technical to somebody who does not program?"
+  points: ["Begin with what it means for them.", "In their words, with a comparison.", "The most important thing in the first sentence.", "One question that they have to answer."]
+ch23-11:
+  question: "How does TaskFlow make sure that its documents stay complete?"
+  points: ["A test asks the code for all settings.", "Another one asks each address of the API what it does.", "A tool follows all links.", "It cannot check whether the text is true."]
+ch23-12:
+  question: "What can we learn from “Malfunction 54”?"
+  points: ["A number alone says nothing.", "Many harmless warnings make people deaf.", "Say what happened, how serious it is, what to do.", "Believe people who report something."]

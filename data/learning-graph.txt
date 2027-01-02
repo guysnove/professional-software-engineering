@@ -380,3 +380,16 @@ done | Almost Finished | 22/8 | gate scrum
 look-back | Look Back | 22/9 | scrum
 plan-checked | A Plan That Can Be Checked | 22/10 | backlog forecast req-id
 early-seen | Mistakes Seen Early | 22/11 | small-rounds done
+@ TEAM | Working Together
+reader-first | Reader and Next Step | 23/1 | why-comments
+four-kinds | Four Kinds of Texts | 23/2 | reader-first
+readme | The Front Door | 23/3 | four-kinds
+word-for-word | Word for Word | 23/4 | four-kinds
+docs-code | Documents Like Code | 23/5 | readme gate
+one-source | One Source | 23/6 | docs-code
+levels | From Far and Near | 23/7 | reader-first
+proposal | At Least Two Ways | 23/8 | reader-first backlog
+no-guilt | Without a Guilty Person | 23/9 | look-back
+their-words | In Their Words | 23/10 | reader-first forecast
+missing-red | Red When Missing | 23/11 | docs-code one-source
+message-doc | A Message Is a Document | 23/12 | reader-first no-guilt

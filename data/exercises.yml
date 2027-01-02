@@ -2337,3 +2337,79 @@ what-is-missing:
     - {label: "two are missing", add: 'Console.WriteLine(string.Join(", ", Missing(["criteria", "review"])));', say: "tests, docs", lines: ["tests, docs"], hint: "Go through the agreement, and not through what was done."}
     - {label: "all done", add: 'Console.WriteLine(Missing(["docs", "review", "tests", "criteria"]).Count);', say: "0", lines: ["0"], hint: "The order in which it was done does not matter."}
     - {label: "busy with something else", add: 'Console.WriteLine(string.Join(", ", Missing(["logo", "tests"])));', say: "criteria, review, docs", lines: ["criteria, review, docs"], hint: "A logo is not in the agreement."}
+heading-address:
+  chapter: 23
+  title: The address of a heading
+  task: "GitHub gives each heading an address: everything in small letters, each space becomes a hyphen, and everything else that is not a letter, a digit or a hyphen disappears. Spaces at the beginning and at the end do not count. Give back the address without the `#`."
+  start: |
+    static string Anchor(string heading)
+    {
+        return heading.Replace(' ', '-');
+    }
+
+    Console.WriteLine(Anchor("4. Run the tests!"));
+  hints:
+    - "First `heading.Trim().ToLower()`."
+    - "`Where(c => char.IsLetterOrDigit(c) || c is ' ' or '-')`, then `string.Concat`, and then replace the spaces."
+  solution: 23/Anchor
+  tests:
+    - {label: "a heading with a number", add: 'Console.WriteLine(Anchor("4. Run the tests!"));', say: "4-run-the-tests", lines: ["4-run-the-tests"], hint: "The period and the exclamation mark disappear. They do not become hyphens."}
+    - {label: "spaces around it, and a hyphen inside", add: 'Console.WriteLine(Anchor("  Two-way doors "));', say: "two-way-doors", lines: ["two-way-doors"], hint: "Use Trim() first. A hyphen that is there already stays."}
+    - {label: "a question, and a comma", add: 'Console.WriteLine(Anchor("Who, what, why?"));', say: "who-what-why", lines: ["who-what-why"], hint: "Only letters, digits, spaces and hyphens stay."}
+undocumented:
+  chapter: 23
+  title: What is missing on the page?
+  task: "`settings` contains the names of all settings in the code, and `page` is the text of the page about them. A setting is explained if its name is there **between backquotes**, such as `` `Port` ``. Give back all others, in the order of the code."
+  start: |
+    static List<string> Undocumented(string[] settings, string page)
+    {
+        return settings.Where(s => !page.Contains(s)).ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Undocumented(["Port", "Server"], "`Port` is the door.")));
+  hints:
+    - "The first attempt also finds `Port` in `Support`."
+    - "Search for the name together with its backquotes: ``$\"`{s}`\"``."
+  solution: 23/Undocumented
+  tests:
+    - {label: "one is missing", add: 'Console.WriteLine(string.Join(", ", Undocumented(["Port", "Server"], "`Port` is the door.")));', say: "Server", lines: ["Server"], hint: "Give back what is not on the page."}
+    - {label: "only a part of another word", add: 'Console.WriteLine(string.Join(", ", Undocumented(["Port"], "Ask our Support. See `PortName`.")));', say: "Port", lines: ["Port"], hint: "Search for the name including both backquotes."}
+    - {label: "everything is there", add: 'Console.WriteLine(Undocumented(["A", "B"], "`B` and `A`").Count);', say: "0", lines: ["0"], hint: "The order on the page does not matter."}
+unreachable-pages:
+  chapter: 23
+  title: Pages that nobody finds
+  task: "`links` says for each page to which other pages it leads. Whoever begins at `README` and follows all links cannot reach some pages. Give them back, sorted by name."
+  start: |
+    static List<string> Unreachable(Dictionary<string, string[]> links)
+    {
+        return links.Keys.Where(p => p != "README" && !links["README"].Contains(p)).Order().ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Unreachable(new() { ["README"] = ["setup"], ["setup"] = [], ["old"] = ["setup"] })));
+  hints:
+    - "This is the search with a queue and a set from Chapter 4."
+    - "Take a page out of the queue, look at its links, and add each one that you have not seen yet. A page may also lead to one that does not exist: `links.GetValueOrDefault(page, [])`."
+  solution: 23/Unreachable
+  tests:
+    - {label: "nobody leads there", add: 'Console.WriteLine(string.Join(", ", Unreachable(new() { ["README"] = ["setup"], ["setup"] = [], ["old"] = ["setup"] })));', say: "old", lines: ["old"], hint: "old leads to setup, but nothing leads to old."}
+    - {label: "over several pages, and in a circle", add: 'Console.WriteLine(Unreachable(new() { ["README"] = ["a"], ["a"] = ["b"], ["b"] = ["README", "c"], ["c"] = [] }).Count);', say: "0", lines: ["0"], hint: "Follow the links of the links, too. And remember what you have seen."}
+    - {label: "two that only know each other", add: 'Console.WriteLine(string.Join(", ", Unreachable(new() { ["README"] = ["gone"], ["y"] = ["x"], ["x"] = ["y"] })));', say: "x, y", lines: ["x, y"], hint: "They have links, but you cannot get to them from README. And gone does not exist at all."}
+minutes-broken:
+  chapter: 23
+  title: How long was it broken?
+  task: "Somebody has written down each check: `\"10:42 broken\"` or `\"10:55 works\"`, in order, all on one day. Give back for how many minutes it was broken altogether: from the first `broken` until the next `works`. If it never works again, the last stretch does not count, because nobody knows its end."
+  start: |
+    static int MinutesBroken(string[] log)
+    {
+        return log.Count(line => line.EndsWith("broken"));
+    }
+
+    Console.WriteLine(MinutesBroken(["10:42 broken", "10:55 works"]));
+  hints:
+    - "Remember since when it has been broken: `TimeOnly? since = null;`"
+    - "`TimeOnly.ParseExact(line[..5], \"HH:mm\")`, and `(time - since.Value).TotalMinutes`. If it is broken already, do not change `since`."
+  solution: 23/Broken
+  tests:
+    - {label: "one failure", add: 'Console.WriteLine(MinutesBroken(["10:42 broken", "10:55 works"]));', say: "13", lines: ["13"], hint: "From 10:42 to 10:55."}
+    - {label: "checked several times", add: 'Console.WriteLine(MinutesBroken(["09:00 works", "09:10 broken", "09:20 broken", "09:30 works", "09:40 works"]));', say: "20", lines: ["20"], hint: "It has been broken since 9:10, and not only since 9:20."}
+    - {label: "twice, and once without an end", add: 'Console.WriteLine(MinutesBroken(["10:00 broken", "10:05 works", "11:58 broken", "12:03 works", "13:00 broken"]));', say: "10", lines: ["10"], hint: "5 and 5. The last one has no end yet."}

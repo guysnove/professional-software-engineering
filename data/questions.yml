@@ -734,3 +734,39 @@ ch22-10:
 ch22-11:
   - {question: "What did the steps of two weeks change for Sentinel?", options: ["Mistakes became visible early", "There were no mistakes", "The task became smaller"], right: 0, why: "For example, the weak servers were noticed before the start."}
   - {question: "Who had worked with the first program before it was given up?", options: ["All agents", "None of the agents", "Half of the agents"], right: 1, why: "So for years, nobody could say whether it fits."}
+ch23-1:
+  - {question: "What do you ask before you write the first word?", options: ["How long should it be?", "Who reads it, and what do they want to do?", "Which program do I use?"], right: 1, why: "Then you know what may be left out."}
+  - {question: "Why is a wrong document worse than none?", options: ["It needs memory", "It is ugly", "Somebody believes it"], right: 2, why: "Without a document, people ask. With a wrong one, they do the wrong thing."}
+ch23-2:
+  - {question: "“How do I add a column?” Which kind of text is this?", options: ["Instructions", "An explanation", "Something to look up"], right: 0, why: "Somebody is working and wants to do a certain thing."}
+  - {question: "A text mixes commands with history. What do you do?", options: ["Make it longer", "Divide it, and put a link in between", "Delete it"], right: 1, why: "Then each reader finds what he needs at that moment."}
+ch23-3:
+  - {question: "What comes first in a README?", options: ["The rules for the code", "The names of the authors", "What it is, and for whom"], right: 2, why: "Whoever does not know this cannot do anything with the rest."}
+  - {question: "You have moved a method to another class. What do you write into the changelog?", options: ["Nothing", "The name of the class", "An apology"], right: 0, why: "The users do not notice it. It is in the history of Git."}
+ch23-4:
+  - {question: "When are instructions finished?", options: ["When the author has read them", "When somebody has followed them exactly", "When they have pictures"], right: 1, why: "On your own computer, you do not notice what is missing."}
+  - {question: "What is missing most often?", options: ["The title", "The date", "What you should see after a step"], right: 2, why: "Without it, people go on, although it went wrong already."}
+ch23-5:
+  - {question: "What can a program check in a document?", options: ["Whether a link leads somewhere", "Whether a sentence is true", "Whether it is interesting"], right: 0, why: "It can find what is broken or missing. The rest is for people."}
+  - {question: "Why do documents belong in the same repository as the code?", options: ["It saves money", "Both change together", "GitHub demands it"], right: 1, why: "So you also find the right document for each old version."}
+ch23-6:
+  - {question: "Who keeps a list of all addresses of the API up to date best?", options: ["A person, each month", "The newest colleague", "A program that makes it from the code"], right: 2, why: "Then it cannot be different from the code."}
+  - {question: "What can only a human being write?", options: ["The reasons", "The types of the fields", "The list of the parameters"], right: 0, why: "The reasons are not in the code."}
+ch23-7:
+  - {question: "How many questions should a picture answer?", options: ["All of them", "One", "At least ten"], right: 1, why: "For the next question, draw the next picture."}
+  - {question: "What is the advantage of a picture made of text?", options: ["It is more colorful", "It needs no boxes", "Anybody can change it"], right: 2, why: "And in a review, you see exactly which arrow is new."}
+ch23-8:
+  - {question: "What is a proposal for?", options: ["To find mistakes before building", "To convince the others", "To fill time"], right: 0, why: "On paper, changing something costs almost nothing."}
+  - {question: "Which question is often forgotten when comparing?", options: ["What does it cost?", "Can we go back?", "What is it called?"], right: 1, why: "If you can go back, you may decide quickly and try it out."}
+ch23-9:
+  - {question: "Why do you not write who made the mistake?", options: ["It is a secret", "It is too long", "People then say what really happened"], right: 2, why: "And then you can repair what made it possible."}
+  - {question: "When do you write down the course of events?", options: ["While it is happening", "A week later", "Never"], right: 0, why: "An hour later, everybody remembers it differently."}
+ch23-10:
+  - {question: "What comes first in a message?", options: ["What you have worked on", "The most important thing", "The history"], right: 1, why: "Many people read only the first sentence."}
+  - {question: "On Monday, you suspect that Wednesday will not work. When do you say so?", options: ["On Wednesday evening", "On Thursday", "On Monday"], right: 2, why: "Then the others can still react."}
+ch23-11:
+  - {question: "What does the test for the page about settings check?", options: ["That none is missing", "That the text is good", "That the page is long"], right: 0, why: "It asks the code which settings there are, and looks for each one."}
+  - {question: "Why did nobody notice that the README was missing?", options: ["It was hidden", "Nobody was new", "It is not important"], right: 1, why: "Whoever knows the way in does not look for a door."}
+ch23-12:
+  - {question: "Why did the operator continue?", options: ["She was careless", "She had misread it", "Such pauses had always been harmless"], right: 2, why: "Many meaningless messages teach people to ignore them."}
+  - {question: "What does a good message contain?", options: ["What happened, how serious it is, what to do", "A number and the time of day", "The name of the programmer"], right: 0, why: "In the words of the person who is standing in front of it."}

@@ -1707,4 +1707,83 @@
       b.append(row(pick("Somebody tries it out:", [["36", "once, at the end"], ["12", "once a year"], ["6", "each half year"], ["1", "each month"], ["0.5", "every two weeks"]], draw)), g, out, s); draw("36");
     } };
 
+  /* ---------- chapter 23 ---------- */
+  S.readers = { at: [23, 1], title: "One fact, four readers", intro: "The fact: the setting DueSoonDays says how many days ahead a reminder comes. It is 2. Choose who is asking.",
+    run(b) {
+      const R = { m: ["Maya, who leads a team", "“You will be reminded two days before a task is due. If you would like it to be earlier, tell us.”", "Not a word about a setting. She wants to know what happens, and what she can do."], a: ["The person who runs the server", "“TaskFlow:DueSoonDays = 2. From 0 to 30. Takes effect after a restart.”", "He wants the exact name, the limits, and when it works."], c: ["Cleo, who is new", "“The rule is in DueReminders. Look at its test first, it shows the edge.”", "She wants to know where to look."], y: ["You, in a year", "“Two days, because Maya said: one is too late to react, and with three, people forget it again.”", "The only one who asks why. And the only text that you cannot get from the code."] }, t = el("p", "big"), s = say(); const o = el("div", "cols"); const draw = k => { o.replaceChildren(box("ok", "Your text", P(R[k][1]))); s.className = "say"; s.textContent = R[k][2]; };
+      b.append(row(pick("Who is asking?", Object.entries(R).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("m");
+    } };
+
+  S.fourkinds = { at: [23, 2], title: "Which kind is this?", intro: "Sort these beginnings of texts.",
+    run: sorter([["l", "Lesson"], ["h", "Instructions"], ["r", "Look up"], ["e", "Explanation"]], [
+      ["“We are going to build a small app together. Do not worry if you do not understand everything yet.”", "l", "Somebody is being taken by the hand.", { h: "Instructions are for somebody who already knows what he wants.", r: "Nobody looks this up.", e: "Here, somebody does something first." }],
+      ["“How to add a new language”", "h", "A certain aim, step by step.", { l: "Whoever reads this does not want to learn, but to get it done.", r: "It is more than a single fact.", e: "It does not say why." }],
+      ["“Email:Port. Number, 1 to 65535. If you say nothing: 587.”", "r", "A fact, short and exact.", { l: "You cannot learn anything here.", h: "It does not say what to do.", e: "No reason far and wide." }],
+      ["“Why we use SQLite, and when we would change that”", "e", "Something to think about, and not to do.", { l: "Nothing is being tried out here.", h: "Nobody has to do anything afterward.", r: "It is no single fact, but a train of thought." }]]) };
+
+  S.frontdoor = { at: [23, 3], title: "First five minutes?", intro: "What belongs in the README, and what gets a page of its own?",
+    run: sorter([["y", "In the README"], ["l", "Own page, and a link"], ["n", "Nowhere"]], [
+      ["What the program does, in one sentence", "y", "The very first thing.", { l: "Then nobody knows whether he is in the right place.", n: "Then people have to guess." }],
+      ["How to measure the speed of the list", "l", "Useful, but not in the first five minutes.", { y: "This is how it begins. In two years, the README has nine such paragraphs.", n: "Somebody will need it." }],
+      ["The command for starting it", "y", "Ready to copy.", { l: "One click more, and many are gone.", n: "And how do I start it?" }],
+      ["“We have 234 tests”", "n", "Tomorrow, there are 235. Nobody will change it.", { y: "Who would keep this true?", l: "There, it would be wrong tomorrow, too." }],
+      ["How to report a security hole", "l", "A file of its own, SECURITY.md. GitHub shows it at the right place.", { y: "One line with a link is enough.", n: "Then somebody reports it in public." }]]) };
+
+  S.jam = { at: [23, 4], title: "The father with the jar", intro: "Somebody does exactly what is there, and nothing else. Switch on lines until there is a sandwich.",
+    run(b) {
+      const L = [["Take two slices of bread out of the bag.", "He puts the closed bag on the table."], ["Open the jar.", "He puts the closed jar on the bread."], ["Spread some jam on one slice, with a knife.", "He looks at you and waits."], ["Put the other slice on top.", "He serves half a sandwich."], ["Now you should see: bread, jam, bread.", "He is finished, and asks: “Was that right?”"]], on = L.map((_, i) => i === 2), s = say(); const draw = () => { const i = on.findIndex(x => !x); s.className = "say " + (i < 0 ? "ok" : ""); s.textContent = i < 0 ? "A sandwich! And he knows himself that it is right." : L[i][1]; };
+      b.append(...L.map(([t], i) => row(check(" " + t, on[i], v => { on[i] = v; draw(); }))), s); draw();
+    } };
+
+  S.deadends = { at: [23, 5], title: "Who calls out?", intro: "You change something. Choose what, and see who notices it.",
+    run(b) {
+      const C = { m: ["rename a method", "ok", "The compiler, at once. All places that call it are red."], f: ["rename a document", "ok", "tools/links.cs: “README.md:21: there is no docs/settings.md”. Before this chapter: nobody."], h: ["change a heading", "ok", "tools/links.cs, if somebody links to this heading."], s: ["add a setting, without explaining it", "ok", "The test EachSetting_IsOnThePageAboutSettings names it."], r: ["change the reminder from 2 to 3 days", "bad", "No machine. In four documents, it still says 2. Only a person can ask: “Where does it say so?”"], w: ["nothing. A foreign website disappears", "", "Nobody, at least not today. A check once a week would find it."] }, s = say(); const draw = k => { s.className = "say " + C[k][1]; s.textContent = C[k][2]; };
+      b.append(row(pick("You …", Object.entries(C).map(([k, x]) => [k, x[0]]), draw)), s); draw("m");
+    } };
+
+  S.threeslashes = { at: [23, 6], title: "Does this comment help?", intro: "It stands above a method of the API. Decide.",
+    run: sorter([["y", "It helps"], ["n", "It does not"]], [
+      ["“Gets the task by id.” above GetTaskById(int id)", "n", "The name says it already.", { y: "What do you know now that you did not know before?" }],
+      ["“There is no such task, or it belongs to somebody else. The answer does not say which.”", "y", "You cannot see this from the outside, and it is on purpose.", { n: "Somebody will otherwise search for a mistake in his own program." }],
+      ["“With the header Idempotency-Key, you may send it again if no answer came.”", "y", "Exactly what you need when something goes wrong.", { n: "Without this sentence, nobody knows about the header." }],
+      ["“Changed by Ben on March 3.”", "n", "Git knows this, and better.", { y: "What does the caller do with it?" }],
+      ["“Uses EfTaskRepository and LINQ.”", "n", "The caller does not care how it works inside. And tomorrow, it may be different.", { y: "For whom is this description?" }]]) };
+
+  S.zoomlevels = { at: [23, 7], title: "Which map do you need?", intro: "Choose the level for each question.",
+    run: sorter([["1", "The world around"], ["2", "What is running"], ["3", "What is inside"]], [
+      ["“Does TaskFlow need anything from outside?” asks the studio owner.", "1", "One box, and what is around it.", { 2: "She does not need to know what nginx is.", 3: "Much too close." }],
+      ["“Which processes do I have to back up and watch?” asks the administrator.", "2", "Everything that is running, and where the data is.", { 1: "Too far away: the database is not visible there.", 3: "He is not interested in the projects in the code." }],
+      ["“Where does a new rule for tasks go?” asks Cleo.", "3", "The four projects, and who may use whom.", { 1: "From this far away, she sees only one box.", 2: "There, TaskFlow is still one box." }],
+      ["“Who gets data about our users?” asks the lawyer.", "1", "All arrows that leave the box.", { 2: "Possible, but it shows more than she needs.", 3: "This is not about the inside." }]]) };
+
+  S.sidebyside = { at: [23, 8], title: "What matters to you?", intro: "The three ways from the table. Move the sliders, and see which one wins.", tip: "A tool for discussing, and not for deciding. If you do not like the result, ask yourself why.",
+    run(b) {
+      const W = { A: [2, 2, 2, 3], B: [1, 2, 0, 1], C: [3, 0, 3, 3] }, N = { A: "A. A field on the task", B: "B. A list", C: "C. A hidden filter" }, w = [3, 3, 1, 2]; const o = el("div", "cols"), s = say(); const draw = () => { const r = Object.keys(W).map(k => [k, W[k].reduce((a, x, i) => a + x * w[i], 0)]).sort((a, x) => x[1] - a[1]); o.replaceChildren(...r.map(([k, v], i) => box(i ? "" : "ok", N[k], P(`${v} points`, "small")))); s.className = "say"; s.textContent = r[0][1] === r[1][1] ? "A tie. Then the numbers cannot help you any more. What does your stomach say, and why?" : r[0][0] === "C" ? "The hidden filter wins. It is good at not being forgotten. But somebody who reads the code does not see it." : r[0][0] === "A" ? "The field on the task wins. This is what we suggest, too." : "The list wins? Then the other questions are not important to you. Are you sure?"; };
+      b.append(...["The rule cannot be forgotten", "A reader sees the rule", "Little work", "We can go back"].map((t, i) => range(t + ":", 0, 5, w[i], v => { w[i] = v; draw(); })), o, s); draw();
+    } };
+
+  S.whychain = { at: [23, 9], title: "Why, and why again", intro: "Nobody can open TaskFlow. Ask on, and see what you could change at each point.",
+    run(b) {
+      const C = [["TaskFlow has ended.", "You could start it again. It ends again."], ["Why? It could not open its database.", "You could repair the database. But it is fine."], ["Why? The folder “dta” does not exist.", "You could create it. Then it starts, with an empty database. Worse than before!"], ["Why? Somebody mistyped a setting.", "You could scold somebody. In a month, somebody else mistypes something."], ["Why did this reach the server? Nothing tried it out before.", "Now you can build something: a first start on the side, before the users get it. It helps against all mistyped settings."], ["And why did nobody notice it? No alarm.", "And this helps against everything that stops, whatever the reason."]]; const o = el("div", "pipe"), s = say(); const draw = v => { o.replaceChildren(...C.slice(0, v + 1).map(([t], i) => el("span", "step" + (i === v ? " hot" : ""), t))); s.className = "say " + (v > 3 ? "ok" : ""); s.textContent = C[v][1]; };
+      b.append(range("Ask:", 0, 5, 0, draw, v => plural(v, "time")), o, s); draw(0);
+    } };
+
+  S.translator = { at: [23, 10], title: "For the customer", intro: "Which sentence do you send to somebody who does not program?",
+    run(b) {
+      const Q = [["The search is being rebuilt.", ["We are moving from LIKE queries to a full-text index.", "From Monday on, the search finds results while you are typing. You do not have to do anything."], 1, "What she notices, and whether she has to do something."], ["A certificate has expired.", ["This morning, your browser warned you about our page for 20 minutes. Your data was safe. It has been repaired.", "Our TLS certificate had expired because the cron job had failed."], 0, "What did I see? Was it dangerous? Is it over?"], ["It will take longer.", ["We are at about 80 percent.", "Friday will not work. Probably Wednesday. By Monday, we will know for sure."], 1, "80 percent of what? With the second one, she can plan."]]; let i, done; const t = el("p", "big"), r = el("div"), s = say(); const show = () => { done = false; t.textContent = Q[i][0]; r.replaceChildren(...Q[i][1].map((x, k) => row(btn(x, () => { done = k === Q[i][2]; s.className = "say " + (done ? "ok" : "bad"); s.textContent = (done ? "Yes. " : "Would she know now what it means for her? ") + Q[i][3]; }, "btn alt")))); s.className = "say"; s.textContent = "Choose one."; }; i = 0;
+      b.append(t, r, s, row(btn("Next one", () => { i = (i + 1) % Q.length; show(); }, "btn"))); show();
+    } };
+
+  S.doccheck = { at: [23, 11], title: "Keep the page complete", intro: "On the left the settings in the code, on the right the page. Add a setting, and see what the test says.",
+    run(b) {
+      const N = ["SiteName", "DueSoonDays", "MinutesBetweenReminders", "Theme"], code = [1, 1, 1, 0], page = [1, 1, 1, 0], s = say(); const draw = () => { const m = N.filter((_, i) => code[i] && !page[i]), x = N.filter((_, i) => !code[i] && page[i]); s.className = "say " + (m.length ? "bad" : "ok"); s.textContent = m.length ? `Red. Missing on the page: ${m.join(", ")}.` : "Green." + (x.length ? ` But ${x.join(", ")} is explained, and does not exist any more. The test does not look in this direction. Would you add it?` : ""); };
+      b.append(...N.map((n, i) => row(check(` ${n} in the code`, code[i], v => { code[i] = v; draw(); }), check(" on the page", page[i], v => { page[i] = v; draw(); }))), s); draw();
+    } };
+
+  S.malfunction = { at: [23, 12], title: "What do you do?", intro: "You are standing at a machine, and it stops. Choose what it says.",
+    run(b) {
+      const M = { a: ["MALFUNCTION 54 / TREATMENT PAUSE / press P to proceed", "bad", "The word “pause” has been harmless for months. The manual does not know 54. You press P, like everybody would."], b: ["Error 54: dose input 2", "bad", "Dose? Input? Too much, too little, or is a cable loose? You still do not know what to do."], c: ["STOP. The measured dose does not fit the planned one. It may have been much too high. Do not continue. Talk to the patient, and call the physicist.", "ok", "You do not need a manual. And there is no button for going on."] }, pre = el("pre"), s = say(); const draw = k => { pre.textContent = M[k][0].split(" / ").join("\n").replace(/\. /g, ".\n"); s.className = "say " + M[k][1]; s.textContent = M[k][2]; };
+      b.append(row(pick("The screen:", [["a", "as it was"], ["b", "as on the sheet"], ["c", "as it could be"]], draw)), pre, s); draw("a");
+    } };
+
 })();

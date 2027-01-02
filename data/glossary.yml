@@ -1027,3 +1027,39 @@
   name: retrospective
   chapter: 22
   meaning: A meeting in which a team looks at how it works, and changes one or two things.
+- id: readme
+  name: README
+  chapter: 23
+  meaning: 'The front page of a project: what it is, how to start it, and where everything else is.'
+- id: changelog
+  name: changelog
+  chapter: 23
+  meaning: A list of what has changed for the users, and not for the developers.
+- id: documents-as-code
+  name: documents as code
+  chapter: 23
+  meaning: Documents are text in the same repository, change together with the code, and are checked.
+- id: c4-model
+  name: C4 model
+  chapter: 23
+  meaning: Pictures of a program on four levels, from far away to close up.
+- id: mermaid
+  name: Mermaid
+  chapter: 23
+  meaning: A language for pictures made of text, which GitHub draws.
+- id: proposal
+  name: proposal
+  chapter: 23
+  meaning: One page that compares several ways before something large is built.
+- id: incident-report
+  name: incident report
+  chapter: 23
+  meaning: What happened, why it was possible, and what will change.
+- id: blameless
+  name: blameless
+  chapter: 23
+  meaning: Asking what made a mistake possible, and not who made it.
+- id: drill
+  name: drill
+  chapter: 23
+  meaning: An exercise for a failure, so that you know what to do when it is real.
