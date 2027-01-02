@@ -401,3 +401,36 @@ ch13-9:
 ch13-10:
   question: "What is the difference between a pool and a captive?"
   points: ["Borrowed by one at a time.", "Washed in between.", "Done on purpose, with rules.", "Own fields are not washed."]
+ch14-1:
+  question: "Why should each fact stand in one place? Use the example of moving house."
+  points: ["One fact in many places means many changes.", "One will be forgotten.", "Then there are two answers.", "A table of its own, and others point to it."]
+ch14-2:
+  question: "What is a foreign key, and what can happen when its target is deleted?"
+  points: ["A column with the key of another row.", "Refuse, delete too, or clear the arrow.", "The people who use the program decide."]
+ch14-3:
+  question: "Why do you check an address in the form and in the database?"
+  points: ["The form gives a friendly message.", "The database guards each way in.", "Two requests at the same time can only be seen there."]
+ch14-4:
+  question: "Explain an index with a phone book."
+  points: ["Sorted, so you can search by halves.", "First by last name, and then by first name.", "It does not help if you look for a first name only.", "It costs something when a new person comes."]
+ch14-5:
+  question: "What does a transaction promise? Use the example of the bank."
+  points: ["Both steps, or neither.", "Nobody sees the state in between.", "After the commit, it survives a power failure."]
+ch14-6:
+  question: "How can seven lamps be sold, and only four be missing?"
+  points: ["Both sales read ten.", "The first one writes seven.", "The second one writes six.", "The first sale is overwritten."]
+ch14-7:
+  question: "Name the four protections, each with an example."
+  points: ["A constraint, for example a unique address.", "One statement, for example a counter.", "A version, for example a form.", "Taking turns, for example a look at many rows before writing."]
+ch14-8:
+  question: "How did we find out that the count on each page did too much work?"
+  points: ["A test asked the database for its plan.", "The index was used only for the user.", "The dates were checked one by one.", "An index for both repaired it."]
+ch14-9:
+  question: "How could a circle get into TaskFlow, although it was checked?"
+  points: ["Two requests looked at the same time.", "Both saw no circle.", "Both saved.", "Now a transaction begins before the look."]
+ch14-10:
+  question: "How do you rename a column without stopping the program?"
+  points: ["Add the new one.", "Write both.", "Fill the old rows, some at a time.", "Read the new one.", "Remove the old one much later."]
+ch14-11:
+  question: "What can a shop with vouchers learn from Flexcoin?"
+  points: ["Many requests can come at the same moment.", "A look before is not enough.", "Look and take in one statement.", "A constraint as the last guard."]

@@ -437,3 +437,36 @@ ch13-9:
 ch13-10:
   - {question: "Why is a context from a pool not a captive?", options: ["One request at a time, and washed in between", "It is created anew each time", "It is a singleton"], right: 0, why: "Nobody uses it at the same time, and it forgets the last request."}
   - {question: "You add a field `CurrentUserId` to a pooled context. What can happen?", options: ["Nothing", "The next request finds the old user in it", "The pool becomes empty"], right: 1, why: "Entity Framework washes out only what it knows."}
+ch14-1:
+  - {question: "Ana’s address stands in 40 orders. What is the danger?", options: ["The table gets too wide", "Some rows are forgotten", "Orders cannot be deleted"], right: 1, why: "Then the data gives two answers, and nobody knows which one is right."}
+  - {question: "An order stores the price that was paid. Is this a fact stored twice?", options: ["No, the price of today is another fact", "Yes, it should be deleted", "Only for cheap products"], right: 0, why: "Old bills must not change if the price goes up."}
+ch14-2:
+  - {question: "How do you store that a task can wait for many tasks, and many can wait for it?", options: ["A column with a list of numbers", "Ten columns with numbers", "A table of its own with two foreign keys"], right: 2, why: "Each row of this table is one arrow from a task to another one."}
+  - {question: "Who decides what happens to the tasks of a deleted project?", options: ["The people who use the program", "The database", "Whoever writes the table"], right: 0, why: "It is a question of the business and not of technology."}
+ch14-3:
+  - {question: "Why are checks in the program not enough?", options: ["They are too slow", "Data also comes in through other doors", "They cannot read texts"], right: 1, why: "An import, a second program, or two requests at the same time go past them."}
+  - {question: "And why are constraints not enough?", options: ["They are not reliable", "They are only for numbers", "Their messages are not made for users"], right: 2, why: "“UNIQUE constraint failed” helps a developer, but not Ana."}
+ch14-4:
+  - {question: "A query asks for `UserId = 7 AND Due < today`. Which index is best?", options: ["User, then date", "Date, then user", "Only the date"], right: 0, why: "All tasks of user 7 stand together, sorted by date."}
+  - {question: "Why do we not put an index on each column?", options: ["The database allows only one", "Each one must be updated when something is written", "Indexes contain mistakes"], right: 1, why: "An index makes reading faster and writing slower."}
+ch14-5:
+  - {question: "An exception is thrown in the middle of a transaction. What is saved?", options: ["The first half", "Everything", "Nothing"], right: 2, why: "Without a commit, all changes are taken back."}
+  - {question: "Why should no e-mail be sent inside a transaction?", options: ["It cannot be taken back", "E-mails are too short", "The address could be wrong"], right: 0, why: "And the others must wait as long as the mail server needs."}
+ch14-6:
+  - {question: "What is a lost update?", options: ["A change that was not committed", "A second write overwrites the first one", "A backup that is missing"], right: 1, why: "Both had read the same old value."}
+  - {question: "Both doctors look, see two on duty, and go home. What is special here?", options: ["One of them has overwritten the other", "The database was down", "Each one changed only their own row"], right: 2, why: "So nothing was overwritten, and still the rule is broken."}
+ch14-7:
+  - {question: "A page counts its visitors. What is simplest?", options: ["`SET Visits = Visits + 1` in the database", "Read, add 1, write back", "A lock for each visitor"], right: 0, why: "Nobody reads before, so nothing can be out of date."}
+  - {question: "Somebody else has saved the form before you. What should happen?", options: ["Your version is saved anyway", "You see both versions, and you decide", "Your text is deleted"], right: 1, why: "Only a person can know which one is right."}
+ch14-8:
+  - {question: "Why does the test look at the plan, and not at the time?", options: ["Times cannot be measured", "The plan is shorter", "A time depends on the computer"], right: 2, why: "The plan says the same on each computer."}
+  - {question: "Why could the index for the user alone be removed?", options: ["The new one begins with the user too", "Nobody asks for users", "It was broken"], right: 0, why: "An index for user and date also finds all rows of one user."}
+ch14-9:
+  - {question: "Where must the transaction begin?", options: ["Right before saving", "Before the first look at the data", "After saving"], right: 1, why: "The gap is between looking and saving, so both must be inside."}
+  - {question: "How did the test make sure that both requests were in the gap?", options: ["It ran a million times", "It used a slow computer", "It stopped each one until both had read"], right: 2, why: "So the worst moment happens in each run, and not by luck."}
+ch14-10:
+  - {question: "Why does the new program write both columns for a while?", options: ["The old program still reads the old column", "Two copies are safer than one", "The new column is too small"], right: 0, why: "Both versions run at the same time, and you may have to go back."}
+  - {question: "What does idempotent mean?", options: ["It runs only at night", "It can be repeated without harm", "It cannot be stopped"], right: 1, why: "After an interruption, you simply start it again."}
+ch14-11:
+  - {question: "What did the attacker use?", options: ["A stolen password", "A mistake in the encryption", "The gap between looking and writing"], right: 2, why: "Each of the many requests saw the old balance."}
+  - {question: "Which statement protects a balance?", options: ["`... SET Balance = Balance - 5 WHERE Id = 7 AND Balance >= 5`", "`... SET Balance = 95 WHERE Id = 7`", "`SELECT Balance ... WHERE Id = 7`"], right: 0, why: "It looks and takes in the same moment, inside the database."}

@@ -72,3 +72,7 @@ container: {run: 13/Container}
 lifetimes: {run: 13/Lifetimes}
 basket: {run: 13/Basket}
 hello: {run: 13/Hello}
+twotables: {run: 14/TwoTables}
+index: {run: 14/Index}
+bank: {run: 14/Bank}
+lamps: {run: 14/Lamps}

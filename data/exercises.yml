@@ -1548,3 +1548,112 @@ find-captives:
     - {label: "one prisoner", add: 'Console.WriteLine(string.Join("; ", Captives(new() { ["Notifier"] = ("singleton", ["Database", "Clock"]), ["Database"] = ("scoped", []), ["Clock"] = ("singleton", []) })));', say: "Notifier holds Database", lines: ["Notifier holds Database"], hint: "A singleton may hold a singleton, but nothing scoped."}
     - {label: "scoped holds scoped", add: 'Console.WriteLine(Captives(new() { ["Page"] = ("scoped", ["Database"]), ["Database"] = ("scoped", []) }).Count);', say: "is fine", num: [0], hint: "Only singletons can take prisoners here."}
     - {label: "two singletons", add: 'Console.WriteLine(Captives(new() { ["A"] = ("singleton", ["X"]), ["B"] = ("singleton", ["X", "Y"]), ["X"] = ("scoped", []), ["Y"] = ("scoped", []) }).Count);', say: "three prisoners", num: [3], hint: "Report each pair."}
+customers-table:
+  chapter: 14
+  title: A table that guards itself
+  task: "Write `TryAdd(name, email)`. It gives back `false` and adds nothing if the name or the address is missing (also if it has only spaces), or if somebody has this address already. Capitals do not matter: `ANA@example.com` is the same as `ana@example.com`."
+  start: |
+    var table = new Customers();
+    Console.WriteLine(table.TryAdd("Ana", "ana@example.com"));
+
+    class Customers
+    {
+        public int Count => 0;
+
+        public bool TryAdd(string? name, string? email)
+        {
+            return true;
+        }
+    }
+  hints:
+    - "A private dictionary with the address as the key: `new(StringComparer.OrdinalIgnoreCase)`."
+    - "`string.IsNullOrWhiteSpace(name)` also finds texts of spaces."
+    - "`_byEmail.TryAdd(email, name)` gives back `false` if the key is there already."
+  solution: 14/Customers
+  tests:
+    - {label: "a good customer", add: 'var t1 = new Customers(); Console.WriteLine($"{t1.TryAdd("Ana", "ana@example.com")} {t1.Count}");', say: "is added", lines: ["True 1"], hint: "`Count` must grow."}
+    - {label: "something is missing", add: 'var t2 = new Customers(); Console.WriteLine($"{t2.TryAdd(null, "x@example.com")} {t2.TryAdd("  ", "x@example.com")} {t2.TryAdd("Ana", "")} {t2.Count}");', say: "is refused three times", lines: ["False False False 0"], hint: "Check the name and the address."}
+    - {label: "the same address in capitals", add: 'var t3 = new Customers(); t3.TryAdd("Ana", "ana@example.com"); Console.WriteLine($"{t3.TryAdd("Anna", "ANA@example.com")} {t3.Count}");', say: "is refused", lines: ["False 1"], hint: "Compare with `StringComparer.OrdinalIgnoreCase`."}
+    - {label: "the same name, another address", add: 'var t4 = new Customers(); t4.TryAdd("Ana", "a@example.com"); Console.WriteLine($"{t4.TryAdd("Ana", "b@example.com")} {t4.Count}");', say: "is fine: there are many Anas", lines: ["True 2"], hint: "Only the address must be unique."}
+count-before:
+  chapter: 14
+  title: What an index does
+  task: "`sorted` contains days in ascending order, like an index. Count how many of them are **smaller** than `day`, without looking at all of them: search by halves."
+  start: |
+    static int CountBefore(int[] sorted, int day)
+    {
+        int count = 0;
+        foreach (int d in sorted) if (d < day) count++;
+        return count;
+    }
+
+    Console.WriteLine(CountBefore([3, 8, 8, 15, 20, 31], 9));
+  hints:
+    - "Look for the first position whose value is not smaller than `day`. This position is the answer."
+    - "`low = 0`, `high = sorted.Length`. While `low < high`, look at the middle."
+    - "If `sorted[middle] < day`, go on at `middle + 1`. Otherwise, `high = middle`."
+  solution: 14/Range
+  tests:
+    - {label: "in the middle", add: 'Console.WriteLine(CountBefore([3, 8, 8, 15, 20, 31], 9));', say: "three days are before the 9th", num: [3], hint: "3, 8 and 8."}
+    - {label: "exactly one of the days", add: 'Console.WriteLine(CountBefore([3, 8, 8, 15, 20, 31], 8));', say: "the 8th itself does not count", num: [1], hint: "Smaller, and not smaller or equal."}
+    - {label: "at the ends, and empty", add: 'Console.WriteLine($"{CountBefore([3, 8], 1)} {CountBefore([3, 8], 99)} {CountBefore([], 5)}");', say: "0, 2 and 0", lines: ["0 2 0"], hint: "With `high = sorted.Length`, the position after the last one is possible too."}
+    - {label: "by halves", add: 'Console.WriteLine(CountBefore([1, 2, 3, 4], 3));', say: "no loop over all values", num: [2], code: "^(?![\\s\\S]*foreach)[\\s\\S]*while", hint: "The result is right. Now replace the loop over all days by a search by halves."}
+all-or-nothing:
+  chapter: 14
+  title: The whole order, or nothing
+  task: "An order has several lines. If there is enough of everything, take it all from the stock and give back `true`. If only one line cannot be served, give back `false`, and the stock stays **exactly** as it was. Unknown products cannot be served either."
+  start: |
+    var stock = new Dictionary<string, int> { ["lamp"] = 2, ["pen"] = 10 };
+    Console.WriteLine(TryOrder(stock, [("pen", 3), ("lamp", 5)]));
+    Console.WriteLine(stock["pen"]);
+
+    static bool TryOrder(Dictionary<string, int> stock, (string Product, int Count)[] lines)
+    {
+        foreach (var (product, count) in lines)
+        {
+            if (stock[product] < count) return false;
+            stock[product] -= count;
+        }
+        return true;
+    }
+  hints:
+    - "Work on a copy: `var work = new Dictionary<string, int>(stock);`"
+    - "Only if all lines were fine, write the copy back into `stock`."
+    - "The same product may stand in two lines. On the copy, this works by itself."
+  solution: 14/AllOrNothing
+  tests:
+    - {label: "the second line fails", add: 'var s1 = new Dictionary<string, int> { ["lamp"] = 2, ["pen"] = 10 }; Console.WriteLine($"{TryOrder(s1, [("pen", 3), ("lamp", 5)])} {s1["pen"]} {s1["lamp"]}");', say: "nothing was taken, not even the pens", lines: ["False 10 2"], hint: "The pens were taken before the lamp failed. Work on a copy."}
+    - {label: "all is there", add: 'var s2 = new Dictionary<string, int> { ["lamp"] = 2, ["pen"] = 10 }; Console.WriteLine($"{TryOrder(s2, [("pen", 3), ("lamp", 2)])} {s2["pen"]} {s2["lamp"]}");', say: "all is taken", lines: ["True 7 0"], hint: "At the end, write the copy back."}
+    - {label: "the same product twice", add: 'var s3 = new Dictionary<string, int> { ["pen"] = 10 }; Console.WriteLine($"{TryOrder(s3, [("pen", 6), ("pen", 6)])} {s3["pen"]}");', say: "twelve pens are too many", lines: ["False 10"], hint: "Checking each line alone against the stock is not enough."}
+    - {label: "an unknown product", add: 'var s4 = new Dictionary<string, int> { ["pen"] = 10 }; Console.WriteLine($"{TryOrder(s4, [("pen", 1), ("horse", 1)])} {s4["pen"]}");', say: "is refused, without an exception", lines: ["False 10"], hint: "Use `TryGetValue`."}
+save-if-unchanged:
+  chapter: 14
+  title: Save, if nobody was there
+  task: "Write `TrySave(text, versionRead)`. It saves only if the note still has the version that was read. Each save makes the version one larger. Otherwise, it gives back `false` and changes nothing."
+  start: |
+    var note = new Note("Hello");
+    var (text, version) = note.Read();
+    Console.WriteLine(note.TrySave(text + " Ana", version));
+
+    class Note(string text)
+    {
+        private string _text = text;
+        private int _version = 1;
+
+        public (string Text, int Version) Read() => (_text, _version);
+
+        public bool TrySave(string text, int versionRead)
+        {
+            _text = text;
+            return true;
+        }
+    }
+  hints:
+    - "First compare: `if (versionRead != _version) return false;`"
+    - "After saving: `_version++`."
+  solution: 14/Versioned
+  tests:
+    - {label: "one person", add: 'var n1 = new Note("A"); var (t1, v1) = n1.Read(); Console.WriteLine($"{n1.TrySave(t1 + "B", v1)} {n1.Read().Text} {n1.Read().Version}");', say: "saves, and the version is 2", lines: ["True AB 2"], hint: "Make the version one larger with each save."}
+    - {label: "two people with the same version", add: 'var n2 = new Note("A"); var x = n2.Read(); var y = n2.Read(); Console.WriteLine($"{n2.TrySave("Ana", x.Version)} {n2.TrySave("Ben", y.Version)} {n2.Read().Text}");', say: "the second one is refused, and nothing is lost", lines: ["True False Ana"], hint: "Compare the version that was read with the present one."}
+    - {label: "read again, save again", add: 'var n3 = new Note("A"); n3.TrySave("B", 1); Console.WriteLine($"{n3.TrySave("C", n3.Read().Version)} {n3.Read().Text}");', say: "works", lines: ["True C"], hint: "With the new version, saving is allowed."}
+    - {label: "a version from the future", add: 'var n4 = new Note("A"); Console.WriteLine($"{n4.TrySave("B", 7)} {n4.Read().Text}");', say: "is refused too", lines: ["False A"], hint: "The versions must be equal."}

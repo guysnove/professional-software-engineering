@@ -272,3 +272,15 @@ few-helpers | Too Many Helpers | 13/7 | ask-for srp
 check-start | Fail at the Start | 13/8 | captive root
 doubles | Test Doubles | 13/9 | container fake
 pooling | Borrowed and Washed | 13/10 | captive pooled
+@ OPS | Running Software
+one-fact | One Fact, One Place | 14/1 | dry
+table-arrows | Keys and Arrows | 14/2 | one-fact graph
+db-constraint | The Last Guard | 14/3 | table-arrows rule-place
+index | Index | 14/4 | table-arrows binary-search
+transaction | All or Nothing | 14/5 | db-constraint
+lost-update | Lost Update and Write Skew | 14/6 | transaction no-memory
+protections | Four Protections | 14/7 | lost-update
+plan-test | Guard the Plan | 14/8 | index count-in-db
+look-write | Look and Write as One Unit | 14/9 | protections new-arrow
+expand | Rebuild Under Traffic | 14/10 | parallel-change table-arrows
+flood | Thousands at the Same Moment | 14/11 | look-write

@@ -831,3 +831,67 @@
 - question: "Explain in one or two sentences why a singleton must not hold a database context."
   answer: "The context belongs to one request and remembers what it has loaded and changed. A singleton would keep the first one and share it with all later requests, also at the same time, so users would get wrong or foreign data."
   read: [5-somebody-elses-basket.md, "Somebody else’s basket"]
+14:
+- question: Which column is a warning sign?
+  options: ["`Id`", "`Title`", "`Tags` with the value “urgent,home,phone”", "`Due`"]
+  right: 2
+  why: "A list in one column. You cannot search or guard the single tags."
+  read: [1-one-fact-one-place.md, "One fact, one place"]
+- question: Why is a number without a meaning a good primary key?
+  options: ["It has no reason to change", "It is easy to remember", "It sorts the names", "It says how old the row is"]
+  right: 0
+  why: "All arrows point to it. If it changed, all of them would have to change."
+  read: [2-tables-that-point.md, "Tables that point at each other"]
+- question: “At least one pen in each order line.” What is this in the database?
+  options: ["An index", "A transaction", "A migration", "A `CHECK` constraint"]
+  right: 3
+  why: "`CHECK (Qty > 0)`. It holds for each way in."
+  read: [3-the-last-guard.md, "The last guard"]
+- question: What does `SCAN Tasks` in a plan tell you?
+  options: ["An index is used", "All rows are read", "The table is empty", "The query is wrong"]
+  right: 1
+  why: "For a large table and a frequent question, this is a reason to think about an index."
+  read: [4-a-sorted-copy.md, "A sorted copy"]
+- question: What does the first letter of ACID promise?
+  options: ["All or nothing", "Always available", "A fast answer", "Access only with a password"]
+  right: 0
+  why: "Atomic: the changes of a transaction cannot be divided."
+  read: [5-all-or-nothing.md, "All or nothing"]
+- question: Two sales read a stock of 10 and write 7 and 6. What is right at the end?
+  options: ["7", "6", "3", "13"]
+  right: 2
+  why: "Three and four lamps were sold. Without protection, the database says 6."
+  read: [6-two-hands-one-lamp.md, "Two hands, one lamp"]
+- question: When is a version the right protection?
+  options: ["For counting visitors", "When a person edits a form for some minutes", "For unique names", "For a power failure"]
+  right: 1
+  why: "You cannot lock a row for so long, and conflicts are rare."
+  read: [7-four-protections.md, "Four protections"]
+- question: What is a deadlock?
+  options: ["A table without rows", "A password that was lost", "A query without an index", "Two transactions that wait for each other"]
+  right: 3
+  why: "The database stops one of them. It helps to lock in the same order everywhere."
+  read: [7-four-protections.md, "Four protections"]
+- question: What does the test for the plan protect?
+  options: ["That nobody removes the index without noticing", "That all numbers are right", "That the database is not full", "That users have few tasks"]
+  right: 0
+  why: "Everything would still work, only more slowly."
+  read: [8-does-it-use-the-index.md, "Does it use the index?"]
+- question: Why could no constraint prevent the circle among the tasks?
+  options: ["Constraints are forbidden in SQLite", "The table is too small", "A circle concerns many rows", "Circles are allowed"]
+  right: 2
+  why: "A constraint looks at one row, or compares values. So the requests must take turns."
+  read: [9-the-circle-that-slipped-in.md, "The circle that slipped in"]
+- question: When is the old column removed?
+  options: ["In the first step", "Together with adding the new one", "Never", "At the very end, when nobody uses it any more"]
+  right: 3
+  why: "Until then, you can go back."
+  read: [10-rebuild-under-traffic.md, "Rebuild under traffic"]
+- question: What does not help against thousands of requests at once?
+  options: ["A constraint for the balance", "Blocking the button after a click", "One statement that looks and takes", "A transaction that begins before the look"]
+  right: 1
+  why: "A program that sends requests needs no button."
+  read: [11-paid-out-twice.md, "Case study: thousands at the same moment"]
+- question: "Explain in one or two sentences why two correct requests together can break a rule."
+  answer: "Both look at the data before either of them has written. So both see the old state, decide correctly for it, and then write, and the results do not fit together. Looking and writing must be one unit."
+  read: [9-the-circle-that-slipped-in.md, "The circle that slipped in"]

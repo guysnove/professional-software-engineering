@@ -699,3 +699,63 @@
   name: pool
   chapter: 13
   meaning: A store of objects that are borrowed, cleaned and used again.
+- id: normalization
+  name: normalization
+  chapter: 14
+  meaning: Dividing data into tables, so that each fact stands in one place.
+- id: primary-key
+  name: primary key
+  chapter: 14
+  meaning: The value that identifies a row. It is unique and does not change.
+- id: foreign-key
+  name: foreign key
+  chapter: 14
+  meaning: A column that contains the primary key of another row.
+- id: index
+  name: index
+  chapter: 14
+  meaning: A sorted copy of some columns, with which the database finds rows quickly.
+- id: query-plan
+  name: query plan
+  chapter: 14
+  meaning: The way in which the database will answer a query.
+- id: transaction
+  name: transaction
+  chapter: 14
+  meaning: 'Several changes that are saved as one unit: all or nothing.'
+- id: commit
+  name: commit
+  chapter: 14
+  meaning: Making the changes of a transaction valid.
+- id: rollback
+  name: rollback
+  chapter: 14
+  meaning: Taking back the changes of a transaction.
+- id: acid
+  name: ACID
+  chapter: 14
+  meaning: 'Four promises of a transaction: atomic, consistent, isolated, durable.'
+- id: lost-update
+  name: lost update
+  chapter: 14
+  meaning: A write that is overwritten by somebody who had read the old value.
+- id: write-skew
+  name: write skew
+  chapter: 14
+  meaning: Two requests are right by themselves, and together they break a rule.
+- id: lock
+  name: lock
+  chapter: 14
+  meaning: The right to be alone with some data for a moment. Others must wait.
+- id: deadlock
+  name: deadlock
+  chapter: 14
+  meaning: Two that wait for each other, so that neither can go on.
+- id: migration
+  name: migration
+  chapter: 14
+  meaning: A change of the tables as code, which can be repeated on each database.
+- id: idempotent
+  name: idempotent
+  chapter: 14
+  meaning: It can be repeated without doing any harm.

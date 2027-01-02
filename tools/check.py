@@ -15,7 +15,7 @@ def read(p): return open(p, encoding="utf-8-sig").read()
 def data(n): return yaml.safe_load(read(f"data/{n}.yml")) or {}
 
 VIDEO = r"\b(videos?|on (the )?screen|narrat\w+|in this course|this course|slides?|subtitles?|transcripts?|recording|pause here|see you|welcome back|let['’]s dive|you['’]ll (see|hear)|dot net|c sharp|dot cs|equals equals)\b"
-BRITISH = r"\b(colou?rs?(?<!color)(?<!colors)|centre\w*|optimis\w+|organis\w+|behaviour\w*|favour\w*|recognis\w+|characteris\w+|analys(e|ed|ing)|grey|whilst|practise\w*|cancelled|licence|programme|judgement)\b"
+BRITISH = r"\b(colou?rs?(?<!color)(?<!colors)|centre\w*|optimis(?!ti|m\b)\w+|organis\w+|behaviour\w*|favour\w*|recognis\w+|characteris\w+|analys(e|ed|ing)|grey|whilst|practise\w*|cancelled|licence|programme|judgement)\b"
 SECRET = r"[\w.+-]+@(?![Ee]xample\.(?:com|org)|anthropic)[\w-]+\.\w+|\bsk-[A-Za-z0-9-]{12,}|gh[pousr]_\w{20,}|AKIA\w{16}|C:\\Users"
 # These words are often wrong, because there is an exception. Every use must be read once and written into tools/claims-ok.txt.
 CLAIM = r"\b(always|never|every|nobody|everyone|everybody|nothing|only|impossible|all|none|any|must|cannot|best|worst|most)\b"

@@ -213,3 +213,14 @@ IMessages
 MailMessages
 DbContext
 CompleteTask
+Flexcoin
+bitcoins
+Poloniex
+PCWorld
+bitcoin
+Mihalcea
+serializable
+BookId
+MemberId
+UserId
+DueAt

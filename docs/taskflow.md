@@ -50,6 +50,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [11](chapters/ch11/8-taskflow-measures-itself.md) | The modules are written down, and a test guards their borders. Users see no difference | 113 | [taskflow-ch11](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch11) |
 | [12](chapters/ch12/8-taskflow-in-four-projects.md) | Four projects. The rules no longer know the database. Users see no difference | 121 | [taskflow-ch12](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch12) |
 | [13](chapters/ch13/8-taskflow-checks-itself.md) | TaskFlow checks its services at each start, in production too, and a test travels in time | 130 | [taskflow-ch13](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch13) |
+| [14](chapters/ch14/9-the-circle-that-slipped-in.md) | Two requests in the same moment can no longer close a circle, and the count in the menu uses an index | 132 | [taskflow-ch14](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch14) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 
