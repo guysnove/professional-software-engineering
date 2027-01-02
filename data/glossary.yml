@@ -1283,3 +1283,55 @@
   name: outbox
   chapter: 28
   meaning: Messages are saved together with the change in one’s own database, and sent afterward.
+- id: metrics
+  name: metrics
+  chapter: 29
+  meaning: Numbers about a program that are added up over time, such as requests in a minute.
+- id: observability
+  name: observability
+  chapter: 29
+  meaning: How well you can also answer questions about a running program that nobody thought of before.
+- id: structured-logging
+  name: structured logging
+  chapter: 29
+  meaning: Events are written down with named values, so that you can search for them.
+- id: counter
+  name: counter
+  chapter: 29
+  meaning: A number that only goes up, such as the number of orders.
+- id: gauge
+  name: gauge
+  chapter: 29
+  meaning: A number that goes up and down, such as the number of waiting e-mails.
+- id: histogram
+  name: histogram
+  chapter: 29
+  meaning: Counts how many values were small, medium or large, so that you can see the slow ones.
+- id: trace
+  name: trace
+  chapter: 29
+  meaning: The way of one request through all programs, with the times.
+- id: span
+  name: span
+  chapter: 29
+  meaning: One piece of work in a trace, with a beginning and a duration.
+- id: opentelemetry
+  name: OpenTelemetry
+  chapter: 29
+  meaning: A common language in which programs send their logs, numbers and traces.
+- id: slo
+  name: SLO
+  chapter: 29
+  meaning: The aim for something that people notice, such as 99.5 percent answers in 28 days.
+- id: error-budget
+  name: error budget
+  chapter: 29
+  meaning: What may still go wrong before the aim is missed.
+- id: runbook
+  name: runbook
+  chapter: 29
+  meaning: 'Instructions for an alarm: what to do, step by step.'
+- id: dead-man-s-switch
+  name: dead man’s switch
+  chapter: 29
+  meaning: An alarm that comes if an expected signal is missing.

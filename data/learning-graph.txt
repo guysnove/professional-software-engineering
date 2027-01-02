@@ -450,3 +450,15 @@ two-truths | Two Truths | 28/8 | forget-note
 outbox | The Outbox | 28/9 | came-twice
 houses | One House or Twelve | 28/10 | silence
 own-number | “Done Already” Is Written Down | 28/11 | came-twice twice
+@ OPS | Running It
+no-news | No News | 29/1 | outbox
+diary | A Searchable Diary | 29/2 | no-news
+number-kinds | Kinds of Numbers | 29/3 | no-news
+one-way | The Way of a Request | 29/4 | diary silence
+good-enough | Good Enough | 29/5 | number-kinds
+phone-rings | When the Phone Rings | 29/6 | good-enough
+guard-guard | Who Guards the Guard | 29/7 | phone-rings
+fire-first | Put Out the Fire | 29/8 | phone-rings
+sweep | Sweep the Chimney | 29/9 | no-news
+calls-help | It Calls for Help | 29/10 | guard-guard outbox
+five-ways | Five Ways Back | 29/11 | guard-guard sweep

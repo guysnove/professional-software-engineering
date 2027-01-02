@@ -926,3 +926,36 @@ ch28-10:
 ch28-11:
   - {question: "What must a payment have so that a second run does no harm?", options: ["A number of its own that stays the same", "The time of the run", "A nice text"], right: 0, why: "Then the second run sees that it has been done already."}
   - {question: "Which question is the better one for a job at night?", options: ["How do I prevent a second start?", "What happens if it runs twice?", "Who starts it?"], right: 1, why: "There are too many ways in which it can happen to prevent them all."}
+ch29-1:
+  - {question: "Nobody has complained. What does this say?", options: ["Everything works", "Not much", "The users are happy"], right: 1, why: "Most people say nothing, and leave. You have to check it yourself."}
+  - {question: "Which signal answers “How is it going for everybody?”", options: ["The log", "The trace", "The numbers (metrics)"], right: 2, why: "They are added up over all requests."}
+ch29-2:
+  - {question: "What is the problem with `$\"Order {id} refused\"` in a log?", options: ["The value is only part of a text then", "It is slower to read", "It does not compile"], right: 0, why: "You can no longer search for the field, only for pieces of text."}
+  - {question: "An e-mail failed, and will be tried again in 30 seconds. Which level?", options: ["Error", "Warning", "Critical"], right: 1, why: "It is unexpected, but it has been taken care of already."}
+ch29-3:
+  - {question: "“How many e-mails are waiting right now?” Which kind of number?", options: ["A counter", "A histogram", "A gauge"], right: 2, why: "It goes up and down, like the display for the fuel."}
+  - {question: "Which label is dangerous?", options: ["The address of the user", "The outcome: sent or failed", "The kind of page"], right: 0, why: "For each different value, a separate number is created. And it is a list of your users."}
+ch29-4:
+  - {question: "What is a span?", options: ["All requests of one user", "One timed piece of work", "An error message"], right: 1, why: "All spans with the same number together are the trace."}
+  - {question: "How does the second program know the number of the trace?", options: ["It guesses it", "From the database", "It comes along in a header"], right: 2, why: "The header is called `traceparent`, and it is a common standard."}
+ch29-5:
+  - {question: "The budget for errors is used up. What now?", options: ["Work on reliability first", "Deliver faster", "Raise the aim"], right: 0, why: "This is exactly what the budget is for: it decides what comes next."}
+  - {question: "What should you measure for an aim (SLO)?", options: ["The load of the processor", "Something that people notice", "The number of servers"], right: 1, why: "All computers can be running while nobody can sign in."}
+ch29-6:
+  - {question: "Which message may wake somebody at night?", options: ["The disk will be full in a week", "The processor is at 85 percent", "5 of 100 requests have been failing for 5 minutes"], right: 2, why: "People are suffering now, and it does not go away by itself."}
+  - {question: "An alarm came four times, and nobody had to do anything. What do you do?", options: ["Change it or delete it", "Keep it, just in case", "Send it to more people"], right: 0, why: "It teaches everybody not to listen."}
+ch29-7:
+  - {question: "Where should the guard run?", options: ["In the same program", "On another computer", "On the same computer"], right: 1, why: "Otherwise, it falls silent together with what it is watching."}
+  - {question: "The mail server is gone. What does `/health` of TaskFlow say?", options: ["Unhealthy", "Nothing", "Healthy"], right: 2, why: "A restart would not help. The details say `Degraded`, for the person."}
+ch29-8:
+  - {question: "Since the delivery an hour ago, pages have been failing. What comes first?", options: ["Go back to the old version", "Find the cause", "Find out who did it"], right: 0, why: "First stop the harm. Afterward, there is time to understand it."}
+  - {question: "“Somebody made a typing mistake.” Is this the cause?", options: ["Yes, always", "No, ask further", "Only at night"], right: 1, why: "People will always make them. Why did this one get through to the server?"}
+ch29-9:
+  - {question: "When do you know that your backup works?", options: ["When the setting is on", "When the file is there", "When you have brought it back once"], right: 2, why: "Only then do you know that it is complete, and that somebody knows how to do it."}
+  - {question: "How do you take over updates of packages?", options: ["A few, regularly, with tests", "All at once, every two years", "Never"], right: 0, why: "Then you know which one is to blame if something breaks."}
+ch29-10:
+  - {question: "Why does TaskFlow count a finished task only after the transaction?", options: ["It is faster", "Before that, it could still be taken back", "Because of the e-mail"], right: 1, why: "Otherwise, the number would contain tasks that never happened."}
+  - {question: "Where was “Connection refused” hidden?", options: ["In the database", "In the settings", "Inside the exception (`InnerException`)"], right: 2, why: "The outermost message only said “Failure sending mail.”"}
+ch29-11:
+  - {question: "Why did nobody at GitLab notice that the backup was failing?", options: ["The e-mails about it were refused", "Nobody had built an alarm", "The backup was secret"], right: 0, why: "There was an alarm, but it never arrived."}
+  - {question: "What is the better signal for a backup?", options: ["A message if it fails", "A message if it has worked", "No message"], right: 1, why: "If it is missing, you know that something is wrong, whatever the reason."}

@@ -2802,3 +2802,82 @@ blow-the-fuse:
     - {label: "out, and in again", add: 'Console.WriteLine(string.Join(" ", Calls([(0, false), (1, false), (2, true), (11, true)], 2, 10)));', say: "failed failed skipped ok", lines: ["failed failed skipped ok"], hint: "At second 2, he would answer, but nobody asks him."}
     - {label: "one failure now and then", add: 'Console.WriteLine(string.Join(" ", Calls([(0, false), (1, true), (2, false), (3, true)], 2, 10)));', say: "the fuse stays in", lines: ["failed ok failed ok"], hint: "Only failures **in a row** count."}
     - {label: "still broken after the pause", add: 'Console.WriteLine(string.Join(" ", Calls([(0, false), (1, false), (11, false), (12, true), (21, true)], 2, 10)));', say: "failed failed failed skipped ok", lines: ["failed failed failed skipped ok"], hint: "At second 11, one try. It fails, so it is out again until 21."}
+one-story:
+  chapter: 29
+  title: The story of one request
+  task: "The lines of many requests are mixed up. Each line has a time, a trace ID and a text. Give back the texts of **one** trace, in the order of time."
+  start: |
+    static List<string> Story((int Time, string Trace, string Text)[] lines, string trace)
+    {
+        return lines.Select(l => l.Text).ToList();
+    }
+
+    Console.WriteLine(string.Join(" | ", Story([(3, "a", "refused"), (1, "a", "arrived"), (2, "b", "arrived")], "a")));
+  hints:
+    - "First choose the lines with `Where`, then sort with `OrderBy`, then take the texts with `Select`."
+    - "`lines.Where(l => l.Trace == trace).OrderBy(l => l.Time).Select(l => l.Text).ToList()`"
+  solution: 29/Story
+  tests:
+    - {label: "one of two requests", add: 'Console.WriteLine(string.Join(" | ", Story([(3, "a", "refused"), (1, "a", "arrived"), (2, "b", "arrived")], "a")));', say: "arrived | refused", lines: ["arrived | refused"], hint: "Only the lines of trace a, and the earliest one first."}
+    - {label: "a trace that does not exist", add: 'Console.WriteLine(Story([(1, "a", "x")], "z").Count);', say: "0", lines: ["0"], hint: "Then the list is empty."}
+    - {label: "two programs, one trace", add: 'Console.WriteLine(string.Join(" | ", Story([(5, "k", "shop: done"), (2, "k", "stock: asked"), (1, "k", "shop: order"), (4, "m", "other"), (3, "k", "stock: none left")], "k")));', say: "the whole story", lines: ["shop: order | stock: asked | stock: none left | shop: done"], hint: "The trace ID connects lines of different programs."}
+budget-left:
+  chapter: 29
+  title: How much may still go wrong?
+  task: "The aim is given in percent, the period in days, and how many minutes the program has been down so far. Give back how many minutes of the budget are left, rounded to one place after the point. It may be negative: then it is overdrawn."
+  start: |
+    static double BudgetLeft(double aim, int days, double minutesDown)
+    {
+        return days * 24 * 60 - minutesDown;
+    }
+
+    Console.WriteLine(BudgetLeft(99.5, 28, 0));
+  hints:
+    - "All minutes: `days * 24 * 60`. Of these, `(100 - aim) / 100` may be lost."
+    - "Then take off `minutesDown`, and round with `Math.Round(…, 1)`."
+  solution: 29/Budget
+  tests:
+    - {label: "TaskFlow, a fresh month", add: 'Console.WriteLine(BudgetLeft(99.5, 28, 0) == 201.6);', say: "201.6 minutes", lines: ["True"], hint: "40,320 minutes, and half a percent of them."}
+    - {label: "overdrawn", add: 'Console.WriteLine(BudgetLeft(99.9, 30, 50) == -6.8);', say: "-6.8", lines: ["True"], hint: "43.2 were allowed, and 50 were used."}
+    - {label: "nothing may go wrong", add: 'Console.WriteLine(BudgetLeft(100, 28, 0) == 0);', say: "0", lines: ["True"], hint: "With an aim of 100 percent, there is no budget at all."}
+down-and-up:
+  chapter: 29
+  title: Report only what changes
+  task: "A guard asks again and again. `healthy` contains the answers. After `limit` failures **in a row**, it reports `\"4: down\"` (4 is the position in the list), once. With the next good answer, it reports `\"6: up\"`. Give back the reports."
+  start: |
+    static List<string> Reports(bool[] healthy, int limit)
+    {
+        var reports = new List<string>();
+        for (int i = 0; i < healthy.Length; i++)
+            if (!healthy[i]) reports.Add($"{i}: down");
+        return reports;
+    }
+
+    Console.WriteLine(string.Join(", ", Reports([true, false, true, false, false, false, true], 2)));
+  hints:
+    - "Two variables: the number of failures in a row, and whether you have already reported “down”."
+    - "Report “down” only if `!down && failures >= limit`. Report “up” only if `down && healthy[i]`."
+  solution: 29/Guard
+  tests:
+    - {label: "one chance failure, and a real one", add: 'Console.WriteLine(string.Join(", ", Reports([true, false, true, false, false, false, true], 2)));', say: "4: down, 6: up", lines: ["4: down, 6: up"], hint: "A single failure at position 1 is not reported."}
+    - {label: "down for a long time", add: 'Console.WriteLine(string.Join(", ", Reports([false, false, false, false, false, false], 3)));', say: "one message, not four", lines: ["2: down"], hint: "Nobody wants to hear it again and again."}
+    - {label: "twice", add: 'Console.WriteLine(string.Join(", ", Reports([false, true, false, true], 1)));', say: "down, up, down, up", lines: ["0: down, 1: up, 2: down, 3: up"], hint: "After “up”, the next failure counts from the beginning."}
+who-is-silent:
+  chapter: 29
+  title: Who has not reported?
+  task: "Each job reports when it has worked. `LastSeen` is the minute of its last report, `now` is the current minute. Give back the names of the jobs whose last report was **more** than `longest` minutes ago, and the one that has been silent for the longest time first."
+  start: |
+    static List<string> Silent((string Name, int LastSeen)[] jobs, int now, int longest)
+    {
+        return jobs.Select(j => j.Name).ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Silent([("backup", 100), ("mail", 590), ("guard", 400)], 600, 60)));
+  hints:
+    - "Silent for `now - j.LastSeen` minutes."
+    - "The longest silence is the smallest `LastSeen`. So sort by `LastSeen`."
+  solution: 29/Silent
+  tests:
+    - {label: "two of three", add: 'Console.WriteLine(string.Join(", ", Silent([("backup", 100), ("mail", 590), ("guard", 400)], 600, 60)));', say: "backup, guard", lines: ["backup, guard"], hint: "The backup has been silent for 500 minutes, and the guard for 200."}
+    - {label: "exactly at the limit", add: 'Console.WriteLine(Silent([("a", 540)], 600, 60).Count);', say: "0", lines: ["0"], hint: "60 minutes are not **more** than 60."}
+    - {label: "the order", add: 'Console.WriteLine(string.Join(" ", Silent([("x", 30), ("y", 10), ("z", 20)], 1000, 5)));', say: "y z x", lines: ["y z x"], hint: "Not by name, and not as in the list."}

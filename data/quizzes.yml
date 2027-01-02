@@ -1791,3 +1791,67 @@
 - question: "Explain in one or two sentences why repeating alone is not enough if there was no answer."
   answer: "Perhaps the work was done, and only the answer got lost. Then repeating does it a second time. With a key that stays the same, the other side recognizes the repetition."
   read: [2-ten-chairs.md, "Ten chairs"]
+29:
+- question: The numbers say that something is slow. What tells you where?
+  options: ["A complaint", "The trace", "The average", "A backup"]
+  right: 1
+  why: "It shows the single pieces of work of a request with their times."
+  read: [1-no-news.md, "No news is not good news"]
+- question: Which line can be searched by the total of the order?
+  options: ["`Log($\"total {total}\")`", "`Log(\"total \" + total)`", "`Log(total.ToString())`", "`Log(\"total {Total}\", total)`"]
+  right: 3
+  why: "The value is kept under the name `Total`."
+  read: [2-a-searchable-diary.md, "A diary that you can search"]
+- question: Which kind of number fits “How long do the requests take?”
+  options: ["A histogram", "A counter", "A gauge", "A label"]
+  right: 0
+  why: "There are many values, and you want to know how it was for 95 of 100."
+  read: [3-three-kinds-of-numbers.md, "Three kinds of numbers"]
+- question: What is OpenTelemetry?
+  options: ["A database", "A page with curves", "A common language for the signals of programs", "An alarm system"]
+  right: 2
+  why: "Your program speaks it, and where the signals go is a setting."
+  read: [4-the-way-of-one-request.md, "The way of one request"]
+- question: The aim is 99.5 percent in 28 days. How long may it be down, roughly?
+  options: ["3 hours and 20 minutes", "28 minutes", "A day", "Not at all"]
+  right: 0
+  why: "Half a percent of 40,320 minutes are about 202 minutes."
+  read: [5-good-enough.md, "Good enough"]
+- question: What belongs to each alarm?
+  options: ["A loud tone", "Instructions for what to do", "All developers as receivers", "A curve"]
+  right: 1
+  why: "At three in the morning, nobody should have to invent something."
+  read: [6-when-may-the-phone-ring.md, "When may the phone ring?"]
+- question: How do you notice that a job has not run at all?
+  options: ["By its error message", "By the processor", "By the log of the job", "Its “done” is missing"]
+  right: 3
+  why: "What does not run cannot report an error. So expect the good news."
+  read: [7-who-guards-the-guard.md, "Who guards the guard?"]
+- question: Why should stuck e-mails not make `/health` unhealthy?
+  options: ["Nobody reads e-mails", "It is a secret", "TaskFlow would be restarted for nothing", "The check is too slow"]
+  right: 2
+  why: "A restart repairs no mail server, but it disturbs everybody else."
+  read: [7-who-guards-the-guard.md, "Who guards the guard?"]
+- question: What does the person do who leads during an incident?
+  options: ["Keeps an eye on who does what", "Repairs everything alone", "Looks for the one to blame", "Waits for the boss"]
+  right: 0
+  why: "Otherwise, three people change something at the same time."
+  read: [8-put-out-the-fire-first.md, "Put out the fire first"]
+- question: How often should you bring back a backup as a test?
+  options: ["Never, it costs time", "Regularly, for example each month", "Only after a failure", "Once, at the beginning"]
+  right: 1
+  why: "Programs and data change, so what worked last year may not work today."
+  read: [9-sweep-the-chimney.md, "Sweep the chimney"]
+- question: How many messages did the guard of TaskFlow send while the e-mails were stuck?
+  options: ["One every two seconds", "None", "One for each try", "One, and one when it was over"]
+  right: 3
+  why: "It only reports changes, so nobody gets tired of its messages."
+  read: [10-it-calls-for-help.md, "TaskFlow: it calls for help itself"]
+- question: What saved GitLab in the end?
+  options: ["The nightly backup", "The second computer", "A snapshot made by hand, by luck", "The cloud"]
+  right: 2
+  why: "It was 6 hours old. The ways that had been planned did not work."
+  read: [11-five-backups.md, "Case study: five ways back, and none of them worked"]
+- question: "Explain in one or two sentences why an alarm that comes too often is dangerous."
+  answer: "People learn to ignore it. When it is right one day, nobody listens any more, just as with the alarm system across the street."
+  read: [6-when-may-the-phone-ring.md, "When may the phone ring?"]

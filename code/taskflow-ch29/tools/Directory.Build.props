@@ -1,0 +1,7 @@
+<Project>
+  <!-- The small tools are single files. They have no list of exact packages of their own. -->
+  <Import Project="../Directory.Build.props" />
+  <PropertyGroup>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>

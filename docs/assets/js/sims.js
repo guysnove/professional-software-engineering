@@ -2117,4 +2117,75 @@
       b.append(row(pick("The number:", [["none", "none"], ["run", "the time of the run, and the name"], ["pay", "the month, and the name"]], v => { k = v; start(); })), row(btn("Start the job", go, "btn"), btn("From the beginning", () => start(), "btn alt")), o, s); start();
     } };
 
+  /* ---------- chapter 29 ---------- */
+  S.nonews = { at: [29, 1], title: "How many say something?", intro: "A page is broken. 1,000 people open it each day. Choose how many of them write to you, and after how many messages somebody has a look.", tip: "The numbers are invented. What matters is how it grows.",
+    run(b) {
+      let p = 2, n = 5; const out = el("p", "big"), s = say(); const draw = () => { const h = n / (1000 * p / 1000 / 24), a = Math.round(h * 1000 / 24); out.textContent = `After ${h < 48 ? plural(Math.max(1, Math.round(h)), "hour") : plural(Math.round(h / 24), "day")}`; s.className = "say " + (h > 24 ? "bad" : ""); s.textContent = `By then, about ${a.toLocaleString("en-US")} people have seen the broken page. ${a - n > 0 ? (a - n).toLocaleString("en-US") : 0} of them said nothing. A program that checks itself would have noticed it within a minute.`; };
+      b.append(range("Of 1,000 people, this many write:", 1, 20, 2, v => { p = v; draw(); }), range("Somebody looks after this many messages:", 1, 20, 5, v => { n = v; draw(); }), out, s); draw();
+    } };
+
+  S.diary29 = { at: [29, 2], title: "Ask the log", intro: "The same four events, once as sentences, once with fields. Choose a question.",
+    run(b) {
+      const L = [[1041, "refused", 12.5], [1042, "placed", 99], [1043, "refused", 80], [1044, "refused", 240]], Q = { over: ["Refused, and over 50", l => l[1] === "refused" && l[2] > 50, "Search the sentences for “over 50”? No sentence contains this. You would have to read all of them."], all: ["Everything about order 1043", l => l[0] === 1043, "This also works with sentences: search for “1043”. Unless somebody has a total of 1043."], sum: ["Everything that was refused", l => l[1] === "refused", "The word is in the sentences. This works, as long as nobody writes “declined” one day."] }, o = el("div", "cards"), s = say(); const draw = k => { o.replaceChildren(...L.map(l => { const c = el("div", "card"); c.append(P(`OrderId: ${l[0]}, Result: ${l[1]}, Total: ${l[2]}`, Q[k][1](l) ? "" : "note")); c.style.opacity = Q[k][1](l) ? 1 : .35; return c; })); s.textContent = `With fields: ${plural(L.filter(Q[k][1]).length, "hit")} of 4. ${Q[k][2]}`; };
+      b.append(row(pick("Show me:", Object.entries(Q).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("over");
+    } };
+
+  S.kinds29 = { at: [29, 3], title: "Which display do you need?", intro: "Each question needs one of the three kinds.",
+    run: sorter([["c", "Counter"], ["g", "Gauge"], ["h", "Histogram"]], [
+      ["How many orders came in the last hour?", "c", "It only goes up. The difference between now and an hour ago is the answer.", { g: "An order that has come does not go away again.", h: "You only want to know how many, and not how large." }],
+      ["How many people are signed in right now?", "g", "They come and go.", { c: "And when somebody signs out?", h: "There is one value for this moment." }],
+      ["How slow is the page for the slowest 5 of 100?", "h", "For this, you have to know how the values are spread.", { c: "It would only tell you how many requests there were.", g: "The time of the last request says little." }],
+      ["How often was a wrong password typed in?", "c", "Another thing that only adds up.", { g: "A wrong password cannot be taken back.", h: "There is nothing to measure, only to count." }],
+      ["How full is the disk?", "g", "More today, and less after cleaning up.", { c: "After cleaning up, it would have to go down.", h: "One number for now is enough." }]]) };
+
+  S.waterfall29 = { at: [29, 4], title: "Where would you begin?", intro: "An order takes 328 milliseconds. Make one of the parts twice as fast, and see what it brings.",
+    run(b) {
+      const g = svg(420, 110, "The pieces of work of one request, as bars"), s = say(); const draw = k => { const q = k === "q" ? 146 : 292, c = k === "c" ? 7 : 14, own = k === "s" ? 11 : 22, t = q + c + own; const B = [["whole order", 0, t], ["check the card", own / 2, c], ["warehouse", own / 2 + c, q + own / 2]]; g.clear(); B.forEach(([n, x, w], i) => { g.add("rect", { x: 110 + x * .9, y: 14 + i * 32, width: Math.max(2, w * .9), height: 18, class: i === 2 ? "stale" : "axisfill" }); g.add("text", { x: 104, y: 28 + i * 32, "text-anchor": "end", class: "soft" }, n); }); s.className = "say " + (k === "q" ? "ok" : ""); s.textContent = k === "n" ? "328 milliseconds. Which one would you repair?" : `${Math.round(t)} milliseconds. ${k === "q" ? "Almost half of the time is gone. This is the place." : `This has saved ${Math.round(328 - t)} milliseconds. Nobody will notice it.`}`; };
+      b.append(row(pick("Twice as fast:", [["n", "nothing yet"], ["s", "the code of the shop"], ["c", "checking the card"], ["q", "the query in the warehouse"]], draw)), g, s); draw("n");
+    } };
+
+  S.budget29 = { at: [29, 5], title: "Spend the budget", intro: "28 days. Choose an aim, and how often something goes wrong.",
+    run(b) {
+      let a = 99.5, n = 3, m = 25; const g = svg(420, 40, "How much of the budget is used"), out = el("p", "big"), s = say(); const draw = () => { const t = 40320 * (100 - a) / 100, u = n * m, p = Math.min(1, u / t); g.clear(); g.add("rect", { x: 10, y: 8, width: 400, height: 22, class: "axis", fill: "none" }); if (u) g.add("rect", { x: 10, y: 8, width: Math.max(2, 400 * p), height: 22, class: u > t ? "badhead" : "stale" }); out.textContent = `${u} of ${t < 10 ? t.toFixed(1) : Math.round(t)} minutes used`; s.className = "say " + (u > t ? "bad" : "ok"); s.textContent = u > t ? `Overdrawn. ${t < 10 ? "With this aim, no person can react in time. Everything would have to repair itself." : "Now the work that makes it more reliable comes first."}` : u > t * .7 ? "It is getting tight. Perhaps do not deliver the large change this week." : "There is something left. Build, deliver, and dare something."; };
+      b.append(row(pick("Aim:", [["99", "99 percent"], ["99.5", "99.5 percent"], ["99.9", "99.9 percent"], ["99.99", "99.99 percent"]], v => { a = +v; draw(); }, "99.5")), range("Incidents:", 0, 10, 3, v => { n = v; draw(); }), range("Minutes for each one:", 1, 90, 25, v => { m = v; draw(); }), g, out, s); draw();
+    } };
+
+  S.phone29 = { at: [29, 6], title: "Does the phone ring?", intro: "It is 3 in the morning. Decide.",
+    run: sorter([["w", "Wake somebody"], ["t", "Tomorrow"], ["n", "No message"]], [
+      ["Nobody has been able to sign in for 5 minutes.", "w", "People are stuck, and it does not go away by itself.", { t: "Until tomorrow, nobody can work.", n: "How would you find out then?" }],
+      ["The processor was at 95 percent for two minutes. All pages are fast.", "n", "It was working. This is what it was bought for.", { w: "And what should this person do?", t: "Nobody has noticed anything. It can stay a number on a page." }],
+      ["The disk will be full in 9 days.", "t", "Something has to be done, but not in pajamas.", { w: "In the morning, there are still 8 days left.", n: "On the ninth day, you will wish that it had told you." }],
+      ["A single request has failed. The next ones are all right.", "n", "It is in the log. If it happens more often, the counter will show it.", { w: "For a single one?", t: "One of many thousands. Look at the share." }],
+      ["The backup has not reported tonight.", "t", "In the morning, first thing. The last one is from yesterday.", { w: "As long as the database is fine, nobody is suffering.", n: "This is exactly the signal that is missing!" }]]) };
+
+  S.guard29 = { at: [29, 7], title: "Who still calls?", intro: "Choose where the guard runs, and what breaks.",
+    run(b) {
+      let w = "in", f = "app"; const o = el("div", "cols"), s = say(); const draw = () => { const ok = f === "mail" ? true : f === "app" ? w !== "in" : f === "pc" ? w === "out" || w === "two" : w === "two"; o.replaceChildren(box(f === "guard" ? "ok" : "bad", "TaskFlow", P(f === "guard" ? "running, for now" : f === "mail" ? "running, but e-mails are stuck" : "gone", "small")), box(ok ? "ok" : "bad", "A message", P(ok ? "comes" : "never comes", "small"))); s.className = "say " + (ok ? "ok" : "bad"); s.textContent = f === "mail" ? "All can see this, as long as the message does not go by the same mail server." : f === "guard" ? (w === "two" ? "“The guard has not reported for an hour.” The signal that is missing." : "Nobody notices it. Until the day on which you need him.") : ok ? "He asks, gets no answer, and calls." : f === "app" ? "He was a part of the program that has crashed." : "The computer is gone, and he was on it."; };
+      b.append(row(pick("The guard is", [["in", "inside TaskFlow"], ["same", "on the same computer"], ["out", "on another computer"], ["two", "on another one, and reports that he is awake"]], v => { w = v; draw(); })), row(pick("What breaks:", [["app", "TaskFlow crashes"], ["pc", "the whole computer"], ["mail", "the mail server"], ["guard", "the guard himself"]], v => { f = v; draw(); })), o, s); draw();
+    } };
+
+  S.fire29 = { at: [29, 8], title: "It is burning", intro: "10:00. Since the delivery at 9:50, half of the pages have been failing. 20 people are affected in each minute. What do you do first?",
+    run(b) {
+      const W = { log: ["Read the log until I understand it", 45, "You have found it! A missing column. And then you went back to the old version after all."], fix: ["Write a quick repair, and deliver it", 35, "The first repair had a mistake of its own. Under pressure, this is normal."], back: ["Go back to the version from yesterday", 3, "Nobody knows yet what it was. But the pages are working, and you can look for it in peace."], who: ["Ask who delivered this", 60, "Now somebody is crying, and the pages are still failing."] }, out = el("p", "big"), s = say("Choose."); const go = k => { out.textContent = `${W[k][1]} minutes, ${W[k][1] * 20} people`; s.className = "say " + (k === "back" ? "ok" : "bad"); s.textContent = W[k][2]; };
+      b.append(row(...Object.entries(W).map(([k, x]) => btn(x[0], () => go(k), "btn alt"))), out, s);
+    } };
+
+  S.chimney = { at: [29, 9], title: "Now, or later?", intro: "Each month, two packages get an update. Choose how often you take them over.", tip: "The hours are a rough guess: 15 minutes for each update, and more and more on top the more there are at once, because you have to find out which one is to blame.",
+    run(b) {
+      const out = el("p", "big"), s = say(); const draw = m => { const k = 2 * m, one = k * .25 + k * (k - 1) / 2 * .1, h = one * 24 / m; out.textContent = `About ${Math.round(h)} hours in two years`; s.className = "say " + (m <= 2 ? "ok" : m > 11 ? "bad" : ""); s.textContent = m === 1 ? "Half an hour each month. Boring, and that is good." : `${k} updates at once, each time about ${one < 10 ? one.toFixed(1) : Math.round(one)} hours. And a known hole stays open for up to ${plural(m, "month")}.`; };
+      b.append(range("Every … months:", 1, 24, 6, draw), out, s); draw(6);
+    } };
+
+  S.spy29 = { at: [29, 10], title: "Two pages, one failure", intro: "Choose what is broken, and look at what each page says, and who does what.",
+    run(b) {
+      const W = { no: ["nothing", "Healthy", "Healthy", "Nobody does anything. The guard is silent, and reports somewhere else that he is awake."], mail: ["the mail server", "Healthy", "Degraded", "TaskFlow goes on running. The guard writes a note for tomorrow. The e-mails are waiting in the outbox."], db: ["the database", "Unhealthy", "Unhealthy", "After two failures in a row, somebody is woken up. During a delivery, the old version would come back by itself."], all: ["TaskFlow has crashed", "no answer", "no answer", "The system starts it again. If this does not help within a minute, somebody is woken up."] }, o = el("div", "cols"), s = say(), c = x => x === "Healthy" ? "ok" : x === "Degraded" ? "" : "bad"; const draw = k => { o.replaceChildren(box(c(W[k][1]), "/health", P(W[k][1], "small")), box(c(W[k][2]), "/health/details", P(W[k][2], "small"))); s.textContent = W[k][3]; };
+      b.append(row(pick("Broken:", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("no");
+    } };
+
+  S.fivebackups = { at: [29, 11], title: "How many of them really work?", intro: "You have several kinds of backups. Nobody has ever tried them out. Choose how many there are, and how likely it is that one of them works.",
+    run(b) {
+      let n = 4, p = 50, t = false; const out = el("p", "big"), s = say(); const draw = () => { const q = t ? 99 : p, x = 100 * (1 - Math.pow(1 - q / 100, t ? 1 : n)); out.textContent = `${x > 99.9 ? "More than 99.9" : Math.round(x * 10) / 10} percent`; s.className = "say " + (x >= 99 ? "ok" : x < 95 ? "bad" : ""); s.textContent = t ? "A single one that you bring back each month is worth more than many that nobody has ever tried." : `This is how likely it is that at least one works, if they break independently of each other. ${n > 1 ? "But they rarely do: the same person set them up, and nobody looks at any of them." : "Would you bet your company on it?"}`; };
+      b.append(range("Kinds of backups:", 1, 6, 4, v => { n = v; draw(); }), range("One of them works with a chance of:", 10, 95, 50, v => { p = v; draw(); }, v => `${v}%`), row(check(" Only one, but tried out each month", false, v => { t = v; draw(); })), out, s); draw();
+    } };
+
 })();

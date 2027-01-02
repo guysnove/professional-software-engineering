@@ -65,6 +65,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [26](chapters/ch26/9-two-thousand-tasks.md) | Long lists in pages, one question for all steps, and tools for measuring | 255 | [taskflow-ch26](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch26) |
 | [27](chapters/ch27/9-two-numbers-in-the-menu.md) | A small memory for the menu, and an experiment with two copies | 263 | [taskflow-ch27](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch27) |
 | [28](chapters/ch28/9-the-outbox.md) | An outbox for the e-mails, and a job that cleans up | 264 | [taskflow-ch28](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch28) |
+| [29](chapters/ch29/10-it-calls-for-help.md) | Numbers, health in two parts, a guard, and instructions for an alarm | 270 | [taskflow-ch29](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch29) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

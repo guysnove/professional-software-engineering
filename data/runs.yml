@@ -123,3 +123,5 @@ twocopies: {run: 27/TwoCopies}
 crowd: {run: 27/Crowd}
 chairs: {run: 28/Chairs}
 breaker: {run: 28/Breaker}
+diary: {run: 29/Diary}
+waterfall: {run: 29/Waterfall}

@@ -890,3 +890,36 @@ ch28-10:
 ch28-11:
   question: "How can 75,000 payments be made twice, and how do you prevent it?"
   points: ["A job that should run once ran twice.", "Nobody in the chain recognized the second time.", "Each payment needs a number that stays the same.", "And a job that sees something unusual should stop and ask."]
+ch29-1:
+  question: "Why is “nobody has complained” not enough?"
+  points: ["Most people say nothing, and leave.", "Some things are not noticed at all, for example missing e-mails.", "The program must tell by itself how it is doing.", "Log, numbers and traces answer different questions."]
+ch29-2:
+  question: "What is the advantage of named values in a log?"
+  points: ["You can search for a value, and not only for text.", "The template stays the same, so you can count the events.", "No `$` in front of it.", "The trace ID connects the lines of one request."]
+ch29-3:
+  question: "Name the three kinds of numbers, with an example from a car."
+  points: ["Counter: the distance driven. It only goes up.", "Gauge: the fuel. Up and down.", "Histogram: how long each trip takes.", "The question decides which one you need."]
+ch29-4:
+  question: "Explain a trace with the package that did not arrive."
+  points: ["One number goes along on the whole way.", "Each station writes down when it came and went.", "So you see where it was lying.", "The number travels in a header."]
+ch29-5:
+  question: "What is an error budget, and what is it good for?"
+  points: ["The aim is below 100 percent.", "What is left may go wrong.", "If there is something left: build new things.", "If it is used up: make it more reliable."]
+ch29-6:
+  question: "What makes a good alarm?"
+  points: ["People feel something, and not only the computer.", "Somebody can do something about it.", "It waits a moment, and comes only once.", "It says what to do."]
+ch29-7:
+  question: "Why does TaskFlow have two pages for its health?"
+  points: ["One is for the machine that restarts it.", "The other one is for the person who looks after it.", "If the mail server is gone, a restart does not help.", "But somebody should have a look."]
+ch29-8:
+  question: "Something is burning. What do you do, and in which order?"
+  points: ["Notice it, and see how bad it is.", "Stop the harm, for example by going back.", "Then look for the cause, in peace.", "Learn from it, without looking for somebody to blame."]
+ch29-9:
+  question: "Why does a program need care, although nobody changes it?"
+  points: ["Holes are found in packages.", "Versions get no more repairs, and certificates expire.", "The data grows.", "Small steps are cheap, and putting it off is expensive."]
+ch29-10:
+  question: "What happens in TaskFlow now if an e-mail cannot be sent?"
+  points: ["It is tried again, and then put aside with the reason.", "The details of the health say `Degraded`.", "The guard on another computer reports it once.", "The administrator repairs the cause, and clicks on “Try all again”."]
+ch29-11:
+  question: "What can you learn from the night at GitLab?"
+  points: ["Backups that nobody has tried out are none.", "The alarm failed silently.", "So expect a message that it has worked.", "The one who typed the command was not the real cause."]
