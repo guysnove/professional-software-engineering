@@ -1978,4 +1978,73 @@
       b.append(...Object.values(C).map(([t, c, x]) => row(btn(t, () => { s.className = "say " + c; s.textContent = x; }, "btn alt"))), s);
     } };
 
+  /* ---------- chapter 27 ---------- */
+  S.trucks = { at: [27, 1], title: "Which one helps?", intro: "Something is growing. Would a larger computer help, or a second copy, or neither?",
+    run: sorter([["u", "Larger"], ["o", "Second copy"], ["n", "Neither"]], [
+      ["A small company, one server. The processor is at 90 percent at noon. Nobody has time to rebuild anything.", "u", "An hour of work, and you have peace for a year.", { o: "Possible. But is the program made for it?", n: "The processor is at its limit, so more of it helps." }],
+      ["The page must go on running while a computer is being repaired.", "o", "A single one, however large, is gone then.", { u: "And when the large one is being repaired?", n: "This is exactly what several copies are for." }],
+      ["A page asks the database 500 times, one after the other, and takes 5 seconds, also at night.", "n", "It is slow for a single person. Repair the page (26.6).", { u: "It waits, it does not calculate.", o: "Then there are two that need 5 seconds." }],
+      ["The largest computer that you can rent is already at 80 percent.", "o", "Here, the one direction ends.", { u: "There is no larger one.", n: "Measure first whether it can do less. But then, this is the way." }]]) };
+
+  S.whichdesk = { at: [27, 2], title: "Who answers this time?", intro: "Ana puts things into her shopping cart. Two copies answer in turn. Choose where the cart is kept.",
+    run(b) {
+      let w = "own", n, C; const o = el("div", "cols"), s = say(), N = ["bread", "milk", "eggs", "jam"]; const start = () => { n = 0; C = [[], []]; draw("Click on “Add something”."); }; const draw = m => { o.replaceChildren(...(w === "own" ? [0, 1].map(i => box(n && (n - 1) % 2 === i ? "ok" : "", `Copy ${i + 1}`, P(C[i].join(", ") || "empty", "small"))) : [box("ok", "Common store", P(C[0].join(", ") || "empty", "small"))])); s.className = "say " + (n < 2 ? "" : w === "own" ? "bad" : "ok"); s.textContent = m || (w === "own" ? `Copy ${(n - 1) % 2 + 1} has answered. Ana sees: ${C[(n - 1) % 2].join(", ")}.` + (n > 1 ? " Where is the rest?" : "") : `Copy ${(n - 1) % 2 + 1} has answered. Ana sees: ${C[0].join(", ")}. All there.`); };
+      b.append(row(pick("The cart is", [["own", "in the memory of each copy"], ["com", "in a common store"]], v => { w = v; start(); })), row(btn("Add something", () => { if (n < 4) { C[w === "own" ? n % 2 : 0].push(N[n]); n++; } draw(n >= 4 ? "" : ""); }, "btn"), btn("Start again", () => start(), "btn alt")), o, s); start();
+    } };
+
+  S.fridge = { at: [27, 3], title: "Is the note worth it?", intro: "Choose how often something is asked, and how often it changes. The note is valid for 30 seconds.",
+    run(b) {
+      let a = 60, c = 1; const out = el("p", "big"), s = say(); const draw = () => { const q = 2 + Math.min(c, a), hit = Math.max(0, Math.round((1 - q / a) * 100)); out.textContent = `About ${hit} of 100 questions are answered by the note`; s.className = "say " + (hit >= 80 ? "ok" : hit >= 30 ? "" : "bad"); s.textContent = hit >= 80 ? "A good place for a cache." : hit >= 30 ? "It helps a little. Is it worth the additional code, and the risk of old answers?" : "Almost each time, the note is out of date or nobody needs it. This is only work."; };
+      b.append(range("Asked in a minute:", 2, 200, 60, v => { a = v; draw(); }), range("Changed in a minute:", 0, 60, 1, v => { c = v; draw(); }), out, s, P("A rough calculation: a new note is needed each half minute, and after each change.", "small")); draw();
+    } };
+
+  S.forget = { at: [27, 4], title: "How long is it wrong?", intro: "The price changes from 10 to 12. Choose who changes it, and how the cache forgets.",
+    run(b) {
+      let w = "our", r = true, t = 30; const out = el("p", "big"), s = say(); const draw = () => { const now = w === "our" && r, e = now ? 0 : t; out.textContent = e === 0 ? "Right at once" : e > 300 ? "Wrong until somebody restarts the program" : `Wrong for up to ${e} seconds`; s.className = "say " + (e === 0 ? "ok" : e > 300 ? "bad" : ""); s.textContent = now ? "The code that changes the price throws the note away, too." : w === "our" ? "Nobody has told the cache. It waits until the time is up." : r ? "The change went around our code: with SQL, or from another copy. So the throwing away does not help. " + (e > 300 ? "And there is no second net." : "Good that there is a second net.") : e > 300 ? "No net at all." : "Only the time helps here."; };
+      b.append(row(pick("Changed by", [["our", "our own code"], ["sql", "somebody directly in the database"]], v => { w = v; draw(); })), row(check(" Our code throws the note away", true, v => { r = v; draw(); })), row(pick("The note runs out after", [["30", "30 seconds"], ["300", "5 minutes"], ["999999", "never"]], v => { t = +v; draw(); })), out, s); draw();
+    } };
+
+  S.wherenote = { at: [27, 5], title: "Where does this one belong?", intro: "Five copies of a program are running. Choose the best place for each thing.",
+    run: sorter([["m", "Memory of the program"], ["r", "Common store"], ["b", "Browser"], ["n", "Nowhere"]], [
+      ["The logo of the page", "b", "Kept there, it does not even reach your server any more.", { m: "Then it is still sent each time.", r: "One journey more, and then it is still sent.", n: "It is the same for months." }],
+      ["How often somebody has typed a wrong password", "r", "All five must count together (27.10).", { m: "Then the attacker has five times as many tries.", b: "The attacker would be happy to count for himself.", n: "Somebody has to count." }],
+      ["The names of 200 countries", "m", "Small, never changes, and each copy may have its own.", { r: "Possible, but why travel for it?", b: "For a form, perhaps. But the program needs them, too.", n: "They are asked for all the time." }],
+      ["The balance of an account", "n", "It must be right. Always ask.", { m: "And if the other copy has just paid something out?", r: "Even a second would be too old.", b: "Certainly not." }]]) };
+
+  S.stampede = { at: [27, 6], title: "The note runs out", intro: "Choose how many visitors come in a second, and how long the database needs for an answer.",
+    run(b) {
+      let v = 100, d = 0.5, one = false; const out = el("p", "big"), s = say(); const draw = () => { const q = one ? 1 : Math.max(1, Math.round(v * d)); out.textContent = `${plural(q, "question")} at the same time`; s.className = "say " + (q < 5 ? "ok" : q < 50 ? "" : "bad"); s.textContent = one ? "One is on the way, and the others wait for the same answer." : q < 5 ? "You hardly notice it." : q < 50 ? "The database gets slower. So even more people come before the first answer is there." : "The database, which had nothing to do a moment ago, is overloaded. And all these questions are the same one."; };
+      b.append(range("Visitors in a second:", 1, 1000, 100, x => { v = x; draw(); }), range("The answer takes:", 1, 30, 5, x => { d = x / 10; draw(); }, x => `${(x / 10).toFixed(1)} s`), row(check(" One asks, the others wait", false, x => { one = x; draw(); })), out, s); draw();
+    } };
+
+  S.readers27 = { at: [27, 7], title: "Do copies for reading help?", intro: "One database manages 1,000 operations a second. Each change has to be done by the original and by each copy.",
+    run(b) {
+      let w = 10, n = 1; const out = el("p", "big"), s = say(); const draw = () => { const t = Math.round(1000 * n / ((100 - w) / 100 + n * w / 100)); out.textContent = `About ${t.toLocaleString("en-US")} operations a second`; const g = t / 1000 / n; s.className = "say " + (g > 0.7 ? "ok" : g > 0.35 ? "" : "bad"); s.textContent = n === 1 ? "One database." : g > 0.7 ? "Almost all operations are reading, and reading can be shared." : g > 0.35 ? "It helps, but each copy also has to take part in all changes." : "Everybody is busy writing down the changes of the others. More copies bring almost nothing."; };
+      b.append(range("Share of changes:", 1, 90, 10, v => { w = v; draw(); }, v => `${v}%`), range("Databases:", 1, 10, 1, v => { n = v; draw(); }), out, s); draw();
+    } };
+
+  S.envelope = { at: [27, 8], title: "On the back of an envelope", intro: "Move the numbers, and see on which one everything depends.",
+    run(b) {
+      let p = 2000, m = 4, k = 3, c = 200; const out = el("p", "big"), s = say(); const draw = () => { const r = p * m / 60 * k, n = Math.ceil(r / (c * 0.6)); out.textContent = `${n} + 1 in reserve = ${plural(n + 1, "copy").replace("copys", "copies")}`; s.className = "say"; s.textContent = `At the busiest time, ${Math.round(r).toLocaleString("en-US")} pages a second. ` + (n === 1 ? "A single computer is enough. Is the reserve worth the work of a second copy?" : n < 20 ? "A manageable number. Is the database able to do this, too?" : "This is another kind of project. First ask whether each page can do less."); };
+      b.append(range("People:", 50, 50000, 2000, v => { p = v; draw(); }, v => v.toLocaleString("en-US")), range("Pages in a minute for each:", 1, 20, 4, v => { m = v; draw(); }), range("The busiest time, times:", 1, 20, 3, v => { k = v; draw(); }), range("One copy manages in a second:", 20, 2000, 200, v => { c = v; draw(); }), out, s); draw();
+    } };
+
+  S.noise = { at: [27, 9], title: "Is it really faster?", intro: "Somebody measures without and with a cache. In truth, it brings nothing at all. Choose how restless the computer is, and measure.",
+    run(b) {
+      let r = 30; const o = el("div", "cols"), s = say(); const one = () => Math.round(1000 * (1 + (Math.random() * 2 - 1) * r / 100)); const go = twice => { const a = [one(), one()], c = [one(), one()], A = twice ? a : [a[0]], C = twice ? c : [c[0]]; o.replaceChildren(box("", "Without", P(A.join(" and ") + " a second", "small")), box("", "With", P(C.join(" and ") + " a second", "small"))); const d = Math.round((C[0] / A[0] - 1) * 100); if (!twice) { s.className = "say " + (Math.abs(d) > 5 ? "bad" : ""); s.textContent = d > 5 ? `“${d} percent faster!” It would be in the report tomorrow. And it is pure chance.` : d < -5 ? `“${-d} percent slower. Out with it!” Also pure chance.` : "No difference. This time."; } else { const clear = Math.min(...c) > Math.max(...a) || Math.max(...c) < Math.min(...a); s.className = "say " + (clear ? "" : "ok"); s.textContent = clear ? "Both are on the same side, by chance. This happens, too. Measure once more by turns if something depends on it." : "The pairs overlap. An honest answer: we do not see any difference."; } };
+      b.append(range("How much it varies:", 2, 60, 30, v => { r = v; }, v => `${v}%`), row(btn("Measure once", () => go(false), "btn"), btn("Twice by turns", () => go(true), "btn alt")), o, s); go(false);
+    } };
+
+  S.twocopies27 = { at: [27, 10], title: "What happens to the limit?", intro: "20 requests in 10 seconds are allowed. A program sends 100. Choose how many copies there are, and where they count.",
+    run(b) {
+      let n = 2, c = false; const out = el("p", "big"), s = say(); const draw = () => { const ok = Math.min(100, c ? 20 : 20 * n); out.textContent = `${ok} get through, ${100 - ok} are refused`; s.className = "say " + (ok === 20 ? "ok" : "bad"); s.textContent = ok === 20 ? (c && n > 1 ? "All copies count in the same place. It costs each request a short journey." : "One copy, one counter. Right.") : `Each copy has seen only its share, and finds: all in order. The limit is now ${20 * n}, and no test is red.`; };
+      b.append(range("Copies:", 1, 10, 2, v => { n = v; draw(); }), row(check(" They count in a common store", false, v => { c = v; draw(); })), out, s); draw();
+    } };
+
+  S.loop27 = { at: [27, 11], title: "The helper", intro: "10,000 servers have a note with a setting. Somebody puts a value into the database that looks invalid. Choose how the helper behaves.",
+    run(b) {
+      const on = [false, false, false], out = el("p", "big"), s = say(); const draw = () => { const [k, w, one] = on; const q = k ? (one ? 1 : 1) * 10000 : w ? 20000 : one ? 100000 : 900000; out.textContent = k ? "10,000 questions, once" : `About ${q.toLocaleString("en-US")} questions a second`; s.className = "say " + (k ? "ok" : q < 50000 ? "" : "bad"); s.textContent = k ? "The new value looks wrong, so each server keeps the old one and reports it. Facebook goes on running, with an old setting." : q >= 900000 ? "Delete, ask, invalid, delete, ask … The database gets slower, sends errors, and the helper takes them for invalid values, too." : q > 50000 ? "On each server, only one is on the way at a time. Still too many, and it does not stop." : "The pauses get longer. The database can breathe, and somebody has time to correct the setting."; };
+      b.append(...["Keep the old note if the new value looks wrong", "Wait longer after each try", "On each server, only one asks at a time"].map((t, i) => row(check(" " + t, false, v => { on[i] = v; draw(); }))), out, s, P("The numbers are invented. The real ones were “hundreds of thousands”.", "small")); draw();
+    } };
+
 })();

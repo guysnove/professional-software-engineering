@@ -108,5 +108,8 @@
  "checksum": "package:        34dfed334118a742398fb0c9\nonce more:      34dfed334118a742398fb0c9\none character:  b84711f983e1663839907113\n",
  "layers": "Changed: code      clumsy 33 s, clever 13 s\nChanged: packages  clumsy 33 s, clever 34 s\n",
  "average": "average     60 ms\np50         10 ms\np95        400 ms\np99        440 ms\np100      3000 ms\n",
- "journeys": "one for each   50 questions:   1.0 ms in the same program,  50.0 ms with a server next door,   1500 ms far away\none for all     1 questions:   0.0 ms in the same program,   1.0 ms with a server next door,     30 ms far away\nThe same result: True\n"
+ "journeys": "one for each   50 questions:   1.0 ms in the same program,  50.0 ms with a server next door,   1500 ms far away\none for all     1 questions:   0.0 ms in the same program,   1.0 ms with a server next door,     30 ms far away\nThe same result: True\n",
+ "notes27": "the first time                     says 10, the truth is 10, questions so far: 1\nonce more                          says 10, the truth is 10, questions so far: 1\nthe price has changed              says 10, the truth is 12, questions so far: 1\na minute later                     says 12, the truth is 12, questions so far: 2\nchanged, and the note thrown away  says 15, the truth is 15, questions so far: 3\n",
+ "twocopies": "each for itself: 1 1 2 2 3 3\none in common:   1 2 3 4 5 6\n",
+ "crowd": "Each one asks:          100 questions\nOne asks, others wait:  1 question\n"
 }

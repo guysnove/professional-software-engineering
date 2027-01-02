@@ -860,3 +860,36 @@ ch26-9:
 ch26-10:
   - {question: "What did the test on the day before the opening show?", options: ["Everything was fine", "Much less was possible than expected", "Nobody would come"], right: 1, why: "About 1,100 users, while more than 50,000 were expected."}
   - {question: "What do you decide before a load test?", options: ["Who is guilty", "The color of the page", "Below which number you do not open"], right: 2, why: "Otherwise, everybody looks at the result, and nothing changes."}
+ch27-1:
+  - {question: "What is the advantage of a larger computer?", options: ["It never fails", "The program stays as it is", "It is free"], right: 1, why: "Several copies, however, often need changes in the program."}
+  - {question: "What can only a second copy do?", options: ["Make one page faster", "Save work", "Go on if the first one fails"], right: 2, why: "With a single computer, everything stands still."}
+ch27-2:
+  - {question: "What does *stateless* mean?", options: ["A copy keeps nothing that others must know", "There is no data", "The program has no variables"], right: 0, why: "The data is there, but in a common place."}
+  - {question: "Two copies each count visitors in a variable. Six come. What does each one say at the end?", options: ["6", "3", "0"], right: 1, why: "Each one has seen only half of them, and nobody knows the sum."}
+ch27-3:
+  - {question: "For what is a cache good?", options: ["Changed often, rarely asked", "Secret things", "Asked often, rarely changed"], right: 2, why: "Then one note saves many questions."}
+  - {question: "The price has changed, and the note still holds. What does the cache do?", options: ["It gives the old price", "It reports an error", "It asks again"], right: 0, why: "It does not know anything about the change. This is the danger."}
+ch27-4:
+  - {question: "Why should a note also run out if you throw it away with each change?", options: ["To save memory only", "It catches what you have forgotten", "It is faster"], right: 1, why: "Somebody could change the data in another way, for example with SQL."}
+  - {question: "What belongs in the name of a note about “my tasks”?", options: ["The time of day", "The color", "The user"], right: 2, why: "Otherwise, one person sees the numbers of another one."}
+ch27-5:
+  - {question: "Three copies must agree on a counter. Where does it belong?", options: ["Into a common store", "Into the memory of each copy", "Into the browser"], right: 0, why: "It costs a journey, but then all of them see the same number."}
+  - {question: "The cache server does not answer. What should the program do?", options: ["Show an error", "Ask the original", "Wait for it"], right: 1, why: "Then it gets slower, but it does not fall over."}
+ch27-6:
+  - {question: "What is a cache stampede?", options: ["Too many notes", "An attack", "Many ask at once when a note has run out"], right: 2, why: "Each of them finds nothing, and asks the database."}
+  - {question: "What helps against it?", options: ["One asks, the others wait", "A shorter time for the note", "More visitors"], right: 0, why: "Then the database gets one question, no matter how many come."}
+ch27-7:
+  - {question: "Ana adds a task, and it is missing in the list that comes from a copy for reading. Why?", options: ["It was refused", "The copy is a little behind", "She has no rights"], right: 1, why: "Whoever has just changed something should read from the original."}
+  - {question: "What do you try first if the database is the narrowest place?", options: ["Divide the data", "Change the database", "Ask less"], right: 2, why: "An index or a better question often brings the most, and costs the least."}
+ch27-8:
+  - {question: "Why do you plan with only about 60 percent of what a copy can do?", options: ["Just below the limit, everybody waits", "Computers get tired over the day", "To spend more money"], right: 0, why: "You know it from the snack bar: a little room keeps the line short."}
+  - {question: "What is such a calculation good for?", options: ["For the exact number", "For the order of magnitude", "For nothing"], right: 1, why: "One, five or five hundred computers: these are different projects."}
+ch27-9:
+  - {question: "Two measurements *without* the cache are 1,396 and 720. What do you know then?", options: ["The cache helps", "The cache hurts", "Nothing about the cache yet"], right: 2, why: "If the same thing varies so much, no other difference means anything."}
+  - {question: "What are most of the tests for the cache about?", options: ["Forgetting", "Speed", "The size"], right: 0, why: "Remembering is easy. Wrong notes are the danger."}
+ch27-10:
+  - {question: "With two copies, 25 requests came through, although the limit is 20. Why?", options: ["The limit was switched off", "Each copy counts for itself", "The proxy is too fast"], right: 1, why: "None of the two has seen more than 20."}
+  - {question: "Why does TaskFlow stay with one copy?", options: ["Two are forbidden", "It is not possible with .NET", "One is enough by far"], right: 2, why: "We need about 5 pages a second, and one copy manages 200."}
+ch27-11:
+  - {question: "What did the helper at Facebook believe without saying so?", options: ["That the original is always right", "That nobody uses the cache", "That it is night"], right: 0, why: "On that day, the value in the database itself was the one that looked invalid."}
+  - {question: "What was missing in the helper?", options: ["A nicer name", "A brake", "More servers"], right: 1, why: "It repeated its repair without end, and so caused the load itself."}

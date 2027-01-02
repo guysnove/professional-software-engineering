@@ -332,3 +332,8 @@ TechCrunch
 NPR
 Tech
 askNames
+Redis
+TTL
+CDN
+sharding
+autoscaling

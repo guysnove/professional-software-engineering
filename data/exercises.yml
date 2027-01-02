@@ -2645,3 +2645,81 @@ one-page:
     - {label: "exactly full", add: 'Console.WriteLine($"{Page([.. Enumerable.Range(1, 100)], 1, 50).Last}");', say: "2, and not 3", lines: ["2"], hint: "Round up only if something is left over."}
     - {label: "strange numbers", add: 'Console.WriteLine($"{Page([.. Enumerable.Range(1, 120)], -4, 50).Number} {Page([.. Enumerable.Range(1, 120)], 99, 50).Number}");', say: "1 and 3", lines: ["1 3"], hint: "Math.Clamp"}
     - {label: "nothing at all", add: 'var p2 = Page([], 1, 50); Console.WriteLine($"{p2.Items.Count} {p2.Number} {p2.Last}");', say: "0 entries, page 1 of 1", lines: ["0 1 1"], hint: "Math.Max(1, …) for the last page."}
+remember-it:
+  chapter: 27
+  title: A memory with an end
+  task: "`Remember` gets a function that asks the original, the number of seconds for which an answer is valid, and a clock (`now()` gives seconds). Give back a **new function** that first looks at its notes. An answer that was fetched at second 0 and is valid for 30 seconds is used until second 29, and is fetched again from second 30 on."
+  start: |
+    static Func<string, int> Remember(Func<string, int> ask, int seconds, Func<int> now)
+    {
+        return ask;
+    }
+
+    int questions = 0;
+    var price = Remember(what => { questions++; return what.Length; }, 30, () => 0);
+    Console.WriteLine($"{price("cake")} {price("cake")} {questions}");
+  hints:
+    - "Create the dictionary **before** the `return`, so that the new function keeps it: `return key => { … };`"
+    - "Store the value together with the second at which it runs out: `now() + seconds`. It is valid as long as `now()` is smaller."
+  solution: 27/Remember
+  tests:
+    - {label: "asked only once", add: 'int q1 = 0; var f1 = Remember(s => { q1++; return s.Length; }, 30, () => 0); Console.WriteLine($"{f1("cake")} {f1("cake")} {q1}");', say: "4, 4, and one question", lines: ["4 4 1"], hint: "The second time, take the note."}
+    - {label: "different things", add: 'int q2 = 0; var f2 = Remember(s => { q2++; return s.Length; }, 30, () => 0); Console.WriteLine($"{f2("cake")} {f2("bread")} {q2}");', say: "4, 5, and two questions", lines: ["4 5 2"], hint: "Each key has its own note."}
+    - {label: "the end", add: 'int q3 = 0, t3 = 0; var f3 = Remember(s => ++q3, 30, () => t3); f3("a"); t3 = 29; int a3 = f3("a"); t3 = 30; int b3 = f3("a"); Console.WriteLine($"{a3} {b3}");', say: "at 29 still the old one, at 30 a new one", lines: ["1 2"], hint: "now() < until"}
+whose-turn:
+  chapter: 27
+  title: Whose turn is it?
+  task: "A load balancer hands out requests in turn. `healthy` says which copies are healthy, and `last` is the number of the copy that had the last request. Give back the number of the next healthy one. After the last copy, it begins at 0 again. If none is healthy: `null`."
+  start: |
+    static int? Next(bool[] healthy, int last)
+    {
+        return last + 1;
+    }
+
+    Console.WriteLine(Next([true, false, true], 0));
+  hints:
+    - "`(last + i) % healthy.Length` begins at the front again."
+    - "Try at most `healthy.Length` copies, for i from 1. The last one you try is `last` itself: perhaps it is the only healthy one."
+  solution: 27/Next
+  tests:
+    - {label: "skip a sick one", add: 'Console.WriteLine(Next([true, false, true], 0));', say: "2", lines: ["2"], hint: "1 is not healthy."}
+    - {label: "from the front again", add: 'Console.WriteLine($"{Next([true, true, true], 2)} {Next([false, true, true], 2)}");', say: "0, and 1", lines: ["0 1"], hint: "Use the remainder with %."}
+    - {label: "only one left", add: 'Console.WriteLine($"{Next([false, true, false], 1)} {Next([false, false], 0) ?? -1}");', say: "1 again, and nobody", lines: ["1 -1"], hint: "If you have tried all of them: null."}
+how-many-copies:
+  chapter: 27
+  title: On the back of an envelope
+  task: "How many copies do we need? `people` open `pagesPerMinute` each. At the busiest time, it is `peak` times as many as on average. One copy was measured at `oneCopyPerSecond`, and we want to use at most 60 percent of it. Round up, and add one in reserve."
+  start: |
+    static int Copies(int people, double pagesPerMinute, double peak, double oneCopyPerSecond)
+    {
+        return (int)(people * pagesPerMinute / oneCopyPerSecond);
+    }
+
+    Console.WriteLine(Copies(2000, 4, 3, 200));
+  hints:
+    - "Pages in a second at the busiest time: `people * pagesPerMinute / 60 * peak`."
+    - "Divide by `oneCopyPerSecond * 0.6`, then `Math.Ceiling`, then + 1."
+  solution: 27/Copies
+  tests:
+    - {label: "the famous TaskFlow", add: 'Console.WriteLine(Copies(2000, 4, 3, 200));', say: "5", lines: ["5"], hint: "400 a second, and 120 for each copy: 3.3. So 4, and one in reserve."}
+    - {label: "a small team", add: 'Console.WriteLine(Copies(30, 4, 3, 200));', say: "2: one, and one in reserve", lines: ["2"], hint: "6 pages a second. One copy is more than enough."}
+    - {label: "a large one", add: 'Console.WriteLine(Copies(100000, 2, 5, 400));', say: "71", lines: ["71"], hint: "16,667 a second, and 240 for each: 69.4. So 70, and one more."}
+full-fridge:
+  chapter: 27
+  title: The fridge is full
+  task: "There is `room` for only so many notes. If it is full, the note goes that has **not been used for the longest time**. `requests` are the things that are asked for, one after the other. In how many cases was there already a note?"
+  start: |
+    static int Hits(string[] requests, int room)
+    {
+        return requests.Length - requests.Distinct().Count();
+    }
+
+    Console.WriteLine(Hits(["a", "b", "a", "c", "a", "b"], 2));
+  hints:
+    - "Keep the notes in a list. Whatever was used last goes to the end."
+    - "`if (notes.Remove(r)) hits++;` and otherwise, if it is full, `notes.RemoveAt(0)`. Then `notes.Add(r)` in both cases."
+  solution: 27/Hits
+  tests:
+    - {label: "room for two", add: 'Console.WriteLine(Hits(["a", "b", "a", "c", "a", "b"], 2));', say: "2: both times it is a", lines: ["2"], hint: "When c comes, b has to go, because a was used more recently."}
+    - {label: "enough room", add: 'Console.WriteLine(Hits(["a", "b", "a", "b", "a"], 5));', say: "3", lines: ["3"], hint: "Only the first a and the first b are missing."}
+    - {label: "always one too few", add: 'Console.WriteLine(Hits(["a", "b", "c", "a", "b", "c", "a"], 2));', say: "0: exactly the one that is needed next has just gone", lines: ["0"], hint: "Here, a cache brings nothing at all."}

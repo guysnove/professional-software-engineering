@@ -1187,3 +1187,51 @@
   name: over-fetching
   chapter: 26
   meaning: Loading more rows or columns than are shown.
+- id: scalability
+  name: scalability
+  chapter: 27
+  meaning: Being able to handle more work with more or larger computers, while the answers stay quick.
+- id: scaling-up
+  name: scaling up
+  chapter: 27
+  meaning: Taking a larger computer.
+- id: scaling-out
+  name: scaling out
+  chapter: 27
+  meaning: Taking more computers that work side by side.
+- id: load-balancer
+  name: load balancer
+  chapter: 27
+  meaning: Hands out the requests to several copies of a program, and leaves out those that are not healthy.
+- id: stateless
+  name: stateless
+  chapter: 27
+  meaning: A copy keeps nothing in itself that the other ones would have to know.
+- id: time-to-live-ttl
+  name: time to live (TTL)
+  chapter: 27
+  meaning: For how long a note in the cache is valid.
+- id: stale
+  name: stale
+  chapter: 27
+  meaning: A note that no longer fits the original.
+- id: cache-invalidation
+  name: cache invalidation
+  chapter: 27
+  meaning: Throwing away notes that are no longer right.
+- id: cache-stampede
+  name: cache stampede
+  chapter: 27
+  meaning: Many ask the original at the same moment, because a note has just run out.
+- id: redis
+  name: Redis
+  chapter: 27
+  meaning: A small, quick server that keeps notes and counters for several programs.
+- id: replica
+  name: replica
+  chapter: 27
+  meaning: A copy of the database for reading, which is usually a little behind.
+- id: partitioning
+  name: partitioning
+  chapter: 27
+  meaning: Dividing the data among several databases.

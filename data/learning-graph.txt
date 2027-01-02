@@ -426,3 +426,15 @@ where-time | Where the Time Goes | 26/7 | bottleneck fair-measure
 one-change | One at a Time | 26/8 | where-time small-steps
 fetch-less | Do Not Fetch What You Do Not Show | 26/9 | one-change n-plus-one
 load-gate | A Result That Can Stop Something | 26/10 | fair-measure few-first
+@ OPS | Running It
+up-or-out | A Bigger Truck or a Second One | 27/1 | bottleneck
+stateless | Nobody Remembers You | 27/2 | up-or-out no-memory
+cache-note | A Note on the Fridge | 27/3 | one-change
+forget-note | Forget in Time | 27/4 | cache-note
+note-place | Where the Note Hangs | 27/5 | forget-note stateless
+stampede | One Asks, the Others Wait | 27/6 | cache-note retry-storm
+one-truth | The One Book | 27/7 | stateless
+envelope | How Many Chairs | 27/8 | up-or-out fair-measure
+by-turns | Measure Twice by Turns | 27/9 | forget-note fair-measure
+twice | Two Copies Are Another Program | 27/10 | stateless forget-note compose
+brake | A Helper Needs a Brake | 27/11 | stampede

@@ -118,3 +118,6 @@ checksum: {run: 24/Checksum}
 layers: {run: 25/Layers}
 average: {run: 26/Average}
 journeys: {run: 26/Journeys}
+notes27: {run: 27/Notes}
+twocopies: {run: 27/TwoCopies}
+crowd: {run: 27/Crowd}

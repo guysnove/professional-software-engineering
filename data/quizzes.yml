@@ -1663,3 +1663,67 @@
 - question: "Explain in one or two sentences why you should change only one thing between two measurements."
   answer: "If you change several things at once, you do not know which one has helped. Perhaps one of them has even made it worse, and you keep it."
   read: [8-one-at-a-time.md, "One at a time"]
+27:
+- question: What is the difference between fast and scalable?
+  options: ["There is none", "Fast is for one person, scalable is about growing load", "Scalable programs are always faster", "Fast programs need no server"]
+  right: 1
+  why: "A program can be quick for one person, and collapse with a hundred."
+  read: [1-a-bigger-truck.md, "A bigger truck, or a second one?"]
+- question: What does a load balancer do with a copy that does not answer `/health`?
+  options: ["It restarts the computer", "It sends it twice as much", "It asks the user", "It gives it no more requests"]
+  right: 3
+  why: "So the visitors do not notice anything."
+  read: [2-nobody-remembers-you.md, "Nobody remembers you"]
+- question: What is a hit?
+  options: ["There was a valid note", "The database answered", "An error was found", "Somebody clicked"]
+  right: 0
+  why: "Then the original does not have to be asked."
+  read: [3-a-note-on-the-fridge.md, "A note on the fridge"]
+- question: What must each cache have?
+  options: ["A password", "A server of its own", "A limit", "A color"]
+  right: 2
+  why: "Otherwise, it grows until the memory is full."
+  read: [3-a-note-on-the-fridge.md, "A note on the fridge"]
+- question: In which order do you change something and throw the note away?
+  options: ["First change, then throw away", "First throw away, then change", "It does not matter", "Only throw away"]
+  right: 0
+  why: "Otherwise, somebody in between writes the old value down again."
+  read: [4-forget-in-time.md, "Forget in time"]
+- question: Why may a browser keep `site.k3x9f2.css` for a year?
+  options: ["The file is small", "Changed content gets a new name", "Styles never change", "It is encrypted"]
+  right: 1
+  why: "The old name always has the old content, and nobody asks for it any more."
+  read: [4-forget-in-time.md, "Forget in time"]
+- question: TaskFlow runs with one copy. Where does a small note belong?
+  options: ["Into Redis", "Into a second database", "Onto servers all over the world", "Into the memory of the program"]
+  right: 3
+  why: "It is the nearest and quickest place, and there is nobody else who would have to see it."
+  read: [5-where-does-the-note-hang.md, "Where does the note hang?"]
+- question: 95 of 100 questions are answered by the cache. It is suddenly empty. How much does the database get?
+  options: ["The same as before", "5 percent more", "Twenty times as much", "Twice as much"]
+  right: 2
+  why: "Before, it got 5 of 100, and now all 100."
+  read: [6-everybody-at-once.md, "When everybody asks at once"]
+- question: What can copies of the database do well?
+  options: ["Answer questions", "Accept changes", "Replace the backup", "Avoid all waiting"]
+  right: 0
+  why: "Changes have to go to the one that knows the truth."
+  read: [7-the-one-book.md, "The one book"]
+- question: You need 3.3 copies according to the calculation. How many do you start?
+  options: ["3", "5", "4", "33"]
+  right: 1
+  why: "Rounded up to 4, and one in reserve, in case one fails."
+  read: [8-how-many-chairs.md, "How many chairs do we need?"]
+- question: Why does the note about the menu contain the day?
+  options: ["For the statistics of the month", "So that it can be sorted", "It looks nicer", "“Overdue” changes at midnight"]
+  right: 3
+  why: "The number is right only for the day for which it was counted."
+  read: [9-two-numbers-in-the-menu.md, "TaskFlow: two numbers in the menu"]
+- question: What does an automatic repair need above all?
+  options: ["More computers", "A cache", "A limit, and a way to stop it", "A friendly message"]
+  right: 2
+  why: "If the cause does not go away, it would otherwise repeat itself without end."
+  read: [11-the-helper-that-helped-too-much.md, "Case study: the helper that helped too much"]
+- question: "Explain in one or two sentences why a program that is right with one copy can be wrong with two."
+  answer: "What one copy keeps in its memory, such as a counter or a note, is not known to the other one. Each of them is right for itself, but together they give different answers, or count too little."
+  read: [10-twice.md, "TaskFlow twice"]

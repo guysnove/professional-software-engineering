@@ -1,0 +1,14 @@
+# Locked versions get no repairs by themselves. So a robot looks each week and opens a pull request (chapter 24).
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly }
+    groups: { packages: { patterns: ["*"] } }
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]       # a large step is a decision, and no routine
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"] } }

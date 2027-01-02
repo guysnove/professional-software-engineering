@@ -824,3 +824,36 @@ ch26-9:
 ch26-10:
   question: "What can we learn from the opening of HealthCare.gov?"
   points: ["Measure early, and not the day before.", "A result must be able to stop something.", "Test beyond what you expect.", "Open for a few first."]
+ch27-1:
+  question: "Compare a bigger truck with a second one."
+  points: ["The bigger one: nothing else changes.", "But it has a limit, and it can break down.", "The second one: more to organize.", "But if one fails, the other one is still driving."]
+ch27-2:
+  question: "What does a program need so that several copies can run side by side?"
+  points: ["No copy keeps anything that the others must know.", "Data, keys and counters are in a common place.", "Each copy can answer each request.", "Jobs that run each hour are done by only one."]
+ch27-3:
+  question: "How does a cache work, and when is it worth it?"
+  points: ["Look whether there is a valid note.", "If not, ask and write it down.", "For what is asked often and changes rarely.", "And if it does not hurt that it is a little old."]
+ch27-4:
+  question: "How do you prevent old notes?"
+  points: ["Throw the note away after each change.", "Let it run out as well.", "First change, then forget.", "Or a new name for each version."]
+ch27-5:
+  question: "At which places can a copy of an answer be, and what is the difference?"
+  points: ["In the memory of the program: quick, only for one copy.", "In a common store: for all copies, one journey.", "In the browser: for one person.", "On servers all over the world: the same for everybody."]
+ch27-6:
+  question: "Explain the stampede with the homework on the board."
+  points: ["As long as it is on the board, nobody asks.", "It is wiped away, and everybody asks at once.", "Better: one asks, and writes it on the board again.", "And not all notes run out at the same time."]
+ch27-7:
+  question: "Why is the database often the last narrow place, and what can you do?"
+  points: ["All copies of the program share it.", "First ask less, then a larger computer.", "Copies for reading, which are a little behind.", "Dividing the data only if nothing else helps."]
+ch27-8:
+  question: "How do you roughly work out the number of copies?"
+  points: ["People times pages in a minute, divided by 60.", "Times the busiest hour.", "Divided by 60 percent of what was measured.", "Rounded up, and one in reserve."]
+ch27-9:
+  question: "How does TaskFlow remember the numbers in the menu, and how was it measured?"
+  points: ["A wrapper around the class with the database.", "One note for each user, for 30 seconds at most.", "Each change throws it away.", "Measured by turns: without, with, without, with."]
+ch27-10:
+  question: "What was wrong with two copies of TaskFlow, although no line had changed?"
+  points: ["The menu of the other copy was old for 30 seconds.", "The limit had doubled.", "Waiting e-mails are only in one copy.", "Both look for reminders."]
+ch27-11:
+  question: "How did a safety mechanism bring Facebook down?"
+  points: ["It deleted invalid notes and asked the database.", "The value in the database was the invalid one.", "So all asked again and again, without a pause.", "It also took errors for invalid values."]
