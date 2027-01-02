@@ -467,3 +467,39 @@ ch15-10:
 ch15-11:
   question: "Explain the stairs of Stripe to a friend."
   points: ["Inside, there is only the newest version.", "Each old shop has a date.", "Small translators turn the answer back, one change after the other.", "It costs something, so they avoid breaking changes."]
+ch16-1:
+  question: "What are the three kinds of wrong, and what do you do in each case?"
+  points: ["Bad input: say it, and go on.", "A fault that may pass: wait, and try again a few times.", "A bug: let it crash, log it, repair it.", "An example for each."]
+ch16-2:
+  question: "Where should an exception be caught, and where not?"
+  points: ["Where I can do something useful.", "Otherwise, let it travel on.", "At the edge, everything is caught once.", "An empty catch hides the truth."]
+ch16-3:
+  question: "Explain await with the two restaurants."
+  points: ["The waiters are threads.", "Standing at the kitchen is blocking.", "With await, the waiter serves others meanwhile.", "The food itself is not ready sooner."]
+ch16-4:
+  question: "When can steps run side by side, and when not?"
+  points: ["If they do not need each other.", "Start all, and then wait for all.", "Not on the same DbContext.", "With a limit for the other side."]
+ch16-5:
+  question: "What is “fire and forget”, and why is it dangerous?"
+  points: ["A task is started, and nobody waits for it.", "Its exception is lost.", "Nobody knows whether it has worked.", "Each task needs an owner."]
+ch16-6:
+  question: "How does a program stop work that nobody needs any more?"
+  points: ["A source cancels, and a token carries the message.", "It is handed down to each method.", "The work looks at it and stops at a safe place.", "finally cleans up."]
+ch16-7:
+  question: "What is the difference between stopping to wait and stopping the work?"
+  points: ["In the first case, the work goes on unseen.", "It can still change something.", "With a token, the work itself ends.", "How I choose the number: measure first."]
+ch16-8:
+  question: "What is a race condition, and how can you avoid it?"
+  points: ["Several look, wait, and write.", "The result depends on the timing.", "Share nothing, or change nothing.", "One step, or a door with finally."]
+ch16-9:
+  question: "Your program makes pictures smaller in the background. Answer the five questions."
+  points: ["Who owns it?", "What if one picture is broken?", "What if one hangs?", "What if the app stops, and what is lost in a crash?"]
+ch16-10:
+  question: "What did we change in TaskFlow, and what does it cost?"
+  points: ["The click only puts the e-mail into a queue.", "A worker sends it, with a limit and three tries.", "E-mails that are waiting can be lost.", "It is written down as a debt."]
+ch16-11:
+  question: "Why is a fixed pause in a test a bad idea, and what is better?"
+  points: ["Too long on a fast computer.", "Too short on a slow one.", "Ask again and again until it has happened.", "With a limit."]
+ch16-12:
+  question: "How can trying again bring down a system?"
+  points: ["All come back at once.", "The system has no time to recover.", "Growing pauses with some chance help.", "Upper limits, and testing the emergency."]

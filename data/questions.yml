@@ -503,3 +503,39 @@ ch15-10:
 ch15-11:
   - {question: "How does Stripe care for so many versions?", options: ["A copy of the program for each one", "All shops must update each year", "One present version, and small translators"], right: 2, why: "Each translator knows one change and turns the answer into the one from before."}
   - {question: "What should a small API copy from this first?", options: ["Thinking before publishing", "The hundred versions", "The header with the date"], right: 0, why: "What was never published does not have to be kept."}
+ch16-1:
+  - {question: "A line in a file contains “x” in place of a number. What kind of mistake is this?", options: ["A bug in our program", "A fault that will pass", "Bad input"], right: 2, why: "It was to be expected. Say which line it is, and go on with the next one."}
+  - {question: "The database did not answer for a moment. What is sensible?", options: ["Wait a little, and try again", "Delete the order", "Repair the code"], right: 0, why: "Such faults often pass by themselves."}
+ch16-2:
+  - {question: "You catch an exception and do not know what to do with it. What is right?", options: ["Write an empty `catch`", "Do not catch it here", "Return `null`"], right: 1, why: "Somebody further up can perhaps do something useful, and the edge writes it down."}
+  - {question: "Where should an exception be logged?", options: ["In each layer", "Nowhere", "Once, where it is handled"], right: 2, why: "Otherwise, one mistake looks like five."}
+ch16-3:
+  - {question: "What does a thread do during an `await`?", options: ["It can work for others", "It sleeps", "It calculates faster"], right: 0, why: "This is the whole trick: waiting needs nobody who stands around."}
+  - {question: "Does `await` make a single slow query faster?", options: ["Yes, twice as fast", "No", "Only at night"], right: 1, why: "The query takes as long as it takes. But others can be served in the meantime."}
+ch16-4:
+  - {question: "Three calls of 0.4 seconds each do not need each other. How long do they take with `WhenAll`?", options: ["About 1.2 seconds", "About 0.1 seconds", "About 0.4 seconds"], right: 2, why: "As long as the slowest one, because all are on their way at once."}
+  - {question: "When should you not start everything at once?", options: ["If one step needs the result of another", "If there are three steps", "If the steps are slow"], right: 0, why: "Then there is nothing to start yet."}
+ch16-5:
+  - {question: "You start a task, nobody waits for it, and it fails. What do you see?", options: ["A red message", "Nothing at all", "The program stops"], right: 1, why: "The exception waits in the task for somebody who never comes."}
+  - {question: "Ten tasks run in `WhenAll`, and three fail. How many exceptions does `await` throw?", options: ["Three", "Ten", "One"], right: 2, why: "The others are found in the property `Exception` of the common task."}
+ch16-6:
+  - {question: "Who decides at which place the work stops?", options: ["The work itself", "The operating system", "Whoever has canceled"], right: 0, why: "It looks at the token where stopping is safe."}
+  - {question: "How should you log a cancellation?", options: ["As a serious error", "Not as an error", "With an e-mail to everybody"], right: 1, why: "Somebody wanted it. Nothing is broken."}
+ch16-7:
+  - {question: "What is the danger of only stopping to wait?", options: ["The clock stops", "The user has to wait longer", "The work goes on unseen"], right: 2, why: "It may still send an invoice, or write data for which nobody is waiting."}
+  - {question: "A page may take 10 seconds. Which limit fits for a query inside it?", options: ["3 seconds", "30 seconds", "None"], right: 0, why: "The inner limit has to strike before the outer one. Then you can still react."}
+ch16-8:
+  - {question: "Where is the danger in “look, wait, write”?", options: ["Writing is slow", "Others read the old value meanwhile", "Waiting costs money"], right: 1, why: "All calculate with the same old number, and the last one wins."}
+  - {question: "Which solution should you think about first?", options: ["A door around everything", "A longer pause", "Sharing nothing"], right: 2, why: "Where nothing is shared, there is no race."}
+ch16-9:
+  - {question: "One photo in the queue is broken. What should the worker do?", options: ["Write it down and take the next one", "Stop", "Try the same one forever"], right: 0, why: "One bad thing must not hold up all others."}
+  - {question: "Where should an invoice wait?", options: ["In memory", "In the database", "In the browser of the user"], right: 1, why: "It must not disappear if the computer is turned off."}
+ch16-10:
+  - {question: "Why did the click take four seconds?", options: ["The database was slow", "The page was too large", "It waited for the mail server"], right: 2, why: "Three tries with two pauses took place while the user was waiting."}
+  - {question: "What do we give up with a queue in memory?", options: ["Waiting e-mails are lost at a stop", "The click gets slower", "Users get no more e-mails"], right: 0, why: "It is written down as debt D-9, and the log says how many."}
+ch16-11:
+  - {question: "How does a good test wait for something that happens later?", options: ["With a pause of ten seconds", "It asks again and again, with a limit", "It does not wait"], right: 1, why: "So it is quick if all is well, and patient on a slow computer."}
+  - {question: "A new test is green at once. What should you do?", options: ["Delete it", "Celebrate", "Break the code once on purpose"], right: 2, why: "Only then do you know that it can turn red."}
+ch16-12:
+  - {question: "What kept the trouble going for hours?", options: ["The repeated tries of all clients", "A cut cable", "An attack"], right: 0, why: "They did not wait long enough between their tries, and so the network could not recover."}
+  - {question: "Why was the mistake in the pauses not found earlier?", options: ["Nobody had written tests", "This situation had not occurred before", "It was kept secret"], right: 1, why: "Code for emergencies runs rarely, and so its mistakes stay hidden for a long time."}

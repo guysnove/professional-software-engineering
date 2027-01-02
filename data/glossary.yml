@@ -799,3 +799,39 @@
   name: webhook
   chapter: 15
   meaning: A call from another service that tells you that something has happened.
+- id: thread
+  name: thread
+  chapter: 16
+  meaning: A worker inside a program that carries out one line after the other.
+- id: asynchronous
+  name: asynchronous
+  chapter: 16
+  meaning: In a way that nobody has to stand around while something takes time.
+- id: fire-and-forget
+  name: fire and forget
+  chapter: 16
+  meaning: Starting a task and not waiting for it, so that its mistakes are lost.
+- id: cancellation-token
+  name: cancellation token
+  chapter: 16
+  meaning: An object that tells running work that nobody needs it any more.
+- id: timeout
+  name: timeout
+  chapter: 16
+  meaning: An upper limit for how long something may take.
+- id: race-condition
+  name: race condition
+  chapter: 16
+  meaning: A mistake that appears only if several things happen in an unlucky order.
+- id: channel-net
+  name: channel (.NET)
+  chapter: 16
+  meaning: A queue that several threads can use at the same time.
+- id: background-job
+  name: background job
+  chapter: 16
+  meaning: Work that runs beside the requests, so that nobody has to wait for it.
+- id: retry-storm
+  name: retry storm
+  chapter: 16
+  meaning: Repeated tries of many clients that keep a system down.

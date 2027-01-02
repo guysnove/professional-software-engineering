@@ -72,5 +72,13 @@
  "pages": "page 1:            9, 8\npage 2, counted:   8, 7\nafter the last:    7, 6\n",
  "retry": "201:/orders/1 201:/orders/2   orders: 2   (sent twice, without a key)\n201:/orders/1 201:/orders/1   orders: 1   (sent twice, with the same key)\n422   orders: 1   (another request with an old key)\n",
  "versions": "/v1/books/5  BookV1 { Id = 5, Title = The Pragmatic Programmer, Author = David Thomas, Andrew Hunt }\n/v2/books/5  BookV2 { Id = 5, Title = The Pragmatic Programmer, Authors = [David Thomas | Andrew Hunt] }\n",
- "client": "200 after 3 calls, waited 3 s\n400 after 1 call, waited 0 s\n"
+ "client": "200 after 3 calls, waited 3 s\n400 after 1 call, waited 0 s\n",
+ "importer": "skipped: “1002,Chair,x”\nskipped: “oops”\norder 1004: The store did not answer. Attempt 1 of 3.\n3 of 5 lines imported\n",
+ "breakfast": "one after the other: 3 seconds\nall at once:         1 second\ncoffee, eggs, toast\n",
+ "threads": "Waiting with a thread took more than 1 second: True\nWaiting without one took less than 1 second:   True\n",
+ "lost": "await:    The disk is full.\nWhenAll:  2 went wrong\nno await: everything is fine, or so it seems\n",
+ "stop": "page 1 written\npage 2 written\ncleaning up: 2 of 10 pages were written\nCanceled. This is no error: somebody wanted it.\n",
+ "until": "A: stop waiting\nA: we have gone.\nA: The slow service has finished, and has sent the invoice.\nB: stop the work\nB: we have gone.\nB: and nothing more came.\n",
+ "tickets": "no protection: 99 tickets left\none at a time: 0 tickets left\none step:      0 tickets left\n",
+ "worker": "The requests have answered. 6 photos are waiting.\nbeach: smaller now\ncat: smaller now\nbroken: This is no picture. The next one, please.\nparty: smaller now\nThe app stops.\nNot finished: the current one, and 1 that were still waiting.\n"
 }

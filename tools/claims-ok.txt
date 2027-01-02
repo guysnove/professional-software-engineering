@@ -5,11 +5,13 @@
 , (0 for an unknown name), (the name with the most points, or ), and (how many players).
 , and then it needs no at all.
 , where only the city and the weight are used
+.** Only for the events of a window, where there is no other way.
 .NET does not allow circles between projects at all.
 1, 2, 3… If the same key comes again with the same amount, nothing is paid, and the **same** number comes back.
 10,000 rows are too many for any computer
 109 tests became 113, and for the users, nothing changed.
 33 errors**, all in the application.
+4.0 seconds Now Click News saved Into queue OK Worker Mail server The user waits only for the upper row:
 40 can only be on the left side
 401 if nobody is signed in, 404 if the task does not exist **or** belongs to somebody else, 400 if the input is not valid, and otherwise 200.
 5 + 9 + 2 = 16 is the best group.
@@ -29,6 +31,7 @@ A **question** is something that only the business can answer.
 A **recursive** method needs a base case, and each call must work on a smaller problem.
 A **set** holds each item at most once, and it answers quickly whether an item is in it.
 A **topological order** lists all nodes of a graph so that every arrow points forward.
+A around a call without .** It catches nothing, because at this moment, nothing has happened yet.
 A base class that carries the helpers** for all its children.
 A base class with all helpers
 A border exists only if something checks it.** Shopify’s tools and our two test classes do the same job.
@@ -47,6 +50,7 @@ A class that knows the exchange rates of today, for all visitors the same
 A class that only passes calls on Four methods, and each calls another one with the same name.
 A comment explains what the code cannot show:
 A constraint is a known limit that the team must work within.
+A context can do only one thing at a time.
 A copy or a read-only type avoids this.
 A criterion is good when a tester and a developer look at the program and must give the same answer:
 A customer is never compared with the same customer, and no pair is compared twice.
@@ -76,6 +80,7 @@ A hundred small classes that all stand open are not a module but a pile.
 A key can be in a table only once.
 A key must not change while it is in the table.** Its bucket was chosen with the old value.
 A law may be the reason behind it, but the sentence itself describes what the system must do.
+A limit for each try, and none for all of them.** Three tries of 30 seconds are a minute and a half.
 A limit for the number of fields, and hash codes that nobody can predict
 A limit that you must work within.
 A line at the top of the page loaded all tasks
@@ -91,6 +96,7 @@ A memory that only grows.** Decide what is thrown out, and when.
 A messy file that nobody has opened for years
 A method must not be renamed
 A method that finds the largest number in a list cannot give a right answer for an empty list, since there is no largest number.
+A mistake that appears only if several things happen in an unlucky order.
 A mistake that slowly uses up all the memory
 A module that is missing in may use nothing.
 A name cannot explain why this is done.
@@ -125,7 +131,9 @@ A promise must also hold on an unlucky day.
 A promise that nobody checks is a hope
 A public list can be changed past all checks.
 A quality that nobody can check is only a wish.
+A queue has at most ten places
 A queue that only grows.** If jobs arrive faster than they are done, it gets longer and longer.
+A queue with a worker answers all of this.
 A reads A writes B reads B writes Start again Choose the protection Which one fits best?
 A record of all answers of the old code for many inputs.
 A record with a shop name and a number, which is never changed
@@ -143,7 +151,9 @@ A rule that must know whether there are other accounts.
 A rule that nobody checks is only a wish.
 A run in which nobody uses the result
 A script checks that all servers have the same program The old, unused code was deleted years ago A limit stops all orders after 2 minutes Which way of thinking is this?
+A search that nobody waits for
 A second check of every payment spends time to buy safety.
+A server has only a limited number of them, and a web request spends most of its time waiting for the database.
 A set does not read all its items.
 A short message such as “only 5 filters left”
 A singleton may hold a singleton, but nothing scoped.
@@ -165,6 +175,7 @@ A subtype must not **ask for more** (the parent refunds any amount, the child at
 A table in a restaurant may be reserved only if no other reservation overlaps.
 A table of comparisons, i down and j across Next comparison Show all Start again Sort the customers into pigeonholes Take one customer at a time.
 A table that compares options with scores and weights, so that everyone can see the reasons.
+A task is started, and nobody waits for it.
 A task knows nothing about pages.
 A task matches when every word that you typed is a whole word of its title.
 A test cannot exchange it.
@@ -177,10 +188,13 @@ A test that waits with and hopes.** It fails once in fifty runs, and soon, every
 A text in .NET never changes.
 A text never changes in .NET, so a new and longer one is made.
 A text with a comma, such as , must cause a .
+A time limit ends the **work**, and not only the waiting.
+A time limit should end the **work**, and not only the waiting.
 A title in TaskFlow must have 3 to 80 characters.
 A title may have 120 characters now, and no longer only 80.
 A title with one letter and six spaces is 7 characters long as typed, but only 1 character long when it is tidy.
 A tool could have decided it in a second, the same way each time, and nobody would have been angry with it.
+A total is negative, although this can never happen.
 A transaction around the saving only.** The gap is *before* it.
 A transaction that lasts as long as a user looks at a form.** Nobody else can work.
 A travel program always goes to the nearest city that was not visited yet.
@@ -219,19 +233,23 @@ All answers are the same:
 All arrows lead to the domain.}}
 All arrows point down.
 All arrows point to it.
+All calculate with the same old number, and the last one wins.
 All callers are careful
 All callers hand in the present date.
 All callers use the old method.
 All classes ask for the clock.
+All come back at once.
 All copies for n items together stay below 2n steps.
 All details live somewhere else.
 All features would work.
 All five keys are right.
 All five principles on the first day of a project.
 All four programs print the same index.
+All had read the same old number
 All in one large step
 All items in the list move one place, each time.
 All later visitors used the same checkout.
+All let it pass Infrastructure:
 All letters of all titles stand in one long list.
 All lifetimes are allowed here
 All lifetimes are legal.
@@ -241,9 +259,12 @@ All names after the new one move one place to the right.
 All names are the same, and the meaning is different.
 All names landed in one bucket, so the table made a huge number of comparisons.
 All names stay the same, but lists are sorted differently now.
+All network devices have recovered.
 All numbers left of 50 are smaller than 50, also those further down.
 All of them affect the program or are affected by it, even if some never open it.
 All of them knew how the letters were stored.
+All of them read “100”, all take a coin, and all write “99”.
+All of them used computers of Amazon Web Services, AWS, in Northern Virginia.
 All other places are at first.
 All others ask there and get an interface.
 All others change no row, and get a no.
@@ -252,6 +273,7 @@ All pages still work, and all numbers are right.
 All pairs with earlier customers have been compared already, and itself is not a partner.
 All parts are ready and lie on the table, like a model airplane before the glue.
 All registered rules, in order
+All requests and the worker need the same one
 All requirements are gaps, in their order.
 All results stay the same.
 All rows agree, and all are out of date.
@@ -273,6 +295,7 @@ All the old ones pass, and they check the same as before.
 All the other parts are real, so mistakes between them are found too.
 All the tangles are still there.
 All the tests of a program
+All three appear in this program, which reads orders from a file:
 All three are right.
 All three developers were sure that they had understood it.
 All three did what was written.
@@ -312,9 +335,11 @@ An index must also be kept up to date.
 An interface for each class “because of SOLID”.** has none here.
 An interface with a single class behind it, and nobody can say who would ever exchange it.
 An interface with one class behind it and **no fake** in any test.
+An invoice must not disappear.
 An keeps all the listeners.
 An object may hold only things that live **at least as long as itself**.
 An object that fits the interface and does nothing.
+An object that tells running work that nobody needs it any more.
 An of that silently saves nothing
 An order *must* charge a card somehow.
 An order of 50, nothing special An order of 1,000 Exactly 100 Exactly 100, VIP customer An order of 0.05 with WELCOME10 An order of 100 with “ welcome10 ”
@@ -327,9 +352,13 @@ Ana gets a new address, and all arrows to her would have to be redrawn.
 Ana, new address Ana, old address One row was changed, and all orders point to it.
 And Sam is not.** Sentences about what must *not* happen are easy to forget, and users notice very quickly when they are missing.
 And a key must not change while it is in use.
+And a thread has stood around all the time.
+And an exception must not leave the door closed.
+And because *one* worker sends all e-mails, there is at most one try at a time, no matter how many users click.
 And because the line is on each page, all pages gained.
 And everybody can see at the first glance:
 And if nothing helps?
+And if the app stops now, nobody knows what was still on its way.
 And if the monthly report gets a second parameter, each stand-in must be changed, although it has nothing to do with reports.
 And if the new program has a mistake, you cannot go back.
 And if you cannot test it?
@@ -337,6 +366,7 @@ And in the best case, you can renovate the bathroom without moving a single pot.
 And it could never say:
 And it must not surprise the caller with **new kinds of exceptions**.
 And it sees things that are none of its business.
+And nobody could see it
 And nobody else could use them.
 And now Black Friday can be tested on any day of the year, because the date comes from outside:
 And one day somebody who has never met you must change it at 11 at night.
@@ -354,6 +384,7 @@ And you cannot go back to the old version.
 And you cannot test the rule without sending real mail.
 Annoying, but nobody saw foreign data.
 Another order has only one late job, and that one is very late.
+Answers come late or not at all.
 Any other step opens the page with this name.
 Any part of the program may have changed them
 Any rule, also “these two names are similar”
@@ -361,6 +392,8 @@ Are all errors in the one shape?
 Are all of them right?
 Arguing about the best rule without a goal.** Two people can both be right, for two different goals.
 As long as a rule is hidden inside a method, nobody asks “who else needs this?”.
+As long as all goes well, all three look the same.
+As long as the slowest one, because all are on their way at once.
 As** a team lead, **I want to** assign a task to a member, **so that** everybody knows who takes care of it.
 Ask **“should this number depend on n at all?”**.
 Ask about the edges:** none, one, very many, the same day, a weekend.
@@ -373,7 +406,9 @@ Ask “can it keep **all promises** of the rectangle?”.
 Asking a colleague “how does it all work?”** Ask “why does line 33 use ?”
 Asking “is that clear?”.** Everybody says yes.
 At index 0, all values move.
+At most one more try, because somebody is waiting.
 At other hours, it does nothing.
+At the dry cleaner’s, nobody waits at the counter while the jacket is being cleaned.
 At the end, all constraints hold
 At the end, nothing may be left:
 At the end, put the four cases in order, from the most to the least dangerous.
@@ -388,6 +423,7 @@ Because all places have the same size, the computer can *calculate* where an ite
 Because each old version must be cared for:
 Because each one is a copy that must be kept in order.
 Because each wish must be built at some time
+Because it has to get out of all methods, from the very bottom to the top, and an exception does just this.
 Because lists cannot hold lists
 Because moving changes nothing in the code, and the history of Git shows it as a move.
 Because no rule fits all cases.
@@ -396,6 +432,7 @@ Because the type decimal cannot store the number 34.48
 Because there is only one new title to look for.
 Because we compare the old code, with all its scars, with an *idea* of the new code.
 Because you cannot lock a task while somebody has a form open.
+Before Click News saved Mail server OK The user waits for all of this:
 Before the new arrow, the graph had no circle, so a new circle must go through this arrow.
 Before the new arrow, there was no circle, because we refused all of them.
 Before you wrote this line, nobody had thought about a missing address.
@@ -405,6 +442,7 @@ Beginning with the most beautiful part.** Begin with the part that costs the mos
 Behind it are the check for news that was already sent, the wishes of the user, all channels, and errors.
 Believing that blameless means “nobody is responsible”.** The team is responsible for the repair, and each improvement needs a name and a date.
 Believing that reliable means “never fails”.** Machines and networks do fail.
+Below, all three are started first, and waits for all of them.
 Ben’s only order is deleted, and his address is gone with it
 Best, average and worst case
 Big O gives no seconds.** For seconds, you must measure.
@@ -426,9 +464,12 @@ But all three are about *things* and *connections* between them, and one picture
 But at that time, the calculation of the hash code was fixed, and everybody could know it.
 But each one is a decision with a price that everybody can see.
 But everybody who decides where a new class goes makes a small architectural decision, several times a week.
+But everybody who was unlucky gets an error, also for the smallest disturbance.
+But he can stop only if he **hears** you.
 But if other teams call your method, or other companies, you cannot change their code.
 But if several requests can load new rates at the same time, the store must be made for that.
 But if several requests write at the same time, the store must be made for it.
+But in A, the slow service has finished its work afterward, and sent an invoice for which nobody is waiting.
 But is still there, and it cannot be repaired.
 But it must be built first.
 But it never gets tired, and it never says “just this once”.
@@ -446,6 +487,7 @@ But the old code is gone, so there is nothing for the setting to wake up.
 But the question “why do you need all of these?”
 But then each page would write its own queries again, and the repository would hide nothing.
 But then nobody can ask for the loan later.
+But then nobody would own it:
 But there was not a single day on which nothing worked.
 But they have been sorted by date so far, and somebody takes the first one as “the most urgent”.
 But to find note number seven, you must visit the six before it.
@@ -457,6 +499,7 @@ But you must begin the transaction **before** you look, and not only before you 
 But you notice the hidden one only when it hurts:
 By default, a form may have at most 1,024 values.
 By default, it accepted at most 1,000 fields in a form.
+By not looking any more
 C# does not allow it any more
 CA1707, underscores.** All 50 were names of tests, such as .
 Calling the average the worst case.** Name the case, and nobody misunderstands you.
@@ -464,6 +507,10 @@ Can TaskFlow send e-mails at all, and what does it cost?
 Can it keep all promises of X?
 Can somebody invent a sort that needs only n steps?
 Cannot consume scoped service 'Basket' from singleton 'Checkout'.
+Catch an exception only where you can do something **useful**:
+Catch exceptions where it makes sense, and only there
+Catch only what you can handle
+Catch only where you can do something **useful**, and log it **once**.
 Catching an exception inside and going on.** Then half of the work is committed after all.
 Change all code to please the tool
 Change every to , in the first line too.
@@ -523,6 +570,7 @@ Delete does nothing, because the disk is read-only.
 Delete it, because obviously nobody needs these tests
 Deleting with .** A search engine or a browser that loads pages in advance follows all links, and empties your library.
 Did nobody test this?
+Do not change.** A that nobody changes can be read by all.
 Do not only ask “does it crash?”.
 Do not repeat the type.** tells you nothing that the editor does not know.
 Do not sort all scores.
@@ -586,6 +634,7 @@ Everybody can read it.
 Everybody can see that the wish was heard, and what was decided.
 Everybody can set them
 Everybody may send a at any time, because it should change nothing.
+Everybody who takes a coin corrects the note.
 Everyone believes it, but nobody has looked.
 Everyone who follows it gets the same list.
 Everything is a Must.** Then nothing is, and the choice is made in the last week, in a hurry.
@@ -595,6 +644,7 @@ Everything would still work, only more slowly.
 Exchange only one thing
 Explain in one or two sentences why a new arrow can only close a circle if there was already a way in the other direction.
 Explain in one or two sentences why a singleton must not hold a database context.
+Explain in one or two sentences why the click in TaskFlow must not simply start the sending and forget it.
 Explain to a friend how a dictionary finds an entry without searching through all of them.
 Explain with an example of your own why a program cannot simply have “the best of everything”.
 Explain with the phone book why a million entries need only 20 steps.
@@ -608,6 +658,7 @@ Find and repair a page of TaskFlow that gets slower with every task
 Find the right name Which name helps the next reader most?
 Find the smallest number of tests that catches all five.
 Findings are not all of the same kind:
+Fire and forget** is only for things whose failure does not matter to anybody.
 First say **what the program must endure**.
 First say which two or three demands matter most.
 First the business must choose the rule.
@@ -615,15 +666,18 @@ First the contract:** you write the description, all teams agree, and then every
 Five calls, in the right order, and each caller must know it.
 Five classes had to change in one, and in the other only a new class and one line.
 Five programs are always faster
+Five seconds pass only if something is really broken.
 For 10 items, the difference was 1 against 100, and nobody would have cared.
 For 10 numbers, there is no real difference between most of them.
 For 20 items, nearly every choice is quick enough, so take the one that is easiest to read.
 For 30 tasks, nobody notices.
 For 50 rows, reading all is quickest.
 For a new sender, we must edit its .
+For a reminder, this is all right.
 For a user without any jobs, the page would have crashed.
 For about four minutes, one part of the processor was completely busy, and the disk and the network had almost nothing to do.
 For all others, it is a simple way to keep promises and code together.
+For an invoice, it would not be all right.
 For data from outside, think of the **worst case** and set limits.
 For each inner folder you have the same question again, only smaller.
 For most larger programs that people use every day, small steps are the safer choice.
@@ -638,6 +692,7 @@ For thirty years, they heat all of it and clean all of it.
 For this question, a job is only a name, a number of hours, and a deadline.
 For three months, no date was missed because nobody knew
 Forbidding what you should only question.** The user may know something that the program does not.
+Forgetting after an exception.** The door stays closed, and all wait forever.
 Forgetting an end for the waiting.** After the repair, the second request can never get to the meeting point.
 Forgetting that each foreign key is a common question:** “all steps of this task”.
 Forgetting the empty list** in every place that uses , , or .
@@ -662,6 +717,7 @@ Guess before you read on:** how many classes must change in each version?
 HTML cannot be stored in a file
 Hardly anybody can test all the ways through it
 He called it the worst strategic mistake that a software company can make.
+He has not stopped walking, because nobody told him.
 He is right, and you still cannot use it.
 He is worried because it has only two classes, reads the clock directly and has no interfaces.
 He looks for the worst case and sends exactly that.
@@ -685,6 +741,7 @@ How do you get from one to the other in a program that people use every day?
 How do you make sure that a total always fits the list of items?
 How do you turn “it must be fast”
 How does TaskFlow make sure that nobody changes the promise by accident?
+How does a program stop work that nobody needs any more?
 How does add a log to any kind of message?
 How does the work of “compare every pair”
 How heavy must it be?
@@ -706,13 +763,16 @@ If a call over the network takes 200 milliseconds, saving a thousandth of a mill
 If a class cannot keep a promise, make the promise smaller.
 If a class returns its own list, any caller can change it.
 If a class says that it is a kind of , it must **keep all promises of **.
+If a few are missing, nobody is harmed.
 If a measurement shows that copying is too slow, there are types in .NET that cannot be changed at all, such as and .
 If a new listener turns on the radio, nobody at the station has to do anything.
 If a new name belongs at index 0, all five names must move.
+If a page may take 10 seconds, a query inside it must not get 30.
 If a payment service breaks its promise, shops cannot sell anything.
 If a rule needs a look at the data first, the look and the writing must be **one unit**, in which nobody else can write.
 If a search finds nothing, the page says so and shows the searched words.
 If a service is overloaded, a storm of repeated calls only makes it worse.
+If a thousand do it on the same line, nobody gets through.
 If a version does not fit, somebody must decide.
 If a voice says “this number does not exist”, you do not call again at all.
 If all callers come back at once again and again, it will never get up.
@@ -721,12 +781,14 @@ If all numbers are different, that makes about 200,000 × 200,000 ÷ 2 = 20 bill
 If all places are taken, the answer is .
 If all requests shared one, it would be used by several at the same time, which it cannot do.
 If all this stands in the method , the method grows with each wish, and it has many reasons to change.
+If all try again at once, the repeated requests can keep a system down, even after the first cause is long gone.
 If all turn it off, the station does not notice that either.
 If both happen together, nobody can see which change altered the result.
 If builds on , a folder can be used wherever somebody only reads.
 If copies differ only in their **values**, put the values into a table and write the calculation **once**.
 If copies differ only in their values, make a **table**.
 If each place that needs a sender has its own with , then a new kind of sender means searching for all of them.
+If each request had its own queue, all e-mails would land in queues that nobody empties.
 If everything is important, nothing decides.
 If in a year there is still only one observer, we can replace it by a direct call.
 If is , gives back and remembers nothing.
@@ -740,10 +802,13 @@ If it does none of these things, it is only one more layer.
 If it is 2, somebody else was there, and nothing is written.
 If it is impossible, the whole plan changes, and it is far better to learn that in week 1 than in month 3.
 If it must be
+If it “can never happen”
 If its door says , then must change too:
 If its value is wrong, any line may have done it.
 If many teams must release on their own, or if one part needs a hundred computers and the others need one, they are a good answer.
+If more comes in than goes out for hours, a queue without a limit eats all the memory, and the app dies.
 If no answer came, it cannot know whether the payment was made.
+If nobody catches it, ASP.NET Core does it at the edge.
 If nobody had wanted it, it would have been thrown away.
 If nobody measures the effect, nobody will know whether the project helped.
 If nobody moves it, something else gives way in silence:
@@ -767,6 +832,7 @@ If the data must be safe, give a copy.
 If the database knows the arrow, this cannot happen, no matter who writes.
 If the date and the budget are fixed, the scope must be able to move.
 If the detail changes, the rule must be touched.
+If the e-mail is there after 30 milliseconds, the test goes on after at most a further 50.
 If the errors of two methods are larger than their difference, you cannot say which one is faster
 If the inner one always runs 7 times, for the days of a week, the work is 7n.
 If the kitchen lamp has a new switch afterwards, then this was not only new cables.
@@ -774,6 +840,7 @@ If the manager says “cost matters more”, you change one weight, and all of y
 If the overdue tasks get a red sign one day, only one of them changes.
 If the phone numbers are wrong, the best code cannot help.
 If the price goes up tomorrow, old bills must not change.
+If the steps do **not** need each other, start them all, and wait for them together.
 If the streets have different lengths, the fewest streets are not always the quickest way.
 If the test needs a payment company, a mail server and the right day of the year, then so does everybody else who wants to use the class.
 If the value is not there, you look at *all* places.
@@ -788,6 +855,7 @@ If they are at home, you also search all of them, and find nothing.
 If they are in the last one, you search all of them.
 If we ever change the database, we must change the rule too.
 If you ask for an object, it reads the constructor, gets all the helpers first, and puts the object together.
+If you cannot do any of this, let it go on.
 If you cannot find such a sentence, look closer.
 If you cannot finish the sentence “so that …”, ask whether anybody needs it.
 If you cannot name the change, wait.
@@ -799,6 +867,7 @@ If you look for a person without a number, you must look at each seat.
 If you mix them, you cannot tell whether a difference was intended.
 If you need more room, you must take a new, larger place and copy everything there.
 If you repair at the same time, nobody can see in the large difference what was really changed.
+If you say nothing, waits for 100 seconds.
 If you sort only by date, the database may decide differently each time.
 If you use something again, something must clean it in between, **completely**.
 Imagine a kitchen in which all jars say “jar”.
@@ -811,6 +880,7 @@ In .NET, and cannot stop it.
 In .NET, is a hash table with keys only.
 In Chapter 1, a VIP customer got 20% off, and nobody knew whether that was right.
 In TaskFlow, the API had never checked the date.
+In TaskFlow, warnings stop the build, so nobody can overlook it.
 In VS Code with the C# extension, F2 changes the name in all places at once.
 In Visual Studio Code, press **Ctrl+Shift+F** (on a Mac, **Cmd+Shift+F**) and search all files for , the name of this address.
 In a **binary search tree**, each node has at most two children.
@@ -819,6 +889,7 @@ In a circle, each node waits for another one, so none of them can come first.
 In a list of 1,000 numbers, the search needs 1 look at best and 1,000 at worst.
 In a list of 86, nobody notices the 87th.
 In a review, you find inside a loop over all users.
+In a way that nobody has to stand around while something takes time.
 In all other cases:
 In all these years, Stripe has changed its API again and again.
 In all three cases, write down why.
@@ -828,12 +899,15 @@ In both cases, TaskFlow knew something important, and said nothing.
 In cut 1, **all five** classes are different afterwards.
 In cut 1, the words must first be found among the letters, but it is one class in both.
 In every bracket is closed correctly.
+In many programs, the whole process ends, with all requests that were running.
 In most databases, overlapping times cannot be written as a simple constraint.
+In one of a thousand cases, it does not answer at all.
 In practice, most services do not.
 In programs, this happens all the time:
 In return, nobody can change the promise by accident any more.
 In the Friday story, what would most likely have caught the mistake before Monday?
 In the extra round, starts behind the end of the list, so the inner loop never runs and nothing is read.
+In the first case, the few threads were all occupied with sleeping, and .NET adds new ones only slowly.
 In the first line of the program, the type of the variable must change too.
 In the first version, nothing removes it any more.
 In the first way, all mistakes show up in the same week.
@@ -849,6 +923,7 @@ In your own program, repair it now.** You know all callers.
 In your own program, you can find all callers and change them.
 Infrastructure:** writes it into the database, and only if the task belongs to Ana.
 Inheriting in order to save some lines.** You also inherit all promises.
+Inside a unit (14.9), go on or undo all.
 Inside, it did nothing, because 366 is not more than 366.
 Inside, it saw only the one real call.
 Inside, it sees only calls to the real service.
@@ -878,6 +953,7 @@ It can be called only once
 It can be changed only by methods that keep the rules.
 It can be repeated without doing any harm.
 It can be tested with a few numbers, without any setup
+It can do only one at a time, and throws an exception
 It can still be unclear, so a person must read it
 It cannot be deleted while somebody points at it
 It cannot be stopped
@@ -887,6 +963,7 @@ It cannot check whether an explanation is good, or whether a fact is still up to
 It cannot know why somebody wants the same task twice.
 It cannot pay 6
 It cannot store numbers below zero, such as refunds
+It catches only , and only as long as there are tries left.
 It comes into *this* release only if something of about the same size goes out.
 It comes to an end, and it is right for every allowed input.
 It concerns only one task, so it can stand on the task.
@@ -906,6 +983,7 @@ It gives a reason that the code cannot show.
 It gives back and adds nothing if the name or the address is missing (also if it has only spaces), or if somebody has this address already.
 It hands over exactly what is needed, and nobody has to know what an order looks like.
 It happened once in a thousand times, and only on busy days.
+It happened, and nobody knows.
 It has , , with one class , and an observer that nobody has registered for.
 It has a number and the conditions, so everyone can measure it and get the same answer.
 It has been proved that such a sort needs about n log n comparisons in the worst case.
@@ -949,20 +1027,24 @@ It knows the best answers for all smaller amounts already.
 It leaves out that every release costs some work too, which is why teams automate their tests and releases.
 It loaded all tasks in order to count two numbers
 It loads all rows, and then the program filters.
+It looks as if everything were broken, and the processor has nothing to do.
 It looks at the middle and throws away the half in which the value cannot be.
 It looks for one title only, and filling a dictionary means going through all tasks anyway
 It makes nothing itself:
 It may contain things that nobody should see
 It may offer a web API, or a file each night, or nothing at all.
+It may still send an invoice, or write data for which nobody is waiting.
 It may use the floors below it, and never those above.
 It may use the layers below it, but **never the ones above**.
 It must also say what comes in, what comes out, and when it ends.
 It must also work if nobody listens.
 It must be available all the time.
 It must be easy to use.
+It must be over within two seconds, and the log must say that three are missing.
 It must give the same result on every computer, whatever its language is.
 It must not **deliver less** ( returns, but did not save).
 It must not become 1299.
+It must not disappear if the computer is turned off.
 It must not pass the rule “3 to 80 characters”.
 It must not remember anything about anybody.
 It must speak the language of the rule.
@@ -1001,6 +1083,7 @@ It should say that there is nothing to commit.
 It showed a decision that nobody had made yet
 It shows all details
 It started as if all were fine
+It starts nothing in parallel.
 It starts with the tasks of the signed-in user and nobody else’s.
 It stores most decimal fractions, such as 12.99, only approximately
 It takes 4 first and never goes back.
@@ -1066,6 +1149,7 @@ Look only at the arrows that exist.
 Looking and writing must be one unit.
 Looking at all others and writing is more than one simple change.
 Looking at it, you cannot tell which class is behind it.
+Looking only for the first cause.** What *kept* the trouble going for hours was something else than what started it.
 Loops that only filter become
 Losing the search when the user sorts the list.** The links must carry the search with them.
 Lost orders that nobody notices
@@ -1134,8 +1218,10 @@ New tests:** a note with 501 characters is refused, and *nothing* is stored and 
 Next card Sort all The yellow part on the left is sorted.
 Next step Show all steps Who asks?
 Next time, you will not believe the smile any more.
+No cable had been cut, and nobody had attacked.
 No case at all
 No change at all
+No error, no red line, nothing in the log.
 No limit for the time.** One slow service, and all your pages are slow.
 No name has changed, and all dates are wrong.
 No rule is touched, and no rule must be tested again.
@@ -1153,16 +1239,20 @@ Nobody at TaskFlow knows this program.
 Nobody calls anybody directly any more
 Nobody can bring it back.
 Nobody can bring the data back.
+Nobody can catch it.
 Nobody can find it
 Nobody can forget them.
 Nobody can order -3 lamps.
 Nobody can tell which change altered the results
 Nobody can use anything until step 3 is done.
+Nobody can wait for it
+Nobody can wait for it.
 Nobody checked that it was followed
 Nobody closes it for a year.
 Nobody compared the file with the document.
 Nobody else can overwrite it.
 Nobody else knows all layers.
+Nobody ever gets an answer.
 Nobody ever thought about bags there.
 Nobody forces this on the project from outside.
 Nobody further inside has to think about it.
@@ -1177,25 +1267,31 @@ Nobody had looked for this mistake.
 Nobody had promised steps of 1.
 Nobody had seen it.
 Nobody had thought of this decision.
+Nobody had written tests
 Nobody hangs the second rule on the wall of the bedroom.
 Nobody has changed anything yet.
 Nobody has checked it.
 Nobody has made a mistake, and still it is wrong.
 Nobody has many tasks
 Nobody has overwritten anything, because each one changed only their *own* row.
+Nobody has to call the owner.
 Nobody has to imagine anything.
 Nobody has to tell each guest.
 Nobody has told you the problem yet.
 Nobody has touched it since 2021
+Nobody has typed anything wrong.
 Nobody has used the sockets for a year.
 Nobody knew that the rule was written in two places.
 Nobody knows that the rule was copied
+Nobody knows whether it has worked.
 Nobody knows whether the result is right.
 Nobody knows yet whether this sentence is true.
 Nobody knows, so for years nobody dares to touch the switch.
 Nobody listens to the observer.
+Nobody looks at an empty page for that long.
 Nobody made a mistake in the arithmetic.
 Nobody made a mistake that you could see at the moment when it happened.
+Nobody makes the coffee, waits until it is ready, and only then turns on the toaster.
 Nobody may read the code
 Nobody mixes these up with towels.
 Nobody notices how close it was.
@@ -1203,6 +1299,7 @@ Nobody notices them, because both people agree.
 Nobody opens the wall, and the fridge keeps running.
 Nobody outside can notice it.
 Nobody outside has to know about these.
+Nobody owns it (16.5).
 Nobody plans a class with 235 lines.
 Nobody reads before, so nothing can be out of date.
 Nobody reads the data of another team directly.
@@ -1224,9 +1321,11 @@ Nobody will ever ask for the click that marked a task as done, so the first way 
 Nobody would have decided it.
 Nobody writes for that.
 Nobody writes this test.
+Nobody, and not even the compiler says anything.
 None is best for everything.
 None of the three could start.
 None of them ever waits for nothing.
+None of them is allowed
 None of this is true here.
 None of us knew.
 None, or wrong ones
@@ -1265,11 +1364,14 @@ Nothing moves, so it is O(1).
 Nothing must come before them.
 Nothing slips in.** A field that does not exist cannot be filled.
 Nothing stops, and nobody is warned.
+Nothing was broken, and nothing was in the log.
 Nothing was left out.
+Nothing was saved, and nobody will ever know.
 Nothing, because a cache has only advantages
 Nothing, because is not used
 Nothing, because you do not use C
 Nothing, except that they can be called
+Nothing, it is skipped
 Nothing, they are only hidden
 Notice when you are building for a future that may never come
 Noticing a smell does not mean that you must act on it at once.
@@ -1306,9 +1408,12 @@ On the left, all five boxes are marked as changed:
 On the right, only the box with the lines is marked, and the other four are not.
 On which day did the loop in the music player never end?
 One account cannot know whether it is the first.
+One after the other, or all at once?
+One bad thing must not hold up all others.
 One call, and all of this happens.
 One customer cannot be a duplicate.
 One day the class is the place where everything ends up, and nobody remembers what belongs there.
+One day, it fails because something is really broken, and everybody says:
 One does nothing, and the other hands on to many.
 One fact must be changed in many rows, and one is forgotten
 One general repository for all tables**, because it looks reusable.
@@ -1327,6 +1432,7 @@ One possible order, from the most dangerous:
 One shape for all errors
 One shape** for all errors, and all mistakes at once.
 One statement in the database**, if you only set or count something.
+One step:** , or a for a list that all use.
 One task is created, and all four get the same answer.
 One that loads all projects
 One to many, or none
@@ -1355,6 +1461,7 @@ Only lines with :
 Only new lines are harmless.
 Only on Black Friday
 Only one class knew about it
+Only one may be between looking and writing.
 Only read the list
 Only round numbers as input.** Mistakes hide at the edges.
 Only singletons can take prisoners here.
@@ -1388,14 +1495,17 @@ Only the user stands in the brackets:
 Only the values are different.
 Only the values differ.
 Only the web knows the number 404.
+Only the word spreads:
 Only their own, or also what a team shares?
 Only then can one look at the middle rule out a whole half.
 Only then can the difference show what we have changed.
 Only then can the second try have the same one.
+Only then do you know that it can turn red.
 Only then does he draw.
 Only then does it say “done”.
 Only then is it saved.
 Only this test turns red, and it says why.
+Only treat it differently:
 Only values go in and out.
 Only what disappears breaks other programs.
 Only when a task becomes mine, and before it is due.
@@ -1405,6 +1515,7 @@ Only you**, in a review, or a test with two requests at once
 Only “an error is shown”.** Which one, and what can the person do next?
 OpenDoor(true, false); Nobody can tell what is true and what is false here.
 Or accept a *good* answer in place of the best one.
+Or ask whether it has to be static at all.
 Or nobody writes himself, and both call out to a secretary:
 Or you could change the clock of the computer, and then all other programs would be confused.
 Order boxes Call movers Return the keys Nothing has happened yet.
@@ -1415,7 +1526,11 @@ Otherwise must give the partner.
 Otherwise nobody can find the important lines in the review.
 Otherwise nobody can say why the result is different now.
 Otherwise you cannot tell whether your changes altered what it does.
+Otherwise, each request would fill a queue that nobody empties.
+Otherwise, it can eat all the memory
 Otherwise, it gives back and changes nothing.
+Otherwise, nobody notices that it happens each day.
+Otherwise, only you stop waiting, and the work goes on.
 Page 1 Page 2 Nothing twice, nothing missing.
 Page 1 skips nothing.
 Pages change each week, rules each month, and what a task is, nearly never.
@@ -1431,6 +1546,8 @@ Possible, if you know that you must register a stand-in first.
 Private data that can be changed only by methods that keep the rules.
 Private things can be changed on any day.
 Programs cannot start without them
+Programs spend most of their time waiting:
+Protect it, or make sure that nothing is shared.
 Queries with a rule that must hold each time
 Question for the business Design debt Order 1005 disappears, and nobody is told.
 Read all 64 lines of BrightCart, and list **at least ten**.
@@ -1461,6 +1578,7 @@ Replacing so much that nothing real is left.** Then you test your stand-ins.
 Requests in each second All come back at once, again and again.
 Restarts must happen on their own.
 Return a **copy** if others must not change your data.
+Right, and hardly any time was lost.
 Rules in the database only.** The user gets “UNIQUE constraint failed”
 Rules must be written in SQL, in the database
 Rules that change often, as constraints.** “At most five tasks a day”
@@ -1478,6 +1596,7 @@ Send delivers any text.
 Send real alarms to people who must act
 Sending e-mails to everybody at once.** It is off until the user turns it on.
 Settings that nobody has ever changed.** Each one doubles the number of cases you would have to test.
+Share nothing, or change nothing.
 She needs only one.
 She only wanted to tidy up.
 Should they share all of their code?
@@ -1506,6 +1625,7 @@ So for everything that comes from outside, ask about the worst case, not only ab
 So it decided to throw most of it away and to write it again.
 So it gets only the errors.
 So it has a field that only the form needs.
+So it is quick if all is well, and patient on a slow computer.
 So never let the *user* decide how deep a recursion goes without a limit.
 So nobody can say for sure what the function does in each situation.
 So nobody knows for sure what it does in each case.
@@ -1524,6 +1644,7 @@ So the rule is off, but only for tests.
 So the same discussion does not start again, and nobody expects something that will not come.
 So the worst moment happens in each run, and not by luck.
 So they are only a hint in the editor.
+So they were missing, just when they were needed most.
 So we must say what is wrapped around what:
 So when the table gets full, it takes about twice as many buckets and puts all entries into their new places.
 Solving all smaller problems first and keeping their answers for the larger ones.
@@ -1548,9 +1669,12 @@ Sorting by day and sorting by priority are different actions, and you cannot wri
 Sorting in a loop after each new item.** Add all, then sort once.
 Spread over all calls, that is about one extra step for each.
 Stacks are all around you
+Start all, and then wait for all.
 Starting with the clever version.** If it is wrong, you have nothing to compare it with.
 Steps are always smaller numbers
+Stop work that nobody needs any more
 Stopping after the first find.** There were two causes, and each repair alone helped only in part.
+Such a test is worse than none.
 Take a list with all kinds of tasks:
 Take a task that waits for nothing, and make the count of the next ones smaller.
 Take a task that waits for nothing.
@@ -1559,6 +1683,7 @@ Take out the helpers that only react to it.
 Take what looks best now, and do not go back
 Taking from the front of a list moves all the others.
 Taking one away breaks programs that you have never seen.
+Taking the token, and not handing it on.** At the first method without it, nobody hears any more.
 Taking turns**, if you must look first and then write.
 Talking only to the person who pays.** She may never use the program.
 TaskFlow asks the database for the task list every time somebody opens the page.
@@ -1586,6 +1711,7 @@ Testing with small numbers only.** is quick both ways.
 Tests can only use one interface
 Tests cannot read fields
 Text message Text message, or e-mail if there is no mobile number Read in time Cost per month Little work to build Reaches every patient With all weights at 0, nothing matters, so the table cannot help.
+That a line is wrong is nothing unusual here.
 That all numbers are right
 That holds without any luck.
 That is all it did.
@@ -1634,6 +1760,7 @@ The class cannot prevent it, because it has inherited these methods.
 The class has The world sees Only what stands in the shape goes out, whatever is added to the class.
 The class promises something that it cannot do.
 The classes for all features, without any page
+The click only puts the e-mail into a queue.
 The code alone cannot tell you why it stops at 50.
 The code behind the other door never asked it.
 The code cannot tell you.
@@ -1650,6 +1777,7 @@ The constructor only says “I need a box”.
 The container does not protect you from this, because technically, nothing is wrong.
 The container knows all lifetimes and all constructors.
 The coupon does nothing.
+The customer cannot do anything about it.
 The customer pays for shipping The customer gets free shipping There is one rule now, so the two cannot disagree.
 The dangerous debt is the kind that nobody has noticed.
 The dangerous thing is that nobody notices.
@@ -1670,11 +1798,13 @@ The difference is where the knowledge lives, and somebody decided that, or nobod
 The difference to the approved file contains only lines with .
 The empty told nobody.
 The event does not work any more
+The exception waits in the task for somebody who never comes.
 The exception was caught by an empty catch, and nothing was reported
 The faster way is harder to read, and nobody would notice the gain.
 The field is shared by all visitors.
 The files only look alike.
 The filter runs in your program, after all rows have been loaded.
+The first base is 100, and each next one is twice as long, but at most 2,000.
 The first line must hand in a clock now:
 The first line of the program must hand in a bell:
 The first one is kept for all requests
@@ -1730,7 +1860,9 @@ The new code is not better, only younger.** It has not met any users yet.
 The new node points to the old first one, and nothing has to move.
 The new task and the kept answer are saved **together**, or not at all.
 The new way works only after it
+The next week, you ask why the customer never answered.
 The nodes are spread in memory, so reading all of them is slower.
+The notification *in* TaskFlow is saved in any case.
 The number 365 in the condition is not right for every year.
 The observer pays off with the second or third reaction, or when the place that announces must not know about the others.
 The old future does not fit any more.
@@ -1784,6 +1916,7 @@ The property cannot be replaced, but the list itself is handed out.
 The query that finds all unpaid orders
 The question is only whether somebody has chosen it.
 The question is only whether you can **see** them:
+The queue costs 60 lines, and answers all five questions.
 The raincoat works over any pullover, and when the sun comes out, you take it off.
 The reader cannot tell what true and false mean
 The reason was a package with eleven lines of code, and many of the people with a broken build had never heard of it.
@@ -1791,6 +1924,7 @@ The redirect back to the list after a click Only browsers know redirects.
 The refactoring is a part of the feature, and nobody has to ask for a “refactoring week”.
 The rename changes nothing, and the repair changes the result.
 The repair is that a gift card does not promise what it cannot do:
+The repeated tries of all clients
 The rest was only looked up, not calculated again.
 The result can differ, even if only by a cent.
 The result is never below 0.
@@ -1847,6 +1981,7 @@ The worst case is shown:
 The worst case, because somebody may look for it
 The yellow part of the line shows every order total for which the two places disagree.
 Their growth, which decides at 40,000 items, cannot be seen at one small size.
+Then all threads are standing around, and even the page that needs no database does not answer.
 Then compare every pair, but only inside each pigeonhole.
 Then everybody depends on the vendor again.
 Then everybody knows again how it is stored.
@@ -1855,21 +1990,27 @@ Then it also has , and , and you must count in all of them, or your number is wr
 Then it goes through *all of them*, one by one, and looks at the date.
 Then it is a decision that everybody can see and question.
 Then it is only a folder, and others depend on all its details.
+Then it stands in the type of the method, and nobody can overlook it.
 Then nobody can prepare colliding names.
 Then nobody deletes it by mistake.
 Then nobody has to discuss it in each review.
 Then nobody is broken.
+Then nobody would own the task:
 Then nothing can be forgotten, because the steps do not stand in the doors.
 Then nothing would have broken.
 Then only tidy up inside the pieces.
+Then the app would die, together with all that was waiting.
 Then the cache works for one class only.
 Then the comparison would fail each time, and after two days nobody would look at it any more.
 Then the data gives two answers, and nobody knows which one is right.
 Then the database refuses the second one, because the pair of user and key must be unique there.
 Then the difference shows only moves, and the compiler writes the list of things to do.
 Then the exchange does not work any more.
+Then the job cannot be stopped.
 Then the next adapter must speak SQL as well.
 Then the two ways must live side by side for some time.
+Then there is nothing to start yet
+Then there is nothing to start yet.
 Then they compare every pair, but only inside each small group.
 Then you can see it in the list of parameters, and a test can use any day it likes.
 Then you need no helper at all.
@@ -1882,10 +2023,12 @@ There is no decision, and you will never want to exchange them.
 There is no error and no warning, only a wrong number.
 There is no search through all entries.
 There is no structure that is best for all.
+There is nothing harder.
 There is nothing old that has changed.
 There is nothing to compare, so we skip it.
 There is nothing to compare.
 There is nothing to forget.
+There is nothing to repair.
 There is one object of for all visitors.
 There is one rule at most, and one developer.
 There is only one 10.
@@ -1923,6 +2066,7 @@ This chapter is about five principles for joining classes, so that you can chang
 This chapter shows the ones that you will meet most often in C#, and it shows the lighter answer next to each of them, because a pattern that nobody needs makes code worse.
 This is a refactoring too, only in the other direction.
 This is a rule of TaskFlow, and it has nothing to do with databases.
+This is always a mistake in the code.
 This is common, and it means that a service must not be bypassed.
 This is in the middle, about half of the worst case.
 This is one of the best ways to test a clever algorithm.
@@ -1932,6 +2076,8 @@ This is only a technical detail, isn’t it?
 This is so before any pattern.
 This is the only day on which people tested it.
 This is the worst case:
+This is the worst one.
+This is why nobody notices it.
 This kind of requirement is the one that teams forget most easily, until the first angry call.
 This method adds up the sizes of all folders.
 This method calculates a price, but nobody knows what 10, 0.9 and 0.95 mean.
@@ -1958,6 +2104,7 @@ To skip the first customer, who is always new
 To understand the caller, you must jump there and back.
 Today, this does no harm, because the rule remembers nothing.
 Together there are 76 tests, and all pass.
+Tomorrow, it is green again, and nobody knows why.
 Too much:** handing over the whole , although only the city is needed
 Treating every decision the same.** Then you are slow with small things and too quick with the ones that you cannot undo.
 Trying again automatically after a conflict of a *person*.** This only overwrites more slowly.
@@ -1965,6 +2112,7 @@ Trying to be better than O(n) when you must look at each item.** To add up n num
 Turning all arrows around.** Only those that point from a rule to a detail.
 Turning on all rules and repairing everything on the same day.** Decide rule by rule.
 Twelve methods that must be called in order
+Twenty people put 5 euros each into the jar, all at once, and only 5 are in it at the end.
 Two coins, 3 and 3, would be better, so this greedy rule is not always best.
 Two customers match if their postal codes are equal **and** their names differ by at most one letter (one more, one less, or one changed).
 Two letters for the same person end up together, although nobody ever compared the two letters.
@@ -2015,7 +2163,9 @@ What did .NET do about the promise of that arrays cannot keep?
 What do all pages have in common?
 What do you do with a problem that you have never seen?
 What if every key gives the same number?
+What if nobody does?
 What if the thing is not there any more?
+What is lost in a crash?** Is this all right?
 What is missing in “As a team lead, I want an overview of all tasks”?
 What is missing:** the page of one task still loads all tasks for its list “may wait for”.
 What is missing:** the search looks only at titles, only at whole words, and it does not put the best result first.
@@ -2025,6 +2175,7 @@ What is the best first step when somebody asks for a feature?
 What is the best reason for clean code?
 What is the best repair in the long run?
 What is the best way?
+What is the danger of only stopping to wait?
 What is the most important question in software design?
 What matters most depends on what changes most often.
 What must be done before we can deploy?
@@ -2049,6 +2200,7 @@ When a task changes, the index must change too.
 When all cashiers know the new ones, the old ones are taken away.
 When all helpers are there, it creates the object.
 When creating, nobody should send one.
+When each call runs All times add up.
 When each small problem is needed only once
 When he comes back, his task is gone, and nobody told him.
 When is 3, there is no position left for , so the inner loop does nothing.
@@ -2066,6 +2218,7 @@ Where do you usually learn most in a use case?
 Where does all this belong in your code?
 Where must the transaction begin?
 Where must you remember it?
+Where nothing is shared, there is no race.
 Whether it is there at all, you do not know yet.
 Whether the test is good must be judged by a person.
 Which case must you look at?
@@ -2108,6 +2261,7 @@ Why did nobody notice the mistake with the clock?
 Why did nobody read the e-mails?
 Why did we not simply repair all 87 warnings?
 Why did we put in a mistake on purpose, if all was fine?
+Why does .NET not simply report it if a task fails and nobody waits?
 Why does Ana get the news only once?
 Why does nobody notice it while testing?
 Why does nobody write a test for ?
@@ -2128,6 +2282,7 @@ Why was nobody more careful?
 With , all 1,000 rows leave the database, and the program throws 995 of them away.
 With , it only checks
 With , it would take the right one, and the sort would not be stable any more.
+With , throws only **one** exception, even if ten tasks have failed.
 With 10 items, the methods are all quick and hardly differ.
 With 2 places and 2 students, nobody fits in any more:
 With 86 warnings, nobody notices number 87, even if it is the important one.
@@ -2139,6 +2294,7 @@ With a list, each check would look through all earlier numbers.
 With a list, each new number would be compared with all earlier ones.
 With a parameter in place of a note, it cannot happen.
 With a stack, the code can only do what Undo needs, and everyone who reads it understands the plan.
+With an e-mail to everybody
 With code, it is the same, only that nobody sends you a bill.
 With coins of 2, nobody can pay 3.
 With composition, you use only what the other class shows to everybody.
@@ -2161,10 +2317,13 @@ Without it, you only hope that nothing has changed.
 Without jobs, nothing can be late.
 Without saved results, you cannot see what a change really changed.
 Without tests, nobody could see whether a repair changes something else by accident.
+Without the random part, all callers come back together.
 Without the reason, you cannot tell whether an overview is the best answer.
 Without them, it hides nothing.
 Without them, nobody can say whether 3 seconds is much, or what will happen with more data.
+Work that runs beside the requests, so that nobody has to wait for it.
 Would any shop owner want this?
+Would it have been better without any second try?
 Write an answer with at most five sentences.
 Write it down, and best of all as tests.
 Write no comments that nobody has asked for
@@ -2243,6 +2402,8 @@ You only write the method that handles one line.
 You read a million numbers and must skip those that you have seen before.
 You send an important letter and hear nothing.
 You should know the structures from Chapter 3, above all the stack, the queue and the dictionary.
+You start a task, nobody waits for it, and it fails.
+You start all three, and they finish when they finish.
 You use them all day:
 You use this every day
 You want to see every change, and then decide whether you meant it.
@@ -2261,16 +2422,21 @@ a **limit for the time**, a rule for **trying again**, and a plan for the case t
 a **time limit**, polite **repeating**, and a **plan** for the worst.
 a class depends only on the methods that it uses.
 a layer in between would only pass on calls and hide nothing.
+a mistake would be lost, a mail server that hangs would hold on to more and more connections, and when the app stops, nobody would know what is missing.
+a mistake would be lost, a server that hangs would collect more and more open connections, and when stopping, nobody would know what is missing.
 a proof, or a test against a slow program that tries every possibility.
 a task matches if **every** word of the search is a **whole word** of its title.
 adds up all numbers of an array.
 all or only open tasks, three orders, one project, a search.
+all requests and the worker must use the same one.
+all wait for each other.
 all whose contain it are affected.
 an empty title, and a title that has only spaces.
 and not all of them?
 and “and so on”.** Nobody can test them.
 any method will do.
 are different questions, and a form cannot know whether somebody else took the same address a millisecond ago.
+around the whole loop.** The first broken photo ends it, and all others wait forever.
 as a parameter out of habit.** Then the caller must copy an array into a list first.
 as a parameter when you only read.** Ask for or .
 as a queue.** It gives the right answer, but each call moves all other items.
@@ -2326,6 +2492,7 @@ is only a part of the word here.
 is only the first time.
 is the name with the most points.
 is “which quality matters most *here*, and what will we give up for it?”
+it had been there for a long time, and nobody had noticed.
 it is switched on **only in development**.
 it passes all tests, and it gets a little worse with each new item.
 it reads all rows.
@@ -2358,6 +2525,7 @@ no crash, no message, nothing in the log.
 no mug may be taken, and Ben must not get a mail.
 no updates, and nobody who knows it.
 no, only the layer directly below may be used.
+nobody can wait for it or learn that it failed.
 nobody has it now, the same person has it, I gave it to myself, somebody else gave it.
 nobody sees who uses it, and a test cannot replace it.
 nobody wants to pay twice because a train went into a tunnel.
@@ -2366,11 +2534,13 @@ nothing is open (line 18), the wrong kind (line 20), and something is still open
 nothing, one item, equal items, a circle.
 nothing, one, exactly at the limit, all the same, strange, very many.
 on a domain class, and nothing else.** This is a hint for forms.
+on the web, only this one request ends, with a 500.
 one e-mail for each change of each task, to everybody.
 one file, nothing to install.
 one for all time
 one request arrives each tenth of a millisecond, and all that come before the first one has written see the old balance.
 one worker, one job at a time, and all jobs ready at the start.
+only if it is **safe** to do it twice (15.7).
 only makes sense for a given input.
 only one may write at a time.
 parts that never talk to each other.
@@ -2379,8 +2549,10 @@ promises only reading, and an array can keep that.
 proven to be best for, with one worker and all jobs ready?
 quietly assumes that every patient has one.
 reads , and writes all three.
+red, because the e-mail never comes.
 return a **copy**, or a type that promises only reading.
 returns only the tasks of the signed-in user, as you saw in Chapter 1.
+runs in any case:
 says that it is an , but it cannot add anything.
 security** (Chapter 20), **testability** (Chapters 17 to 19), **scalability**, which means coping with growth (Chapter 27), **observability**, which means seeing what the running program does (Chapter 29), and **usability** for all people, including those who use a keyboard or a screen reader.
 send the mail before charging the card Everything in one class The code for cards, prices, stock and mail is all in this file, so all of it must be tested again.
@@ -2413,6 +2585,7 @@ to code that does it correctly, for every kind of list?
 understood as “never touch it”.** If a class has a mistake, repair it.
 use only what matters, such as dates and prices.
 used only for this helper, and uses .
+waiting needs nobody who stands around.
 we hope that nobody comes, and we notice if somebody does.
 what callers must learn.
 what is in both ( ), what is in either ( ), and what is only in the first ( ).
@@ -2421,6 +2594,7 @@ what should the program do at all?
 when a search finds nothing.** The user has tasks.
 when the group moves one day further, only two values change.
 which modules **must** be touched, and which must **not**?
+whoever calls an asynchronous method should be asynchronous too, all the way up.
 whoever is not signed in learns nothing.
 with coins of 2, nobody can pay 3.
 without looking through all numbers.
@@ -2444,6 +2618,7 @@ you get **all of them**, in order.
 “It has always been slow.”** That is no explanation, and here it was wrong for years.
 “It is all about invoices”, says its author.
 “It is only a type.”** Types carry behavior:
+“It is only for a microsecond.”** With a million requests a day, this microsecond comes.
 “It must run on our own server.”
 “It works on my computer.”** There is only one visitor on your computer.
 “My class only wants to know whether a user exists.
@@ -2451,8 +2626,10 @@ you get **all of them**, in order.
 “No, a simple butt joint, it is only the back.”
 “Nobody clicks that fast.”** People do not.
 “Nobody may see client work of other teams.”
+“Nobody needs this any more.”
 “Nobody uses this field.”** How do you know?
 “Nobody would send that.”** A normal user would not.
+“Nothing came within 5 seconds.”
 “Share, but wash it, and never add a field”
 “Strangers must not see client work.”
 “That would create a loop where nothing can start”.

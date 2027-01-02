@@ -52,6 +52,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [13](chapters/ch13/8-taskflow-checks-itself.md) | TaskFlow checks its services at each start, in production too, and a test travels in time | 130 | [taskflow-ch13](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch13) |
 | [14](chapters/ch14/9-the-circle-that-slipped-in.md) | Two requests in the same moment can no longer close a circle, and the count in the menu uses an index | 132 | [taskflow-ch14](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch14) |
 | [15](chapters/ch15/10-taskflow-makes-a-promise.md) | The API: errors in one shape, pages, requests that may be repeated, and a promise that a test guards | 148 | [taskflow-ch15](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch15) |
+| [16](chapters/ch16/10-the-click-of-four-seconds.md) | E-mails go out in the background, with a time limit, and background jobs can be stopped | 157 | [taskflow-ch16](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch16) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

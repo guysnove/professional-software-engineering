@@ -296,3 +296,16 @@ breaking | Breaking or Harmless | 15/8 | api-promise expand
 polite | A Polite Caller | 15/9 | idem-key decorator
 api-test | The Promise as a File | 15/10 | breaking approve-file
 stairs | Translate into the Past | 15/11 | breaking adapter
+@ OPS | Running Software
+error-kinds | Three Kinds of Wrong | 16/1 | status polite
+catch-place | Who Should Catch It | 16/2 | error-kinds
+await-wait | Waiting Without Standing Around | 16/3 | error-kinds
+at-once | Side by Side | 16/4 | await-wait
+task-owner | Each Task Has an Owner | 16/5 | at-once catch-place
+cancel | Please Stop | 16/6 | await-wait
+time-limit | How Long Is Too Long | 16/7 | cancel
+memory-race | Race Condition in Memory | 16/8 | await-wait look-write
+work-queue | A Queue with a Worker | 16/9 | task-owner cancel
+quick-click | The Click Does Not Wait | 16/10 | work-queue time-limit
+later-tests | Tests for What Happens Later | 16/11 | quick-click
+retry-storm | Retry Storm | 16/12 | polite time-limit

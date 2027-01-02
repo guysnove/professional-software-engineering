@@ -959,3 +959,67 @@
 - question: "Explain in one or two sentences why a program needs a key if it wants to send a request for a payment again."
   answer: "If no answer came, it cannot know whether the payment was made. With the same key, the service recognizes that it is the same intention, pays only once, and gives the same answer again."
   read: [7-send-it-again.md, "May I send it again?"]
+16:
+- question: Which mistake should a program **not** try again?
+  options: ["The connection was lost", "The service answers 503", "The title is missing", "The database is busy"]
+  right: 2
+  why: "It will still be missing in a minute. Say it to the user."
+  read: [1-three-kinds-of-wrong.md, "Three kinds of wrong"]
+- question: What is wrong with `catch (Exception) { }`?
+  options: ["It hides everything, also bugs", "It is slow", "It does not compile", "It logs too much"]
+  right: 0
+  why: "You will search for a mistake that has left no trace."
+  read: [2-who-catches-it.md, "Who should catch it?"]
+- question: "`throw e;` or `throw;`: which one is better in a `catch`?"
+  options: ["Both are the same", "`throw e;`, because it is clearer", "None of them is allowed", "`throw;`, because it keeps the place"]
+  right: 3
+  why: "With the other one, the log says that it happened here, and not where it really did."
+  read: [2-who-catches-it.md, "Who should catch it?"]
+- question: What does a server gain from `await`?
+  options: ["Each query is faster", "Few threads can serve many waiting requests", "It needs no database", "Programs use no memory"]
+  right: 1
+  why: "A thread that waits is a thread that is missing elsewhere."
+  read: [3-waiting-without-standing.md, "Waiting without standing around"]
+- question: Two queries run at once on the same `DbContext`. What happens?
+  options: ["An exception", "Both are twice as fast", "The second one is ignored", "The database is deleted"]
+  right: 0
+  why: "A context can do only one thing at a time."
+  read: [4-all-at-once.md, "One after the other, or all at once?"]
+- question: "Why is `async void` dangerous?"
+  options: ["It is an old word", "It returns the wrong number", "Nobody can wait for it", "It is not fast enough"]
+  right: 2
+  why: "And an exception in it can end the whole program."
+  read: [5-nobody-is-listening.md, "Nobody is listening"]
+- question: What happens in `finally` if the work was canceled?
+  options: ["Nothing, it is skipped", "It runs", "It cancels again", "It starts the work again"]
+  right: 1
+  why: "This is the place for cleaning up, whatever has happened."
+  read: [6-please-stop.md, "Please stop"]
+- question: How do you give an operation a limit that really ends it?
+  options: ["With a longer pause", "By not looking any more", "With `WaitAsync`", "With a token that is handed to the work"]
+  right: 3
+  why: "Otherwise, only you stop waiting, and the work goes on."
+  read: [7-how-long-is-too-long.md, "How long is too long?"]
+- question: 100 tickets, 100 buyers at once, and 99 are left at the end. Why?
+  options: ["99 buyers have changed their minds", "The computer calculates wrongly", "All had read the same old number", "There were too few threads"]
+  right: 2
+  why: "Each one wrote “100 minus 1”."
+  read: [8-many-hands-one-jar.md, "Many hands, one jar"]
+- question: Why does a queue need an upper limit?
+  options: ["Otherwise, it can eat all the memory", "It looks tidier", "A queue has at most ten places", "It makes the worker faster"]
+  right: 0
+  why: "Then the app would die, together with all that was waiting."
+  read: [9-a-queue-for-later.md, "A queue for later"]
+- question: Why is the queue for e-mails a singleton?
+  options: ["It is small", "All requests and the worker need the same one", "E-mails are secret", "Singletons are faster"]
+  right: 1
+  why: "Otherwise, each request would fill a queue that nobody empties."
+  read: [10-the-click-of-four-seconds.md, "TaskFlow: a click that takes four seconds"]
+- question: What is a retry storm?
+  options: ["A mistake in a test", "A new kind of attack", "A very fast server", "Repeated tries that keep a system down"]
+  right: 3
+  why: "Growing pauses with some chance in them give it time to recover."
+  read: [12-everybody-tried-again.md, "Case study: everybody tried again"]
+- question: "Explain in one or two sentences why the click in TaskFlow must not simply start the sending and forget it."
+  answer: "Then nobody would own the task: a mistake would be lost, a mail server that hangs would hold on to more and more connections, and when the app stops, nobody would know what is missing. A queue with a worker answers all of this."
+  read: [10-the-click-of-four-seconds.md, "TaskFlow: a click that takes four seconds"]

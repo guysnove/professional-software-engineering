@@ -1744,3 +1744,97 @@ what-breaks:
     - {label: "a renamed field", add: 'Console.WriteLine(string.Join("; ", Breaks(["id", "title", "author"], ["id", "title", "authors"])));', say: "author has disappeared", lines: ["author"], hint: "`authors` is another line than `author`."}
     - {label: "only something new", add: 'Console.WriteLine(Breaks(["id"], ["id", "color"]).Count);', say: "breaks nothing", num: [0], hint: "New lines are harmless. Do not report them."}
     - {label: "another order", add: 'Console.WriteLine(Breaks(["a", "b"], ["b", "a"]).Count);', say: "breaks nothing", num: [0], hint: "Compare the lines, and not their positions."}
+what-now:
+  chapter: 16
+  title: What now?
+  task: "Decide what to do after an exception. Bad input (`FormatException`): `\"skip\"`. A fault that may pass (`IOException` or `TimeoutException`): `\"again\"`, but after the third attempt `\"give up\"`. Everything else is a bug: `\"crash\"`."
+  start: |
+    static string WhatNow(Exception e, int attempt)
+    {
+        return "again";
+    }
+
+    Console.WriteLine(WhatNow(new IOException(), 1));
+  hints:
+    - "A `switch` on the type of the exception: `e switch { FormatException => …, _ => … }`"
+    - "You can combine two types: `IOException or TimeoutException => attempt < 3 ? \"again\" : \"give up\"`"
+  solution: 16/WhatNow
+  tests:
+    - {label: "a wrong number in a file", add: 'Console.WriteLine(WhatNow(new FormatException(), 1));', say: "skip", lines: ["skip"], hint: "Trying again does not make the line better."}
+    - {label: "no connection, and too slow", add: 'Console.WriteLine($"{WhatNow(new IOException(), 2)} {WhatNow(new TimeoutException(), 1)}");', say: "again, twice", lines: ["again again"], hint: "Both may pass by themselves."}
+    - {label: "the third attempt", add: 'Console.WriteLine(WhatNow(new IOException(), 3));', say: "give up", lines: ["give up"], hint: "After three attempts, it is enough."}
+    - {label: "a bug, at any attempt", add: 'Console.WriteLine($"{WhatNow(new NullReferenceException(), 1)} {WhatNow(new InvalidOperationException(), 5)}");', say: "crash, twice", lines: ["crash crash"], hint: "Everything that you do not know is a bug."}
+longer-pauses:
+  chapter: 16
+  title: Longer and longer pauses
+  task: "Give back the pauses between the tries, in milliseconds. The first base is 100, and each next one is twice as long, but at most 2,000. To each base, add a random part between 0 and half of the base (use `random`)."
+  start: |
+    static List<int> Pauses(int count, Random random)
+    {
+        return Enumerable.Repeat(100, count).ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Pauses(4, new Random(1))));
+  hints:
+    - "Keep the base in a variable, and double it at the end of each round: `pause = Math.Min(pause * 2, 2000);`"
+    - "`random.Next(pause / 2 + 1)` gives a number from 0 to half of the pause."
+  solution: 16/Pauses
+  tests:
+    - {label: "the number of pauses", add: 'Console.WriteLine(Pauses(6, new Random(1)).Count);', say: "6", num: [6], hint: "One pause for each round."}
+    - {label: "each pause between the base and one and a half times the base", add: 'var p1 = Pauses(5, new Random(2)); int[] b1 = [100, 200, 400, 800, 1600]; Console.WriteLine(p1.Zip(b1).All(x => x.First >= x.Second && x.First <= x.Second * 1.5));', say: "True", lines: ["True"], hint: "The bases are 100, 200, 400, 800, 1600."}
+    - {label: "the upper limit", add: 'Console.WriteLine(Pauses(12, new Random(3)).Skip(5).All(x => x is >= 2000 and <= 3000));', say: "the base stays at 2,000", lines: ["True"], hint: "Limit the base with Math.Min before you add the random part."}
+    - {label: "two callers", add: 'Console.WriteLine(Pauses(6, new Random(4)).SequenceEqual(Pauses(6, new Random(5))));', say: "do not come at the same moment: False", lines: ["False"], hint: "Without the random part, all callers come back together."}
+one-jar:
+  chapter: 16
+  title: Protect the jar
+  task: "Twenty people put 5 euros each into the jar, all at once, and only 5 are in it at the end. Repair `AddAsync` with a `SemaphoreSlim`. The pause has to stay between looking and writing. And an exception must not leave the door closed."
+  start: |
+    var jar = new Jar();
+    await Task.WhenAll(Enumerable.Range(0, 20).Select(_ => jar.AddAsync(5)));
+    Console.WriteLine(jar.Euros);
+
+    class Jar
+    {
+        public int Euros { get; private set; }
+
+        public async Task AddAsync(int amount)
+        {
+            if (amount <= 0) throw new ArgumentException("Nothing was added.");
+            int seen = Euros;
+            await Task.Delay(1);
+            Euros = seen + amount;
+        }
+    }
+  hints:
+    - "One door for the whole jar: `private readonly SemaphoreSlim _door = new(1);`"
+    - "`await _door.WaitAsync();`, then `try { … } finally { _door.Release(); }`"
+  solution: 16/Jar
+  tests:
+    - {label: "twenty at once", add: 'var j1 = new Jar(); await Task.WhenAll(Enumerable.Range(0, 20).Select(_ => j1.AddAsync(5))); Console.WriteLine(j1.Euros);', say: "100", num: [100], hint: "Only one may be between looking and writing."}
+    - {label: "one after the other", add: 'var j2 = new Jar(); await j2.AddAsync(1); await j2.AddAsync(2); Console.WriteLine(j2.Euros);', say: "3", num: [3], hint: "If this does not finish, the door was not opened again."}
+    - {label: "after a mistake", add: 'var j3 = new Jar(); try { await j3.AddAsync(-1); } catch (ArgumentException) { } bool open = await Task.WhenAny(j3.AddAsync(5), Task.Delay(1000)) is not null && j3.Euros == 5; Console.WriteLine(open ? "open" : "closed");', say: "the door is open again", lines: ["open"], hint: "Release belongs into `finally`."}
+go-on:
+  chapter: 16
+  title: A worker that goes on
+  task: "`Work` takes one job after the other out of the queue and runs it. If a job throws an exception, count it as failed and take the next one. Look at the token **before** each job, and stop if somebody has canceled. Give back how many were done, how many failed, and how many are left."
+  start: |
+    static (int Done, int Failed, int Left) Work(Queue<Action> jobs, CancellationToken cancel)
+    {
+        int done = 0, failed = 0;
+        while (jobs.Count > 0)
+        {
+            jobs.Dequeue()();
+            done++;
+        }
+        return (done, failed, jobs.Count);
+    }
+
+    Console.WriteLine(Work(new([() => { }, () => { }]), default));
+  hints:
+    - "`try` stands inside the loop, around one single job."
+    - "The condition of the loop: `jobs.Count > 0 && !cancel.IsCancellationRequested`"
+  solution: 16/GoOn
+  tests:
+    - {label: "three good jobs", add: 'Console.WriteLine(Work(new([() => { }, () => { }, () => { }]), default));', say: "3 done", lines: ["(3, 0, 0)"], hint: "Count each job that ends without an exception."}
+    - {label: "a broken one in the middle", add: 'Console.WriteLine(Work(new([() => { }, () => throw new IOException(), () => { }]), default));', say: "2 done, 1 failed", lines: ["(2, 1, 0)"], hint: "Catch the exception inside the loop."}
+    - {label: "the second job cancels", add: 'var s1 = new CancellationTokenSource(); Console.WriteLine(Work(new([() => { }, () => s1.Cancel(), () => { }, () => { }]), s1.Token));', say: "2 done, 2 left", lines: ["(2, 0, 2)"], hint: "Look at the token before each job."}
