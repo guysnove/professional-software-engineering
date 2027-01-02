@@ -328,3 +328,7 @@ multi
 ENV
 SiteName
 env
+TechCrunch
+NPR
+Tech
+askNames

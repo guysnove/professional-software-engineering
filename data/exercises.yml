@@ -2565,3 +2565,83 @@ start-order:
     - {label: "one after the other", add: 'Console.WriteLine(string.Join(", ", StartOrder(new() { ["proxy"] = ["app"], ["app"] = ["db"], ["db"] = [] })));', say: "db, app, proxy", lines: ["db, app, proxy"], hint: "db needs nobody."}
     - {label: "one that needs two", add: 'Console.WriteLine(string.Join(", ", StartOrder(new() { ["app"] = ["db", "mail"], ["mail"] = [], ["db"] = [] })));', say: "db, mail, app", lines: ["db, mail, app"], hint: "app has to wait for both."}
     - {label: "a circle", add: 'Console.WriteLine(StartOrder(new() { ["a"] = ["b"], ["b"] = ["a"], ["c"] = [] }).Count);', say: "0", lines: ["0"], hint: "c can start, but then nobody else. Give back an empty list."}
+percentile:
+  chapter: 26
+  title: p95
+  task: "Give back the percentile `p` of the times: the smallest time such that at least `p` of 100 answers were as fast as it, or faster. Do not change the order of the original list. The list has at least one entry, and `p` is from 0 to 100."
+  start: |
+    static double Percentile(List<double> times, int p)
+    {
+        return times.Average();
+    }
+
+    Console.WriteLine(Percentile([30, 10, 20, 40], 50));
+  hints:
+    - "Sort a copy: `times.Order().ToList()`."
+    - "The place is `Math.Ceiling(count * p / 100.0) - 1`. For `p` = 0 this would be -1, so take at least 0."
+  solution: 26/Percentile
+  tests:
+    - {label: "half of them", add: 'Console.WriteLine(Percentile([30, 10, 20, 40], 50));', say: "20: two of four are as fast or faster", lines: ["20"], hint: "Sorted: 10, 20, 30, 40. Half of 4 is the second one."}
+    - {label: "the edges", add: 'Console.WriteLine($"{Percentile([30, 10, 20, 40], 100)} {Percentile([30, 10, 20, 40], 0)} {Percentile([7], 95)}");', say: "40, 10 and 7", lines: ["40 10 7"], hint: "p100 is the slowest one, and p0 the fastest one."}
+    - {label: "one slow one among 100", add: 'var t1 = Enumerable.Repeat(10.0, 99).Append(2000).ToList(); Console.WriteLine($"{Percentile(t1, 95)} {Percentile(t1, 99)} {Percentile(t1, 100)}");', say: "10, 10 and 2000", lines: ["10 10 2000"], hint: "99 of 100 took 10. Only p100 sees the slow one."}
+    - {label: "the original list", add: 'List<double> t2 = [3, 1, 2]; Percentile(t2, 50); Console.WriteLine(string.Join(" ", t2));', say: "3 1 2, as before", lines: ["3 1 2"], hint: "Sort() would change the list of the caller. Order() makes a new one."}
+narrowest:
+  chapter: 26
+  title: The narrowest place
+  task: "A line of places that everybody goes through. Each has a number of `Hands`, and each customer takes `Minutes` there. Give back the place that gets the fewest customers done, and how many that is in an hour (whole number, cut off)."
+  start: |
+    static (string Place, int PerHour) Narrowest((string Place, int Hands, double Minutes)[] line)
+    {
+        var n = line.MaxBy(s => s.Minutes);
+        return (n.Place, 0);
+    }
+
+    Console.WriteLine(Narrowest([("order", 1, 0.5), ("grill", 2, 4), ("pay", 1, 1)]));
+  hints:
+    - "One place gets `Hands * 60 / Minutes` customers done in an hour."
+    - "`MinBy` finds the entry with the smallest value. The longest time alone is not enough: two pairs of hands get twice as much done."
+  solution: 26/Narrow
+  tests:
+    - {label: "the snack bar", add: 'Console.WriteLine(Narrowest([("order", 1, 0.5), ("grill", 2, 4), ("pay", 1, 1)]));', say: "(grill, 30)", lines: ["(grill, 30)"], hint: "2 hands, 4 minutes each: 30 in an hour."}
+    - {label: "only one place", add: 'Console.WriteLine(Narrowest([("pay", 3, 2)]));', say: "(pay, 90)", lines: ["(pay, 90)"], hint: "3 hands, 2 minutes each: 90 in an hour."}
+    - {label: "many hands at the slow place", add: 'Console.WriteLine(Narrowest([("order", 1, 0.5), ("grill", 8, 4), ("pay", 1, 1)]));', say: "(pay, 60)", lines: ["(pay, 60)"], hint: "The grill now gets 120 done. The slowest step is not always the narrowest one."}
+ask-once:
+  chapter: 26
+  title: Ask once
+  task: "For each task, `Labels` gives back the title and the name of its project, such as `a (Office)`. `askNames` is a journey to the database: you hand in the numbers of projects, and get their names. Make **one** journey, and ask for each number only once."
+  start: |
+    static List<string> Labels(List<(string Title, int ProjectId)> tasks, Func<IEnumerable<int>, Dictionary<int, string>> askNames)
+    {
+        return tasks.Select(t => $"{t.Title} ({askNames([t.ProjectId])[t.ProjectId]})").ToList();
+    }
+
+    var all = new Dictionary<int, string> { [1] = "Office", [2] = "Report" };
+    Console.WriteLine(string.Join(", ", Labels([("a", 1), ("b", 2), ("c", 1)], ids => ids.ToDictionary(i => i, i => all[i]))));
+  hints:
+    - "First collect all numbers: `tasks.Select(t => t.ProjectId).Distinct()`."
+    - "Call `askNames` once with them, and then look up each name in the result."
+  solution: 26/AskOnce
+  tests:
+    - {label: "the right names", add: 'var n1 = new Dictionary<int, string> { [1] = "Office", [2] = "Report" }; Console.WriteLine(string.Join(", ", Labels([("a", 1), ("b", 2), ("c", 1)], ids => ids.ToDictionary(i => i, i => n1[i]))));', say: "a (Office), b (Report), c (Office)", lines: ["a (Office), b (Report), c (Office)"], hint: "The order stays as it was."}
+    - {label: "the number of journeys for 50 tasks", add: 'int j1 = 0; Labels(Enumerable.Range(1, 50).Select(i => ($"t{i}", i % 5)).ToList(), ids => { j1++; return ids.ToDictionary(i => i, i => "x"); }); Console.WriteLine(j1);', say: "1", lines: ["1"], hint: "No call of askNames inside the loop."}
+    - {label: "each number once", add: 'int asked1 = 0; Labels(Enumerable.Range(1, 50).Select(i => ($"t{i}", i % 5)).ToList(), ids => { var l = ids.ToList(); asked1 = l.Count; return l.Distinct().ToDictionary(i => i, i => "x"); }); Console.WriteLine(asked1);', say: "5 different projects", lines: ["5"], hint: "Use Distinct()."}
+one-page:
+  chapter: 26
+  title: Page 3 of 3
+  task: "Cut one page of `size` entries out of a list. Give back the entries, the number of the page, and the number of the last page. A number that is too small becomes 1, and one that is too large becomes the last page. An empty list has one page, which is empty."
+  start: |
+    static (List<int> Items, int Number, int Last) Page(List<int> all, int number, int size)
+    {
+        return (all.Skip(number * size).Take(size).ToList(), number, all.Count / size);
+    }
+
+    Console.WriteLine(Page([.. Enumerable.Range(1, 120)], 3, 50).Items.Count);
+  hints:
+    - "The last page: `(all.Count + size - 1) / size` rounds up. At least 1."
+    - "`Math.Clamp(number, 1, last)`, and then skip `(number - 1) * size` entries."
+  solution: 26/Page
+  tests:
+    - {label: "the last, not quite full one", add: 'var p1 = Page([.. Enumerable.Range(1, 120)], 3, 50); Console.WriteLine($"{p1.Items.Count} {p1.Items[0]} {p1.Number} {p1.Last}");', say: "20 entries, beginning with 101, page 3 of 3", lines: ["20 101 3 3"], hint: "For page 3, skip 2 * 50 entries."}
+    - {label: "exactly full", add: 'Console.WriteLine($"{Page([.. Enumerable.Range(1, 100)], 1, 50).Last}");', say: "2, and not 3", lines: ["2"], hint: "Round up only if something is left over."}
+    - {label: "strange numbers", add: 'Console.WriteLine($"{Page([.. Enumerable.Range(1, 120)], -4, 50).Number} {Page([.. Enumerable.Range(1, 120)], 99, 50).Number}");', say: "1 and 3", lines: ["1 3"], hint: "Math.Clamp"}
+    - {label: "nothing at all", add: 'var p2 = Page([], 1, 50); Console.WriteLine($"{p2.Items.Count} {p2.Number} {p2.Last}");', say: "0 entries, page 1 of 1", lines: ["0 1 1"], hint: "Math.Max(1, …) for the last page."}

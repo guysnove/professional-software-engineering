@@ -10,7 +10,7 @@ We pay first where the interest is high and the repair is small. What we accept,
 | D-8 | The API takes the same class as the form. So it has a field `allowDuplicate` that only the form needs | Confuses other programs. Removing it breaks the promise | Small | With a version 2 of the API |
 | D-9 | E-mails wait in memory. What is still waiting when the app stops is lost (the notification in TaskFlow is not) | An e-mail is missing now and then, and the log says how many | Medium | Accept for reminders. Look again in Chapter 28 |
 | D-2 | The list hands its values to the page with names in quotation marks (`ViewData["Show"]`) | A typing mistake shows up only on the page | Small | Accept, until the page gets more values |
-| D-3 | The page of a task loads all tasks for its list “may wait for” | Slow for users with thousands of tasks | Medium | Accept, and measure again in Chapter 26 |
+| ~~D-3~~ | ~~The page of a task loads all tasks for its list “may wait for”~~ | | | Paid in Chapter 26: it gets only numbers and titles |
 | ~~D-4~~ | ~~`Program.cs` gets longer with each chapter~~ | | | Paid in Chapter 12: each layer registers its own classes |
 | D-6 | `TasksController` takes six things in its constructor | A sign of several jobs: list, details, forms. Since Chapter 19, the list also asks for the clock | Medium | Split it when the next page for tasks is added |
 | ~~D-5~~ | ~~The largest class decided what the list shows, and nothing tested it~~ | | | Paid in Chapter 9 |

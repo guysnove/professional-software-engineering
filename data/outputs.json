@@ -106,5 +106,7 @@
  "links": "README.md  -> setup.md                     ok\nREADME.md  -> settings.md                  no such file\nsetup.md   -> api.md#auth                  no such heading\napi.md     -> setup.md#2-run-the-tests     ok\n",
  "order24": "As they came:        8.2 minutes\nFrom quick to slow:  1.6 minutes\n",
  "checksum": "package:        34dfed334118a742398fb0c9\nonce more:      34dfed334118a742398fb0c9\none character:  b84711f983e1663839907113\n",
- "layers": "Changed: code      clumsy 33 s, clever 13 s\nChanged: packages  clumsy 33 s, clever 34 s\n"
+ "layers": "Changed: code      clumsy 33 s, clever 13 s\nChanged: packages  clumsy 33 s, clever 34 s\n",
+ "average": "average     60 ms\np50         10 ms\np95        400 ms\np99        440 ms\np100      3000 ms\n",
+ "journeys": "one for each   50 questions:   1.0 ms in the same program,  50.0 ms with a server next door,   1500 ms far away\none for all     1 questions:   0.0 ms in the same program,   1.0 ms with a server next door,     30 ms far away\nThe same result: True\n"
 }

@@ -1155,3 +1155,35 @@
   name: virtual machine
   chapter: 25
   meaning: A whole computer with an operating system of its own, which exists only as a program.
+- id: response-time
+  name: response time
+  chapter: 26
+  meaning: How long one person waits for the complete answer.
+- id: throughput
+  name: throughput
+  chapter: 26
+  meaning: How many requests are answered in a certain time.
+- id: percentile-p95
+  name: percentile (p95)
+  chapter: 26
+  meaning: The time within which 95 of 100 answers came.
+- id: bottleneck
+  name: bottleneck
+  chapter: 26
+  meaning: The narrowest place, which decides how much gets through.
+- id: load-test
+  name: load test
+  chapter: 26
+  meaning: Many invented users ask at the same time, and somebody measures how long they wait.
+- id: n-1-problem
+  name: N+1 problem
+  chapter: 26
+  meaning: One question to the database for a list, and then one more for each row.
+- id: garbage-collection
+  name: garbage collection
+  chapter: 26
+  meaning: .NET clears objects out of the memory that nobody needs any more.
+- id: over-fetching
+  name: over-fetching
+  chapter: 26
+  meaning: Loading more rows or columns than are shown.

@@ -794,3 +794,33 @@ ch25-9:
 ch25-10:
   question: "How do secrets get into images, and what do you do about it?"
   points: ["Somebody copies the whole folder into the image.", "Deleting later only hides it.", "A .dockerignore, two stages, secrets only when starting.", "If it has happened: exchange the secret."]
+ch26-1:
+  question: "Turn “TaskFlow must be fast” into a requirement."
+  points: ["Which action, for example the list.", "With how much data.", "With how many users at once.", "95 of 100 within a certain time, on a certain computer."]
+ch26-2:
+  question: "Why is the average a bad number for waiting times?"
+  points: ["Nobody has experienced it.", "A few very slow ones pull it up.", "p50 shows the normal case.", "p95 shows those who have bad luck."]
+ch26-3:
+  question: "What is a bottleneck, and how do you recognize it?"
+  points: ["The narrowest place decides how much gets through.", "Wider places elsewhere do not help.", "Processor at its limit: too much work.", "Processor bored: somebody is waiting."]
+ch26-4:
+  question: "How do you make a measurement that you can trust?"
+  points: ["Built as Release, with enough data.", "Warm up first.", "The same conditions before and after.", "Look at the errors, and at a page that has not been changed."]
+ch26-5:
+  question: "When is it worth making a small piece of code faster?"
+  points: ["If it is a large part of the whole.", "If it runs very often.", "100 times faster saves at most what it took before.", "Otherwise, write what is easiest to read."]
+ch26-6:
+  question: "Explain the N+1 problem with the supermarket."
+  points: ["One journey for each thing on the list.", "Each one is short, but there are many.", "Better: a list, and one journey.", "With a distant database, it is a disaster."]
+ch26-7:
+  question: "How do you find out where the time goes?"
+  points: ["First the log: how many questions?", "Then: does it work, or does it wait?", "Look at it under load.", "Only then change something."]
+ch26-8:
+  question: "Describe the circle of measuring and changing."
+  points: ["Measure and write down the conditions.", "Find the narrowest place.", "Change one thing.", "Measure again, and take back what did not help."]
+ch26-9:
+  question: "What was changed in TaskFlow, and what did it bring?"
+  points: ["50 tasks on a page and not 2,000.", "The database counts the steps in one question.", "The field gets only numbers and titles.", "Six times as many lists in a second."]
+ch26-10:
+  question: "What can we learn from the opening of HealthCare.gov?"
+  points: ["Measure early, and not the day before.", "A result must be able to stop something.", "Test beyond what you expect.", "Open for a few first."]

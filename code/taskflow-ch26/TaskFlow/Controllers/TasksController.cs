@@ -36,11 +36,13 @@ public class TasksController : Controller
     // GET /tasks?sort=priority
     // GET /tasks?project=2  only one project's tasks (Chapter 24)
     // GET /tasks?q=login    only tasks with this word in the title (book 2, chapter 3)
+    // GET /tasks?page=2     50 tasks at a time (book 2, chapter 26)
     [HttpGet("")]
-    public async Task<IActionResult> Index(string? show, string? sort, int? project, string? q, [FromServices] TimeProvider time)
+    public async Task<IActionResult> Index(string? show, string? sort, int? project, string? q, int? page, [FromServices] TimeProvider time)
     {
         var query = TaskListQuery.From(show, sort, project, q);
-        var tasks = query.Apply(await _repository.GetAllAsync(), time.Today());
+        var tasks = ListPage.Cut(query.Apply(await _repository.GetAllAsync(), time.Today()), page ?? 1);
+        ViewData["Steps"] = await _repository.CountStepsAsync([.. tasks.Items.Select(t => t.Id)]);
         ViewData["Show"] = query.Show;
         ViewData["Sort"] = query.Sort;
         ViewData["Project"] = query.Project;

@@ -830,3 +830,33 @@ ch25-9:
 ch25-10:
   - {question: "A password was copied into the image and deleted in the next step. Where is it?", options: ["Gone", "Still in the layer before", "In the container"], right: 1, why: "Each layer stays. The next one only hides the file."}
   - {question: "You have published such an image. What do you do first?", options: ["Delete the image", "Change its name", "Exchange the password"], right: 2, why: "Somebody may have fetched the image already."}
+ch26-1:
+  - {question: "What is missing in “The list must be fast”?", options: ["A polite word", "Data, load, a number and a computer", "The name of the developer"], right: 1, why: "Without them, nobody can check whether it is fulfilled."}
+  - {question: "Why is a number useful also when you are working on it?", options: ["It looks professional", "It is required by law", "You know when you may stop"], right: 2, why: "Each further millisecond costs more and brings less."}
+ch26-2:
+  - {question: "What does a p95 of 400 milliseconds mean?", options: ["95 of 100 answers took at most 400", "95 answers took exactly 400", "The average is 400"], right: 0, why: "So 5 of 100 took longer."}
+  - {question: "Whom do the slowest answers usually hit?", options: ["Everybody in turn", "Those with the most data", "Nobody"], right: 1, why: "These are often the most faithful users."}
+ch26-3:
+  - {question: "The grill is the narrowest place. You buy a faster cash register. What changes?", options: ["Everything gets faster", "The line gets longer", "Nothing for those who wait"], right: 2, why: "Just as many burgers as before come from the grill."}
+  - {question: "A server is at 95 percent. What happens if a few more requests come?", options: ["The waiting time rises sharply", "Nothing", "It gets 5 percent slower"], right: 0, why: "There is no room left in which a line could get shorter again."}
+ch26-4:
+  - {question: "What do you look at first in the result of a load test?", options: ["p99", "The errors", "The size of the page"], right: 1, why: "An error is often very quick, and makes all numbers beautiful."}
+  - {question: "Why do you also measure a page that you have not changed?", options: ["To fill the table", "To impress the boss", "To see whether the race is fair"], right: 2, why: "If it has become faster as well, something else is different."}
+ch26-5:
+  - {question: "A loop takes 1 of 70 milliseconds. You make it 100 times faster. How long does the page take?", options: ["About 69", "About 35", "0.7"], right: 0, why: "You can save at most what the loop took before."}
+  - {question: "When are measurements of tiny pieces worthwhile?", options: ["Always", "If a piece runs millions of times", "Never"], right: 1, why: "Then millionths of a second add up to something that you notice."}
+ch26-6:
+  - {question: "A page asks for 50 rows, and then once for each row. How many questions?", options: ["1", "50", "51"], right: 2, why: "One for the list and fifty for the rows: N+1."}
+  - {question: "Why does nobody notice it with SQLite?", options: ["The way to the database is very short", "SQLite counts for itself", "It is not allowed there"], right: 0, why: "It is in the same program. With a server, each question is a journey."}
+ch26-7:
+  - {question: "The processor is bored, and everybody still waits. What do you look for?", options: ["Too many objects", "Somebody for whom it is waiting", "A faster processor"], right: 1, why: "For example the database, another server, or a lock."}
+  - {question: "How does `dotnet-trace` find out where the time goes?", options: ["It reads the comments", "It asks the developers", "It looks very often at what is being done"], right: 2, why: "What is in many of these pictures takes much of the time."}
+ch26-8:
+  - {question: "You have changed three things, and it is faster. What do you not know?", options: ["Which of them it was", "Whether it is faster", "How to measure"], right: 0, why: "Perhaps one helped, and the two others only make the code longer."}
+  - {question: "What is the best way to save time?", options: ["Cleverer calculations", "Not doing the work at all", "More comments"], right: 1, why: "What is not done is fast, simple and free of mistakes."}
+ch26-9:
+  - {question: "Why was the list of TaskFlow slow?", options: ["The index was missing", "It asked 2,000 times", "It built much that nobody sees"], right: 2, why: "6,000 steps were loaded, and 2,000 rows were built and sent."}
+  - {question: "Afterward, the list asks the database one time more, and is faster. Why?", options: ["There is much less work in total", "The new question is free", "The measurement is wrong"], right: 0, why: "The number of questions is a hint. What counts is the work."}
+ch26-10:
+  - {question: "What did the test on the day before the opening show?", options: ["Everything was fine", "Much less was possible than expected", "Nobody would come"], right: 1, why: "About 1,100 users, while more than 50,000 were expected."}
+  - {question: "What do you decide before a load test?", options: ["Who is guilty", "The color of the page", "Below which number you do not open"], right: 2, why: "Otherwise, everybody looks at the result, and nothing changes."}

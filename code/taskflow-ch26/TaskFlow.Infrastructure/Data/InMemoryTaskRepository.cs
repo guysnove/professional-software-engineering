@@ -39,6 +39,16 @@ public class InMemoryTaskRepository : ITaskRepository
         }
     }
 
+    // Book 2, chapter 26
+    public Task<Dictionary<int, StepCount>> CountStepsAsync(IReadOnlyCollection<int> taskIds)
+    {
+        lock (_lock)
+        {
+            return Task.FromResult(_tasks.Where(t => taskIds.Contains(t.Id) && t.Steps.Count > 0)
+                                         .ToDictionary(t => t.Id, t => new StepCount(t.Steps.Count(s => s.Done), t.Steps.Count)));
+        }
+    }
+
     // Book 2, chapter 15
     public async Task<(List<TaskItem> Tasks, int Total)> PageAsync(bool? done, int page, int? size, CancellationToken cancel = default)
     {

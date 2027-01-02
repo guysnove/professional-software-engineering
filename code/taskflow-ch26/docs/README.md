@@ -21,6 +21,7 @@
 - [The API](api/guidelines.md). The full list is at `/openapi/v1.json` while TaskFlow is running in Development
 - [The requirements](requirements/current.md), and [those for teams](requirements/teams-and-notifications.md)
 - [The projects and modules](design/modules.md)
+- [How fast is TaskFlow?](performance.md)
 - [Technical debt](tech-debt.md)
 
 ## I want to understand why

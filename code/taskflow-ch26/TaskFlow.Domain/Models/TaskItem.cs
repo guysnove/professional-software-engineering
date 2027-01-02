@@ -38,13 +38,11 @@ public class TaskItem
     }
 
     // Chapter 30 (written test-first): "2 of 5 steps done", or null when the task has no steps.
-    public string? StepProgress()
-    {
-        if (Steps.Count == 0)
-        {
-            return null;
-        }
-        int done = Steps.Count(s => s.Done);
-        return $"{done} of {Steps.Count} steps done";
-    }
+    public string? StepProgress() => Steps.Count == 0 ? null : new StepCount(Steps.Count(s => s.Done), Steps.Count).ToString();
+}
+
+// Book 2, chapter 26: how many steps a task has, without loading them.
+public record StepCount(int Done, int All)
+{
+    public override string ToString() => $"{Done} of {All} steps done";
 }

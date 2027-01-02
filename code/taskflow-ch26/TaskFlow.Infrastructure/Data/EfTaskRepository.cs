@@ -29,17 +29,26 @@ public class EfTaskRepository : ITaskRepository
 
     // Unfinished first, then by due date, tasks without a date last (as in Chapter 22's SQL).
     // Include: each task's project comes in the same query (a LEFT JOIN), not one query per task.
-    // Chapter 30: and its steps, for "2 of 5 steps done" in the list.
+    // Without the steps: for 2,000 tasks, they were 6,000 rows, and the list shows 50 tasks (book 2, chapter 26). See CountStepsAsync.
     public Task<List<TaskItem>> GetAllAsync()
     {
         return MyTasks()
                   .AsNoTracking()
                   .Include(t => t.Project)
-                  .Include(t => t.Steps)
                   .OrderBy(t => t.Done)
                   .ThenBy(t => t.Due == null)
                   .ThenBy(t => t.Due)
                   .ToListAsync();
+    }
+
+    // Book 2, chapter 26: one query for all tasks of a page together, and not one for each task.
+    public async Task<Dictionary<int, StepCount>> CountStepsAsync(IReadOnlyCollection<int> taskIds)
+    {
+        int userId = _user.Id;
+        return await _db.Steps.Where(s => s.TaskItem!.UserId == userId && taskIds.Contains(s.TaskItemId))
+                              .GroupBy(s => s.TaskItemId)
+                              .Select(g => new { g.Key, All = g.Count(), Done = g.Count(s => s.Done) })
+                              .ToDictionaryAsync(x => x.Key, x => new StepCount(x.Done, x.All));
     }
 
     // Book 2, chapter 15: filter, count and cut in the database. The order ends with the Id. Otherwise, two tasks

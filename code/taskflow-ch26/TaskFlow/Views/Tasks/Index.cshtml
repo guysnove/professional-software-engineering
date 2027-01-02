@@ -1,9 +1,10 @@
-@model List<TaskItem>
+@model ListPage<TaskItem>
 @inject TimeProvider Time
 @{
     ViewData["Title"] = "My tasks";
     var today = Time.Today();
-    int left = Model.Count(t => !t.Done);
+    int left = Model.All.Count(t => !t.Done);
+    var steps = (Dictionary<int, StepCount>)ViewData["Steps"]!;
     string show = (string)ViewData["Show"]!;   // "all", "open" or "overdue"
     string sort = (string)ViewData["Sort"]!;   // "due", "priority" or "title"
     int? project = (int?)ViewData["Project"];  // only this project's tasks, or null for all
@@ -24,7 +25,7 @@
 }
 
 <p>
-    @left of @Model.Count tasks still to do.
+    @left of @Model.All.Count tasks still to do.
     <a asp-action="Create" class="btn btn-primary btn-sm ms-2">Add a task</a>
 </p>
 
@@ -58,11 +59,11 @@
        aria-current="@(sort == "title" ? "true" : null)">title</a>
 </nav>
 
-@if (Model.Count == 0 && !string.IsNullOrWhiteSpace(search))
+@if (Model.All.Count == 0 && !string.IsNullOrWhiteSpace(search))
 {
     <p>No tasks match “@search”.</p>
 }
-else if (Model.Count == 0)
+else if (Model.All.Count == 0)
 {
     <p>No tasks yet. Add your first one!</p>
 }
@@ -73,13 +74,13 @@ else
             <tr><th>Task</th><th>Project</th><th>Priority</th><th>Due</th><th><span class="visually-hidden">Actions</span></th></tr>
         </thead>
         <tbody>
-            @foreach (var task in Model)
+            @foreach (var task in Model.Items)
             {
                 var priority = PriorityRules.For(task, today);
                 <tr class="@(task.Done ? "task-done" : "")">
                     <td data-label="Task">
                         <a asp-action="Details" asp-route-id="@task.Id">@task.Title</a>
-                        @if (task.StepProgress() is string progress)
+                        @if (steps.TryGetValue(task.Id, out var progress))
                         {
                             <div class="small text-muted">@progress</div>    @* Chapter 30 *@
                         }
@@ -107,4 +108,19 @@ else
             }
         </tbody>
     </table>
+
+    @if (Model.Last > 1)
+    {
+        <nav aria-label="Pages" class="d-flex gap-3">
+            @if (Model.Number > 1)
+            {
+                <a asp-action="Index" asp-route-show="@show" asp-route-sort="@sort" asp-route-project="@project" asp-route-q="@search" asp-route-page="@(Model.Number - 1)" rel="prev">Previous</a>
+            }
+            <span>Page @Model.Number of @Model.Last</span>
+            @if (Model.Number < Model.Last)
+            {
+                <a asp-action="Index" asp-route-show="@show" asp-route-sort="@sort" asp-route-project="@project" asp-route-q="@search" asp-route-page="@(Model.Number + 1)" rel="next">Next</a>
+            }
+        </nav>
+    }
 }

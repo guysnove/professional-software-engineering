@@ -16,6 +16,7 @@ FR = what TaskFlow does. NFR = how well it does it. `dotnet run tools/trace.cs` 
 | FR-EDIT-1 | A task can be edited. If somebody else saved it in the meantime, nothing is overwritten without asking. | Book 1, chapter 24 |
 | FR-LIST-1 | The list can show all or only open tasks, one project, and three orders. Finished tasks come last. | Book 1, chapter 17; Book 2, chapter 9 |
 | FR-LIST-2 | The list can show only the overdue tasks. A task that is due today is not overdue yet. | Book 2, chapter 21 |
+| FR-LIST-3 | The list shows 50 tasks at a time. The numbers above it count all. | Book 2, chapter 26 |
 | FR-DUE-1 | A task is overdue if it is open and its due date is before today. It is due soon if it is due today or within the next N days (N is 2). | Book 1, chapter 28 |
 | FR-STEP-1 | A task can have a checklist, and the list shows how many steps are done. | Book 1, chapter 30 |
 | FR-DUP-1 | Adding a title that an open task already has shows a warning first. The user decides. | Book 2, chapter 2 |
@@ -38,6 +39,7 @@ FR = what TaskFlow does. NFR = how well it does it. `dotnet run tools/trace.cs` 
 | NFR-SPEED-1 | The page “New task” takes about as long with 8,000 tasks as with 100. | Book 2, chapter 5 |
 | NFR-SPEED-2 | The numbers in the menu are counted with an index for user and date. | Book 2, chapter 14 |
 | NFR-SPEED-3 | Finishing a task takes less than one second, whatever the mail server does. | Book 2, chapter 16 |
+| NFR-SPEED-4 | For a user with 2,000 tasks, 95 of 100 answers of the list come within 100 milliseconds, with 5 users without a pause, on our measuring computer (`docs/performance.md`). The steps of a page are counted with one query. | Book 2, chapter 26 |
 | FR-API-1 | Programs can get the tasks page by page, and only the open or only the finished ones. Without parameters, all tasks come, as before. | Book 2, chapter 15 |
 | FR-API-2 | A program can send a request for a new task again with the same key. It gets the same answer, and there is one task. | Book 2, chapter 15 |
 | NFR-API-1 | The API does not change unless a person has approved the change. | Book 2, chapter 15 |

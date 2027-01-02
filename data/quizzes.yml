@@ -1599,3 +1599,67 @@
 - question: "Explain in one or two sentences why deleting a file in a later step does not remove it from the image."
   answer: "Each step creates a layer of its own, and the earlier layers are not changed any more. The later one only hides the file, and whoever has the image can read the earlier layer."
   read: [10-nothing-is-forgotten.md, "Case study: nothing is forgotten"]
+26:
+- question: Which requirement can be checked?
+  options: ["The page must be very fast for all our users", "The page must be faster than it was before", "95 of 100 answers in 200 ms, with 1,000 rows, on server A", "Nobody may complain about the page"]
+  right: 2
+  why: "It says what, how much, for how many, and where."
+  read: [1-fast-for-whom.md, "Fast for whom?"]
+- question: 98 answers take 10 ms, and two take 5,000. What is p95?
+  options: ["10 ms", "110 ms", "5,000 ms", "250 ms"]
+  right: 0
+  why: "95 of 100 were at least this fast. Only p99 shows the slow ones."
+  read: [2-nobody-lives-the-average.md, "Nobody lives in the average"]
+- question: What is throughput?
+  options: ["How long one person waits", "How many are served in a certain time", "How large the answer is", "How many errors there are"]
+  right: 1
+  why: "The time for one person is called response time."
+  read: [3-the-narrowest-place.md, "The narrowest place"]
+- question: You have made the narrowest place wider. What now?
+  options: ["Make it even wider", "You are finished", "Buy a larger server", "Measure again"]
+  right: 3
+  why: "Now another place is the narrowest one, and you do not know which."
+  read: [3-the-narrowest-place.md, "The narrowest place"]
+- question: Why are the first requests not counted?
+  options: ["The code is still being translated", "They are errors and not pages", "They are too fast", "They come from strangers"]
+  right: 0
+  why: "On the real server, which has been running for days, almost nobody meets them."
+  read: [4-a-fair-race.md, "A fair race"]
+- question: 950 answers a second, and 7,604 errors. What do you know?
+  options: ["The program is very fast", "You have measured how fast errors come", "The computer is broken", "There are too few users"]
+  right: 1
+  why: "An error page is quickly made. It tells you nothing about the real page."
+  read: [4-a-fair-race.md, "A fair race"]
+- question: What is a better aim than “one single question to the database”?
+  options: ["No database", "At least ten questions", "The number does not grow with the rows", "Each question in its own method"]
+  right: 2
+  why: "Two or three separate questions are often better than a huge one."
+  read: [6-fifty-one-journeys.md, "Fifty-one journeys"]
+- question: How does TaskFlow notice if somebody builds a loop with questions?
+  options: ["A test measures the time", "The users complain", "The compiler warns", "A test counts the questions"]
+  right: 3
+  why: "This also works with SQLite, where you would not feel any difference."
+  read: [6-fifty-one-journeys.md, "Fifty-one journeys"]
+- question: The processor is at its limit, and 25 MB of new objects are made for each page. What do you look for?
+  options: ["A slow network", "Work that nobody needs", "A lock", "A missing password"]
+  right: 1
+  why: "It does not wait, it works. So do less."
+  read: [7-where-does-it-go.md, "Where does the time go?"]
+- question: Your clever change has brought nothing. What do you do?
+  options: ["Take it back", "Keep it, it was a lot of work", "Measure until it looks better", "Change two more things"]
+  right: 0
+  why: "Otherwise, the code is more complicated, and nobody knows why."
+  read: [8-one-at-a-time.md, "One at a time"]
+- question: The page for one task needed the titles of all others. What was wrong?
+  options: ["The titles were too long", "There was no index", "All columns were loaded, and two were used", "It asked once for each title"]
+  right: 2
+  why: "Now the database sends only the number and the title."
+  read: [9-two-thousand-tasks.md, "TaskFlow: two thousand tasks"]
+- question: Which measure would have hit the fewest people at HealthCare.gov?
+  options: ["Opening a day later", "A larger advertisement", "A longer test report", "Opening for a few visitors first"]
+  right: 3
+  why: "Then the problems would have shown themselves with thousands, and not with millions."
+  read: [10-six-people.md, "Case study: six people"]
+- question: "Explain in one or two sentences why you should change only one thing between two measurements."
+  answer: "If you change several things at once, you do not know which one has helped. Perhaps one of them has even made it worse, and you keep it."
+  read: [8-one-at-a-time.md, "One at a time"]

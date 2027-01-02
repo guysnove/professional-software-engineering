@@ -21,10 +21,11 @@ public class EfDependencyRepository(TaskFlowDbContext db, ICurrentUser user) : I
     public Task<List<TaskItem>> GetBlockersAsync(int taskId) =>
         MyDependencies().Where(d => d.TaskId == taskId).Select(d => d.BlockedBy!).OrderBy(t => t.Title).ToListAsync();
 
-    public async Task<List<TaskItem>> GetChoicesAsync(int taskId)
+    public async Task<List<TaskChoice>> GetChoicesAsync(int taskId)
     {
         var already = await MyDependencies().Where(d => d.TaskId == taskId).Select(d => d.BlockedById).ToListAsync();
-        return await MyTasks().Where(t => t.Id != taskId && !already.Contains(t.Id)).OrderBy(t => t.Title).ToListAsync();
+        return await MyTasks().Where(t => t.Id != taskId && !already.Contains(t.Id)).OrderBy(t => t.Title)
+                              .Select(t => new TaskChoice(t.Id, t.Title)).ToListAsync();
     }
 
     public async Task<(AddDependencyResult, string?)> AddAsync(int taskId, int blockerId)

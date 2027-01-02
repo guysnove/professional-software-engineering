@@ -415,3 +415,14 @@ volume | What Stays | 25/7 | image
 compose | One Command | 25/8 | localhost volume outside-settings
 never-run | What Has Never Run | 25/9 | compose word-for-word
 layers-remember | Nothing Is Forgotten | 25/10 | layer-order secrets
+@ OPS | Running It
+fast-number | Fast for Whom? | 26/1 | non-functional
+percentile | Nobody Lives in the Average | 26/2 | fast-number
+bottleneck | The Narrowest Place | 26/3 | percentile kanban
+fair-measure | A Fair Race | 26/4 | percentile
+part-of | The Small Screw | 26/5 | bottleneck
+n-plus-one | Fifty-One Journeys | 26/6 | bottleneck
+where-time | Where the Time Goes | 26/7 | bottleneck fair-measure
+one-change | One at a Time | 26/8 | where-time small-steps
+fetch-less | Do Not Fetch What You Do Not Show | 26/9 | one-change n-plus-one
+load-gate | A Result That Can Stop Something | 26/10 | fair-measure few-first

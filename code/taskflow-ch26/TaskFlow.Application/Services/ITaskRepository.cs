@@ -7,7 +7,8 @@ namespace TaskFlow.Services;
 // and while a request waits, the server can work on other requests.
 public interface ITaskRepository
 {
-    Task<List<TaskItem>> GetAllAsync();
+    Task<List<TaskItem>> GetAllAsync();                            // with their projects, and without their steps
+    Task<Dictionary<int, StepCount>> CountStepsAsync(IReadOnlyCollection<int> taskIds);     // Book 2, chapter 26. Tasks without steps are missing
     // Book 2, chapter 15: one page for the API, and how many there are in total. Without a size: all of them.
     Task<(List<TaskItem> Tasks, int Total)> PageAsync(bool? done, int page, int? size, CancellationToken cancel = default);
     Task<DueCounts> CountDueAsync(DateOnly today, int soonDays);   // Book 2, chapter 5

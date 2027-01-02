@@ -1913,4 +1913,69 @@
       b.append(row(btn("The running container", () => show(-1), "btn")), ...L.map(([t], i) => row(btn(`Layer ${i + 1}: ${t}`, () => show(i), "btn alt"))), pre, s); show(-1);
     } };
 
+  /* ---------- chapter 26 ---------- */
+  S.carfast = { at: [26, 1], title: "Can you check it?", intro: "Is this a requirement for speed that two people can measure, without arguing?",
+    run: sorter([["y", "Can be checked"], ["n", "Cannot be checked"]], [
+      ["The search must be pleasantly fast.", "n", "Pleasant for whom?", { y: "Try to write a test for “pleasant”." }],
+      ["Each page within one second.", "n", "Each answer? With how much data, how many users, on which computer?", { y: "It has a number. But what are the conditions?" }],
+      ["With 10,000 tasks and 20 users at once, 95 of 100 searches within 300 ms, on the trial server.", "y", "All five questions are answered.", { n: "Look again: action, data, load, how many, and where." }],
+      ["The list must not get slower than today.", "n", "How fast is it today? Somebody has to measure and write it down first.", { y: "And what is “today” in a year?" }],
+      ["The nightly report for 1 million rows is finished in 30 minutes, on the real server.", "y", "Not each requirement is about milliseconds.", { n: "An action, data, a time, a computer. The load is one." }]]) };
+
+  S.sorted = { at: [26, 2], title: "Who waits how long?", intro: "20 answers, sorted from quick to slow. Choose how many of them are slow, and which number you look at.", tip: "A quick one takes 10 milliseconds, and a slow one 900.",
+    run(b) {
+      let n = 1, p = "avg"; const g = svg(420, 130, "Twenty answer times"), out = el("p", "big"), s = say(); const draw = () => { const T = Array.from({ length: 20 }, (_, i) => i < 20 - n ? 10 : 900), avg = T.reduce((a, x) => a + x) / 20; const v = p === "avg" ? avg : T[Math.ceil(20 * p / 100) - 1]; g.clear(); T.forEach((t, i) => g.add("rect", { x: 8 + i * 20.4, y: 118 - Math.max(5, t / 9), width: 15, height: Math.max(5, t / 9), class: t > 100 ? "badhead" : "stale" })); out.textContent = `${p === "avg" ? "Average" : "p" + p}: ${Math.round(v)} ms`; s.className = "say"; s.textContent = p === "avg" ? "Look for a bar that is this high. There is none." : v === 10 ? (n ? `This number says: all is well. ${plural(n, "person")} would disagree.`.replace("persons", "people") : "And it really is.") : "This number has noticed them."; };
+      b.append(range("Slow answers:", 0, 8, 1, v => { n = v; draw(); }), row(pick("Look at", [["avg", "the average"], ["50", "p50"], ["90", "p90"], ["95", "p95"], ["100", "p100, the slowest"]], v => { p = v; draw(); })), g, out, s); draw();
+    } };
+
+  S.snackbar = { at: [26, 3], title: "Where do you put the new helper?", intro: "Orders take half a minute, the grill four minutes, and paying one. Distribute your people.",
+    run(b) {
+      const N = ["Order", "Grill", "Pay"], M = [0.5, 4, 1], H = [1, 2, 1], out = el("p", "big"), s = say(), o = el("div", "cols"); const draw = () => { const C = H.map((h, i) => h * 60 / M[i]), m = Math.min(...C), k = C.indexOf(m); o.replaceChildren(...N.map((t, i) => box(i === k ? "bad" : "ok", t, P(`at most ${C[i]} an hour`, "small")))); out.textContent = `${m} burgers an hour`; s.className = "say"; s.textContent = `The narrowest place is: ${N[k]}. ` + (k === 1 ? "More people at the other two change nothing." : "Another helper at the grill would now stand around."); };
+      b.append(...N.map((t, i) => range(`${t}, people:`, 1, 10, H[i], v => { H[i] = v; draw(); })), o, out, s); draw();
+    } };
+
+  S.fairrace = { at: [26, 4], title: "Is this race fair?", intro: "Somebody compares before and after. Would you believe the result?",
+    run: sorter([["y", "Fair"], ["n", "Not fair"]], [
+      ["Before: on my laptop. After: on the new server.", "n", "You have measured the computer, and not the change.", { y: "What is different, apart from the code?" }],
+      ["The same computer, the same 2,000 tasks, 3 seconds to warm up, twice 10 seconds.", "y", "Only the code is different.", { n: "What would be different?" }],
+      ["After the change, 20 percent of the answers are errors. But it is twice as fast!", "n", "Errors are quickly made.", { y: "What did the 20 percent get?" }],
+      ["Before: with 2,000 tasks. Then deleted by mistake, after: with 4.", "n", "With 4 tasks, everything is fast.", { y: "How much data was there each time?" }],
+      ["Also measured: a page that was not changed. Its times are the same.", "y", "A very good sign.", { n: "This is exactly how you find out whether something else has changed." }]]) };
+
+  S.toothbrush = { at: [26, 5], title: "How much does it bring?", intro: "A page takes 70 milliseconds. One piece of it is made faster. Choose how large the piece is, and how much faster it gets.",
+    run(b) {
+      let part = 1, f = 100; const g = svg(420, 74, "The page before and after"), out = el("p", "big"), s = say(); const draw = () => { const a = 70 - part + part / f, k = 400 / 70; g.clear(); [[8, part], [42, part / f]].forEach(([y, p]) => { g.add("rect", { x: 10, y, width: (70 - part) * k, height: 22, class: "stale" }); g.add("rect", { x: 10 + (70 - part) * k, y, width: Math.max(1, p * k), height: 22, class: "badhead" }); }); out.textContent = `From 70 to ${a < 69.95 ? a.toFixed(1) : 70} ms`; const w = 70 / a; s.className = "say " + (w > 1.5 ? "ok" : ""); s.textContent = w > 1.5 ? `The page is ${w.toFixed(1)} times as fast. Here it was worth it.` : `The piece is ${f} times as fast, and the page ${w.toFixed(2)} times. Did anybody notice it?`; };
+      b.append(range("The piece takes:", 1, 65, 1, v => { part = v; draw(); }, v => `${v} ms`), range("It gets faster by a factor of:", 2, 100, 100, v => { f = v; draw(); }), g, out, s); draw();
+    } };
+
+  S.shopping = { at: [26, 6], title: "How far is the supermarket?", intro: "A page with rows, and something has to be looked up for each one. Choose how many rows, and where the database is.",
+    run(b) {
+      let n = 50, d = "0.02"; const W = [["0.02", "in the same program"], ["1", "on the server next door"], ["30", "in another data center"]], o = el("div", "cols"), s = say(); const fmt = t => t >= 1000 ? `${(t / 1000).toFixed(1)} seconds` : `${t < 10 ? t.toFixed(1) : Math.round(t)} ms`; const draw = () => { const a = (n + 1) * d, c = 2 * d; o.replaceChildren(box(a > 200 ? "bad" : a > 50 ? "" : "ok", "One question for each row", P(`${n + 1} journeys: ${fmt(a)}`, "small")), box("ok", "One question for all", P(`2 journeys: ${fmt(c)}`, "small"))); s.className = "say " + (a > 200 ? "bad" : a > 50 ? "" : "ok"); s.textContent = a < 10 ? "You feel nothing. This is why nobody finds it." : a < 200 ? "You feel that it is “somehow slow”." : "And nobody has changed a line of code. Only the database has moved."; };
+      b.append(range("Rows:", 5, 500, 50, v => { n = v; draw(); }), row(pick("The database is", W, v => { d = v; draw(); })), o, s); draw();
+    } };
+
+  S.wheretime = { at: [26, 7], title: "What do the numbers say?", intro: "You look at a slow program for ten seconds. Choose what you see, and where you would look on.",
+    run(b) {
+      const C = { a: ["processor 95 percent, many new objects", "It works. Look for too much: rows that nobody sees, columns that nobody needs."], b: ["processor 5 percent, 400 questions a second to the database", "It waits for the database, again and again. Look for a loop with questions."], c: ["processor 3 percent, hardly any questions, everybody waits", "It waits for something else: a foreign server, a lock, a pause in the code. Look at what the threads are doing."], d: ["all quiet, but the memory grows by 10 MB each hour", "Something is collected and never thrown away: a list, or a cache without a limit. It will end tomorrow night."], e: ["processor 10 percent, and the answers are quick", "The server is not slow. Look at the way to the user: large pictures, a bad network, too much JavaScript."] }, s = say(); const draw = k => { s.className = "say"; s.textContent = C[k][1]; };
+      b.append(row(pick("You see:", Object.entries(C).map(([k, x]) => [k, x[0]]), draw)), s); draw("a");
+    } };
+
+  S.onebyone = { at: [26, 8], title: "Which one was it?", intro: "Four changes. Each one helps, does nothing, or even hurts. Find out which ones you should keep.",
+    run(b) {
+      const N = ["pages of 50", "a cleverer loop", "a new library", "the database counts"], E = [40, 0, -6, 18], on = [false, false, false, false], out = el("p", "big"), s = say(); let last = 100, before = [...on]; const draw = () => { const t = 100 - E.reduce((a, x, i) => a + (on[i] ? x : 0), 0), ch = on.filter((x, i) => x !== before[i]).length; out.textContent = `The page takes ${t} ms`; s.className = "say"; s.textContent = on.every(x => x) ? "All four together: much better than at the beginning! But one of them does nothing, and another one even hurts. Switch them off one by one." : on[0] && on[3] && !on[1] && !on[2] ? "These two are worth it. The others can go." : t > last ? "Slower than a moment ago." : t < last ? "Faster than a moment ago." : ch ? "No difference. Do you really want to keep this?" : "Switch something on."; s.classList.toggle("ok", on[0] && on[3] && !on[1] && !on[2]); last = t; before = [...on]; };
+      b.append(...N.map((n, i) => row(check(" " + n, false, v => { on[i] = v; draw(); }))), row(btn("All at once", () => { b.querySelectorAll("input[type=checkbox]").forEach((c, i) => { c.checked = true; on[i] = true; }); draw(); }, "btn alt")), out, s); draw();
+    } };
+
+  S.lesswork = { at: [26, 9], title: "How much does the list fetch?", intro: "Maya’s tasks have three steps each. Choose how many tasks she has, and which version is running.",
+    run(b) {
+      let n = 2000, v = "old"; const o = el("div", "cols"), s = say(); const draw = () => { const old = v === "old", rows = old ? n * 3 : n + Math.min(50, n), html = old ? n : Math.min(50, n), kb = Math.round(10 + html * 0.97); o.replaceChildren(box("", "Rows from the database", P(rows.toLocaleString("en-US"), "small")), box("", "Rows on the page", P(html.toLocaleString("en-US"), "small")), box("", "Sent", P(kb > 1000 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`, "small"))); s.className = "say " + (old && n > 500 ? "bad" : n > 20000 ? "" : "ok"); s.textContent = old ? (n > 500 ? "Nobody will look at all of them. And still, each one is fetched, built and sent." : "With so few, both versions are quick.") : n > 20000 ? "The page stays small. But searching and sorting still fetch all tasks. This is the part that we have written down as “not done”." : "The page stays small, no matter how many tasks there are."; };
+      b.append(range("Tasks:", 100, 50000, 2000, x => { n = x; draw(); }, x => x.toLocaleString("en-US")), row(pick("The version:", [["old", "before"], ["new", "after"]], x => { v = x; draw(); })), o, s); draw();
+    } };
+
+  S.opening = { at: [26, 10], title: "The evening before", intro: "60,000 visitors at once are expected tomorrow. Your test manages 1,100. What do you do?",
+    run(b) {
+      const C = { open: ["Open. It will be all right", "bad", "250,000 come. Nobody gets through, and the whole country is talking about it."], more: ["Open, and rent more servers overnight", "bad", "You do not know yet where the narrowest place is. If all servers wait for the same database, 100 of them help as little as 10."], few: ["Open for 1,000 people, and show the others a friendly sign", "ok", "Unpleasant news, and headlines. But 1,000 people get through, and you learn each hour what does not work."], late: ["Move the date by four weeks", "", "Honest, and expensive. And only useful if somebody measures each week during these four weeks."] }, s = say(); s.textContent = "There is no good answer any more. There would have been one three months ago.";
+      b.append(...Object.values(C).map(([t, c, x]) => row(btn(t, () => { s.className = "say " + c; s.textContent = x; }, "btn alt"))), s);
+    } };
+
 })();

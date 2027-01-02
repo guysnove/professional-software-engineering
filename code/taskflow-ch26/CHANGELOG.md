@@ -10,6 +10,8 @@ For the people who use it. What changed in the code is in Git.
 - Get told when a task of yours can start, because the one it was waiting for is done.
 - A warning if you are about to add a task that exists already.
 
+- Long lists come in pages of 50, and are much faster.
+
 **Safer**
 
 - Whoever wants to become the administrator can no longer do so by being quick.
