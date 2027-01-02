@@ -1,0 +1,36 @@
+@model List<TaskFlow.Models.Notification>
+@inject Microsoft.Extensions.Options.IOptions<TaskFlow.Settings.EmailOptions> Email
+@{
+    ViewData["Title"] = "Notifications";
+}
+<h1>Notifications</h1>
+@if (Model.Count == 0)
+{
+    <p>There is no news.</p>
+}
+else
+{
+    <ul class="list-group mb-3">
+        @foreach (var n in Model)
+        {
+            <li class="list-group-item @(n.ReadAt is null ? "fw-semibold" : "text-muted")">
+                <a href="@n.Link">@n.Text</a>
+                <span class="small ms-2">@n.CreatedAt.ToString("yyyy-MM-dd HH:mm") UTC</span>
+            </li>
+        }
+    </ul>
+    <form asp-action="MarkAllRead" method="post">
+        <button type="submit" class="btn btn-outline-primary btn-sm">Mark all as read</button>
+    </form>
+}
+@if (Email.Value.IsReady)
+{
+    bool byEmail = (bool)ViewData["ByEmail"]!;
+    <form asp-action="Email" method="post" class="mt-4">
+        <input type="hidden" name="byEmail" value="@(byEmail ? "false" : "true")" />
+        <p>
+            @(byEmail ? "You also get each notification by e-mail." : "Notifications are shown here only.")
+            <button type="submit" class="btn btn-link btn-sm">@(byEmail ? "Turn e-mails off" : "Also send them by e-mail")</button>
+        </p>
+    </form>
+}

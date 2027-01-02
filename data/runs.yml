@@ -95,3 +95,7 @@ lies: {run: 17/Lies}
 latefees: {run: 17/LateFees}
 standins: {run: 17/StandIns}
 gotofail: {run: 17/GotoFail}
+twodoors: {run: 18/TwoDoors}
+twostores: {run: 18/TwoStores}
+shared: {run: 18/Shared}
+nowandthen: {run: 18/NowAndThen}

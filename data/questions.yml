@@ -572,3 +572,36 @@ ch17-10:
 ch17-11:
   - {question: "Which test would have found the doubled line?", options: ["A wrong signature is refused", "The right signature is accepted", "The program is quick"], right: 0, why: "Because of the mistake, everything was accepted."}
   - {question: "Why was it a problem that the same steps stood there six times?", options: ["The file was too large", "Nobody tests and reads six copies", "C does not allow it"], right: 1, why: "With a single place, one good test would have been enough."}
+ch18-1:
+  - {question: "Two parts are right, and together, something is wrong. Where is the mistake?", options: ["In the larger part", "Between them", "In the tests"], right: 1, why: "Each side has understood the other one a little differently."}
+  - {question: "Which mistake can a small test **not** find?", options: ["A wrong rounding", "`>` in place of `>=`", "A service was not registered"], right: 2, why: "For this, the real container has to build the parts."}
+ch18-2:
+  - {question: "What do you replace in a large test?", options: ["The clock and the mail server", "The controllers", "The rules"], right: 0, why: "They lie outside. Everything else should be real."}
+  - {question: "Why does your clock win against the real one with `ConfigureTestServices`?", options: ["It is faster", "It is registered last", "It has a longer name"], right: 1, why: "If there are two recipes, the last one counts."}
+ch18-3:
+  - {question: "An invalid task was refused with 400. What else should you check?", options: ["The color of the page", "How long it took", "That nothing was stored"], right: 2, why: "The answer alone does not tell you what has happened behind it."}
+  - {question: "Why ask the database, and not the API again?", options: ["Otherwise, the app reports on itself", "The API is not allowed in tests", "Databases do not make mistakes"], right: 0, why: "An independent look finds what both have in common."}
+ch18-4:
+  - {question: "Production uses a database with a unique index. What does a test with a list tell you about it?", options: ["Everything", "Nothing", "That the index is quick"], right: 1, why: "The list has no index, and accepts everything."}
+  - {question: "Why is SQLite the right choice for the tests of TaskFlow?", options: ["It is the smallest one", "It needs no SQL", "TaskFlow uses it in production, too"], right: 2, why: "So it is no model, but the real thing."}
+ch18-5:
+  - {question: "Alone, a test is green. Together with the others, it is red. What do you suspect first?", options: ["Shared data", "A slow computer", "A mistake in xUnit"], right: 0, why: "Somebody has left something in the shared kitchen."}
+  - {question: "What should a test count?", options: ["All tasks in the database", "The tasks of its own user", "The tasks with number 1"], right: 1, why: "Then it does not matter what others have added."}
+ch18-6:
+  - {question: "Where does a short way for signing in belong?", options: ["Into the settings of the app", "Into each controller", "Only into the test project"], right: 2, why: "What is not in the delivered program cannot be opened by mistake."}
+  - {question: "All tests use the short way. What goes unnoticed?", options: ["The real sign-in is broken", "A wrong total", "A missing page"], right: 0, why: "Nobody ever walks through the real door."}
+ch18-7:
+  - {question: "How should a browser test find the button?", options: ["By its position in the code", "By the text on it", "By its color"], right: 1, why: "As a person would. Then it breaks only if people are confused, too."}
+  - {question: "What belongs into a test with a browser?", options: ["Each error message", "Each edge of a rule", "The most important journey"], right: 2, why: "These tests are slow and expensive, so take only what matters most."}
+ch18-8:
+  - {question: "A test was red, and after running it again, it is green. What does this tell you?", options: ["There is a mistake somewhere", "All is well", "The server was tired"], right: 0, why: "In the test or in the program. You do not know yet where."}
+  - {question: "Why is one wrong alarm in a thousand too many, if you have a thousand tests?", options: ["It costs electricity", "More than half of all runs are red", "The number is not exact"], right: 1, why: "And soon, nobody believes the color red any more."}
+ch18-9:
+  - {question: "Why was “  a  ” accepted as a title?", options: ["The check was missing", "The API has no rules", "It was checked before the spaces were cut off"], right: 2, why: "Five characters were counted, and one was stored."}
+  - {question: "Where do you repair something that goes wrong at one of two doors?", options: ["Where both doors meet", "At the door that is wrong", "In the database"], right: 0, why: "Then it also holds for the third door."}
+ch18-10:
+  - {question: "Why was the browser test green, although the page looked broken?", options: ["The browser was too old", "Nobody had asked about the styles", "The link was missing"], right: 1, why: "A test sees only what it is asked."}
+  - {question: "What can a person do better than an automatic test?", options: ["Check the same thing a thousand times", "Work at night", "Notice what nobody has thought of"], right: 2, why: "Then the person turns it into a question for the test."}
+ch18-11:
+  - {question: "Why was the mirror polished into the wrong shape?", options: ["The measuring instrument itself was wrong", "Nobody had measured", "The glass was too thin"], right: 0, why: "It was polished until the wrong instrument was content."}
+  - {question: "Two measurements disagree. What is right?", options: ["Take the more exact one", "Find out which one is wrong", "Take the average"], right: 1, why: "“More exact” does not mean “right”. Hubble has shown it."}

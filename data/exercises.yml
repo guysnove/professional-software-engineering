@@ -1940,3 +1940,84 @@ free-the-rule:
     - {label: "due today, and due tomorrow", add: 'Console.WriteLine($"{Fee(new(2026, 11, 20), new(2026, 11, 20)):0.00} {Fee(new(2026, 11, 21), new(2026, 11, 20)):0.00}");', say: "both cost nothing", lines: ["0.00 0.00"], hint: "The loop starts on the day after the due date. Print nothing in the method."}
     - {label: "from Friday to Monday", add: 'Console.WriteLine($"{Fee(new(2026, 11, 20), new(2026, 11, 23)):0.00}");', say: "two days, because Sunday does not count", lines: ["1.00"], hint: "Saturday and Monday count."}
     - {label: "the upper limit", add: 'Console.WriteLine($"{Fee(new(2026, 1, 2), new(2026, 11, 20)):0.00}");', say: "10.00", lines: ["10.00"], hint: "Math.Min(…, 10m)"}
+clean-first:
+  chapter: 18
+  title: Clean up first
+  task: "Write `Clean`, through which both doors lead. Cut off the spaces around the title (`null` becomes an empty text). Notes that are empty or consist only of spaces become `null`. All other notes stay exactly as they are."
+  start: |
+    static (string Title, string? Notes) Clean(string? title, string? notes)
+    {
+        return (title!, notes);
+    }
+
+    Console.WriteLine(Clean("  Pay rent ", " "));
+  hints:
+    - "`(title ?? \"\").Trim()` also works if there is no title."
+    - "`string.IsNullOrWhiteSpace(notes) ? null : notes`"
+  solution: 18/Clean
+  tests:
+    - {label: "a title with spaces around it", add: 'Console.WriteLine($"[{Clean("  Pay rent ", null).Title}]");', say: "Pay rent", lines: ["[Pay rent]"], hint: "Use Trim()."}
+    - {label: "no title at all", add: 'Console.WriteLine(Clean(null, null).Title.Length);', say: "an empty text, and no crash", num: [0], hint: "Use `title ?? \"\"` before you cut off the spaces."}
+    - {label: "three kinds of “no notes”", add: 'Console.WriteLine($"{Clean("x", null).Notes is null} {Clean("x", "").Notes is null} {Clean("x", "   ").Notes is null}");', say: "null each time", lines: ["True True True"], hint: "IsNullOrWhiteSpace covers all three."}
+    - {label: "real notes", add: 'Console.WriteLine($"[{Clean("x", " - one\n - two").Notes}]".Replace("\n", "/"));', say: "stay as they are, with their spaces", lines: ["[ - one/ - two]"], hint: "Do not change the spaces in real notes. Somebody may have put them there on purpose."}
+own-kitchen:
+  chapter: 18
+  title: An own corner in the kitchen
+  task: "`TestAdd` is a test: it adds a task and checks that this is the only one **of its user**. It works only the first time. Repair it: it uses a new user each time, and counts only the tasks of this user. The data of others stays untouched."
+  start: |
+    var db = new List<(string Owner, string Title)>();
+    Console.WriteLine($"{TestAdd(db)} {TestAdd(db)}");
+
+    static bool TestAdd(List<(string Owner, string Title)> db)
+    {
+        db.Add(("ana", "Pay rent"));
+        return db.Count == 1;
+    }
+  hints:
+    - "`string me = $\"ana-{Guid.NewGuid():N}\";`"
+    - "`db.Count(t => t.Owner == me) == 1`"
+  solution: 18/OwnData
+  tests:
+    - {label: "twice in a row", add: 'var d1 = new List<(string Owner, string Title)>(); Console.WriteLine($"{TestAdd(d1)} {TestAdd(d1)}");', say: "green both times", lines: ["True True"], hint: "Each run needs another name."}
+    - {label: "others were there before", add: 'var d2 = new List<(string Owner, string Title)> { ("ana", "x"), ("ben", "y") }; Console.WriteLine($"{TestAdd(d2)} {d2.Count(t => t.Title is "x" or "y")}");', say: "green, and their data is still there", lines: ["True 2"], hint: "Do not empty the list. Count only your own."}
+    - {label: "two runs leave two different users", add: 'var d3 = new List<(string Owner, string Title)>(); TestAdd(d3); TestAdd(d3); Console.WriteLine(d3.Select(t => t.Owner).Distinct().Count());', say: "2", num: [2], hint: "A new Guid for each call."}
+wait-for:
+  chapter: 18
+  title: Wait for the event
+  task: "Write `WaitFor`. It asks `done()` up to `maxTries` times, with a short pause (`await Task.Delay(1)`) in between. As soon as the answer is yes, it gives back `true`, and does not ask any more. If it never comes, it gives back `false`."
+  start: |
+    static async Task<bool> WaitFor(Func<bool> done, int maxTries)
+    {
+        await Task.Delay(5);
+        return done();
+    }
+
+    int asked = 0;
+    Console.WriteLine(await WaitFor(() => ++asked == 3, 10));
+  hints:
+    - "A loop up to `maxTries`. In it: ask, and if yes, `return true;`. Otherwise pause."
+    - "After the loop: `return false;`"
+  solution: 18/WaitFor
+  tests:
+    - {label: "it happens at the third look", add: 'int a1 = 0; bool r1 = await WaitFor(() => ++a1 == 3, 10); Console.WriteLine($"{r1} after {a1}");', say: "True after 3", lines: ["True after 3"], hint: "Stop as soon as the answer is yes."}
+    - {label: "it has happened already", add: 'int a2 = 0; bool r2 = await WaitFor(() => { a2++; return true; }, 10); Console.WriteLine($"{r2} after {a2}");', say: "True after 1", lines: ["True after 1"], hint: "Ask first, and pause afterward."}
+    - {label: "it never happens", add: 'int a3 = 0; bool r3 = await WaitFor(() => { a3++; return false; }, 4); Console.WriteLine($"{r3} after {a3}");', say: "False after 4", lines: ["False after 4"], hint: "Ask exactly `maxTries` times, and then give up."}
+how-many-tests:
+  chapter: 18
+  title: How many wolves can you bear?
+  task: "Each test is red for no reason with the chance `wrong` (0.01 is 1 in 100). How many such tests can you have at most, so that a whole run is red for no reason with a chance of at most `allowed`? With `n` tests, the chance is `1 − (1 − wrong)ⁿ`."
+  start: |
+    static int MaxTests(double wrong, double allowed)
+    {
+        return 1000;
+    }
+
+    Console.WriteLine(MaxTests(0.01, 0.05));
+  hints:
+    - "Count up: as long as one more test is still all right, take it."
+    - "Keep the chance that all are green in a variable, beginning with 1, and multiply it by `1 - wrong` for each test."
+  solution: 18/RedRun
+  tests:
+    - {label: "1 in 100, and at most 5 percent red runs", add: 'Console.WriteLine(MaxTests(0.01, 0.05));', say: "only 5 tests", num: [5], hint: "0.99 to the power of 5 is 0.951, and to the power of 6 it is 0.941."}
+    - {label: "1 in 1,000, and at most 5 percent", add: 'Console.WriteLine(MaxTests(0.001, 0.05));', say: "51 tests", num: [51], hint: "Ten times better tests, ten times as many."}
+    - {label: "1 in 100, and at most half a percent", add: 'Console.WriteLine(MaxTests(0.01, 0.005));', say: "not a single one", num: [0], hint: "Even one test would be too many. Check before you count it."}

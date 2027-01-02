@@ -85,5 +85,9 @@
  "lies": "green  1. nothing is checked\ngreen  2. the same mistake twice\ngreen  3. checks far too little\nRED    4. an honest test: expected 95, but got 105.00\n",
  "latefees": "Dune: 5 days late, 1.00\nUlysses: 58 days late, 5.00\nTrue\nTrue\nTrue\nTrue\n",
  "standins": "with a coupon: 40\nreceipts: ana@example.com: You have paid 50\nwithout a code: 50\nSPRING and spring are the same: True\n",
- "gotofail": "the real bank is accepted:     True\nan impostor is refused:        False\n"
+ "gotofail": "the real bank is accepted:     True\nan impostor is refused:        False\n",
+ "twodoors": "Tasks with notes: 1\n  Pay rent: notes = null\n  Call Ben: notes = “”\n",
+ "twostores": "QuickList      the same address again: accepted\nLikeADatabase  the same address again: refused (UNIQUE constraint failed: Users.Email)\n",
+ "shared": "in this order           a new user has no tasks: green  one added task is the only: green\nand again               a new user has no tasks: RED  one added task is the only: RED\nthe other way around    one added task is the only: green  a new user has no tasks: RED\nwith data of their own  a new user has no tasks: green  one added task is the only: green\nand again               one added task is the only: green  a new user has no tasks: green\n",
+ "nowandthen": "How often is a whole run red, although nothing is broken?\n   10 tests, each one wrong in 1 of 1,000 runs: 1%\n  100 tests, each one wrong in 1 of 1,000 runs: 10%\n 1000 tests, each one wrong in 1 of 1,000 runs: 63%\n"
 }

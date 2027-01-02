@@ -536,3 +536,36 @@ ch17-10:
 ch17-11:
   question: "What went wrong in the doubled line, and what would have helped?"
   points: ["It was carried out each time and skipped the check.", "Everything was accepted.", "A test in which something must be refused.", "Braces, formatting, warnings, and no copies."]
+ch18-1:
+  question: "How can something be wrong if each part is right?"
+  points: ["The mistake is between the parts.", "Both sides understand the same thing differently.", "An example: empty notes through form and API.", "Only a test with both parts shows it."]
+ch18-2:
+  question: "What is real in a test with WebApplicationFactory, and what is not?"
+  points: ["The real Program.cs, with services and middleware.", "A real database, one for each class.", "Replaced: clock, mail server, other companies.", "The last recipe wins."]
+ch18-3:
+  question: "Which three questions do you ask for each request?"
+  points: ["What does the answer say, exactly?", "What is stored, or is nothing stored?", "Who may do it, and who not?", "An independent look into the database."]
+ch18-4:
+  question: "Why should the test database be of the same kind as the real one?"
+  points: ["Indexes, rules and SQL behave differently elsewhere.", "A list accepts everything.", "A green test could prove the opposite.", "For small tests of rules, a fake is still fine."]
+ch18-5:
+  question: "How do you make sure that tests do not disturb each other?"
+  points: ["Each one creates its own user.", "It counts only its own data.", "No expected numbers, no order.", "Each class has its own database."]
+ch18-6:
+  question: "What is the advantage of a short way for signing in, and what is the danger?"
+  points: ["It saves time in many tests.", "The real sign-in is not tested any more.", "So some tests take the real way.", "It must not be in the delivered program."]
+ch18-7:
+  question: "What is an end-to-end test, and why do you write only a few?"
+  points: ["A real browser that clicks like a person.", "It sees styles and JavaScript, too.", "It is slow and has many moving parts.", "Only the most important journeys."]
+ch18-8:
+  question: "A colleague says: “It is only red sometimes. Just run it again.” What do you answer?"
+  points: ["Then nobody believes red any more.", "It is a mistake in the test or in the program.", "Typical causes: shared data, time, order.", "Save the message, and look for the cause."]
+ch18-9:
+  question: "What did the new tests find in TaskFlow?"
+  points: ["Sample tasks for the first user, because of the environment.", "Empty notes were stored in two ways.", "A title with one letter and spaces was accepted.", "Repaired in the one class through which both doors lead."]
+ch18-10:
+  question: "Why is it worth looking at a screenshot, although the test is green?"
+  points: ["A test sees only what was asked.", "The page had no styles.", "A person notices it at once.", "Afterward, the test asks about it, too."]
+ch18-11:
+  question: "What does the mirror of Hubble have to do with your tests?"
+  points: ["The instrument contained the mistake.", "Two other measurements had shown it.", "They were set aside.", "A test of the whole was missing."]

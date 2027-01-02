@@ -859,3 +859,23 @@
   name: boundary
   chapter: 17
   meaning: The edge at which a rule starts to behave differently.
+- id: end-to-end-test
+  name: end-to-end test
+  chapter: 18
+  meaning: A test that uses the whole program like a person, often with a real browser.
+- id: flaky-test
+  name: flaky test
+  chapter: 18
+  meaning: A test that is sometimes green and sometimes red, although nothing was changed.
+- id: test-environment
+  name: test environment
+  chapter: 18
+  meaning: The setting in which the program runs during the tests, with its own name and its own data.
+- id: screenshot
+  name: screenshot
+  chapter: 18
+  meaning: A picture of what the browser shows at a certain moment.
+- id: locator
+  name: locator
+  chapter: 18
+  meaning: A description with which a test finds something in a page, such as its label.

@@ -245,3 +245,10 @@ xunit
 hasher
 nsubstitute
 goodhart
+micco
+inmemory
+screenshot
+screenshots
+webapplicationfactory
+isnullorwhitespace
+guid

@@ -321,3 +321,15 @@ result-steps | The Result, Not the Steps | 17/8 | right-double
 coverage | Coverage | 17/9 | lying-tests
 bug-test | A Mistake Gets a Test | 17/10 | coverage observer
 say-no | Test That It Says No | 17/11 | edge-cases
+@ TEST | Testing
+gaps | In the Gaps | 18/1 | unit-test
+real-app | The Real App in a Test | 18/2 | gaps container
+behind-answer | Look Behind the Answer | 18/3 | real-app status
+same-db | The Same Kind of Database | 18/4 | real-app db-constraint
+own-data | Own Data | 18/5 | real-app
+side-door | Two Ways to Sign In | 18/6 | real-app say-no
+browser-test | With a Real Browser | 18/7 | behind-answer result-steps
+flaky | Red Now and Then | 18/8 | own-data later-tests
+clean-first | Clean Up First | 18/9 | behind-answer two-doors
+look-yourself | Look at It Once | 18/10 | browser-test
+independent | On Another Way | 18/11 | behind-answer lying-tests

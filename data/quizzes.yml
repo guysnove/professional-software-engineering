@@ -1087,3 +1087,67 @@
 - question: "Explain in one or two sentences why a test for a check must also try something wrong."
   answer: "A check that simply says yes to everything passes each test with good input. Only a case that must be refused shows that it really looks."
   read: [11-one-line-twice.md, "Case study: one line, twice"]
+18:
+- question: What does an integration test check?
+  options: ["One rule alone", "The design of a page", "Whether real parts fit together", "The speed of the computer"]
+  right: 2
+  why: "It looks into the gaps, where small tests are blind."
+  read: [1-right-and-still-wrong.md, "Each part is right, and it is still wrong"]
+- question: What does `WebApplicationFactory` start?
+  options: ["Your real Program.cs", "A model of your app", "A browser", "A virtual computer"]
+  right: 0
+  why: "With all services and the whole middleware, only without a network."
+  read: [2-the-real-app.md, "The real app, inside a test"]
+- question: The client follows redirects. Why can this hide a mistake?
+  options: ["It is slower", "It loses the cookie", "It changes the database", "“Please sign in” arrives with 200, too"]
+  right: 3
+  why: "The test is content with a page that is not the right one."
+  read: [3-look-behind-the-answer.md, "Look behind the answer"]
+- question: Which database do you take if production uses PostgreSQL?
+  options: ["A list", "PostgreSQL in a container", "An Excel file", "Entity Framework “InMemory”"]
+  right: 1
+  why: "Only the same kind behaves in the same way."
+  read: [4-which-database.md, "Which database?"]
+- question: Which line makes a test independent of others?
+  options: ["A new user with a random name", "`Thread.Sleep(1000)`", "`Assert.True(true)`", "A longer name for the test"]
+  right: 0
+  why: "Nobody else knows this user, so nobody else changes his data."
+  read: [5-everybody-own-data.md, "Everybody brings their own data"]
+- question: What does xUnit run at the same time?
+  options: ["Nothing", "The tests within a class", "Different test classes", "Only the red tests"]
+  right: 2
+  why: "So each class should have a database of its own."
+  read: [5-everybody-own-data.md, "Everybody brings their own data"]
+- question: Why must some tests sign in the real way?
+  options: ["It is the law", "Otherwise, nobody notices if it is broken", "It is quicker", "The cookie would be too old"]
+  right: 1
+  why: "Somebody has to check the reception, too."
+  read: [6-signing-in.md, "Signing in, the real way and the short way"]
+- question: Which way of finding a field is the most stable one?
+  options: ["`div > input:nth-child(3)`", "`#field-17`", "Its position in pixels", "By its label"]
+  right: 3
+  why: "It changes only if people see something else, too."
+  read: [7-a-real-browser.md, "With a real browser"]
+- question: What is the worst reaction to a test that is red now and then?
+  options: ["Save the message", "Run it alone a hundred times", "Run it again until it is green", "Write a task for it"]
+  right: 2
+  why: "Then a real race in the program can hide behind it."
+  read: [8-red-now-and-then.md, "Red now and then"]
+- question: Why do TaskFlow’s new tests not run in the environment “Development”?
+  options: ["The first user gets sample tasks there", "It is too slow", "It has no database", "The clock does not run there"]
+  right: 0
+  why: "So the result depended on which test came first."
+  read: [9-the-journey-of-a-task.md, "TaskFlow: the journey of a task"]
+- question: In which order do you treat an input?
+  options: ["Store, check, clean up", "Check, clean up, store", "Check, store, clean up", "Clean up, check, store"]
+  right: 3
+  why: "Otherwise, you check something else than what you store."
+  read: [9-the-journey-of-a-task.md, "TaskFlow: the journey of a task"]
+- question: What happened to the two measurements that had shown Hubble’s mistake?
+  options: ["They were lost", "They were considered to be faulty", "They were kept secret until today", "Nobody could read them"]
+  right: 1
+  why: "The main instrument was believed to be more exact. But it was wrong."
+  read: [11-the-perfect-mirror.md, "Case study: the perfect mirror"]
+- question: "Explain in one or two sentences why no small test could find the title with one letter."
+  answer: "The check counted the characters correctly, and the repository cut off the spaces correctly. Only the order of the two was wrong, and this shows up only if both work together."
+  read: [9-the-journey-of-a-task.md, "TaskFlow: the journey of a task"]
