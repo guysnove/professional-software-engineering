@@ -341,33 +341,3 @@ ch11-9:
 ch11-10:
   question: "What did Amazon win and pay with its rule, and why would you not copy it for a small team?"
   points: ["Teams became independent.", "Interfaces were good enough for strangers.", "Calls through the network are slower and can fail.", "The problem of thousands of developers does not exist in a small team."]
-ch12-1:
-  question: "Somebody asks: “Which architecture is the best one?” What do you answer?"
-  points: ["It depends on what the program must endure.", "I ask for the two or three most important demands.", "An example: many changes, many users, or a short life."]
-ch12-2:
-  question: "Explain the four layers with a restaurant, or with an example of your own."
-  points: ["Who talks to the guests.", "Who decides the steps.", "What the things are and which rules hold.", "Who delivers from outside.", "No arrow points up."]
-ch12-3:
-  question: "What does it mean to turn an arrow around?"
-  points: ["Before, the rule mentioned the detail.", "The rule says what it needs as an interface.", "The detail implements it.", "The call goes in the same direction as before."]
-ch12-4:
-  question: "How can the same use case run with a file, with a database and in a test?"
-  points: ["It knows only the port.", "Each technology has its own adapter.", "The outside chooses the adapter.", "For the use case, a test is one more caller."]
-ch12-5:
-  question: "Why is a date of a task checked in several places?"
-  points: ["Different places ask different questions.", "The form: is it a date?", "The application: is it allowed?", "The database: the last guard for the same moment."]
-ch12-6:
-  question: "What is a use case, and when would you not write a class for it?"
-  points: ["One thing that the program does for somebody.", "It does not care who asks.", "Not for a single call that is only passed on."]
-ch12-7:
-  question: "How do projects guard a border, and how do you divide an old program?"
-  points: ["A project sees only what it refers to.", "Move first, without repairing.", "The errors are the list of things to do.", "Sort them: missing packages, or wrong arrows."]
-ch12-8:
-  question: "What changed in the class that delivers messages, and what did not?"
-  points: ["It no longer knows the database.", "It asks a port with questions in its own words.", "The query is the same, but it stands in an adapter.", "The behavior for the user is the same."]
-ch12-9:
-  question: "How do you decide how much structure a program needs?"
-  points: ["Which pain do we have?", "Each step answers one.", "What does it cost each day?", "I write the decision down, with its disadvantages."]
-ch12-10:
-  question: "Why did Shopify not cut its program into many small ones?"
-  points: ["The parts were tangled.", "A network would have made each tangle slower and less safe.", "They built walls inside and let a tool check them.", "Separate programs are for other reasons."]

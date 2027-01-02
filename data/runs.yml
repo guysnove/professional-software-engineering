@@ -65,5 +65,3 @@ repository: {run: 10/Repository}
 small: {run: 10/Small}
 leaky: {run: 11/Leaky}
 indexhidden: {run: 11/IndexHidden}
-library: {run: 12/Library}
-flip: {run: 12/Flip}
