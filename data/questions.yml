@@ -314,3 +314,36 @@ ch9-9:
 ch9-10:
   - {question: "Why do the ugly parts of old code matter?", options: ["They make the program faster", "Many of them are repairs for real problems", "They show who wrote it"], right: 1, why: "Whoever throws them away meets the same problems again, one after the other."}
   - {question: "What is the main advantage of the strangler fig?", options: ["The old program can be deleted on the first day", "No tests are needed", "The program works all the time, and each new part is used at once"], right: 2, why: "You see early whether it helps, and you can stop or change direction after each part."}
+ch10-1:
+  - {question: "What is a design pattern?", options: ["A library that you install", "A proven shape of a solution, with a name", "Code that you copy and paste"], right: 1, why: "You build it yourself, and it looks a little different each time."}
+  - {question: "Which part tells you when a pattern is the wrong choice?", options: ["The price", "The name", "The year"], right: 0, why: "Each pattern costs something, such as more types and more jumps for the reader."}
+ch10-2:
+  - {question: "Two fixed cases, chosen in one place. What is the lightest good answer?", options: ["An interface with two classes", "A class that creates the strategies", "A `switch`"], right: 2, why: "Nothing more is needed. If more cases come, you can still change it."}
+  - {question: "One way to sort needs the database. Which form of strategy fits?", options: ["A class that gets the database in its constructor", "A line in a dictionary of functions", "A longer `switch`"], right: 0, why: "A class can hold what it needs. The other two would have to get it from somewhere."}
+ch10-3:
+  - {question: "What does the announcer know about its observers?", options: ["Their classes and their order", "Nothing, except that they can be called", "How long each of them takes"], right: 1, why: "This is why you can add an observer without touching the announcer."}
+  - {question: "A window is closed, but it never said `-=`. What happens?", options: ["The event does not work any more", "The compiler reports it", "It is still called, and its memory is not freed"], right: 2, why: "The announcer still holds on to it. In a program that runs long, this is a memory leak."}
+ch10-4:
+  - {question: "The settings say “emial”. What should the factory do?", options: ["Take the e-mail sender, since this is surely meant", "Throw an exception that names the unknown value", "Give back `null`"], right: 1, why: "Then the typing mistake is found in the first minute, and not weeks later."}
+  - {question: "When is `new` better than a factory?", options: ["If there is no choice and no difficult recipe", "If the class has a long name", "If the program is a web application"], right: 0, why: "A factory hides a decision or a difficulty. Without them, it hides nothing."}
+ch10-5:
+  - {question: "What does an adapter do?", options: ["It makes a class faster", "It adds a feature and keeps the interface", "It translates a foreign class into your interface"], right: 2, why: "Names, types, units: the differences are handled in one place."}
+  - {question: "Which line does not belong into the adapter for the sensor?", options: ["Turn Fahrenheit into Celsius", "Ring the bell above 30 degrees", "Read the text with a decimal point"], right: 1, why: "This is a rule of your program and not a translation."}
+ch10-6:
+  - {question: "How do you tell a decorator from an adapter?", options: ["The decorator keeps the interface", "The decorator has no constructor", "The decorator is always faster"], right: 0, why: "The caller cannot see whether there is a wrapper. An adapter changes the interface on purpose."}
+  - {question: "You want to know how slow the real service is. Where does the timer go?", options: ["Outside the cache", "It does not matter", "Inside, between the cache and the service"], right: 2, why: "Outside, it also measures the answers that come from memory, and these take almost no time."}
+ch10-7:
+  - {question: "`GetAll().Where(...).Take(5)` on a table with 1,000 rows, where `GetAll` gives back an `IEnumerable`. What travels?", options: ["5 rows", "1,000 rows", "No rows until you print them"], right: 1, why: "The filter runs in your program, after all rows have been loaded."}
+  - {question: "Which is a good reason for a repository?", options: ["Each query must be limited to the signed-in user", "It is good practice", "Each table should have a class with `GetAll`"], right: 0, why: "The rule stands in one place, and no page can forget it."}
+ch10-8:
+  - {question: "A test does not care about the log. What do you hand in?", options: ["`null`, and a check in each method", "The real log", "A null object, such as `NullLogger`"], right: 2, why: "It fits the interface and does nothing. The code needs no special case."}
+  - {question: "Why do we avoid `Settings.Instance`?", options: ["It uses too much memory", "It is a hidden global variable", "C# does not allow it any more"], right: 1, why: "Nobody sees who uses it, and a test cannot replace it. One object that is handed in does the job better."}
+ch10-9:
+  - {question: "The check runs each hour. Why does Ana get the news only once?", options: ["Each message has a key, and known keys are not sent again", "The check stops after the first message", "The e-mail program deletes the copies"], right: 0, why: "The notifier asks for the key first. And the database refuses a second row with the same user and key."}
+  - {question: "The mail server does not answer. What does Ana see?", options: ["An error page after her click", "Nothing at all", "The message in TaskFlow, but no e-mail"], right: 2, why: "Each channel has its own `try` and `catch`. The error is written to the log."}
+ch10-10:
+  - {question: "What should come first?", options: ["The pattern", "The simple version", "The interface"], right: 1, why: "When the code shows that it needs more, you refactor toward the pattern."}
+  - {question: "Which name is a warning sign?", options: ["`OrderStrategyFactoryProvider`", "`PriceList`", "`RetryingEmailSender`"], right: 0, why: "It tells you how it is built, but not what it does for the program."}
+ch10-11:
+  - {question: "What was wrong with a new `HttpClient` for each request?", options: ["It could not read answers", "It asked the directory too often", "The doors of the computer ran out under heavy load"], right: 2, why: "A socket is not free at once after the client was thrown away. With many requests, none are left."}
+  - {question: "What does the factory use again?", options: ["The part with the connections", "The answers of the other server", "The same client for all callers"], right: 0, why: "It is the expensive part. It is also retired after some time, so that a move of the service is noticed."}

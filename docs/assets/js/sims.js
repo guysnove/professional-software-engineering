@@ -801,4 +801,79 @@
       const key = el("p", "key"); key.innerHTML = '<span><i class="stale"></i> new, and in use</span> <span><i class="hit"></i> old, still in use</span>'; b.append(range("Months:", 0, 20, 6, draw), g, key, s); draw(6);
     } };
 
+  /* ---------- chapter 10 ---------- */
+  S.parts = { at: [10, 1], title: "Which part is missing?", intro: "Each card tells one part of a pattern. Name the part.",
+    run: sorter([["p", "Problem"], ["s", "Solution"], ["c", "Price"]], [
+      ["“There will be more kinds of messages, and each is delivered differently.”", "p", "This describes the situation, and not yet an answer.", { s: "Does it say what to build?", c: "Does it say what it costs?" }],
+      ["“The reader has to open one more file to see what happens.”", "c", "Each pattern costs something. Here it is the time of the reader.", { p: "This appears only after the pattern was built.", s: "It does not say what to build." }],
+      ["“One interface, and a class for each kind.”", "s", "This is the shape that you build.", { p: "It already gives an answer.", c: "It does cost something, but this sentence says what to build." }],
+      ["“If one observer is slow, the user waits for it.”", "c", "Good to know before you decide.", { p: "It is a result of the pattern.", s: "It is no instruction." }],
+      ["“The class of the vendor has other names and units than our program.”", "p", "The answer to this is often an adapter.", { s: "What should be built is not said.", c: "This is so before any pattern." }]]) };
+
+  S.lightest = { at: [10, 2], title: "How heavy must it be?", intro: "Answer the questions about your case, and see which form fits.",
+    run(b) {
+      let n = 2, p = 1, d = false; const s = say(), o = el("div", "cols"); const draw = () => { const k = n === 1 ? 0 : d || (n > 3 && p > 1) ? 3 : p > 1 || n > 3 ? 2 : 1, T = [["Nothing", "Just write it. There is no choice yet."], ["switch", "A few cases, chosen in one place. Everybody can read it."], ["Functions in a dictionary", "A new way is a new line, and all places use the same dictionary."], ["Classes with an interface", d ? "The ways need things of their own. A constructor can take them." : "Many ways, used in several places: each gets a class of its own."]]; o.replaceChildren(...T.map((t, i) => box(i === k ? "ok" : "", t[0]))); s.className = "say ok"; s.textContent = T[k][1]; };
+      b.append(range("How many ways are there?", 1, 8, 2, v => { n = v; draw(); }), range("In how many places is it chosen?", 1, 6, 1, v => { p = v; draw(); }), row(check(" One of the ways needs a database or a clock", false, v => { d = v; draw(); })), o, s); draw();
+    } };
+
+  S.radio = { at: [10, 3], title: "Who is listening?", intro: "Register the observers, and complete tasks. Watch what each of them has heard.",
+    run(b) {
+      const N = ["Log", "Counter", "Mail"], on = [true, false, false], heard = [0, 0, 0]; let n = 0; const o = el("div", "servers"), s = say();
+      const draw = t => { o.replaceChildren(...N.map((x, i) => { const d = el("div", "srv" + (on[i] ? " two" : "")); d.append(el("b", "", x), el("span", "", `heard ${heard[i]} of ${n}`)); return d; })); s.textContent = t; };
+      N.forEach((x, i) => b.append(row(check(` ${x} listens`, on[i], v => { on[i] = v; draw(v ? `${x} has registered. It hears only what comes from now on.` : `${x} has said goodbye.`); })))); b.append(row(btn("Complete a task", () => { n++; on.forEach((v, i) => { if (v) heard[i]++; }); const c = on.filter(Boolean).length; draw(c ? `Task ${n} was announced, and ${plural(c, "observer")} heard it. The line in the program is the same each time.` : `Task ${n} was announced. Nobody was listening, and nothing broke.`); }, "btn")), o, s); draw("No task has been completed yet.");
+    } };
+
+  S.kitchen = { at: [10, 4], title: "One more kind of sender", intro: "Several places create senders. A new kind comes: chat. How many places must you change, and what if you miss one?",
+    run(b) {
+      let n = 5, f = false, m = 1; const g = svg(420, 130, "Places that create senders"), s = say(); const draw = () => { const miss = f ? 0 : Math.min(m, n); g.clear(); for (let i = 0; i < n; i++) { const x = 10 + i * 50; g.add("rect", { x, y: 10, width: 42, height: 30, class: f ? "hit" : i >= n - miss ? "badhead" : "stale" }); if (f) g.add("line", { x1: x + 21, y1: 40, x2: 210, y2: 84, class: "thin" }); } if (f) { g.add("rect", { x: 160, y: 84, width: 100, height: 34, class: "stale" }); g.add("text", { x: 210, y: 106, "text-anchor": "middle", class: "w" }, "Factory"); } s.className = "say " + (miss ? "bad" : "ok"); s.textContent = f ? `You change 1 place, the factory. ${n === 1 ? "The other place asks" : `The ${n} places ask`} it and stay as they are.` : miss ? `${n} places must change, and ${miss} ${miss === 1 ? "was" : "were"} forgotten. There, chat does not work, and no compiler tells you.` : `${plural(n, "place")} must change. This time, nothing was forgotten.`; };
+      b.append(range("Places that create a sender:", 1, 8, 5, v => { n = v; draw(); }), range("You forget:", 0, 3, 1, v => { m = v; draw(); }), row(check(" Use a factory", false, v => { f = v; draw(); })), g, s); draw();
+    } };
+
+  S.plug = { at: [10, 5], title: "The vendor changes", intro: "Two vendors report the same temperature in their own way. Choose the vendor, and see what the program reads.",
+    run(b) {
+      let t = 22, v = "a", ad = true; const o = el("div", "cols"), s = say(); const draw = () => { const raw = v === "a" ? `"${(t * 9 / 5 + 32).toFixed(1)}"` : `${Math.round((t + 273.15) * 100)}`, wrong = v === "a" ? (t * 9 / 5 + 32).toFixed(1) : Math.round((t + 273.15) * 100); o.replaceChildren(box("", "The vendor says", P(raw), P(v === "a" ? "a text, in Fahrenheit" : "a whole number, in hundredths of a kelvin", "small")), box("", ad ? "The adapter" : "No adapter", P(ad ? (v === "a" ? "(number − 32) × 5 / 9" : "number / 100 − 273.15") : "–")), box(ad ? "ok" : "bad", "The program reads", P(`${ad ? t : wrong} °C`))); s.className = "say " + (ad ? "ok" : "bad"); s.textContent = ad ? `The program reads ${t} °C with both vendors. Only the adapter is different.` : `${wrong} degrees Celsius? The value was taken over without translating it.`; };
+      b.append(range("Real temperature:", -10, 40, 22, x => { t = x; draw(); }, x => x + " °C"), row(pick("Vendor:", [["a", "North"], ["b", "South"]], x => { v = x; draw(); })), row(check(" With an adapter", true, x => { ad = x; draw(); })), o, s); draw();
+    } };
+
+  S.layers = { at: [10, 6], title: "Layers around a service", intro: "Put wrappers around a service that needs 300 ms. Then ask the same question 100 times.",
+    run(b) {
+      let c = true, t = true, out = true; const o = el("div", "pipe"), s = say(); const draw = () => { const L = [["The caller", ""]]; const T = ["Timer", "hot"], C = ["Cache", "hot"]; if (t && c) L.push(...(out ? [T, C] : [C, T])); else { if (t) L.push(T); if (c) L.push(C); } L.push(["The service", ""]); o.replaceChildren(...L.map(([x, k]) => el("span", "step " + k, x))); const real = c ? 1 : 100, seen = t ? (c && !out ? 1 : 100) : 0; s.textContent = `The service was called ${real === 1 ? "once" : "100 times"}, and the waiting took ${(real * 0.3).toFixed(1)} seconds in total. ` + (t ? (seen === 1 ? "The timer saw 1 call of 300 ms. It tells how slow the service is." : c ? "The timer saw 100 calls, 3 ms on average. It tells how long the callers wait." : "The timer saw 100 calls of 300 ms.") : "Nobody measures."); };
+      b.append(row(check(" Cache", true, v => { c = v; draw(); })), row(check(" Timer", true, v => { t = v; draw(); })), row(pick("The timer is:", [["o", "outside the cache"], ["i", "inside the cache"]], v => { out = v === "o"; draw(); })), o, s); draw();
+    } };
+
+  S.desk = { at: [10, 7], title: "How many rows travel?", intro: "Choose the size of the table and how many tasks you need.", tip: "Assumptions: one row is 200 bytes, and the line carries 10 megabytes a second.",
+    run(b) {
+      const R = [100, 1000, 10000, 100000, 1000000]; let r = 1, k = 5; const g = svg(420, 92, "Rows that travel"), s = say(); const draw = () => { const n = R[r], F = x => x.toLocaleString("en-US"), w = x => Math.max(2, 400 * Math.log10(x + 1) / 6.1), time = x => { const m = x * 200 / 1e7 * 1000; return m < 1 ? "less than 1 ms" : m < 1000 ? `${Math.round(m)} ms` : `${Math.round(m / 1000)} s`; }; g.clear(); g.add("text", { x: 6, y: 16 }, `GetAll, then filter: ${F(n)} rows`); g.add("rect", { x: 6, y: 22, width: w(n), height: 16, class: "badhead" }); g.add("text", { x: 6, y: 62 }, `FirstOpen(${k}): ${F(k)} rows`); g.add("rect", { x: 6, y: 68, width: w(k), height: 16, class: "stale" }); s.textContent = `GetAll throws ${F(n - k)} rows away. Only the travel takes ${time(n)}, in place of ${time(k)}.`; };
+      b.append(range("Rows in the table:", 0, 4, 1, v => { r = v; draw(); }, v => R[v].toLocaleString("en-US")), range("Rows that you need:", 1, 50, 5, v => { k = v; draw(); }), g, el("p", "small", "Each step of the same length means about ten times as many rows."), s); draw();
+    } };
+
+  S.names = { at: [10, 8], title: "Which small pattern?", intro: "Read the situation and choose the name.",
+    run: sorter([["c", "Composite"], ["n", "Null object"], ["k", "Command"], ["t", "Template method"]], [
+      ["A menu entry can be a single dish or a whole menu. Both have a price.", "c", "A menu is a group, and it can be asked like a single dish.", { n: "Something happens here: the prices are added.", k: "Nobody stores a wish.", t: "No step is filled in." }],
+      ["Each drawing step is stored, so that it can be taken back.", "k", "A stored wish that knows the way back.", { c: "The steps are a list, but the point is that each can be undone.", n: "The steps do something.", t: "No base class is mentioned." }],
+      ["The game has a setting “no sound”. The program still calls Play().", "n", "The silent player does nothing, and no line has to check the setting.", { c: "There is no group.", k: "Nothing is stored.", t: "No step is filled in." }],
+      ["The framework opens and closes the file. You only write the method that handles one line.", "t", "The steps are fixed, and you fill one gap.", { c: "There is no group.", n: "Your method does something.", k: "Nobody stores a wish." }]]) };
+
+  S.news = { at: [10, 9], title: "Follow the news", intro: "“Call supplier” is due tomorrow. Let the check run as often as you like, and change the situation in between.",
+    run(b) {
+      let mail = true, down = false, date = 20, app = [], sent = 0, log = []; const keys = new Set(), o = el("div", "cols"), s = say();
+      const draw = t => { o.replaceChildren(box("", "In TaskFlow", ...(app.length ? app.map(x => P(x, "small")) : [P("no news", "small")])), box("", "E-mails", P(`${sent} sent`, "small")), box(log.length ? "bad" : "", "Log", ...(log.length ? log.map(x => P(x, "small")) : [P("empty", "small")]))); s.textContent = t; };
+      b.append(row(check(" Ana wants e-mails", true, v => { mail = v; draw(v ? "From now on, e-mails too." : "From now on, only in TaskFlow."); })), row(check(" The mail server is down", false, v => { down = v; draw(v ? "The mail server does not answer any more." : "The mail server works again."); })),
+        row(btn("Run the check", () => { const k = `due:7:2026-11-${date}`; if (keys.has(k)) return draw(`The key ${k} is known. Nothing is sent.`); keys.add(k); app.push(`Due November ${date}: Call supplier`); let t = `New key ${k}. The message appears in TaskFlow`; if (mail) { if (down) { log.push("e-mail failed after 3 attempts"); t += ", but the e-mail fails three times. The log says so."; } else { sent++; t += " and goes out as an e-mail."; } } else t += "."; draw(t); }, "btn"), btn("Move the date by a day", () => { if (date < 25) date++; draw(`The task is due on November ${date} now. That makes a new key.`); }, "btn alt")), o, s); draw("The check has not run yet.");
+    } };
+
+  S.earn = { at: [10, 10], title: "Has it earned its place?", intro: "Decide for each case.",
+    run: sorter([["y", "Earned"], ["n", "Leave it out"]], [
+      ["An interface for the clock. The app uses the real one, and the tests use a fake one.", "y", "There are two real users, and without it the tests would depend on the time of day.", { n: "Look at the tests: how else would they set the time?" }],
+      ["A factory for invoices. There is one kind of invoice.", "n", "Nothing is chosen. “new Invoice(…)” says the same.", { y: "Which decision does it hide?" }],
+      ["A wrapper that logs calls, around four different payment services.", "y", "One class in place of the same lines in four places.", { n: "Then the log lines stand in four classes." }],
+      ["A general repository with GetAll and Add for each table, above Entity Framework.", "n", "It does less than the layer below it, and it loads too much.", { y: "What can it do that DbSet cannot?" }],
+      ["An interface for reports, because “there may be a second kind some day”.", "n", "Wait for the second kind. Then you also know what both have in common.", { y: "Most guesses about the future are wrong." }]]) };
+
+  S.doors = { at: [10, 11], title: "Run out of doors", intro: "A program sends requests. Each new client takes a door, and the door stays taken for some time after use.", tip: "Simple model: 16,000 doors, and a used door is free again after 120 seconds. The real numbers depend on the system.",
+    run(b) {
+      let r = 50, w = "new", mv = false; const g = svg(420, 60, "Doors in use"), s = say(); const draw = () => { const used = w === "new" ? Math.min(16000, r * 120) : Math.min(r, 20), full = w === "new" && r * 120 > 16000, lost = w === "one" && mv; g.clear(); g.add("rect", { x: 6, y: 12, width: 408, height: 30, class: "hit" }); g.add("rect", { x: 6, y: 12, width: Math.max(2, 408 * used / 16000), height: 30, class: full ? "badhead" : "stale" }); s.className = "say " + (full || lost ? "bad" : "ok"); s.textContent = (full ? `All 16,000 doors are taken after about ${Math.round(16000 / r)} seconds. Further requests fail.` : w === "new" ? `About ${used.toLocaleString("en-US")} of 16,000 doors are taken, for ${r} requests a second.` : `About ${used} doors are enough, because the connections are used again.`) + (mv ? (lost ? " But the service has moved, and the open connection still goes to the old computer." : w === "fac" ? " The service has moved. After two minutes at most, new connections find it." : " The service has moved, and new connections find it at once.") : ""); };
+      b.append(row(pick("How:", [["new", "a new client each time"], ["one", "one client forever"], ["fac", "the factory"]], v => { w = v; draw(); })), range("Requests a second:", 10, 500, 50, v => { r = v; draw(); }), row(check(" The service moves to another computer", false, v => { mv = v; draw(); })), g, s); draw();
+    } };
+
 })();

@@ -535,3 +535,59 @@
   name: strangler fig
   chapter: 9
   meaning: Replacing an old program part by part, until nothing asks the old one any more.
+- id: design-pattern
+  name: design pattern
+  chapter: 10
+  meaning: A proven answer to a problem that comes up again and again, with a name.
+- id: strategy
+  name: strategy
+  chapter: 10
+  meaning: Several ways to do one job behind the same interface.
+- id: observer
+  name: observer
+  chapter: 10
+  meaning: Somebody who is told when something has happened, without the announcer knowing him.
+- id: event
+  name: event
+  chapter: 10
+  meaning: The way in C# to announce something to all who have registered.
+- id: memory-leak
+  name: memory leak
+  chapter: 10
+  meaning: Memory that is not needed any more but is not freed.
+- id: factory
+  name: factory
+  chapter: 10
+  meaning: One place that decides which object is created, and how.
+- id: adapter
+  name: adapter
+  chapter: 10
+  meaning: A small class that translates a foreign class into the interface that you expect.
+- id: decorator
+  name: decorator
+  chapter: 10
+  meaning: A wrapper with the same interface that adds something and calls the inner object.
+- id: repository
+  name: repository
+  chapter: 10
+  meaning: A class that gives the program its stored things and hides the queries.
+- id: composite
+  name: composite
+  chapter: 10
+  meaning: A group with the same interface as its members.
+- id: null-object
+  name: null object
+  chapter: 10
+  meaning: An object that fits the interface and does nothing.
+- id: anti-pattern
+  name: anti-pattern
+  chapter: 10
+  meaning: A solution that looks good at first and causes trouble again and again.
+- id: socket
+  name: socket
+  chapter: 10
+  meaning: A connection point of a computer. There is a limited number of them.
+- id: dns
+  name: DNS
+  chapter: 10
+  meaning: The directory of the internet. It translates names into the numbers of computers.

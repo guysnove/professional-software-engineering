@@ -56,3 +56,10 @@ legacy: {run: 09/Legacy}
 clean: {run: 09/Clean}
 compare: {run: 09/Compare}
 cent: {run: 09/Cent}
+strategy: {run: 10/Strategy}
+observer: {run: 10/Observer}
+factory: {run: 10/Factory}
+adapter: {run: 10/Adapter}
+decorator: {run: 10/Decorator}
+repository: {run: 10/Repository}
+small: {run: 10/Small}

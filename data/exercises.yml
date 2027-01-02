@@ -1103,3 +1103,106 @@ keep-behavior:
     - {label: "only a name", add: 'Console.WriteLine("[" + Label("Ben", null, 0) + "]");', say: "gives [Ben]", lines: ["[Ben]"], hint: "No space before or after the name."}
     - {label: "a title of one space", add: 'Console.WriteLine("[" + Label("Ben", " ", 0) + "]");', say: "gives [  Ben], with two spaces", lines: ["[  Ben]"], hint: "Today, a title of one space is kept. Keep it, although it looks wrong."}
     - {label: "It is shorter", add: 'Console.WriteLine("[" + Label("Eva", "", 1) + "]");', say: "gives [Eva *], without a loop", lines: ["[Eva *]"], code: "^(?![\\s\\S]*\\bfor\\b)", hint: "The result is right. Now replace the loop."}
+shipping-ways:
+  chapter: 10
+  title: Ways to ship
+  task: "Write `Price` with a dictionary of functions. `pickup` costs 0. `post` costs 4 plus 0.5 for each kg. `courier` costs 2 for each kg, but at least 12. An unknown way throws an `ArgumentException`."
+  start: |
+    decimal Price(string way, decimal weight)
+    {
+        return 0;
+    }
+
+    Console.WriteLine(Price("post", 10));
+  hints:
+    - "`var ways = new Dictionary<string, Func<decimal, decimal>> { [\"pickup\"] = weight => 0, ... };`"
+    - "`Math.Max(12, weight * 2)` gives at least 12."
+    - "`ways.TryGetValue(way, out var calculate)` tells you whether the way is known."
+  solution: 10/Shipping
+  tests:
+    - {label: "post, 10 kg", add: 'Console.WriteLine(Price("post", 10));', say: "costs 9", num: [9], hint: "4 + 10 * 0.5"}
+    - {label: "courier, 3 kg and 10 kg", add: 'Console.WriteLine($"{Price("courier", 3):0} {Price("courier", 10):0}");', say: "costs 12 and 20", lines: ["12 20"], hint: "3 kg would be 6, but the courier takes at least 12."}
+    - {label: "pickup", add: 'Console.WriteLine(Price("pickup", 50));', say: "costs 0", num: [0], hint: "Whoever picks it up pays nothing."}
+    - {label: "an unknown way", add: 'try { Price("pigeon", 1); Console.WriteLine("accepted"); } catch (ArgumentException) { Console.WriteLine("refused"); }', say: "is refused with an ArgumentException", lines: ["refused"], hint: "Do not guess. Throw an `ArgumentException` with a clear message."}
+station-event:
+  chapter: 10
+  title: The weather station
+  task: "Give `Station` an event `Measured` that hands out the measured value. `Measure(value)` raises it. It must also work if nobody listens."
+  start: |
+    var station = new Station();
+    station.Measure(25);
+
+    class Station
+    {
+        public void Measure(int value)
+        {
+        }
+    }
+  hints:
+    - "`public event Action<int>? Measured;`"
+    - "`Measured?.Invoke(value);` does nothing if nobody has registered."
+  solution: 10/Station
+  tests:
+    - {label: "one listener", add: 'var s1 = new Station(); s1.Measured += v => Console.WriteLine($"heard {v}"); s1.Measure(33);', say: "hears 33", lines: ["heard 33"], hint: "Raise the event in `Measure`, with the value."}
+    - {label: "two listeners", add: 'var s2 = new Station(); int sum = 0; s2.Measured += v => sum += v; s2.Measured += v => sum += v; s2.Measure(5); Console.WriteLine(sum);', say: "both hear it: 10", num: [10], hint: "An `event` keeps all the listeners."}
+    - {label: "nobody listens", add: 'new Station().Measure(1); Console.WriteLine("fine");', say: "nothing breaks", lines: ["fine"], hint: "Without `?.`, an event without listeners throws an exception."}
+    - {label: "after the goodbye", add: 'var s3 = new Station(); int n = 0; Action<int> f = v => n++; s3.Measured += f; s3.Measure(1); s3.Measured -= f; s3.Measure(1); Console.WriteLine(n);', say: "it is not called any more: 1", num: [1], hint: "Use a real `event`, then `-=` works by itself."}
+retry-wrapper:
+  chapter: 10
+  title: Try again
+  task: "Write the decorator `Retrying`. It calls the inner sender. If that throws an `IOException`, it tries again, up to `attempts` calls in total. After the last one, the exception goes out to the caller."
+  start: |
+    Console.WriteLine(new Retrying(new Shaky(2), 3).Send("Hello"));
+
+    interface ISender { string Send(string text); }
+
+    class Shaky(int failures) : ISender
+    {
+        public int Calls { get; private set; }
+        public string Send(string text) => ++Calls <= failures ? throw new IOException("no answer") : "sent: " + text;
+    }
+
+    class Retrying(ISender inner, int attempts) : ISender
+    {
+        public string Send(string text)
+        {
+            return inner.Send(text);
+        }
+    }
+  hints:
+    - "A loop with `try` and `catch (IOException)` inside. If it works, `return` leaves the loop."
+    - "`catch (IOException) when (i < attempts)` catches it only while attempts are left."
+  solution: 10/Retry
+  tests:
+    - {label: "two failures, three attempts", add: 'var a = new Shaky(2); Console.WriteLine(new Retrying(a, 3).Send("Hi") + " " + a.Calls);', say: "is sent with the third call", lines: ["sent: Hi 3"], hint: "Call `inner.Send` again after an `IOException`."}
+    - {label: "it works at once", add: 'var b = new Shaky(0); new Retrying(b, 3).Send("Hi"); Console.WriteLine(b.Calls);', say: "needs 1 call", num: [1], hint: "Leave the loop when it has worked, or the message is sent three times."}
+    - {label: "it fails each time", add: 'var c = new Shaky(99); try { new Retrying(c, 3).Send("Hi"); Console.WriteLine("quiet"); } catch (IOException) { Console.WriteLine("told after " + c.Calls); }', say: "the caller is told after 3 calls", lines: ["told after 3"], hint: "After the last attempt, do not catch the exception any more."}
+    - {label: "two wrappers", add: 'var d = new Shaky(3); Console.WriteLine(new Retrying(new Retrying(d, 2), 2).Send("Hi") + " " + d.Calls);', say: "two wrappers around each other make up to 4 calls", lines: ["sent: Hi 4"], hint: "It works if `Retrying` only uses the interface `ISender`."}
+oven-adapter:
+  chapter: 10
+  title: The old oven
+  task: "Your program expects an `IOven` with Celsius. The old oven wants a text in Fahrenheit, such as `356F`. Write the adapter. It keeps the answer of the oven in `Log`. Fahrenheit is Celsius × 9 / 5 + 32."
+  start: |
+    var oven = new OvenAdapter(new OldOven());
+    oven.SetCelsius(180);
+    Console.WriteLine(oven.Log);
+
+    interface IOven { void SetCelsius(int degrees); }
+
+    class OldOven { public string Turn(string knob) => "knob at " + knob; }
+
+    class OvenAdapter(OldOven oven) : IOven
+    {
+        public string Log { get; private set; } = "";
+        public void SetCelsius(int degrees)
+        {
+        }
+    }
+  hints:
+    - "First calculate: `degrees * 9 / 5 + 32`."
+    - 'Then make the text: `(degrees * 9 / 5 + 32) + "F"`, and hand it to `oven.Turn`.'
+  solution: 10/Kitchen
+  tests:
+    - {label: "180 degrees", add: 'var o1 = new OvenAdapter(new OldOven()); o1.SetCelsius(180); Console.WriteLine(o1.Log);', say: "turns the knob to 356F", lines: ["knob at 356F"], hint: "180 × 9 / 5 + 32 = 356. Do not forget the F."}
+    - {label: "200 degrees", add: 'var o2 = new OvenAdapter(new OldOven()); o2.SetCelsius(200); Console.WriteLine(o2.Log);', say: "turns the knob to 392F", lines: ["knob at 392F"], hint: "Multiply first, and then divide: with whole numbers, `9 / 5` alone gives 1."}
+    - {label: "through the interface", add: 'IOven o3 = new OvenAdapter(new OldOven()); o3.SetCelsius(0); Console.WriteLine(((OvenAdapter)o3).Log);', say: "0 degrees are 32F", lines: ["knob at 32F"], hint: "0 × 9 / 5 + 32 = 32."}

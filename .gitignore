@@ -4,3 +4,4 @@ tools/browser-csharp/**/bin/
 tools/browser-csharp/**/obj/
 tools/browser-csharp/out/
 *.received.txt
+mail-outbox/

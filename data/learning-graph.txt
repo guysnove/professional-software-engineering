@@ -225,3 +225,15 @@ interest | Repair and Interest | 9/8 | technical-debt price-question
 hotspot | Hotspot | 9/8 | interest complexity-number
 approve-file | Read Before You Approve | 9/9 | golden-master
 strangler | Part by Part | 9/10 | parallel-change rewrite-repair
+@ DEC | Deciding
+design-pattern | Design Pattern | 10/1 | ocp trade-off
+strategy | Strategy | 10/2 | design-pattern code-to-data
+observer | Observer | 10/3 | design-pattern coupling
+factory | Factory | 10/4 | strategy comp-root
+adapter | Adapter | 10/5 | design-pattern dip
+decorator | Decorator | 10/6 | adapter composition
+repository | Repository | 10/7 | design-pattern count-in-db
+null-object | Null Object and Composite | 10/8 | strategy
+message-key | The Same News Once | 10/9 | observer decorator
+lightest | The Lightest Answer | 10/10 | design-pattern enough-abstraction
+pooled | A Factory for a Difficult Recipe | 10/11 | factory decorator

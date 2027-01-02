@@ -278,3 +278,36 @@ ch9-9:
 ch9-10:
   question: "Your team wants to rewrite an old program. Which questions do you ask?"
   points: ["What is the real problem, and is it everywhere or in one part?", "Can the users wait so long?", "Do we know all the special cases?", "Can we replace it part by part?"]
+ch10-1:
+  question: "Take one of the patterns from Chapter 8 and describe its four parts."
+  points: ["The name.", "The problem that it solves.", "The shape of the solution.", "What it costs."]
+ch10-2:
+  question: "Explain strategy with an example from daily life, and say when a `switch` is enough."
+  points: ["One job, and several ways.", "The user of it does not notice which way is used.", "A `switch` is enough for a few fixed cases in one place."]
+ch10-3:
+  question: "What is good about an observer, and what is the price?"
+  points: ["New reactions without changing the announcer.", "You do not see at once what happens next.", "A slow or broken observer affects the others.", "Registrations must be taken back."]
+ch10-4:
+  question: "Why should only one place know which class is created?"
+  points: ["A new class means one change.", "The others know only the interface.", "Difficult settings have one place.", "Unknown names are reported clearly."]
+ch10-5:
+  question: "Your program uses a foreign library for maps. What goes into the adapter, and what does not?"
+  points: ["Names, types and units are translated inside.", "Errors of the library become errors of ours.", "Rules of the business stay outside.", "No types of the library show through."]
+ch10-6:
+  question: "Explain why the order of a cache and a timer matters."
+  points: ["Outside, the timer sees each call.", "Inside, it sees only calls to the real service.", "Both can be right.", "It depends on the question."]
+ch10-7:
+  question: "Why was the tidy general repository the worse one?"
+  points: ["It loads all rows, and then the program filters.", "The result is right, so nobody notices.", "The special method lets the database do the work.", "I would see the difference in the SQL."]
+ch10-8:
+  question: "Explain null object and composite with one example."
+  points: ["Both have the same interface as the real thing.", "One does nothing, and the other hands on to many.", "The caller needs no special case."]
+ch10-9:
+  question: "Follow one message: Ana clicks “Done”. What happens until the e-mail is written?"
+  points: ["The controller announces the completed task.", "The observer finds the tasks that are free now.", "The factory builds the message, and the notifier checks the key.", "Each wanted channel delivers it, and the e-mail is tried up to three times."]
+ch10-10:
+  question: "How do you decide whether a pattern has earned its place?"
+  points: ["Which problem does it solve today, or clearly soon?", "What would be the lighter answer?", "How many files must a reader open?", "I can also take a pattern out again."]
+ch10-11:
+  question: "What were the two wrong ways, and how does the factory avoid both?"
+  points: ["A new client each time used up the sockets.", "One client forever did not notice when a service moved.", "The factory uses the connections again.", "It replaces them after some time."]

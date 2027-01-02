@@ -46,6 +46,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [7](chapters/ch07/9-let-tools-help.md) | A shared style, no warnings, and an automatic check that keeps it so | 76 | [taskflow-ch07](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch07) |
 | [8](chapters/ch08/9-two-doors.md) | The rules for a new task in classes of their own, the same for the form and the API | 87 | [taskflow-ch08](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch08) |
 | [9](chapters/ch09/9-the-largest-class.md) | The largest class is smaller, a list of technical debts, and more tests. Users see no difference | 95 | [taskflow-ch09](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch09) |
+| [10](chapters/ch10/9-news-from-taskflow.md) | Notifications: a task is due soon, or can start now. In TaskFlow, and by e-mail if you like | 109 | [taskflow-ch10](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch10) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

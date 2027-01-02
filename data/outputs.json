@@ -47,5 +47,12 @@
  "legacy": "Total: 8.00 (3-5 days)\nTotal: 31.50 (2-3 days)\nFree shipping (5-8 days)\nExpress is not available for BR\n",
  "clean": "Answer { Total = 35, Days = 2-3 days, Problem =  }\nAnswer { Total = 0, Days = , Problem = Express is not available for BR }\nTotal: 35.00 (2-3 days)\n",
  "compare": "cleaned up: 11,520 the same, 0 different\ncoupons ignore capitals: 9,960 the same, 1,560 different\n    first: US -1 kg, coupon half, 0 items: Total: 3.80 (3-5 days) -> Total: 1.90 (3-5 days)\ndecimal in place of double: 11,392 the same, 128 different\n    first: US 7.3 kg, coupon none, 11 items: Total: 32.67 (1-2 days) -> Total: 32.68 (1-2 days)\n",
- "cent": "as double:  32.674999999999997 is rounded to 32.67\nas decimal: 32.675 is rounded to 32.68\n"
+ "cent": "as double:  32.674999999999997 is rounded to 32.67\nas decimal: 32.675 is rounded to 32.68\n",
+ "strategy": "day       Call Ben | Write report | Book train\npriority  Book train | Write report | Call Ben\nfunction  Call Ben | Write report | Book train\nswitch    Call Ben | Write report | Book train\n",
+ "observer": "  log: Book train\n  log: Call Ben\nThe counter has seen 2.\n  log: Write report\nThe counter has seen 2.\n",
+ "factory": "E-mail to Sam: Due today: Write report\nSMS to Sam: Due today: Write rep…\nProblem: There is no sender with the name 'pigeon'.\n",
+ "adapter": "The sensor says 71.6 °F, and our program reads 22 °C.\n",
+ "decorator": "timer outside  10800 USD, slow calls: 1, the timer saw 1000 calls\ntimer inside   10800 USD, slow calls: 1, the timer saw 1 calls\n",
+ "repository": "GetAll, then filter: 1, 2, 3, 5, 6   rows loaded: 1000\nFirstOpen(5):        1, 2, 3, 5, 6   rows loaded: 5\n",
+ "small": "Mail    [mail: Ready!]\nAll     [mail: Ready!] [phone: Ready!]\nNobody\n"
 }

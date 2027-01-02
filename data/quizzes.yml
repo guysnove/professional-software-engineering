@@ -575,3 +575,67 @@
 - question: "Explain in one or two sentences why a golden master is a better net than your own memory."
   answer: "It asks the old code itself and compares thousands of answers in a moment, also for cases that you would not have thought of. We guessed 75.65 for one parcel, and the code said 99.88."
   read: [2-build-the-net.md, "First build the net"]
+10:
+- question: Several ways to deliver a message, and more will come. Which pattern fits?
+  options: ["Repository", "Adapter", "Strategy", "Null object"]
+  right: 2
+  why: "One job, several ways, one interface. TaskFlow’s channels are built like this."
+  read: [2-strategy.md, "Strategy: one job, several ways"]
+- question: “When an order is paid, also update the stock, and later perhaps more.” Which pattern can help?
+  options: ["Observer", "Factory", "Adapter", "Builder"]
+  right: 0
+  why: "The order announces it, and each reaction is a class of its own."
+  read: [3-observer.md, "Observer: tell whoever wants to know"]
+- question: What does `?.` do in `Completed?.Invoke(title)`?
+  options: ["It asks the user", "It calls the listeners twice", "It removes the listeners", "It avoids an exception if nobody has registered"]
+  right: 3
+  why: "An event without listeners is `null`."
+  read: [3-observer.md, "Observer: tell whoever wants to know"]
+- question: Which sentence describes a factory?
+  options: ["It adds something to a call", "One place decides which class is created", "It translates units", "It tells others about changes"]
+  right: 1
+  why: "The others ask there and get an interface."
+  read: [4-factory.md, "Factory: one place that creates"]
+- question: A library gives temperatures as a text in Fahrenheit, and you need a number in Celsius. What do you write?
+  options: ["A decorator", "An observer", "An adapter", "A repository"]
+  right: 2
+  why: "It changes the interface and translates the values, in one place."
+  read: [5-adapter.md, "Adapter: make it fit"]
+- question: Why can you put several decorators around each other?
+  options: ["Each one has the same interface as the thing inside", "They all inherit from each other", "The compiler sorts them", "They know each other’s names"]
+  right: 0
+  why: "So a decorator can wrap another decorator without noticing it."
+  read: [6-decorator.md, "Decorator: the same, and a little more"]
+- question: A cache stands outside a timer. 1,000 equal questions come. What does the timer see?
+  options: ["1,000 calls", "No calls", "999 calls", "1 call"]
+  right: 3
+  why: "The cache answers all except the first."
+  read: [6-decorator.md, "Decorator: the same, and a little more"]
+- question: What is the problem with `GetAll()` in a repository?
+  options: ["It does not compile with large tables", "All rows travel, even if you need five", "It gives wrong results with a filter", "It can be called only once"]
+  right: 1
+  why: "The result is right, which is why this problem often stays hidden."
+  read: [7-repository.md, "Repository: hide the right things"]
+- question: Why did TaskFlow not start with the two lines for the e-mail sender?
+  options: ["The mail server was missing", "There were too many classes", "The wrapper got itself as the inner sender", "The adapter was too slow"]
+  right: 2
+  why: "Whoever asks for the interface gets the last registration, and this was the wrapper."
+  read: [9-news-from-taskflow.md, "TaskFlow sends news"]
+- question: What does TaskFlow need for a new channel?
+  options: ["A new class and a registration", "Changes in both controllers", "A new notifier", "Changes in each observer"]
+  right: 0
+  why: "The notifier gets a list of channels and does not know which ones."
+  read: [9-news-from-taskflow.md, "TaskFlow sends news"]
+- question: An interface has had one class behind it for three years, and the tests have no fake. What does this tell you?
+  options: ["The design is very good", "More classes should be written", "The tests are too slow", "The interface has probably not earned its place"]
+  right: 3
+  why: "It costs a jump for each reader and gives nothing back."
+  read: [10-when-to-leave-it-out.md, "When to leave it out"]
+- question: Why does the factory for `HttpClient` retire its connections after some time?
+  options: ["To save electricity", "So that it notices when a service has moved", "Because they get slower each minute", "To count the requests"]
+  right: 1
+  why: "New connections ask the directory again."
+  read: [11-two-wrong-ways.md, "Case study: two wrong ways and a factory"]
+- question: "Explain in one or two sentences why you should begin with the simple version and not with the pattern."
+  answer: "Most guesses about later wishes are wrong, and a pattern costs something from the first day. Simple code is easy to change into a pattern when the need is real."
+  read: [10-when-to-leave-it-out.md, "When to leave it out"]
