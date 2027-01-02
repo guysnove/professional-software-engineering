@@ -1,6 +1,6 @@
 # Chapter 29: a systemd service for TaskFlow on a Linux server (copy to /etc/systemd/system/).
 # Then: sudo systemctl enable --now taskflow     Logs: journalctl -u taskflow -f
-# (Not run in the video: shown as a typical example.)
+# (Not run for this book: a typical example.)
 [Unit]
 Description=TaskFlow (ASP.NET Core)
 After=network.target

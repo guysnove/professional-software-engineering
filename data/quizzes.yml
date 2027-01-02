@@ -703,3 +703,67 @@
 - question: "Explain in one or two sentences why you should cut a program by decisions and not by steps."
   answer: "The steps all need the same knowledge, such as how the data is stored, so a change of it touches all of them. If each module hides one decision, a change of this decision stays inside one module."
   read: [6-two-ways-to-cut.md, "Two ways to cut"]
+12:
+- question: What does the dependency rule say?
+  options: ["Each class needs an interface", "Code for rules does not depend on code for details", "Code may depend only on packages", "The web may not call the application"]
+  right: 1
+  why: "Details may know the rules, but not the other way around."
+  read: [3-turn-the-arrow.md, "Turn the arrow around"]
+- question: The class X “depends on” the class Y. What does this mean here?
+  options: ["X is called by Y at some time", "X was written later than Y", "X is stored next to Y", "X mentions Y by name in its code"]
+  right: 3
+  why: "So a change of Y can force a change of X. Who calls whom is another question."
+  read: [3-turn-the-arrow.md, "Turn the arrow around"]
+- question: Which layer may know how an e-mail is sent?
+  options: ["Infrastructure", "Domain", "Application", "None of them"]
+  right: 0
+  why: "The application decides that and to whom something is sent. How it is done is a detail."
+  read: [2-four-floors.md, "Four floors"]
+- question: What is an adapter in this architecture?
+  options: ["A page that fits on the phone", "A rule that concerns one thing", "A link between a port and a technology", "A list of all classes in a project"]
+  right: 2
+  why: "For example `EfNotificationQueries`, which answers the questions with Entity Framework."
+  read: [4-a-small-library.md, "A small library"]
+- question: Why does `LendBook` get the date handed in?
+  options: ["So that a test can choose the day", "Because `DateTime` is slow", "Because the domain forbids dates", "So that the output is shorter"]
+  right: 0
+  why: "Otherwise you would have to wait 22 days to test an overdue book."
+  read: [4-a-small-library.md, "A small library"]
+- question: “Is this a date at all?” Where is this checked first?
+  options: ["In the domain", "In the web", "In the database", "In the use case"]
+  right: 1
+  why: "It is a question about the form of the input."
+  read: [5-where-the-rules-live.md, "Where the rules live"]
+- question: Why do `TaskItem` and `TaskDto` both exist?
+  options: ["One of them was forgotten", "One of them is faster to load", "One of them is only for tests", "They change for different reasons"]
+  right: 3
+  why: "Separate the shapes at the border to others."
+  read: [5-where-the-rules-live.md, "Where the rules live"]
+- question: A third door for completing tasks is built. What does it have to do?
+  options: ["Copy the three steps", "Ask the database", "Call the use case", "Write its own announcement"]
+  right: 2
+  why: "Then nothing can be forgotten, because the steps do not stand in the doors."
+  read: [6-one-thing-it-does.md, "One thing it does"]
+- question: What do you do first when you divide an old program into projects?
+  options: ["Move the files without repairing anything", "Repair all mistakes", "Write it anew", "Give each class an interface"]
+  right: 0
+  why: "Then the difference shows only moves, and the compiler writes the list of things to do."
+  read: [7-the-compiler-stands-guard.md, "The compiler stands guard"]
+- question: The application needs the package of Entity Framework “so that it compiles”. What is this?
+  options: ["A normal solution", "A mistake of the compiler", "A task for the web", "A detail that gets into the layer of the rules"]
+  right: 3
+  why: "It compiles, and the border is gone. A test in TaskFlow notices it."
+  read: [8-taskflow-in-four-projects.md, "TaskFlow in four projects"]
+- question: Which sentence belongs into a decision record?
+  options: ["“This is the best solution.”", "“A new field now touches up to three projects.”", "“Everybody was enthusiastic.”", "“See the code.”"]
+  right: 1
+  why: "A disadvantage that was known and accepted. Later readers need exactly this."
+  read: [9-how-much-of-it.md, "How much of it?"]
+- question: What did Shopify do with its large, tangled program?
+  options: ["It threw it away", "It cut it into hundreds of small programs", "It built walls inside and let a tool check them", "It hired more testers"]
+  right: 2
+  why: "It is still one program, sorted by business, with doors between the parts."
+  read: [10-walls-in-one-house.md, "Case study: walls in one house"]
+- question: "Explain in one or two sentences how a class with a rule can use a database without knowing it."
+  answer: "It asks an interface that belongs to it and is written in its own words. Outside, an adapter implements this interface with the database, and one place at the start puts the two together."
+  read: [3-turn-the-arrow.md, "Turn the arrow around"]

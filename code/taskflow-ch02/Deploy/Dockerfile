@@ -1,6 +1,6 @@
 # Chapter 29: a container image for TaskFlow. Build from the ch29/code folder:
 #   docker build -f Deploy/Dockerfile -t taskflow .
-# (Not built in the video: the recording environment couldn't download Microsoft's base images.)
+# (Not built for this book. Try it out with Docker on your computer.)
 
 # Stage 1: build and publish with the full SDK
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build

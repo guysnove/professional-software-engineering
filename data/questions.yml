@@ -377,3 +377,33 @@ ch11-9:
 ch11-10:
   - {question: "Which cut of the index fits “each team hides its tables”?", options: ["The first, by steps", "The second, by decisions", "Neither"], right: 1, why: "How a team stores its data is a decision that it hides behind its interface."}
   - {question: "Why should TaskFlow not become five programs now?", options: ["C# does not allow it", "Five programs are always faster", "The price is high, and a small team has little use for it"], right: 2, why: "Networks, tracing and stable interfaces cost much. They pay off when many teams get in each other’s way."}
+ch12-1:
+  - {question: "What decides most about the architecture?", options: ["Which features the users have asked for", "What the program must endure", "Which language and which tools are used"], right: 1, why: "Nearly each structure can offer the features. The other demands make the difference."}
+  - {question: "We divide the code into four projects. How many programs run afterwards?", options: ["Still one", "Four", "It depends on the number of users"], right: 0, why: "Where the code stands and where it runs are two questions."}
+ch12-2:
+  - {question: "Which layer knows the status code 404?", options: ["The domain", "The application", "The web"], right: 2, why: "The application says “there is none”. The web turns this into an answer for the browser."}
+  - {question: "“A task is overdue if it is open and its date has passed.” Where does this belong?", options: ["In the domain", "In the infrastructure", "In the view"], right: 0, why: "It is a rule about one task, and it is true on each page and in each job."}
+ch12-3:
+  - {question: "To whom does the interface `IMessages` belong?", options: ["To the mail program", "To the rule that needs it", "To nobody"], right: 1, why: "It says what the rule needs, in its words. This is what turns the arrow around."}
+  - {question: "After turning the arrow: who calls whom while the program runs?", options: ["Now the mail program calls the rule", "Nobody calls anybody directly any more", "The rule calls the mail, as before"], right: 2, why: "Only the names in the code point in the other direction."}
+ch12-4:
+  - {question: "What is a port?", options: ["An interface that says what the inside needs", "A class that talks to the database", "A number for the network"], right: 0, why: "The adapter outside fits into it. (The number for the network is also called port, but it is something else.)"}
+  - {question: "For a use case, what is a test?", options: ["Something that it must know about", "One more caller, like a page or a timer", "An adapter for the database"], right: 1, why: "It does not care who asks."}
+ch12-5:
+  - {question: "“Who has an overdue book gets no new one.” Where does it belong?", options: ["On the class `Loan`, like the last day", "In the database, as a rule for the table", "In the use case for lending"], right: 2, why: "One loan cannot know about the others."}
+  - {question: "Why does the database also have a rule against two equal addresses, if we check before?", options: ["Two requests can come in the same moment", "The check before is always wrong", "It makes queries slower"], right: 0, why: "Both ask, and both hear “free”. Only the database sees both."}
+ch12-6:
+  - {question: "When did TaskFlow make a class for a use case?", options: ["For each page", "When two doors needed the same steps", "For each table"], right: 1, why: "Three steps stood in the page and in the API. Now they exist once."}
+  - {question: "Which line does not belong into a use case?", options: ["`await events.CompletedAsync(taskId);`", "`if (!await tasks.MarkDoneAsync(taskId)) return false;`", "`return RedirectToAction(\"Index\");`"], right: 2, why: "This is an answer for a browser. The API and a timer could not use it."}
+ch12-7:
+  - {question: "Why can `TaskFlow.Application` not use the database any more?", options: ["Its project does not refer to it", "The database has a password now", "A comment in the code forbids it"], right: 0, why: "For its code, these classes do not exist. The line does not compile."}
+  - {question: "After the move, there are 33 errors. What do you do?", options: ["Add the reference, and they disappear", "Sort them, and repair one class after the other", "Undo everything"], right: 1, why: "They show what was mixed up. Some need only a package, and some need a port."}
+ch12-8:
+  - {question: "Why does `Data` use `Services` now, and no longer the other way around?", options: ["Somebody made a mistake during the move", "The folder `Services` became too large", "`Data` implements the ports of the services"], right: 2, why: "The detail follows the rule. This is the arrow that we wanted to turn."}
+  - {question: "What stayed in `AccountService`?", options: ["Rules, such as the lock", "The queries for the tables", "The form for signing in"], right: 0, why: "Storing went into an adapter. What is allowed is still decided here."}
+ch12-9:
+  - {question: "When are several projects worth it?", options: ["From the first day", "When the borders are clear and no longer move", "When there are more than ten files"], right: 1, why: "Before, each move of a class would cost more, and you would get nothing for it."}
+  - {question: "What makes a decision record trustworthy?", options: ["It is long and has many pictures", "It was signed by the boss", "It names the disadvantages, too"], right: 2, why: "Then later readers can see whether the reasons still hold."}
+ch12-10:
+  - {question: "Two parts are tangled. What happens if you put a network between them?", options: ["They stay tangled, and calls can fail", "They are untangled by the network", "They become faster and safer"], right: 0, why: "First untangle, and then separate, if it is still necessary."}
+  - {question: "What makes a monolith modular?", options: ["It runs on several computers at once", "Strong walls inside, with small doors", "It is cut into many small programs"], right: 1, why: "It is still one program that is built and released as a whole."}

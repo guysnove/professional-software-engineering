@@ -946,4 +946,70 @@
       b.append(range("Teams:", 1, 40, 5, draw), g, s); draw(5);
     } };
 
+  /* ---------- chapter 12 ---------- */
+  S.endure = { at: [12, 1], title: "What matters most?", intro: "Choose a program. Which demands would you put first?",
+    run(b) {
+      const D = ["Easy to change", "Easy to test", "Fast", "Safe", "Can grow", "Quickly finished"], P = [["A program that buys and sells shares in a millionth of a second", [2, 3], "Here, speed decides, and mistakes cost money. People accept code that is harder to read."], ["TaskFlow: it will get new wishes for years", [0, 1], "Each change must be cheap, and you must see at once whether something broke."], ["A page for a party next Saturday", [5], "On Sunday, it is thrown away. Each wall would be a waste."], ["A new game that may have ten million players on the first day", [4, 2], "If it cannot grow, the first day is also the last."], ["Patient files of a hospital", [3, 1], "Nobody else may see them, and nothing may get lost."]]; let p = 1; const on = new Set(), o = el("div"), s = say();
+      const draw = () => { o.replaceChildren(...D.map((d, i) => row(check(" " + d, on.has(i), v => { v ? on.add(i) : on.delete(i); judge(); })))); judge(); }, judge = () => { const [, g, t] = P[p], hit = g.filter(x => on.has(x)).length, n = on.size; s.className = "say " + (n && hit === g.length && n <= 3 ? "ok" : ""); s.textContent = !n ? "Choose one to three." : n > 3 ? "If everything is important, nothing decides. Choose at most three." : hit === g.length ? t : `${hit} of the ${g.length} that we would name.`; };
+      b.append(row(pick("Program:", P.map((x, i) => [i, x[0]]), v => { p = +v; on.clear(); draw(); })), o, s); b.querySelector("select").value = 1; draw();
+    } };
+
+  S.floorplan = { at: [12, 2], title: "On which floor does it belong?", intro: "Put each piece of TaskFlow on its floor.",
+    run: sorter([["w", "Web"], ["a", "Application"], ["d", "Domain"], ["i", "Infrastructure"]], [
+      ["IsDueSoon(today, days)", "d", "A rule about one task.", { w: "Each page would have its own version.", a: "It concerns only one task, so it can stand on the task.", i: "It has nothing to do with technology." }],
+      ["The redirect back to the list after a click", "w", "Only browsers know redirects.", { a: "The API would not want a redirect.", d: "A task knows nothing about pages.", i: "It is the answer to the visitor." }],
+      ["Mark the task, then announce it", "a", "A thing that TaskFlow does, in steps.", { w: "Then the API would have to repeat it.", d: "A task does not know who listens.", i: "No technology is decided here." }],
+      ["INSERT INTO Notifications …", "i", "The language of one certain kind of database.", { w: "The page would depend on the database.", a: "It says what it needs, and not how it is stored.", d: "The domain knows no storage." }],
+      ["“The first account becomes the administrator.”", "a", "A rule that must know whether there are other accounts.", { w: "It would be lost with a second door.", d: "One account cannot know whether it is the first.", i: "The database stores it, but does not decide it." }]]) };
+
+  S.flip = { at: [12, 3], title: "The detail changes", intro: "The company takes a new mail program with other commands. Which classes must be changed?",
+    run(b) {
+      let t = false, n = 4; const o = el("div", "servers"), s = say(); const draw = () => { const L = [...Array(n)].map((_, i) => [`Rule ${i + 1}`, !t]); if (t) L.push(["IMessages", false], ["MailMessages", true]); o.replaceChildren(...L.map(([x, c]) => { const d = el("div", "srv" + (c ? " bad" : "")); d.append(el("b", "", x), el("span", "", c ? "must change" : "stays")); return d; })); s.className = "say " + (t || n === 1 ? "ok" : "bad"); s.textContent = t ? "One adapter changes. No rule is touched, and no rule must be tested again." : n === 1 ? "With one rule, this is no drama. It is still a rule that changes because of a detail." : `${n} rules must be opened, although no rule has changed.`; };
+      b.append(range("Rules that send messages:", 1, 7, 4, v => { n = v; draw(); }), row(check(" The arrow is turned around", false, v => { t = v; draw(); })), o, s); draw();
+    } };
+
+  S.sockets12 = { at: [12, 4], title: "Plug something in", intro: "The use case LendBook is in the middle. Choose what stands on the left and on the right.",
+    run(b) {
+      let l = "page", r = "db"; const o = el("div", "pipe"), s = say(); const L = { page: ["A page", "the library desk"], app: ["A request from a phone", "the app for members"], test: ["A test", "checks the rules"] }, R = { mem: ["A list in memory", "gone when the program ends"], file: ["A file", "one computer, one user"], db: ["A database", "many users at the same time"], err: ["One that fails", "to see what the user gets to read"] };
+      const draw = () => { o.replaceChildren(el("span", "step hot", L[l][0]), el("span", "step", "LendBook (unchanged)"), el("span", "step", "ILoans (unchanged)"), el("span", "step hot", R[r][0])); s.className = "say ok"; s.textContent = `On the left: ${L[l][1]}. On the right: ${R[r][1]}. ` + (l === "test" && r === "mem" ? "Together: thousands of checks in a second." : l === "test" && r === "err" ? "You can see what happens when the disk is full, without filling a disk." : l === "test" ? "This test checks the adapter as well. It is slower, and you need a few of them." : r === "mem" ? "Good for a demonstration. After a restart, all books are back on the shelf." : r === "err" ? "Not for real visitors, please." : "The program in real use."); };
+      b.append(row(pick("Left:", Object.keys(L).map(k => [k, L[k][0]]), v => { l = v; draw(); })), row(pick("Right:", Object.keys(R).map(k => [k, R[k][0]]), v => { r = v; draw(); })), o, s); b.querySelectorAll("select")[1].value = "db"; draw();
+    } };
+
+  S.whererule = { at: [12, 5], title: "Who notices it?", intro: "Something wrong arrives. Which of the four guards notices it first?",
+    run(b) {
+      const G = ["Web", "Application", "Domain", "Database"], C = [["The title is empty", 0, "The form says it at once, next to the field."], ["The date is “tomorrow-ish”", 0, "This is no date. Nobody further inside has to think about it."], ["The project belongs to somebody else", 1, "The form is filled in correctly. Only the application knows who owns what."], ["Two people register the same address in the same moment", 3, "Both checks said “free”. Only the database sees both of them."], ["A new job in the program creates a loan without a book", 2, "No form was involved here. The thing itself refuses."]], o = el("div", "pipe"), s = say(); const draw = v => { const [, g, t] = C[v]; o.replaceChildren(...G.map((x, i) => el("span", "step" + (i === g ? " hot" : ""), i < g ? x + ": lets it pass" : i === g ? x + ": stops it" : x + ": never sees it"))); s.textContent = t; };
+      b.append(row(pick("What arrives:", C.map((c, i) => [i, c[0]]), v => draw(+v))), o, s); draw(0);
+    } };
+
+  S.thirddoor = { at: [12, 6], title: "Three doors", intro: "Completing a task has three steps. Open more doors, and add a fourth step. Where must you remember it?",
+    run(b) {
+      let d = 2, u = false, f = false; const o = el("div", "cols"), s = say(), D = ["The page", "The API", "An answer by e-mail", "A voice command"]; const draw = () => { const st = ["mark", "log", "announce", ...(f ? ["thank Ana"] : [])]; o.replaceChildren(...D.slice(0, d).map(x => box("", x, P(u ? "calls CompleteTask" : st.join(" → "), "small"))), ...(u ? [box("ok", "CompleteTask", P(st.join(" → "), "small"))] : [])); s.className = "say " + (u || d === 1 ? "ok" : "bad"); s.textContent = u ? `The ${st.length} steps stand in one place, for ${plural(d, "door")}.` : d === 1 ? "One door: the steps may simply stand there." : `The ${st.length} steps are written down ${d} times. If you forget one of them in one door, no compiler tells you.`; };
+      b.append(range("Doors:", 1, 4, 2, v => { d = v; draw(); }), row(check(" A new step: thank Ana", false, v => { f = v; draw(); })), row(check(" Use a class for the use case", false, v => { u = v; draw(); })), o, s); draw();
+    } };
+
+  S.moveit = { at: [12, 7], title: "Does it compile?", intro: "You write a line of code. Choose in which project, and which class it uses.",
+    run(b) {
+      const R = { Domain: [], Application: ["Domain"], Infrastructure: ["Application", "Domain"], Web: ["Application", "Infrastructure", "Domain"] }, C = [["TaskItem", "Domain"], ["CompleteTask", "Application"], ["INotificationQueries", "Application"], ["TaskFlowDbContext", "Infrastructure"], ["TasksController", "Web"]]; let p = "Application", c = 3; const s = say();
+      const draw = () => { const [n, h] = C[c], ok = p === h || R[p].includes(h), bad = ok && p === "Web" && h === "Infrastructure"; s.className = "say " + (ok && !bad ? "ok" : "bad"); s.textContent = ok ? (bad ? `It compiles, because Program.cs needs this reference. In a controller, it is still not allowed, and the test from Chapter 11 says so.` : p === h ? `${n} is in the same project.` : `${p} may use ${h}, so ${n} can be used.`) : `error CS0246: The type or namespace name '${n}' could not be found. ${p} has no reference to ${h}.`; };
+      b.append(row(pick("I am in:", ["Application", "Domain", "Infrastructure", "Web"].map(x => [x, x]), v => { p = v; draw(); })), row(pick("I use:", C.map((x, i) => [i, x[0]]), v => { c = +v; draw(); })), s); b.querySelectorAll("select")[1].value = 3; draw();
+    } };
+
+  S.swapdb = { at: [12, 8], title: "Which project changes?", intro: "Choose a wish, and compare TaskFlow before and after the move.",
+    run(b) {
+      const W = [["Another database", ["Notifier", "ReadyTasksObserver", "DueReminders", "AccountService", "the repositories"], ["Infrastructure"], "Before, classes with rules had to be opened."], ["A new color for late tasks", ["a view"], ["Web"], "Here, nothing was wrong before either."], ["A reminder three days before instead of two", ["the settings"], ["the settings"], "No code at all. It was prepared for this in the first book."], ["Test “who hears about it?” without a database", ["not possible"], ["a fake for the port"], "The rule can be asked alone now."], ["A task gets a field “effort in hours”", ["TaskItem", "the form", "a migration"], ["Domain", "Application", "Infrastructure", "Web"], "This is the price. The same changes are spread over more projects."]], o = el("div", "cols"), s = say(); const draw = v => { const [, a, c, t] = W[v]; o.replaceChildren(box("", "Before", ...a.map(x => P(x, "small"))), box("", "After", ...c.map(x => P(x, "small")))); s.textContent = t; };
+      b.append(row(pick("Wish:", W.map((w, i) => [i, w[0]]), v => draw(+v))), o, s); draw(0);
+    } };
+
+  S.howmuch = { at: [12, 9], title: "Which step fits?", intro: "Describe your situation. The advice follows the table above.", tip: "This is a rule of thumb, and no law.",
+    run(b) {
+      let d = 1, y = 1, m = true; const s = say(), o = el("div", "pipe"), T = ["Folders", "+ a test for the borders", "+ projects", "+ modules with their own data"]; const draw = () => { const k = y <= 1 && d <= 3 ? 0 : d > 15 ? 3 : m ? 1 : d <= 2 && y <= 3 ? 1 : 2; o.replaceChildren(...T.map((t, i) => el("span", "step" + (i <= k ? " hot" : ""), t))); s.textContent = [`${plural(d, "developer")}, a short life: keep it simple. A few folders and a handful of tests.`, m ? "The borders still move. A test is moved in a minute, and a project in an hour." : "You can remember the borders, and a test helps you with it.", "The borders are quiet, and the program will live long. Now the compiler can take over.", "Many people in one program. Give each team a module with a door, and with its own data."][k]; };
+      b.append(range("Developers:", 1, 40, 1, v => { d = v; draw(); }), range("The program will live for:", 1, 15, 1, v => { y = v; draw(); }, v => plural(v, "year")), row(check(" We still move classes around each week", true, v => { m = v; draw(); })), o, s); draw();
+    } };
+
+  S.tangles = { at: [12, 10], title: "Cut it, or untangle it?", intro: "Two parts of a program call each other in many places while one page is built. Put a network between them, or untangle them first.", tip: "Simple model: a call inside a program takes practically no time. Through the network, it takes 2 ms and fails once in 10,000 times.",
+    run(b) {
+      let c = 100, net = true, u = false; const s = say(), o = el("div", "cols"); const draw = () => { const n = u ? 2 : c, ms = net ? n * 2 : 0, f = net ? 1 - Math.pow(0.9999, n) : 0, pm = f * 100; o.replaceChildren(box("", "Calls for one page", big(n)), box(ms > 50 ? "bad" : "ok", "Extra waiting", big(net ? ms + " ms" : "0 ms")), box(pm > 0.5 ? "bad" : "ok", "Pages that fail", big(pm < 0.005 ? "0 %" : pm.toFixed(2) + " %"))); s.textContent = net ? (u ? "Untangled first: two calls through the door. Now a network is bearable, if you really need it." : "All the tangles are still there. Now each of them costs time and can fail.") : u ? "Two calls through a door, and no network. This is what Shopify chose." : "Tangled, but quick and safe while it runs. The trouble shows up when you change it."; };
+      b.append(range("Calls between the two parts:", 10, 300, 100, v => { c = v; draw(); }), row(check(" A network between them", true, v => { net = v; draw(); })), row(check(" Untangled first", false, v => { u = v; draw(); })), o, s); draw();
+    } };
+
 })();
