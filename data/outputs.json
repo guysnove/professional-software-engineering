@@ -56,5 +56,7 @@
  "repository": "GetAll, then filter: 1, 2, 3, 5, 6   rows loaded: 1000\nFirstOpen(5):        1, 2, 3, 5, 6   rows loaded: 5\n",
  "small": "Mail    [mail: Ready!]\nAll     [mail: Ready!] [phone: Ready!]\nNobody\n",
  "leaky": "open:   0 tasks left, says the counter\nclosed: 1 task left, says the counter\nclosed: There is no task “Buy a horse”.\n",
- "indexhidden": "and Peace | War\nand the Sea | The Old Man\nMan and the Sea | The Old\nOld Man and the Sea | The\nPeace | War and\nSea | The Old Man and the\nThe Old Man and the Sea\nthe Sea | The Old Man and\nWar and Peace\n"
+ "indexhidden": "and Peace | War\nand the Sea | The Old Man\nMan and the Sea | The Old\nOld Man and the Sea | The\nPeace | War and\nSea | The Old Man and the\nThe Old Man and the Sea\nthe Sea | The Old Man and\nWar and Peace\n",
+ "library": "Mar 1: Ana wants “Clean Code”: yes, until March 22\nMar 1: Ben wants “clean code”: no, somebody has it\nMar 6: Ana wants “Refactoring”: yes, until March 27\nMar 31: Ana wants “Design Patterns”: no, first bring back the overdue one\n",
+ "flip": "1 message: Write report is due in 3 days.\n"
 }

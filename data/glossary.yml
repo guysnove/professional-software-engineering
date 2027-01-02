@@ -623,3 +623,35 @@
   name: Conway’s law
   chapter: 11
   meaning: A system looks like the organization that built it.
+- id: layer
+  name: layer
+  chapter: 12
+  meaning: A floor of a program with one kind of job. It may use the floors below it, and never those above.
+- id: domain-model
+  name: domain model
+  chapter: 12
+  meaning: The classes for the things of your business, in its words, together with their rules.
+- id: dependency-rule
+  name: dependency rule
+  chapter: 12
+  meaning: Details may know the rules. The rules do not know the details.
+- id: port
+  name: port
+  chapter: 12
+  meaning: An interface that belongs to the inside and says what it needs.
+- id: infrastructure
+  name: infrastructure
+  chapter: 12
+  meaning: 'The layer of technical details: database, e-mail, files.'
+- id: monolith
+  name: monolith
+  chapter: 12
+  meaning: One program that is built and released as a whole.
+- id: modular-monolith
+  name: modular monolith
+  chapter: 12
+  meaning: One program with strong walls inside, in which each module has a small door and its own data.
+- id: microservices
+  name: microservices
+  chapter: 12
+  meaning: Many small programs that talk to each other through the network.
