@@ -66,5 +66,11 @@
  "hello": "The page for Ana says: Hello, Ben!\nThe page for Ben says: Hello, Ben!\n",
  "twotables": "one table:  new@example.com and old@example.com\ntwo tables: new@example.com\n",
  "bank": "The power fails. Without a transaction: Ana 70, Ben 0, together 70\nThe power fails. With a transaction: Ana 100, Ben 0, together 100\n",
- "lamps": "without protection: 6   (sold 3 and 4)\nwith a version:     True, then False, stock 7\nin one statement:   3\n"
+ "lamps": "without protection: 6   (sold 3 and 4)\nwith a version:     True, then False, stock 7\nin one statement:   3\n",
+ "smallapi": "GET /books/1      200 Clean Code\nGET /books/99     404 \nPOST /books Emma  201 /books/2\nPOST /books       400 A book needs a title.\nDELETE /books/1   204 \nDELETE /books/1   404 \nGET /horses       404\n",
+ "leak": "the class itself:    { Id: 7, Name: Ana, PasswordHash: x8f2a1, IsAdmin: False }\na shape for the API: { Id: 7, Name: Ana }\nread into the class: { Id: 0, Name: Ana B., PasswordHash: , IsAdmin: True }\nread into an input:  { Name: Ana B. }\n",
+ "pages": "page 1:            9, 8\npage 2, counted:   8, 7\nafter the last:    7, 6\n",
+ "retry": "201:/orders/1 201:/orders/2   orders: 2   (sent twice, without a key)\n201:/orders/1 201:/orders/1   orders: 1   (sent twice, with the same key)\n422   orders: 1   (another request with an old key)\n",
+ "versions": "/v1/books/5  BookV1 { Id = 5, Title = The Pragmatic Programmer, Author = David Thomas, Andrew Hunt }\n/v2/books/5  BookV2 { Id = 5, Title = The Pragmatic Programmer, Authors = [David Thomas | Andrew Hunt] }\n",
+ "client": "200 after 3 calls, waited 3 s\n400 after 1 call, waited 0 s\n"
 }

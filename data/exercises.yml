@@ -1657,3 +1657,90 @@ save-if-unchanged:
     - {label: "two people with the same version", add: 'var n2 = new Note("A"); var x = n2.Read(); var y = n2.Read(); Console.WriteLine($"{n2.TrySave("Ana", x.Version)} {n2.TrySave("Ben", y.Version)} {n2.Read().Text}");', say: "the second one is refused, and nothing is lost", lines: ["True False Ana"], hint: "Compare the version that was read with the present one."}
     - {label: "read again, save again", add: 'var n3 = new Note("A"); n3.TrySave("B", 1); Console.WriteLine($"{n3.TrySave("C", n3.Read().Version)} {n3.Read().Text}");', say: "works", lines: ["True C"], hint: "With the new version, saving is allowed."}
     - {label: "a version from the future", add: 'var n4 = new Note("A"); Console.WriteLine($"{n4.TrySave("B", 7)} {n4.Read().Text}");', say: "is refused too", lines: ["False A"], hint: "The versions must be equal."}
+status-for:
+  chapter: 15
+  title: Choose the status
+  task: "Somebody wants to change a task. Give back the right status: 401 if nobody is signed in, 404 if the task does not exist **or** belongs to somebody else, 400 if the input is not valid, and otherwise 200. The order matters: whoever is not signed in learns nothing."
+  start: |
+    static int StatusFor(bool signedIn, bool exists, bool mine, bool valid)
+    {
+        return 200;
+    }
+
+    Console.WriteLine(StatusFor(signedIn: true, exists: true, mine: true, valid: true));
+  hints:
+    - "Check from the outside to the inside: first who it is, then whether there is such a task, and then the input."
+    - "A foreign task gets the same answer as one that does not exist."
+  solution: 15/Status
+  tests:
+    - {label: "all is well", add: 'Console.WriteLine(StatusFor(true, true, true, true));', say: "200", num: [200], hint: "If nothing is wrong, the answer is 200."}
+    - {label: "nobody is signed in", add: 'Console.WriteLine($"{StatusFor(false, true, true, true)} {StatusFor(false, false, false, false)}");', say: "401, whatever else is wrong", lines: ["401 401"], hint: "Check this first."}
+    - {label: "a missing and a foreign task", add: 'Console.WriteLine($"{StatusFor(true, false, false, true)} {StatusFor(true, true, false, false)}");', say: "404 twice: you cannot tell the difference", lines: ["404 404"], hint: "Do not say 403. It would give away that the task exists."}
+    - {label: "a wrong input for my own task", add: 'Console.WriteLine(StatusFor(true, true, true, false));', say: "400", num: [400], hint: "The input is checked last."}
+page-of:
+  chapter: 15
+  title: Cut a page
+  task: "Give back the items of one page and the number of the next page, or `null` if this was the last one. The first page is number 1. A page below 1, or a size below 1 or above 100, throws an `ArgumentOutOfRangeException`."
+  start: |
+    static (List<int> Items, int? Next) PageOf(List<int> all, int page, int size)
+    {
+        return (all, null);
+    }
+
+    var (items, next) = PageOf([1, 2, 3, 4, 5], page: 1, size: 2);
+    Console.WriteLine($"{string.Join(",", items)} next: {next}");
+  hints:
+    - "`all.Skip((page - 1) * size).Take(size).ToList()`"
+    - "There is a next page if `page * size < all.Count`."
+  solution: 15/PageOf
+  tests:
+    - {label: "the first page", add: 'var (i1, n1) = PageOf([1, 2, 3, 4, 5], 1, 2); Console.WriteLine($"{string.Join(",", i1)} {n1}");', say: "1,2, and then page 2", lines: ["1,2 2"], hint: "Page 1 skips nothing."}
+    - {label: "the last page", add: 'var (i2, n2) = PageOf([1, 2, 3, 4, 5], 3, 2); Console.WriteLine($"{string.Join(",", i2)} {n2?.ToString() ?? "none"}");', say: "5, and then none", lines: ["5 none"], hint: "The last page may be shorter."}
+    - {label: "exactly full", add: 'var (i3, n3) = PageOf([1, 2, 3, 4], 2, 2); Console.WriteLine($"{string.Join(",", i3)} {n3?.ToString() ?? "none"}");', say: "3,4, and no empty page after it", lines: ["3,4 none"], hint: "With 4 items and a size of 2, page 2 is the last one: use `<` and not `<=`."}
+    - {label: "nonsense", add: 'foreach (var (p, z) in new[] { (0, 2), (1, 0), (1, 500) }) { try { PageOf([1], p, z); Console.Write("accepted,"); } catch (ArgumentOutOfRangeException) { Console.Write("refused,"); } } Console.WriteLine("end");', say: "is refused three times", lines: ["refused,refused,refused,end"], hint: "Check the page and the size before you cut."}
+pay-once:
+  chapter: 15
+  title: Pay only once
+  task: "`Pay(amount, key)` pays and gives back the number of the receipt: 1, 2, 3… If the same key comes again with the same amount, nothing is paid, and the **same** number comes back. The same key with another amount throws an `InvalidOperationException`."
+  start: |
+    var bank = new Bank();
+    Console.WriteLine($"{bank.Pay(10, "a")} {bank.Pay(10, "a")} paid: {bank.Paid}");
+
+    class Bank
+    {
+        private int _receipts;
+        public decimal Paid { get; private set; }
+
+        public int Pay(decimal amount, string key)
+        {
+            Paid += amount;
+            return ++_receipts;
+        }
+    }
+  hints:
+    - "Remember for each key the amount and the receipt, in a dictionary."
+    - "Look into it **first**, before anything is paid."
+  solution: 15/Keys
+  tests:
+    - {label: "the same twice", add: 'var b1 = new Bank(); Console.WriteLine($"{b1.Pay(10, "a")} {b1.Pay(10, "a")} {b1.Paid:0}");', say: "one receipt, and paid once", lines: ["1 1 10"], hint: "For a known key, give back the old receipt."}
+    - {label: "two keys, the same amount", add: 'var b2 = new Bank(); Console.WriteLine($"{b2.Pay(10, "a")} {b2.Pay(10, "b")} {b2.Paid:0}");', say: "are two payments", lines: ["1 2 20"], hint: "Only the key decides, and not the amount."}
+    - {label: "the same key, another amount", add: 'var b3 = new Bank(); b3.Pay(10, "a"); try { b3.Pay(99, "a"); Console.WriteLine("accepted"); } catch (InvalidOperationException) { Console.WriteLine($"refused {b3.Paid:0}"); }', say: "is refused, and nothing is paid", lines: ["refused 10"], hint: "Compare the amount with the one that you have remembered."}
+what-breaks:
+  chapter: 15
+  title: What breaks?
+  task: "You get the lines of the old contract and of the new one. Give back all lines that have **disappeared**, in the old order. If the list is empty, the change is harmless."
+  start: |
+    static List<string> Breaks(string[] before, string[] now)
+    {
+        return [];
+    }
+
+    Console.WriteLine(string.Join("; ", Breaks(["id", "title", "author"], ["id", "title", "authors"])));
+  hints:
+    - "You need everything from `before` that is not in `now`."
+    - "`before.Except(now)` does exactly this, and keeps the order."
+  solution: 15/Breaks
+  tests:
+    - {label: "a renamed field", add: 'Console.WriteLine(string.Join("; ", Breaks(["id", "title", "author"], ["id", "title", "authors"])));', say: "author has disappeared", lines: ["author"], hint: "`authors` is another line than `author`."}
+    - {label: "only something new", add: 'Console.WriteLine(Breaks(["id"], ["id", "color"]).Count);', say: "breaks nothing", num: [0], hint: "New lines are harmless. Do not report them."}
+    - {label: "another order", add: 'Console.WriteLine(Breaks(["a", "b"], ["b", "a"]).Count);', say: "breaks nothing", num: [0], hint: "Compare the lines, and not their positions."}

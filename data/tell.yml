@@ -434,3 +434,36 @@ ch14-10:
 ch14-11:
   question: "What can a shop with vouchers learn from Flexcoin?"
   points: ["Many requests can come at the same moment.", "A look before is not enough.", "Look and take in one statement.", "A constraint as the last guard."]
+ch15-1:
+  question: "What is the contract of an API, and who may rely on it?"
+  points: ["What may be sent, and what comes back.", "Also status codes and errors.", "People whom I do not know.", "They rely on more than I have written down."]
+ch15-2:
+  question: "How do you design addresses for a library with books and members?"
+  points: ["Things, in the plural: /books, /members.", "One thing: /books/3.", "The method says what to do.", "A loan can be a thing of its own."]
+ch15-3:
+  question: "Why should an API not answer 200 if something went wrong?"
+  points: ["Programs act on the number.", "4xx: do not send the same again.", "5xx: try again later.", "Statistics would show no errors."]
+ch15-4:
+  question: "What can happen if you send and receive the classes from your database directly?"
+  points: ["Secrets go out.", "Fields can be filled that nobody should fill.", "A renamed column changes the API.", "A shape of its own prevents it."]
+ch15-5:
+  question: "What makes a good error answer?"
+  points: ["The same shape each time.", "The right status.", "All mistakes, with the field and a helpful sentence.", "Nothing about the inside of the program."]
+ch15-6:
+  question: "Explain the two ways of turning pages and when each one fits."
+  points: ["By the number of the page.", "After the last entry that I have seen.", "The first can show something twice.", "The second cannot jump to page 50."]
+ch15-7:
+  question: "Why is silence after a request so difficult, and how does a key help?"
+  points: ["The request or the answer may be lost.", "From outside, both look the same.", "With the same key, the work is done once.", "The same answer comes back."]
+ch15-8:
+  question: "How do you find out whether a change breaks other programs?"
+  points: ["Does something disappear or change its name or type?", "Does something become required?", "Does a meaning change?", "Adding is harmless."]
+ch15-9:
+  question: "Your program asks a weather service. What do you plan for?"
+  points: ["A limit for the time.", "Trying again, with longer and longer pauses.", "No repetition for a 4xx mistake.", "What the page shows if nothing comes."]
+ch15-10:
+  question: "How does TaskFlow make sure that nobody changes the promise by accident?"
+  points: ["The description is made from the code.", "A test turns it into short lines.", "It compares them with a file that a person has read.", "Only new lines are harmless."]
+ch15-11:
+  question: "Explain the stairs of Stripe to a friend."
+  points: ["Inside, there is only the newest version.", "Each old shop has a date.", "Small translators turn the answer back, one change after the other.", "It costs something, so they avoid breaking changes."]

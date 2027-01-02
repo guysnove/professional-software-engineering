@@ -284,3 +284,15 @@ plan-test | Guard the Plan | 14/8 | index count-in-db
 look-write | Look and Write as One Unit | 14/9 | protections new-arrow
 expand | Rebuild Under Traffic | 14/10 | parallel-change table-arrows
 flood | Thousands at the Same Moment | 14/11 | look-write
+@ REQ | Requirements
+api-promise | A Promise to Strangers | 15/1 | contract public-promise
+resources | Things with Addresses | 15/2 | api-promise
+status | The Right Number | 15/3 | resources
+dto | A Shape of Its Own | 15/4 | api-promise rule-place
+problem-shape | Errors in One Shape | 15/5 | status
+paging | Page by Page | 15/6 | resources index
+idem-key | Safe to Repeat | 15/7 | status look-write
+breaking | Breaking or Harmless | 15/8 | api-promise expand
+polite | A Polite Caller | 15/9 | idem-key decorator
+api-test | The Promise as a File | 15/10 | breaking approve-file
+stairs | Translate into the Past | 15/11 | breaking adapter

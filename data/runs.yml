@@ -76,3 +76,9 @@ twotables: {run: 14/TwoTables}
 index: {run: 14/Index}
 bank: {run: 14/Bank}
 lamps: {run: 14/Lamps}
+smallapi: {run: 15/SmallApi}
+leak: {run: 15/Leak}
+pages: {run: 15/Pages}
+retry: {run: 15/Retry}
+versions: {run: 15/Versions}
+client: {run: 15/Client}

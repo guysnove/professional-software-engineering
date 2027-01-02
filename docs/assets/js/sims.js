@@ -1143,4 +1143,76 @@
       b.append(range("Requests at once:", 1, 300, 100, v => { n = v; draw(); }), range("Time between looking and writing:", 0, 20, 5, v => { gap = v; draw(); }, v => v + " ms"), row(check(" One statement that looks and takes", false, v => { p = v; draw(); })), o, s); draw();
     } };
 
+  /* ---------- chapter 15 ---------- */
+  S.strangers = { at: [15, 1], title: "Who notices it?", intro: "You change something small in an API. Choose the change, and see who calls you tomorrow.", tip: "The callers are invented, but such things happen.",
+    run(b) {
+      const C = [["Add a field “color”", 0, "Nobody notices. Well-written programs ignore what they do not know."], ["Sort the list by title and no longer by date", 1, "You had never promised the order. But a dentist’s office shows the first entry as “next appointment”."], ["Correct a typing mistake in an error message", 1, "A script looks for exactly this sentence, with the mistake, in order to try again."], ["Rename “due” to “dueDate”", 3, "An app, a script and a partner. They read “due” and find nothing."], ["Answer ten times as fast", 1, "A game had used your slowness as a pause. This sounds like a joke, but it is exactly Hyrum’s law."]], s = say(), o = el("div", "servers"), P4 = ["App", "Night script", "Partner", "Dentist’s office"]; const draw = v => { const [, n, t] = C[v]; o.replaceChildren(...P4.map((x, i) => { const bad = v === 3 ? i < 3 : v === 1 ? i === 3 : v === 2 ? i === 1 : v === 4 ? i === 2 : false, d = el("div", "srv" + (bad ? " bad" : " two")); d.append(el("b", "", x), el("span", "", bad ? "is broken" : "works")); return d; })); s.className = "say " + (n ? "bad" : "ok"); s.textContent = t; };
+      b.append(row(pick("Change:", C.map((x, i) => [i, x[0]]), v => draw(+v))), o, s); draw(0);
+    } };
+
+  S.addresses = { at: [15, 2], title: "Build the address", intro: "Say what you want to do with a library. Choose the method and the address.",
+    run(b) {
+      const W = [["Show all books", "GET", "/books"], ["Add a new book", "POST", "/books"], ["Show book 3", "GET", "/books/3"], ["Replace the data of book 3", "PUT", "/books/3"], ["Remove book 3", "DELETE", "/books/3"], ["Ana borrows book 3", "POST", "/loans"]]; let w = 0, m = "GET", a = "/books"; const s = say(); const draw = () => { const [n, M, A] = W[w], ok = m === M && a === A; s.className = "say " + (ok ? "ok" : ""); s.textContent = ok ? `${M} ${A}: ` + (w === 5 ? "a loan is created. Later, you can ask for it." : "a stranger would have guessed it.") : a !== A ? (w === 5 && a === "/books/3" && m === "POST" ? "Possible: /books/3/borrow. But then nobody can ask for the loan later." : `${m} ${a}: which thing is meant? For a new one or for all, take the collection. For a single one, take its number.`) : `The address is right. But ${m} means: ${{ GET: "show it", POST: "create something new", PUT: "replace it", DELETE: "remove it" }[m]}.`; };
+      b.append(row(pick("I want to:", W.map((x, i) => [i, x[0]]), v => { w = +v; draw(); })), row(pick("Method:", ["GET", "POST", "PUT", "DELETE"].map(x => [x, x]), v => { m = v; draw(); }), pick("Address:", ["/books", "/books/3", "/loans"].map(x => [x, x]), v => { a = v; draw(); })), s); draw();
+    } };
+
+  S.statuscode = { at: [15, 3], title: "Which number?", intro: "Choose the answer for each situation.",
+    run: sorter([["2", "2xx"], ["4", "4xx"], ["5", "5xx"]], [
+      ["The user searches for “xyz”, and there is no match.", "2", "200 with an empty list. The question was fine.", { 4: "He did not make a mistake.", 5: "Nothing is broken." }],
+      ["The database does not answer.", "5", "503: our problem. The same request may work in a minute.", { 2: "Nothing worked.", 4: "The caller cannot do anything about it." }],
+      ["The title is missing.", "4", "400. Sending the same again will not help.", { 2: "Nothing was created.", 5: "Do not wake anybody at night because of a missing title." }],
+      ["Somebody else has saved the task in the meantime.", "4", "409: it does not fit the present state. Read it again first.", { 2: "His change was not saved.", 5: "Our program has done exactly the right thing." }],
+      ["The task was deleted, and there is nothing to say.", "2", "204: done, without content.", { 4: "It was there, and now it is gone, as he wanted.", 5: "All is well." }]]) };
+
+  S.shapes = { at: [15, 4], title: "What goes out?", intro: "A colleague adds a property to the class User. Does the world see it?",
+    run(b) {
+      const F = ["Id", "Name", "PasswordHash", "PrivateNote", "FailedSignIns"]; let n = 3, m = "c"; const s = say(), o = el("div", "cols"); const draw = () => { const has = F.slice(0, n), out = m === "c" ? has : m === "i" ? has.filter(x => x !== "PasswordHash") : ["Id", "Name"]; const bad = out.filter(x => !["Id", "Name"].includes(x)); o.replaceChildren(box("", "The class has", ...has.map(x => P(x, "small"))), box(bad.length ? "bad" : "ok", "The world sees", ...out.map(x => P(x, "small")))); s.className = "say " + (bad.length ? "bad" : "ok"); s.textContent = bad.length ? (m === "i" ? `The password is hidden. But nobody thought of hiding ${bad[0]}.` : `${bad.join(" and ")} ${bad.length === 1 ? "goes" : "go"} out, because all properties are sent.`) : m === "d" ? "Only what stands in the shape goes out, whatever is added to the class." : "So far, nothing secret is among them."; };
+      b.append(range("Properties of the class:", 2, 5, 3, v => { n = v; draw(); }), row(pick("We send:", [["c", "the class itself"], ["i", "the class, with the password hidden"], ["d", "a shape of its own"]], v => { m = v; draw(); })), o, s); draw();
+    } };
+
+  S.oneshape = { at: [15, 5], title: "Read the answer", intro: "You write a program that uses TaskFlow. Choose what goes wrong, and see what your program gets, before and after the repair.",
+    run(b) {
+      let w = 0, f = false; const W = [["Not signed in", 401, "(nothing)", "Unauthorized"], ["No such task", 404, '{ "title": "Not Found", "status": 404 }', "Not Found"], ["/api/horses", 404, "<!DOCTYPE html><html lang=\"en\"><head>…", "Not Found"], ["Too many requests", 429, "(nothing)", "Too Many Requests"]], pre = el("pre"), s = say(); const draw = () => { const [, c, old, t] = W[w]; pre.textContent = `${c}\n${f ? `{ "title": "${t}", "status": ${c} }` : old}`; const bad = !f && !old.startsWith("{"); s.className = "say " + (bad ? "bad" : "ok"); s.textContent = bad ? (old[0] === "<" ? "Your program wanted JSON and gets a web page for people. It stops with “unexpected character <”." : "Only a number. Your program cannot show the user what happened.") : f ? "The same shape as for each other error. One piece of code reads them all." : "This one is readable. But you cannot rely on it, because the others look different."; };
+      b.append(row(pick("What goes wrong:", W.map((x, i) => [i, x[0]]), v => { w = +v; draw(); })), row(check(" After the repair", false, v => { f = v; draw(); })), pre, s); draw();
+    } };
+
+  S.turnpage = { at: [15, 6], title: "Turn the page", intro: "Books, newest first, three on each page. You read page 1. Then something changes, and you turn the page.",
+    run(b) {
+      let w = "n", c = "add"; const o = el("div", "cols"), s = say(); const draw = () => { const L = [20, 19, 18, 17, 16, 15, 14, 13, 12], p1 = L.slice(0, 3), N = c === "add" ? [21, ...L] : c === "del" ? L.filter(x => x !== 19) : L, p2 = w === "n" ? N.slice(3, 6) : N.filter(x => x < p1[2]).slice(0, 3); const dbl = p2.filter(x => p1.includes(x)), miss = L.filter(x => x < 18 && x > p2[0]); o.replaceChildren(box("", "Page 1", P(p1.join(", "))), box(dbl.length || miss.length ? "bad" : "ok", "Page 2", P(p2.join(", ")))); s.className = "say " + (dbl.length || miss.length ? "bad" : "ok"); s.textContent = dbl.length ? `Book ${dbl[0]} comes twice. The new one has pushed all others one place on.` : miss.length ? `Book ${miss[0]} is on no page. It has moved up to page 1, and you have read that already.` : "Nothing twice, nothing missing."; };
+      b.append(row(pick("Meanwhile:", [["add", "a book is added"], ["del", "book 19 is deleted"], ["no", "nothing happens"]], v => { c = v; draw(); })), row(pick("You ask for:", [["n", "page 2"], ["k", "three after the last one"]], v => { w = v; draw(); })), o, s); draw();
+    } };
+
+  S.lostanswer = { at: [15, 7], title: "What got lost?", intro: "You order one pen. Something gets lost on the way, and no answer comes. Then you send it again.",
+    run(b) {
+      let l = "a", k = false, n = 1; const o = el("div", "cols"), s = say(); const draw = () => { const arrived = l === "a" ? n : n - 1 + 0, orders = l === "a" ? (k ? 1 : n) : (n === 1 ? 0 : k ? 1 : n - 1); o.replaceChildren(box("", "You have sent", P(plural(n, "request"))), box("", "You know", P(n === 1 ? "nothing: silence" : "there is an answer now", "small")), box(orders === 1 ? "ok" : "bad", "In the shop", P(plural(orders, "order")))); s.className = "say " + (orders === 1 ? "ok" : "bad"); s.textContent = n === 1 ? (l === "a" ? "The order was created, and only the answer got lost. You cannot know this." : "The order never arrived. For you, it looks exactly the same.") : orders === 1 ? (l === "a" ? "The shop knows the key, and says the same as the first time." : "This time, it arrived.") : `${orders} pens are on their way to you.`; };
+      b.append(row(pick("Lost the first time:", [["a", "the answer"], ["r", "the request"]], v => { l = v; n = 1; draw(); })), row(check(" With a key", false, v => { k = v; n = 1; draw(); })), row(btn("Send it again", () => { n = Math.min(n + 1, 4); draw(); }, "btn"), btn("Start again", () => { n = 1; draw(); }, "btn alt")), o, s); draw();
+    } };
+
+  S.breaking = { at: [15, 8], title: "Breaking or harmless?", intro: "An old program reads the title and the date of a task. Does it still work?",
+    run: sorter([["h", "Harmless"], ["b", "Breaking"]], [
+      ["The answer gets a new field: “effort”.", "h", "The old program does not know it and ignores it.", { b: "What does the old program miss? Nothing." }],
+      ["“title” is called “name” now.", "b", "It looks for “title” and finds nothing.", { h: "Where should the old program get the title from?" }],
+      ["A new optional parameter: ?project=3", "h", "Who does not send it gets the same as before.", { b: "It is optional." }],
+      ["For new tasks, “priority” is required now.", "b", "Old programs do not send it, and are refused from today on.", { h: "What happens to a program that does not know about it?" }],
+      ["“due” still exists, but it contains the time in another time zone.", "b", "The sneakiest kind. No name has changed, and all dates are wrong.", { h: "Look at the meaning, and not only at the names." }]]) };
+
+  S.backoff = { at: [15, 9], title: "When does it get up again?", intro: "A service is overloaded: it can answer 100 requests a second. 300 callers want something. Those who are refused come back.",
+    run(b) {
+      let w = "1"; const g = svg(420, 130, "Requests in each second"), s = say(); const draw = () => { const H = []; if (w === "1") { let open = 300; for (let t = 0; t < 12; t++) { H.push(open + (t ? 60 : 0)); open = Math.max(0, open + 60 - Math.max(0, 100 - open * 0.25)); } } else { const P2 = w === "2" ? [300, 200, 0, 100, 0, 0, 0, 20, 0, 0, 0, 0] : [300, 90, 95, 80, 70, 55, 40, 25, 10, 5, 0, 0]; H.push(...P2); } g.clear(); g.add("line", { x1: 30, x2: 410, y1: 108, y2: 108, class: "axis" }); H.forEach((h, i) => g.add("rect", { x: 32 + i * 31.5, y: 108 - Math.min(100, h / 6), width: 27, height: Math.max(0.5, Math.min(100, h / 6)), class: h > 100 ? "badhead" : "stale" })); g.add("line", { x1: 30, x2: 410, y1: 108 - 100 / 6, y2: 108 - 100 / 6, class: "l2" }); g.add("text", { x: 30, y: 125, class: "soft" }, "now"); g.add("text", { x: 410, y: 125, "text-anchor": "end", class: "soft" }, "12 seconds later"); s.className = "say " + (w === "1" ? "bad" : "ok"); s.textContent = { 1: "All come back at once, again and again. New callers join them, and the service spends its strength on refusing.", 2: "The pauses grow, and after some seconds, all have been served. But they still come in waves.", 3: "With a bit of chance in each pause, they come one by one, and the service is never overloaded again." }[w]; };
+      b.append(row(pick("Who is refused:", [["1", "asks again each second"], ["2", "waits 1, 2, 4 seconds"], ["3", "waits longer and longer, with some chance"]], v => { w = v; draw(); })), g, el("p", "small", "Dashed line: what the service can do. A sketch, and no exact calculation."), s); draw();
+    } };
+
+  S.readdiff = { at: [15, 10], title: "Approve it?", intro: "The test shows a difference to the approved file. Would you approve it?",
+    run: sorter([["y", "Approve"], ["n", "Stop"]], [
+      ["> GET /api/tasks  takes search (query)", "y", "A new parameter. Is it optional? Then nobody is broken.", { n: "Nothing has disappeared." }],
+      ["< TaskDto has due: string, date", "n", "A field has disappeared. Each program that shows the date is broken.", { y: "Look at the arrow: this line exists only in the old version." }],
+      ["< TaskDto has version: integer   > TaskDto has version: string", "n", "Another type. Programs that calculate with it stop working.", { y: "One line has gone, and another one has come. This is a change, and no addition." }],
+      ["> TaskDto has effort: integer", "y", "A new field. Old programs ignore it. Do you really want to keep it forever?", { n: "Nothing has disappeared." }]]) };
+
+  S.stairs = { at: [15, 11], title: "Down the stairs", intro: "The newest version answers with today’s shape. Choose from which day a shop is, and watch the translators.", tip: "The changes and dates are invented.",
+    run(b) {
+      const V = ["today", "2024", "2019", "2011"], o = el("div", "pipe"), s = say(), pre = el("pre"); const A = ['{ "amount": 1250, "currency": "usd", "status": "succeeded", "customer": { "id": 7 } }', '{ "amount": 1250, "currency": "usd", "status": "succeeded", "customer": 7 }', '{ "amount": 1250, "currency": "usd", "paid": true, "customer": 7 }', '{ "amount": 1250, "paid": true, "customer": 7 }'], T = ["", "customer: only the number", "status becomes paid: true", "currency is left out"]; const draw = v => { o.replaceChildren(el("span", "step", "The core: today’s version"), ...T.slice(1, v + 1).map((t, i) => el("span", "step hot", `Translator ${i + 1}: ${t}`))); pre.textContent = A[v]; s.textContent = v === 0 ? "A new shop gets the answer as it is." : `${plural(v, "small translator")}, and the shop from ${V[v]} gets the answer that it has always got. The core knows nothing about it.`; };
+      b.append(range("The shop is from:", 0, 3, 0, draw, v => V[v]), o, pre, s); draw(0);
+    } };
+
 })();

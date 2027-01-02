@@ -759,3 +759,43 @@
   name: idempotent
   chapter: 14
   meaning: It can be repeated without doing any harm.
+- id: api
+  name: API
+  chapter: 15
+  meaning: An interface through which programs talk to each other.
+- id: resource
+  name: resource
+  chapter: 15
+  meaning: A thing with an address of its own, such as `/books/3`.
+- id: rest
+  name: REST
+  chapter: 15
+  meaning: A style for APIs that uses addresses, methods and status codes as the web meant them.
+- id: status-code
+  name: status code
+  chapter: 15
+  meaning: A number that tells how a request went.
+- id: dto
+  name: DTO
+  chapter: 15
+  meaning: A small class with exactly what goes into or out of an API.
+- id: problem-details
+  name: problem details
+  chapter: 15
+  meaning: A standard shape for the errors of an API.
+- id: idempotency-key
+  name: idempotency key
+  chapter: 15
+  meaning: A value that the sender makes up, so that a request can be repeated without doing the work twice.
+- id: breaking-change
+  name: breaking change
+  chapter: 15
+  meaning: A change after which a program of somebody else no longer works.
+- id: openapi
+  name: OpenAPI
+  chapter: 15
+  meaning: A format in which an API is described, so that programs can read it.
+- id: webhook
+  name: webhook
+  chapter: 15
+  meaning: A call from another service that tells you that something has happened.

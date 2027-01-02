@@ -895,3 +895,67 @@
 - question: "Explain in one or two sentences why two correct requests together can break a rule."
   answer: "Both look at the data before either of them has written. So both see the old state, decide correctly for it, and then write, and the results do not fit together. Looking and writing must be one unit."
   read: [9-the-circle-that-slipped-in.md, "The circle that slipped in"]
+15:
+- question: What belongs to the contract of an API?
+  options: ["Only the addresses", "The names of your classes", "Also the status codes and the errors", "The programming language"]
+  right: 2
+  why: "Programs react to them, so a change can break something."
+  read: [1-a-promise-to-strangers.md, "A promise to strangers"]
+- question: Why is `GET /createBook?title=Emma` dangerous?
+  options: ["Whoever follows the link creates a book", "The title of this book is too short", "`GET` is much slower than `POST`", "Books have no titles"]
+  right: 0
+  why: "Everybody may send a `GET` at any time, because it should change nothing."
+  read: [2-things-with-addresses.md, "Things with addresses"]
+- question: A new book was created. Which answer fits?
+  options: ["200 and the text “ok”", "204 without an address", "302 to the home page", "201 and the address of the new book"]
+  right: 3
+  why: "Then the program can go on working with it at once."
+  read: [3-the-right-number.md, "The right number"]
+- question: What does TaskFlow answer if Ben asks for a task of Ana?
+  options: ["403, because he may not", "404, as if it did not exist", "200 with an empty task", "500, because this is unexpected"]
+  right: 1
+  why: "Otherwise, he would learn that there is such a task."
+  read: [3-the-right-number.md, "The right number"]
+- question: What is a DTO?
+  options: ["A class with exactly what goes in or out", "A table that is hidden in the database", "A kind of error", "A tool for testing"]
+  right: 0
+  why: "It protects you from leaks, and it lets you change the inside freely."
+  read: [4-say-only-what-you-mean.md, "Say only what you mean"]
+- question: What did TaskFlow’s API answer to `/api/horses` before?
+  options: ["A problem document", "Nothing at all", "A web page for people", "A list of animals"]
+  right: 2
+  why: "A program cannot do anything with it. Now it gets the same shape as for each other error."
+  read: [5-errors-in-one-shape.md, "Errors in one shape"]
+- question: Why does `GET /api/tasks` still give back all tasks if you send no parameters?
+  options: ["It is a mistake", "Nobody has many tasks", "Pages are not possible in SQLite", "Programs have relied on it since the first book"]
+  right: 3
+  why: "Pages are an offer, and the old behavior stays."
+  read: [6-page-by-page.md, "Page by page"]
+- question: The same key comes with another content. What is the right answer?
+  options: ["Do it anyway", "422: this key was used for another request", "The first answer again", "Silence"]
+  right: 1
+  why: "Somebody has used a key twice by mistake. He should learn about it."
+  read: [7-send-it-again.md, "May I send it again?"]
+- question: You need several authors, and there is the field `author`. What breaks nobody?
+  options: ["Add a field `authors` next to it", "Turn `author` into a list", "Rename `author` to `authors`", "Remove `author`"]
+  right: 0
+  why: "Old programs go on reading `author`, and new ones read `authors`."
+  read: [8-change-without-breaking.md, "Change without breaking"]
+- question: Why do pauses between tries get longer?
+  options: ["To annoy the user", "The clock demands it", "An overloaded service gets time to recover", "Longer pauses cost less"]
+  right: 2
+  why: "If all callers come back at once again and again, it will never get up."
+  read: [9-a-polite-caller.md, "A polite caller"]
+- question: What is a webhook?
+  options: ["A mistake in the code of a web page", "A link to a picture", "A password for an API", "The other service calls you by itself"]
+  right: 3
+  why: "So you do not have to ask again and again."
+  read: [9-a-polite-caller.md, "A polite caller"]
+- question: How are the versions of Stripe named?
+  options: ["After cities", "After the day of the change", "After the customer", "With letters from A to Z"]
+  right: 1
+  why: "Each account is tied to the version of the day on which it began."
+  read: [11-since-2011.md, "Case study: still working since 2011"]
+- question: "Explain in one or two sentences why a program needs a key if it wants to send a request for a payment again."
+  answer: "If no answer came, it cannot know whether the payment was made. With the same key, the service recognizes that it is the same intention, pays only once, and gives the same answer again."
+  read: [7-send-it-again.md, "May I send it again?"]

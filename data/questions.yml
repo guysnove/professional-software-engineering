@@ -470,3 +470,36 @@ ch14-10:
 ch14-11:
   - {question: "What did the attacker use?", options: ["A stolen password", "A mistake in the encryption", "The gap between looking and writing"], right: 2, why: "Each of the many requests saw the old balance."}
   - {question: "Which statement protects a balance?", options: ["`... SET Balance = Balance - 5 WHERE Id = 7 AND Balance >= 5`", "`... SET Balance = 95 WHERE Id = 7`", "`SELECT Balance ... WHERE Id = 7`"], right: 0, why: "It looks and takes in the same moment, inside the database."}
+ch15-1:
+  - {question: "Why is an API harder to change than a page?", options: ["It has more code", "The other side belongs to somebody else", "Programs are slower than people"], right: 1, why: "You do not even know who uses it, and a program does not look for a renamed field."}
+  - {question: "What does Hyrum’s law say?", options: ["Somebody will rely on everything that can be seen", "Each API needs a law", "Large APIs are always slow"], right: 0, why: "Even on an order that you have never promised."}
+ch15-2:
+  - {question: "Which address follows the habits of the web?", options: ["`POST /deleteBook?id=3`", "`GET /books/delete/3`", "`DELETE /books/3`"], right: 2, why: "The address names the thing, and the method says what to do."}
+  - {question: "When is an action worth becoming a thing of its own?", options: ["If somebody will ask for it later", "If it is a short word", "If it happens rarely"], right: 0, why: "A loan has a date and a history. A click does not."}
+ch15-3:
+  - {question: "Nobody was found with this name. The list is empty. Which status?", options: ["404", "200", "500"], right: 1, why: "The question was fine, and the answer is an empty list."}
+  - {question: "Which request can be repeated without harm?", options: ["`POST /orders`", "`POST /payments`", "`DELETE /orders/7`"], right: 2, why: "It is gone, and it stays gone. The others would create something twice."}
+ch15-4:
+  - {question: "Why do we not simply send the class from the database?", options: ["It may contain things that nobody should see", "It is too short", "JSON cannot store classes"], right: 0, why: "Each property goes out, also the ones that somebody adds next year."}
+  - {question: "Somebody sends `isAdmin: true` along, and it works. What was missing?", options: ["A longer password", "A shape of its own for the input", "A faster server"], right: 1, why: "With a field that does not exist, nothing can be filled."}
+ch15-5:
+  - {question: "A request has three mistakes. What should the answer contain?", options: ["The first one", "“Invalid input”", "All three"], right: 2, why: "Then one correction is enough, and not three rounds."}
+  - {question: "What does not belong into an error message of an API?", options: ["The name of a class in your code", "The field that is wrong", "A number with which you find the request"], right: 0, why: "It does not help the caller, and it tells an attacker how you are built."}
+ch15-6:
+  - {question: "Why must the order of a list in pages be unique?", options: ["It looks nicer on a small screen", "Else something may come twice", "The database demands it"], right: 1, why: "If two entries may change places, they can change pages too."}
+  - {question: "New entries arrive all the time at the top. Which way of turning pages is better?", options: ["“Page 2”", "“Everything at once”", "“The next ones after number 8”"], right: 2, why: "It does not matter what was added at the top meanwhile."}
+ch15-7:
+  - {question: "No answer came. What do you know?", options: ["Not whether it was done", "That it was not done", "That it was done"], right: 0, why: "The request or the answer may have been lost. It looks the same."}
+  - {question: "Who chooses the key?", options: ["The server, at the end", "The sender, before the first try", "The database"], right: 1, why: "Only then can the second try have the same one."}
+ch15-8:
+  - {question: "Which change is harmless?", options: ["Renaming a field", "Making a parameter required", "Adding a field to the answer"], right: 2, why: "Programs that do not know it simply ignore it."}
+  - {question: "All names stay the same, but lists are sorted differently now. What is this?", options: ["Breaking, because somebody may rely on it", "Harmless, because no name has changed", "No change at all"], right: 0, why: "A changed meaning is the hardest kind, because no tool notices it."}
+ch15-9:
+  - {question: "A service answers 503. What does a polite program do?", options: ["Ask again at once, a hundred times", "Wait, and a little longer each time", "Never ask again"], right: 1, why: "It gives the overloaded service a chance to recover."}
+  - {question: "And if the answer is 400?", options: ["Wait for an hour", "Ask another server", "Do not send the same again"], right: 2, why: "The request itself is wrong. It will be wrong tomorrow, too."}
+ch15-10:
+  - {question: "The difference to the approved file contains only lines with `>`. What does this mean?", options: ["Something was added, and nobody is broken", "Everything was deleted", "The test is wrong"], right: 0, why: "Only what disappears breaks other programs."}
+  - {question: "When did we make the approved file?", options: ["After all changes", "Before the first change", "Never, the computer made it up"], right: 1, why: "Only then can the difference show what we have changed."}
+ch15-11:
+  - {question: "How does Stripe care for so many versions?", options: ["A copy of the program for each one", "All shops must update each year", "One present version, and small translators"], right: 2, why: "Each translator knows one change and turns the answer into the one from before."}
+  - {question: "What should a small API copy from this first?", options: ["Thinking before publishing", "The hundred versions", "The header with the date"], right: 0, why: "What was never published does not have to be kept."}
