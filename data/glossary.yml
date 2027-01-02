@@ -1335,3 +1335,19 @@
   name: dead man’s switch
   chapter: 29
   meaning: An alarm that comes if an expected signal is missing.
+- id: known-limit
+  name: known limit
+  chapter: 30
+  meaning: What a program cannot do, written down with the reason and the moment to look again.
+- id: release-notes
+  name: release notes
+  chapter: 30
+  meaning: What changes for those who use a program, in their words.
+- id: production-readiness-review
+  name: production readiness review
+  chapter: 30
+  meaning: Going through a service together, with evidence, before others take over the responsibility.
+- id: cold-start
+  name: cold start
+  chapter: 30
+  meaning: The first moments after the start, in which a program is slower than later.

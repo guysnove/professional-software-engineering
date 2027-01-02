@@ -2,8 +2,8 @@
 chapter: 29
 lesson: 9
 needs:
-  - "9.9 debts"
-  - "24.9 a changed package"
+  - "9.8 debts"
+  - "24.6 exactly this package"
 ---
 
 # Sweep the chimney

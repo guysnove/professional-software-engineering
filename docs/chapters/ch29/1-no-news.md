@@ -2,7 +2,7 @@
 chapter: 29
 lesson: 1
 needs:
-  - "24.10 delivered"
+  - "24.9 delivered"
   - "28.9 what was given up"
 ---
 

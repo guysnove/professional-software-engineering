@@ -115,5 +115,6 @@
  "chairs": "once                10 orders,  6 confirmed, 10 requests, 8 chairs reserved\nagain if no answer  10 orders, 10 confirmed, 17 requests, 13 chairs reserved\nagain, with a key   10 orders, 10 confirmed, 17 requests, 10 chairs reserved\n",
  "breaker": "second  0: waited 5 seconds, no answer\nsecond  1: waited 5 seconds, no answer\nsecond  2: waited 5 seconds, no answer\nsecond  3: not even tried, the fuse is out\nsecond 10: not even tried, the fuse is out\nsecond 35: ok\nsecond 36: ok\n",
  "diary": "For people:\n  Order 1041 refused: card expired, total 12.50\n  Order 1042 placed, total 99.00\n  Order 1043 refused: card expired, total 80.00\n  Order 1044 refused: not enough money, total 240.00\nWhich refused orders were over 50?\n  1043, because: card expired\n  1044, because: not enough money\n",
- "waterfall": "shop: POST /orders            328 ms  ################################\n  shop: check the card         14 ms  #\n  shop: ask for the stock     306 ms    ##############################\n    warehouse: GET /stock     300 ms    ##############################\n      warehouse: query        292 ms    #############################\n"
+ "waterfall": "shop: POST /orders            328 ms  ################################\n  shop: check the card         14 ms  #\n  shop: ask for the stock     306 ms    ##############################\n    warehouse: GET /stock     300 ms    ##############################\n      warehouse: query        292 ms    #############################\n",
+ "version": "1.0.4\n1.1.0\n2.0.0\n"
 }

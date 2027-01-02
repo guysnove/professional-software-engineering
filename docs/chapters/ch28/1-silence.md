@@ -3,7 +3,7 @@ chapter: 28
 lesson: 1
 needs:
   - "16.7 how long is too long"
-  - "27.7 two computers"
+  - "27.10 two copies"
 ---
 
 # Silence

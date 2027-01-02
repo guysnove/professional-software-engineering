@@ -2188,4 +2188,77 @@
       b.append(range("Kinds of backups:", 1, 6, 4, v => { n = v; draw(); }), range("One of them works with a chance of:", 10, 95, 50, v => { p = v; draw(); }, v => `${v}%`), row(check(" Only one, but tried out each month", false, v => { t = v; draw(); })), out, s); draw();
     } };
 
+  /* ---------- chapter 30 ---------- */
+  S.claims30 = { at: [30, 1], title: "Would you believe it?", intro: "Somebody wants to release on Monday. Is this a claim, or evidence?",
+    run: sorter([["c", "A claim"], ["e", "Evidence"]], [
+      ["“Our tests are very good.”", "c", "How good, and who says so?", { e: "What could you look at here?" }],
+      ["“Yesterday at 4, a broken version took itself back after 9 seconds. Here is the log.”", "e", "A date, a result, and something to look at.", { c: "You could repeat it yourself." }],
+      ["“We have a page with instructions for emergencies.”", "c", "It exists. But has anybody ever worked with it?", { e: "It is evidence that there is a page. Not that it helps." }],
+      ["“Cleo, who has never seen it, added a task in 40 seconds.”", "e", "One person is not much, but it is a real observation.", { c: "It happened, and you can ask Cleo." }],
+      ["“Nobody has ever complained about security.”", "c", "Those who find a hole rarely write to you.", { e: "Silence is no evidence (29.1)." }]]) };
+
+  S.halves30 = { at: [30, 2], title: "Machine, or people?", intro: "Who should check this?",
+    run: sorter([["m", "The machine"], ["p", "People"]], [
+      ["Does each setting appear in the instructions?", "m", "A test compares both. It never gets tired.", { p: "Would you like to do this before each release?" }],
+      ["Does the text in the instructions help somebody who is tired?", "p", "Give it to somebody who is tired.", { m: "It can count the words, but not that." }],
+      ["Is losing one day of tasks acceptable?", "p", "Somebody has to answer for this.", { m: "A machine has nothing to lose." }],
+      ["Has the API changed since the last version?", "m", "A comparison with the approved file (15.10).", { p: "Nobody sees a renamed field among 200." }],
+      ["Is the change that the API has made a good one?", "p", "The machine says that something is different. Whether it may be is up to you.", { m: "It only knows “the same” and “not the same”." }]]) };
+
+  S.greenlie = { at: [30, 3], title: "Is this check awake?", intro: "A check looks for known holes in packages. Choose how it is built, and what the truth is.",
+    run(b) {
+      let h = "bad", t = "ok"; const o = el("div", "cols"), s = say(); const draw = () => { const green = h === "good" ? t === "ok" : t !== "hole", right = h === "good" ? true : t !== "net"; o.replaceChildren(box(green ? "ok" : "bad", "The check says", P(green ? "ok" : "NOT OK", "small")), box(t === "ok" ? "ok" : t === "hole" ? "bad" : "", "In truth", P(t === "ok" ? "no known hole" : t === "hole" ? "one package has a hole" : "nobody could ask", "small"))); s.className = "say " + (right ? "ok" : "bad"); s.textContent = !right ? "Green, and nobody has checked anything. This is how one can sleep well for months." : t === "net" ? "No good news has come, so it turns red. Somebody has a look, and finds the network." : t === "hole" ? "It can turn red. Now you have seen it." : "Green, and it is true. But from this alone, you cannot tell whether the check is awake."; };
+      b.append(row(pick("The check", [["bad", "looks for bad news"], ["good", "waits for the good news"]], v => { h = v; draw(); })), row(pick("The truth:", [["ok", "all is well"], ["hole", "there is a hole"], ["net", "the network is down"]], v => { t = v; draw(); })), o, s); draw();
+    } };
+
+  S.stranger30 = { at: [30, 4], title: "What does it notice?", intro: "Something is wrong on the server. Which of the two scripts notices it?",
+    run(b) {
+      const W = { start: ["TaskFlow does not start", 1, 1, "Both. Nothing answers at all."], css: ["The styles are missing", 1, 0, "The five questions ask for the styles. The new user is a script, and does not care how it looks."], ro: ["The database can be read, but not written", 0, 1, "All pages are there! Only when somebody registers does it break. This is exactly why somebody has to walk through."], tok: ["The protected forms refuse everything", 0, 1, "You only notice it when you send a form."], calc: ["A date is calculated wrongly on February 29", 0, 0, "Neither. This is a job for a small test, long before."] }, o = el("div", "cols"), s = say(); const draw = k => { const w = W[k]; o.replaceChildren(box(w[1] ? "ok" : "", "Five questions", P(w[1] ? "notices it" : "all ok", "small")), box(w[2] ? "ok" : "", "A new user", P(w[2] ? "notices it" : "all ok", "small"))); s.textContent = w[3]; };
+      b.append(row(pick("Wrong:", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("start");
+    } };
+
+  S.missing30 = { at: [30, 5], title: "Destroy it, and bring it back", intro: "Choose what is in your backup. Then the disk breaks.",
+    run(b) {
+      let d = true, k = false, t = false; const out = el("p", "big"), s = say("The disk is still spinning."), reset = () => { out.textContent = ""; s.className = "say"; s.textContent = "The disk is still spinning."; }; const go = () => { out.textContent = !d ? "Everything is gone" : t && k ? "All is back" : k ? "All is back, this time" : "Almost all is back"; s.className = "say " + (!d ? "bad" : t && k ? "ok" : ""); s.textContent = !d ? "You have saved everything that could have been built again anyway." : !k ? "The tasks are there. But the keys are missing, and everybody is signed out. " + (t ? "You would have noticed this when trying it out, so add them now." : "Now they are all calling you.") : t ? "And you knew how long it takes, because you have done it before." : "It was the first time. It took four hours, because nobody knew the right order."; };
+      b.append(row(check(" The database", true, v => { d = v; reset(); })), row(check(" The keys for the sign-in", false, v => { k = v; reset(); })), row(check(" We have tried it out", false, v => { t = v; reset(); })), row(btn("The disk breaks", go, "btn")), out, s);
+    } };
+
+  S.cold30 = { at: [30, 6], title: "Cold or warm?", intro: "These are our four real measurements, one after the other. Choose which ones you compare with the 141 from Chapter 26.",
+    run(b) {
+      const R = [59, 115, 186, 177], g = svg(420, 130, "Lists in a second, in four runs"), s = say(); const draw = n => { const use = R.slice(n), a = Math.round(use.reduce((x, y) => x + y, 0) / use.length); g.clear(); R.forEach((v, i) => { g.add("rect", { x: 30 + i * 95, y: 112 - v * .5, width: 60, height: v * .5, class: i < n ? "hit" : "stale" }); g.add("text", { x: 60 + i * 95, y: 126, "text-anchor": "middle", class: "soft" }, String(v)); }); g.add("line", { x1: 20, x2: 410, y1: 112 - 70.5, y2: 112 - 70.5, class: "badline" }); s.className = "say " + (n === 2 ? "ok" : ""); s.textContent = `Average: ${a}. ` + ["“A little slower than before.” The cold runs pull it down.", "“About the same.” Better, but the second one was not warm, either.", "The last two are close together. It has settled down, and it is not slower than in Chapter 26.", "One single run. Perhaps luck, and perhaps not. Who knows?"][n]; };
+      b.append(range("Throw away at the beginning:", 0, 3, 0, draw), g, s); draw(0);
+    } };
+
+  S.limits30 = { at: [30, 7], title: "Where does it belong?", intro: "You find these things while checking. What do you do with them?",
+    run: sorter([["f", "Repair it now"], ["l", "Known limit"], ["p", "List of plans"]], [
+      ["With two clicks, Ben can see Ana’s tasks.", "f", "This hurts somebody. No release before that.", { l: "Would you tell Ana this?", p: "Later is too late." }],
+      ["With more than 50,000 tasks for one user, the list gets slow.", "l", "The largest user has 2,000. Write down when you will look again: at 20,000.", { f: "It affects nobody at the moment.", p: "It is not a wish, it is a boundary." }],
+      ["Somebody would like a dark design.", "p", "Nice. It has nothing to do with this release.", { f: "Nobody is suffering.", l: "It is not a risk that somebody has to accept." }],
+      ["The instructions for going back contain a wrong command.", "f", "Five minutes now, or two hours at night.", { l: "And who reads the limits while it is burning?", p: "It will be needed before that." }],
+      ["While the server is being updated, TaskFlow is gone for 20 seconds.", "l", "Acceptable for a small company in the evening. Not for a hospital.", { f: "For this, you would need a second copy. Is it worth it?", p: "People have to know it today." }]]) };
+
+  S.number30 = { at: [30, 8], title: "Which number comes next?", intro: "Now it is 1.0.0. Choose what has changed.",
+    run(b) {
+      const C = [["A mistake was repaired", 0], ["There is a new search box", 1], ["Everything inside was rebuilt", -1], ["A setting was renamed", 2], ["A field was removed from the API", 2]], on = new Set(); const out = el("p", "big"), s = say(); const draw = () => { const m = Math.max(-2, ...[...on].map(i => C[i][1])); out.textContent = m === 2 ? "2.0.0" : m === 1 ? "1.1.0" : m >= -1 ? "1.0.1" : "1.0.0"; s.className = "say " + (m === 2 ? "bad" : m === -2 ? "" : "ok"); s.textContent = m === 2 ? "Somebody has to change something before they can update. Say so in the first sentence." : m === 1 ? "There is more than before, and everything old goes on working." : m === 0 ? "Simply update." : m === -1 ? "Nobody notices anything. A lot of work, and the smallest number. So it should be." : "Nothing has changed."; };
+      b.append(...C.map(([t], i) => row(check(" " + t, false, v => { v ? on.add(i) : on.delete(i); draw(); }))), out, s); draw();
+    } };
+
+  S.handover = { at: [30, 9], title: "Do you take it over?", intro: "You are to look after this service from Monday on, at night, too. Ask, and then decide.",
+    run(b) {
+      const A = [["Who is called, and how?", "“Well, the users usually call us.”", 0], ["What does it depend on?", "“Five other services. Here is the picture, and what happens if each one is gone.”", 1], ["When did you last go back to an older version?", "“We have never had to.”", 0], ["How much more can it take?", "“Measured last week: three times as much as on the busiest day.”", 1], ["May I see the instructions?", "“They are in Peter’s head. He is on vacation.”", 0]], o = el("div", "cards"), s = say("Click on the questions."), asked = new Set(); const r = row(); A.forEach(([q, a, k], i) => { const x = btn(q, () => { x.disabled = true; asked.add(i); const c = box(k ? "ok" : "bad", q, P(a, "small")); o.append(c); const bad = [...asked].filter(j => !A[j][2]).length; s.textContent = asked.size < A.length ? `${plural(asked.size, "answer")}. ${bad ? `${bad} of them would keep you awake.` : "So far, so good."}` : "Three things are still to be done. This is not a no, but a list. With it, both teams know what to do until Monday, or that Monday is too early."; }, "btn alt"); r.append(x); });
+      b.append(r, s, o);
+    } };
+
+  S.plan30 = { at: [30, 10], title: "When do you deliver?", intro: "Your project has 6 functions, and each takes a week. The first delivery always brings surprises. Choose when it comes.", tip: "A simple model: each function that is finished but not delivered yet adds two days of work to the first delivery.",
+    run(b) {
+      const g = svg(420, 60, "Weeks of work, and the surprises at the first delivery"), s = say(); const draw = n => { const extra = n * 2; g.clear(); for (let i = 0; i < 6; i++) g.add("rect", { x: 10 + i * 46 + (i >= n ? extra * 9 : 0), y: 16, width: 42, height: 26, class: "axisfill" }); g.add("rect", { x: 10 + n * 46, y: 16, width: extra * 9 - 4, height: 26, class: "stale" }); s.className = "say " + (n <= 2 ? "ok" : n >= 5 ? "bad" : ""); s.textContent = `${plural(extra, "day")} of surprises after week ${n}. ` + (n === 6 ? "And everything was finished already, you thought. This is how projects stay at 90 percent." : n <= 2 ? "You have them behind you, and somebody can use it from now on. Each further function goes out on the same day." : "Somebody has been waiting for weeks, and you do not know whether it is what they need."); };
+      b.append(range("First delivery after function number:", 1, 6, 1, draw), g, s); draw(1);
+    } };
+
+  S.loop30 = { at: [30, 11], title: "How large is your step?", intro: "A last experiment. 24 changes are to be made, and one in eight contains a mistake. Choose how many you put into one step.", tip: "A simple model: to find a mistake, you look through half of the changes in the step, 20 minutes for each one. Each step costs 10 minutes for proving and delivering.",
+    run(b) {
+      const S2 = [1, 2, 3, 4, 6, 8, 12, 24], out = el("p", "big"), s = say(); const draw = i => { const k = S2[i], search = 3 * Math.max(1, k / 2) * 20, steps = 24 / k * 10; out.textContent = `${((search + steps) / 60).toFixed(1)} hours on top`; s.className = "say " + (k <= 4 ? "ok" : k >= 12 ? "bad" : ""); s.textContent = `${plural(24 / k, "step")}. ${Math.round(steps)} minutes for proving and delivering, and ${Math.round(search)} minutes for finding the 3 mistakes. ` + (k === 1 ? "You know at once where to look. And if delivering took only 1 minute, this would be the best of all." : k <= 4 ? "Small enough to look at, and to take back." : k >= 12 ? "Somewhere in there is the mistake. Have fun." : "The search is beginning to cost more than the steps."); };
+      b.append(range("Changes in one step:", 0, 7, 7, draw, i => S2[i]), out, s); draw(7);
+    } };
+
 })();

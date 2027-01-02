@@ -2,7 +2,7 @@
 chapter: 29
 lesson: 8
 needs:
-  - "23.10 a report after an incident"
+  - "23.9 a report after an incident"
   - "24.8 going back"
 ---
 

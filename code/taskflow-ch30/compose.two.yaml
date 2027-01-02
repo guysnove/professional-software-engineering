@@ -1,0 +1,10 @@
+# An experiment, and no plan (docs/scalability.md): two copies of TaskFlow share one volume.
+#   docker compose -f compose.yaml -f compose.two.yaml up --build
+services:
+  app2:
+    extends: { file: compose.yaml, service: app }
+  proxy:
+    volumes: !override
+      - ./Deploy/two-proxy.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      app2: { condition: service_healthy }

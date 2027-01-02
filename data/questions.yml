@@ -959,3 +959,36 @@ ch29-10:
 ch29-11:
   - {question: "Why did nobody at GitLab notice that the backup was failing?", options: ["The e-mails about it were refused", "Nobody had built an alarm", "The backup was secret"], right: 0, why: "There was an alarm, but it never arrived."}
   - {question: "What is the better signal for a backup?", options: ["A message if it fails", "A message if it has worked", "No message"], right: 1, why: "If it is missing, you know that something is wrong, whatever the reason."}
+ch30-1:
+  - {question: "Which of these is evidence that you can go back to an older version?", options: ["The script for it", "The text of a try on Tuesday", "An experienced team"], right: 1, why: "It has been seen working. A script is only supposed to work."}
+  - {question: "What is missing in “TaskFlow is ready”?", options: ["An exclamation mark", "The number of tests", "For whom, and for what"], right: 2, why: "Ready for a family is something else than ready for a bank."}
+ch30-2:
+  - {question: "Which question belongs to people, and not to a script?", options: ["Are we testing the right things?", "Do all links work?", "Does it build?"], right: 0, why: "There is no command for it. Somebody has to think."}
+  - {question: "All 14 lines are green. What do you know?", options: ["The program is good", "These 14 things are not broken", "Nothing at all"], right: 1, why: "What nobody has asked for is not on the list."}
+ch30-3:
+  - {question: "When may you rely on a check?", options: ["If it is always green", "If it is new", "If you have seen it turn red once"], right: 2, why: "A broken check is green as well."}
+  - {question: "0 tests were run, and 0 failed. What should the check say?", options: ["Not OK", "OK", "Almost OK"], right: 0, why: "Nothing was checked, so there is no evidence."}
+ch30-4:
+  - {question: "What does a smoke test find that unit tests do not?", options: ["Wrong calculations", "A wrong setting on the server", "Long methods"], right: 1, why: "Settings, files and permissions are not in the code. Only the running system shows them."}
+  - {question: "Where does the script with the new user run?", options: ["On the real server", "Everywhere", "On the trial server"], right: 2, why: "It creates an account. On the real server, you only ask questions that change nothing."}
+ch30-5:
+  - {question: "Why did no test notice that there was no backup?", options: ["Tests only check what somebody has thought of", "The tests were too slow", "It was a secret"], right: 0, why: "For what is missing, you need a list and a question."}
+  - {question: "Why is the folder called `….unfinished` at first?", options: ["It saves space on the disk", "Half a backup must not look whole", "Windows demands it"], right: 1, why: "If something breaks in the middle, you can tell by the name."}
+ch30-6:
+  - {question: "A page is three times slower than last month. What do you do first?", options: ["Look for the cause in the code", "Buy a larger server", "Measure the old and the new one again, today"], right: 2, why: "Perhaps the conditions have changed, and not the code."}
+  - {question: "Why is TaskFlow slow right after the start?", options: ["Methods used often are translated better later", "The users are still asleep", "The tests are still running"], right: 0, why: ".NET translates quickly at first, and thoroughly only when it is worth it."}
+ch30-7:
+  - {question: "What belongs to a known limit?", options: ["An apology", "When you will look at it again", "The name of the guilty person"], right: 1, why: "Without it, it would stay there forever."}
+  - {question: "You know a mistake that hurts people. Where does it belong?", options: ["On the list of limits", "In paragraph 14", "It gets repaired"], right: 2, why: "A limit is something that one can live with. This is not."}
+ch30-8:
+  - {question: "You have rebuilt everything inside, and nobody has to change anything. There are new functions. What comes after 1.0.0?", options: ["1.1.0", "2.0.0", "1.0.1"], right: 0, why: "The number says what the others have to do, and not how much work it was."}
+  - {question: "For whom are release notes written?", options: ["For the developers", "For those who use it or run it", "For the boss"], right: 1, why: "They want to know what changes for them."}
+ch30-9:
+  - {question: "What is the result of a Production Readiness Review?", options: ["A stamp", "A grade", "A list of things that are still to be done"], right: 2, why: "Both sides work on it, and then the service is handed over."}
+  - {question: "What did HealthCare.gov lack one day before the opening?", options: ["Somebody who may say “Not yet”", "Any measurement", "Developers"], right: 0, why: "The number 1,100 was known. Nobody acted on it."}
+ch30-10:
+  - {question: "When do you deliver for the first time in your project?", options: ["At the very end", "After the first thin slice", "When it is perfect"], right: 1, why: "Then you find out early what is different outside of your desk."}
+  - {question: "What is better for practicing?", options: ["Ten functions on your own computer", "A list of technologies", "One function, done completely"], right: 2, why: "Planned, tested, delivered, watched and described: this is what the work consists of."}
+ch30-11:
+  - {question: "What makes software last?", options: ["The next change is easy, also for others", "It is never changed", "It uses the newest tools"], right: 0, why: "It will be changed in any case. The question is how much it will hurt."}
+  - {question: "Which question is behind the whole book?", options: ["Who was it?", "How do I know?", "How long will it take?"], right: 1, why: "It leads to tests, measurements, logs and reviews."}

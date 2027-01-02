@@ -37,7 +37,7 @@ It continues the free book [C# and ASP.NET Core: From Zero to a Real Web App](ht
 
 ## Chapters { #chapters }
 
-The book is growing. The chapters with a link are ready. The others will follow.
+Thirty chapters, from the first rule to the last review. Begin at the front, or open what you need today.
 
 {{contents}}
 

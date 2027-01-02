@@ -2,7 +2,7 @@
 chapter: 29
 lesson: 2
 needs:
-  - "20.10 what does not belong in the log"
+  - "20.9 what does not belong in the log"
   - "29.1 three signals"
 ---
 
@@ -54,13 +54,13 @@ Imagine that you are standing in front of the log at night, and something is bro
 :::
 
 ::: why
-Why not simply log everything? You can search afterward! Three reasons. It costs money: logs are stored and moved, and with many users, this becomes a serious bill. It hides the important things among the unimportant ones. And each line is a place where something may stand that does not belong there: names, addresses, passwords (20.10). One good line for each event is enough.
+Why not simply log everything? You can search afterward! Three reasons. It costs money: logs are stored and moved, and with many users, this becomes a serious bill. It hides the important things among the unimportant ones. And each line is a place where something may stand that does not belong there: names, addresses, passwords (20.9). One good line for each event is enough.
 :::
 
 ::: mistakes
 - **The `$` in front of the template.**
 - **Whole objects:** the user with everything that belongs to him. An ID is enough.
-- **The same mistake at five levels**, each time with “Error”. Log it where it is dealt with (16.3).
+- **The same mistake at five levels**, each time with “Error”. Log it where it is dealt with (16.2).
 :::
 
 ## Quick check

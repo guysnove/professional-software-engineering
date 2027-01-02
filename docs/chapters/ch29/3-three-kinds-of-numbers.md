@@ -39,7 +39,7 @@ Counting is an addition in memory. This is the great advantage over the log: one
 `outcome` is a label (*tag*). With it, you get a separate number for `sent`, `failed` and `given_up`. This is useful, but dangerous as well: for each different value, a counter of its own is created. With three outcomes, these are three. If you take the user’s address as a label, there are 50,000, and your memory fills up. And by the way, you have built a list of your users.
 
 ::: example How many queries does this page usually send?
-In Chapter 20, a strange page was noticed only because somebody knew what was normal. So now, TaskFlow counts for each request how many queries it has sent to the database. The list needs 3. If it suddenly needs 53, somebody has built in the mistake with the 51 journeys (26.6) again. You see it on the same day, and not when the first user has 2,000 tasks.
+At Equifax, strangers sent about 9,000 queries in 76 days, and nobody was surprised, because nobody knew what was normal (20.11). So now, TaskFlow counts for each request how many queries it has sent to the database. The list needs 3. If it suddenly needs 53, somebody has built in the mistake with the 51 journeys (26.6) again. You see it on the same day, and not when the first user has 2,000 tasks.
 :::
 
 ::: why

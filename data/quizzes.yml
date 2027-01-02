@@ -1855,3 +1855,67 @@
 - question: "Explain in one or two sentences why an alarm that comes too often is dangerous."
   answer: "People learn to ignore it. When it is right one day, nobody listens any more, just as with the alarm system across the street."
   read: [6-when-may-the-phone-ring.md, "When may the phone ring?"]
+30:
+- question: Which sentence is evidence?
+  options: ["We are very careful", "It should be fast", "On January 2, we deleted the data and brought it back", "We have a script for the backup"]
+  right: 2
+  why: "It was done, it has a date, and somebody else can repeat it."
+  read: [1-who-says-so.md, "Who says so?"]
+- question: What does a script for a review print, if it is a good one?
+  options: ["One line with evidence for each claim", "Everything that the commands say", "Only “ok”", "Nothing, if all is well"]
+  right: 0
+  why: "Short enough to read, and with the number that shows how close it was."
+  read: [2-the-machine-first.md, "The machine first"]
+- question: Our script said “ok, each requirement has a test”. What was wrong?
+  options: ["The tests were red", "The evidence was about something else", "There were no requirements", "The script had crashed"]
+  right: 1
+  why: "On the right, it was about tests without a requirement, and seven requirements had no test."
+  read: [3-a-green-line-can-lie.md, "A green line can lie"]
+- question: A check looks for “error” in an output. The command could not run at all. What may happen?
+  options: ["It turns red", "It starts again", "It deletes the output", "It says “ok”, because there is no “error”"]
+  right: 3
+  why: "So it is better to wait for the good news."
+  read: [3-a-green-line-can-lie.md, "A green line can lie"]
+- question: Where does the name “smoke test” come from?
+  options: ["Switch a device on, and see whether smoke comes out", "From the fire department", "From tobacco", "From the chimney of a factory"]
+  right: 0
+  why: "It only asks the roughest question: does it live?"
+  read: [4-as-a-stranger.md, "Once through, as a stranger"]
+- question: What must go into the backup of TaskFlow besides the database?
+  options: ["The source code", "The keys for the sign-in", "The tests", "The container"]
+  right: 1
+  why: "Without them, everybody would be signed out. The rest can be built again."
+  read: [5-what-is-missing.md, "TaskFlow: what is missing?"]
+- question: Why do you not simply copy the file of the database?
+  options: ["It is forbidden", "It is too small", "Files cannot be copied", "Somebody may be writing at that moment"]
+  right: 3
+  why: "Then one part of the copy would be old, and another one new."
+  read: [5-what-is-missing.md, "TaskFlow: what is missing?"]
+- question: Four runs, 59, 115, 186 and 177 lists in a second. Which result do you report?
+  options: ["59", "The average of all four", "About 180", "186"]
+  right: 2
+  why: "The first two were cold. The best single one may be luck."
+  read: [6-three-times-slower.md, "Three times slower?"]
+- question: What is the sign of a review that somebody has done seriously?
+  options: ["It names limits", "It is long", "Everything is perfect", "It has many colors"]
+  right: 0
+  why: "Each program has some. If there are none on the page, nobody has looked."
+  read: [7-what-it-cannot-do.md, "What it cannot do"]
+- question: Something that others rely on was removed. What comes after 1.4.2?
+  options: ["1.4.3", "2.0.0", "1.5.0", "1.4.2b"]
+  right: 1
+  why: "They have to change something. This is what the first number says."
+  read: [8-what-do-we-call-it.md, "What do we call it?"]
+- question: Why did the people at Google begin to take part earlier?
+  options: ["Out of boredom", "Because it was cheaper to hire people", "Because of a law", "At the end, the foundation is hard to change"]
+  right: 3
+  why: "What comes out in the plan costs a talk. What comes out at the end costs months."
+  read: [9-before-the-keys.md, "Case study: before you hand over the keys"]
+- question: What is a good first project for practicing?
+  options: ["A new social network", "A copy of TaskFlow", "Something small that a real person needs", "Something with the newest technology"]
+  right: 2
+  why: "Then somebody can tell you whether it helps, and you can finish it."
+  read: [10-your-turn.md, "Your turn"]
+- question: "Explain in one or two sentences why “How do I know?” is a good question before a release."
+  answer: "It turns a feeling into something that one can check. Either there is evidence that others can look at as well, or one notices that one has only hoped."
+  read: [11-many-small-steps.md, "Many small honest steps"]

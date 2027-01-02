@@ -2,7 +2,7 @@
 chapter: 29
 lesson: 7
 needs:
-  - "24.8 health after delivering"
+  - "24.9 health after delivering"
   - "29.6 alarms"
 ---
 

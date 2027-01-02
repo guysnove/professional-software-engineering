@@ -462,3 +462,15 @@ fire-first | Put Out the Fire | 29/8 | phone-rings
 sweep | Sweep the Chimney | 29/9 | no-news
 calls-help | It Calls for Help | 29/10 | guard-guard outbox
 five-ways | Five Ways Back | 29/11 | guard-guard sweep
+@ OPS | Running It
+who-says | Who Says So? | 30/1 | engineering calls-help
+machine-first | The Machine First | 30/2 | who-says
+green-lies | A Green Line Can Lie | 30/3 | machine-first five-ways
+stranger | As a Stranger | 30/4 | machine-first
+missing | What Is Missing? | 30/5 | who-says sweep
+cold-warm | Cold and Warm | 30/6 | who-says fair-measure
+cannot | What It Cannot Do | 30/7 | who-says
+its-number | The Right Number | 30/8 | cannot
+before-keys | Before the Keys | 30/9 | missing cannot
+your-turn | Your Turn | 30/10 | before-keys its-number green-lies stranger cold-warm
+honest-steps | Many Honest Steps | 30/11 | your-turn

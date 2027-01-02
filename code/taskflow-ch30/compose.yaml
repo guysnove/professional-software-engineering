@@ -1,0 +1,32 @@
+# All of TaskFlow with one command:   docker compose up --build     and then http://localhost:8080
+services:
+  app:
+    build: { context: ., dockerfile: Deploy/Dockerfile }
+    environment:
+      TaskFlow__SiteName: ${SITE_NAME:-TaskFlow (on my computer)}
+      Email__PickupFolder: /data/mail             # e-mails as files. There is no mail server here
+      Email__SiteUrl: http://localhost:8080
+      Proxy__TrustedNetwork: 172.31.25.0/24       # the network below. Only from there, we believe who is really asking
+    volumes:
+      - data:/data                                # stays if the container is thrown away
+    healthcheck:                                  # the image has no curl, on purpose
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q Healthy <&3"]
+      interval: 5s
+      start_period: 20s
+    # no "ports": only the proxy can reach it
+
+  proxy:
+    image: mcr.microsoft.com/azurelinux/base/nginx:1
+    volumes:
+      - ./Deploy/proxy.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1:8080:80"                       # only for this computer
+    depends_on:
+      app: { condition: service_healthy }
+
+networks:
+  default:
+    ipam: { config: [ { subnet: 172.31.25.0/24 } ] }
+
+volumes:
+  data:

@@ -923,3 +923,36 @@ ch29-10:
 ch29-11:
   question: "What can you learn from the night at GitLab?"
   points: ["Backups that nobody has tried out are none.", "The alarm failed silently.", "So expect a message that it has worked.", "The one who typed the command was not the real cause."]
+ch30-1:
+  question: "What is the difference between a claim and evidence? Use the used car."
+  points: ["The seller says that the brakes are fine: a claim.", "The paper from the garage: others can check it.", "It has a date.", "A good verdict also says for whom it is valid."]
+ch30-2:
+  question: "Who checks what before a release?"
+  points: ["The machine: everything that can be checked with a command.", "People: does it fit, is it right, which risk do we accept?", "One line of evidence for each claim.", "Also read the right side, and not only “ok”."]
+ch30-3:
+  question: "How can a green line lie?"
+  points: ["It checks something else than what it says.", "It could not check at all, and is green anyway.", "There was nothing to check.", "So let it turn red once, on purpose."]
+ch30-4:
+  question: "Why do you walk through the running program, although all tests have passed?"
+  points: ["The settings, files and permissions are new.", "The parts must fit together.", "Like a guest before the opening of a restaurant.", "Also try what should not happen."]
+ch30-5:
+  question: "How do you find something that is missing?"
+  points: ["Tests only know what somebody has thought of.", "Take a list from others.", "Ask at each point: where is ours?", "After each surprise, add a question."]
+ch30-6:
+  question: "TaskFlow seemed to be three times slower. What was it?"
+  points: ["It had been measured right after the start.", "At first, .NET translates quickly, and not thoroughly.", "After three runs, it was as fast as before.", "So first compare like with like."]
+ch30-7:
+  question: "Why do you write down what your program cannot do?"
+  points: ["Others have to decide, and need it for that.", "Why it is all right now, and when no longer.", "Whoever names the weak points is believed about the strong ones.", "A mistake that hurts people does not belong there. It gets repaired."]
+ch30-8:
+  question: "Why is TaskFlow now called 1.1.0, and not 2.0.0?"
+  points: ["The first number means: somebody has to change something.", "Nobody has to.", "There is something new, so the second one goes up.", "It does not say how much work it was."]
+ch30-9:
+  question: "What can a small team learn from Google’s review?"
+  points: ["Whoever is called at night may see the evidence.", "The result is a list of things to do, and no grade.", "Begin early, and not at the end.", "Somebody must be allowed to say “Not yet”."]
+ch30-10:
+  question: "What would you like to build, and for whom? Name the first thin slice."
+  points: ["One real person who needs it.", "Five requirements that one can check.", "One function from the page to the database.", "And it runs somewhere else than on your desk."]
+ch30-11:
+  question: "Explain the loop behind all the chapters to a friend."
+  points: ["A small change that one can take back.", "Prove it, and do not only feel it.", "Write down why.", "Watch it with real people, and begin again."]

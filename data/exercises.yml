@@ -2881,3 +2881,80 @@ who-is-silent:
     - {label: "two of three", add: 'Console.WriteLine(string.Join(", ", Silent([("backup", 100), ("mail", 590), ("guard", 400)], 600, 60)));', say: "backup, guard", lines: ["backup, guard"], hint: "The backup has been silent for 500 minutes, and the guard for 200."}
     - {label: "exactly at the limit", add: 'Console.WriteLine(Silent([("a", 540)], 600, 60).Count);', say: "0", lines: ["0"], hint: "60 minutes are not **more** than 60."}
     - {label: "the order", add: 'Console.WriteLine(string.Join(" ", Silent([("x", 30), ("y", 10), ("z", 20)], 1000, 5)));', say: "y z x", lines: ["y z x"], hint: "Not by name, and not as in the list."}
+next-version:
+  chapter: 30
+  title: The next number
+  task: "`version` is a text such as `\"1.0.3\"`. `changes` contains `\"fix\"`, `\"new\"` and `\"breaks\"`. Give back the next version: the largest change decides. The numbers to the right of the one that goes up begin again with 0."
+  start: |
+    static string Next(string version, string[] changes)
+    {
+        int[] v = [.. version.Split('.').Select(int.Parse)];
+        return $"{v[0]}.{v[1]}.{v[2] + 1}";
+    }
+
+    Console.WriteLine(Next("1.0.3", ["fix", "new", "fix"]));
+  hints:
+    - "Ask for the largest one first: `if (changes.Contains(\"breaks\")) …`"
+    - "For something new: `$\"{v[0]}.{v[1] + 1}.0\"`."
+  solution: 30/Version
+  tests:
+    - {label: "only repaired", add: 'Console.WriteLine(Next("2.4.9", ["fix", "fix"]));', say: "2.4.10", lines: ["2.4.10"], hint: "9 is followed by 10, and not by 0."}
+    - {label: "something new", add: 'Console.WriteLine(Next("1.0.3", ["fix", "new", "fix"]));', say: "1.1.0", lines: ["1.1.0"], hint: "The last number begins again with 0."}
+    - {label: "somebody has to do something", add: 'Console.WriteLine(Next("1.7.3", ["new", "breaks", "new"]));', say: "2.0.0", lines: ["2.0.0"], hint: "One single thing that breaks is enough."}
+requirement-gaps:
+  chapter: 30
+  title: Built, but not tested
+  task: "`needs` are the requirements, and whether they are built already. `tested` are the ones with a test. Give back those that **are** built and have **no** test, sorted. What is only planned does not count."
+  start: |
+    static List<string> Gaps((string Id, bool Built)[] needs, string[] tested)
+    {
+        return needs.Select(n => n.Id).ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Gaps([("FR-2", true), ("FR-1", true), ("FR-9", false)], ["FR-2"])));
+  hints:
+    - "Two conditions: `n.Built` and `!tested.Contains(n.Id)`."
+    - "At the end, `.Select(n => n.Id).Order().ToList()`."
+  solution: 30/Gaps
+  tests:
+    - {label: "one gap", add: 'Console.WriteLine(string.Join(", ", Gaps([("FR-2", true), ("FR-1", true), ("FR-9", false)], ["FR-2"])));', say: "FR-1", lines: ["FR-1"], hint: "FR-9 is not built yet, so it is no gap."}
+    - {label: "sorted", add: 'Console.WriteLine(string.Join(", ", Gaps([("C", true), ("A", true), ("B", true)], ["B"])));', say: "A, C", lines: ["A, C"], hint: "In the order of the names."}
+    - {label: "all is well", add: 'Console.WriteLine(Gaps([("A", true), ("B", false)], ["A"]).Count);', say: "0", lines: ["0"], hint: "An empty list."}
+warm-runs:
+  chapter: 30
+  title: Throw the cold runs away
+  task: "`runs` are measurements, one after the other. At the beginning, they still change a lot. Look for the first run whose **next** one differs from it by at most 10 percent. Give back the average from this run to the end, rounded to one place. If there is none, take only the last one."
+  start: |
+    static double Warm(double[] runs)
+    {
+        return Math.Round(runs.Average(), 1);
+    }
+
+    Console.WriteLine(Warm([59.2, 115.2, 186.3, 177.3]));
+  hints:
+    - "Go forward as long as `Math.Abs(runs[start + 1] - runs[start]) > runs[start] * 0.1`, but not further than the last one."
+    - "Then `runs.Skip(start).Average()`."
+  solution: 30/Warm
+  tests:
+    - {label: "the numbers of this chapter", add: 'Console.WriteLine(Warm([59.2, 115.2, 186.3, 177.3]) == 181.8);', say: "181.8", lines: ["True"], hint: "The first two do not count."}
+    - {label: "warm from the beginning", add: 'Console.WriteLine(Warm([100, 102, 98]) == 100);', say: "100", lines: ["True"], hint: "Then all of them count."}
+    - {label: "it never settles down", add: 'Console.WriteLine(Warm([10, 50, 200]) == 200);', say: "the last one", lines: ["True"], hint: "And in the report: “We should have measured for longer.”"}
+the-verdict:
+  chapter: 30
+  title: May it be released?
+  task: "Each result has a claim, whether it is right, and whether the limit was accepted by somebody. Give back: `\"nobody has looked\"` if the list is empty. `\"no: 2 open\"` if something is wrong and **not** accepted. `\"yes, with 1 known\"` if all that is wrong has been accepted. And `\"yes\"` if everything is right."
+  start: |
+    static string Verdict((string Claim, bool Right, bool Accepted)[] results)
+    {
+        return results.All(r => r.Right) ? "yes" : "no";
+    }
+
+    Console.WriteLine(Verdict([]));
+  hints:
+    - "Begin with the empty list: `All` says `true` for it! This is the third way in which a check lies."
+    - "Count `!r.Right && !r.Accepted` first. If there are none, count `!r.Right`."
+  solution: 30/Verdict
+  tests:
+    - {label: "nothing was checked", add: 'Console.WriteLine(Verdict([]));', say: "nobody has looked", lines: ["nobody has looked"], hint: "0 failures of 0 checks are no success."}
+    - {label: "two are open", add: 'Console.WriteLine(Verdict([("a", false, false), ("b", true, false), ("c", false, true), ("d", false, false)]));', say: "no: 2 open", lines: ["no: 2 open"], hint: "c was accepted, so it is not open."}
+    - {label: "accepted, and all right", add: 'Console.WriteLine($"{Verdict([("a", true, false), ("b", false, true)])} / {Verdict([("a", true, false)])}");', say: "yes, with 1 known / yes", lines: ["yes, with 1 known / yes"], hint: "A known limit is not a reason to say no."}
