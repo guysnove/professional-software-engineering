@@ -2,7 +2,7 @@
 chapter: 27
 lesson: 3
 needs:
-  - "4.1 a dictionary finds something at once"
+  - "3.7 a dictionary finds something at once"
   - "26.8 remember the result"
 ---
 

@@ -4,7 +4,7 @@ A free interactive book. It continues [C# and ASP.NET Core: From Zero to a Real 
 
 **Read it here: https://guysnove.github.io/professional-software-engineering/**
 
-The book is growing. Chapters 1 to 30 of 30 are ready.
+All 30 chapters are ready.
 
 ## What is inside
 

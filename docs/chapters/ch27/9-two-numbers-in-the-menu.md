@@ -3,7 +3,7 @@ chapter: 27
 lesson: 9
 needs:
   - "27.4 throw it away, and let it run out"
-  - "10.5 a wrapper"
+  - "10.6 a wrapper"
   - "26.8 measure before and after"
 ---
 
