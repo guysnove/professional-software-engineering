@@ -539,3 +539,36 @@ ch16-11:
 ch16-12:
   - {question: "What kept the trouble going for hours?", options: ["The repeated tries of all clients", "A cut cable", "An attack"], right: 0, why: "They did not wait long enough between their tries, and so the network could not recover."}
   - {question: "Why was the mistake in the pauses not found earlier?", options: ["Nobody had written tests", "This situation had not occurred before", "It was kept secret"], right: 1, why: "Code for emergencies runs rarely, and so its mistakes stay hidden for a long time."}
+ch17-1:
+  - {question: "What is the greatest use of a test?", options: ["It makes the program faster", "You can change something without fear", "It replaces the users"], right: 1, why: "A few seconds later, you know whether something else has broken."}
+  - {question: "All tests are green. What does this mean?", options: ["There are no mistakes", "The program is finished", "What was asked is right"], right: 2, why: "A question that nobody has asked has no answer."}
+ch17-2:
+  - {question: "Which of these is a unit test?", options: ["It checks the discount rule in 2 milliseconds", "It registers through the web page", "It saves a task in SQLite"], right: 0, why: "One rule, alone, without the outside world."}
+  - {question: "What can small tests not tell you?", options: ["Whether a rule is right", "Whether the parts fit together", "Where the mistake is"], right: 1, why: "For this, you need a few larger ones."}
+ch17-3:
+  - {question: "Which name helps most if the test is red?", options: ["`Test12`", "`CheckPrice`", "`TenPens_AreCheaper`"], right: 2, why: "It tells you the situation and the result that was expected."}
+  - {question: "Why `Assert.Equal(95, price)` and not `Assert.True(price == 95)`?", options: ["It tells you what came out instead", "It is faster", "The other one is not allowed"], right: 0, why: "“Expected 95, got 105” is half of the solution."}
+ch17-4:
+  - {question: "“Free delivery from 50 euros on.” Which cases are best?", options: ["10, 20, 30", "49.99 and 50.00", "50 and 100"], right: 1, why: "Both sides of the edge. There, the mistakes live."}
+  - {question: "Why not test ten numbers between 1 and 9?", options: ["It is forbidden", "The computer is too slow", "They all tell you the same"], right: 2, why: "The rule treats them in the same way. One from the group is enough."}
+ch17-5:
+  - {question: "When can you trust a test?", options: ["After you have seen it fail", "If it is long", "If it has been green for years"], right: 0, why: "Otherwise, you do not know whether it can turn red at all."}
+  - {question: "A test calculates the expected price with the same formula as the code. What is the problem?", options: ["It is too slow", "Both can be wrong in the same way", "Formulas are not allowed in tests"], right: 1, why: "Write down a number that you have worked out yourself."}
+ch17-6:
+  - {question: "A method reads the clock, a file, and prints the result. What do you do first?", options: ["Test it at midnight", "Write no test", "Hand in and give back values"], right: 2, why: "Then the rule is free, and the outside world stays at the edge."}
+  - {question: "Something is very hard to test. What does this often tell you?", options: ["The code does too much at once", "Tests are useless", "You need a faster computer"], right: 0, why: "The test is simply the first caller who notices it."}
+ch17-7:
+  - {question: "Your code asks a service for a price. Which stand-in do you need?", options: ["A spy", "A stub", "A dummy"], right: 1, why: "It gives the answer that your test needs."}
+  - {question: "You want to know whether exactly one receipt was sent. What do you take?", options: ["A stub", "A slow mail server", "A spy"], right: 2, why: "It remembers what was sent, and the test looks afterward."}
+ch17-8:
+  - {question: "You tidy up the code, and the behavior stays the same. 40 tests turn red. What did they check?", options: ["The steps", "The results", "The speed"], right: 0, why: "They had written down how it is done, and not what comes out."}
+  - {question: "When is it right to check that something was called?", options: ["In each test", "If others notice the call, such as a payment", "If the method is private"], right: 1, why: "Then the call itself is the result."}
+ch17-9:
+  - {question: "The report shows 0 % for a class with an important rule. What do you know?", options: ["The rule is wrong", "The rule is right", "No test has ever been there"], right: 2, why: "It is a white spot. Go and look."}
+  - {question: "And what does 100 % tell you?", options: ["Each line ran once", "There are no mistakes", "All edges were tested"], right: 0, why: "Whether somebody looked at the result, the number does not say."}
+ch17-10:
+  - {question: "An observer fails after the task was saved. What should Ana see?", options: ["An error page", "That the task is done", "Nothing at all"], right: 1, why: "It *is* done. The rest belongs into the log."}
+  - {question: "In which order do you repair a mistake?", options: ["Repair, and be happy", "Repair, then a test", "A red test, then repair"], right: 2, why: "Only so do you know that the test really shows this mistake."}
+ch17-11:
+  - {question: "Which test would have found the doubled line?", options: ["A wrong signature is refused", "The right signature is accepted", "The program is quick"], right: 0, why: "Because of the mistake, everything was accepted."}
+  - {question: "Why was it a problem that the same steps stood there six times?", options: ["The file was too large", "Nobody tests and reads six copies", "C does not allow it"], right: 1, why: "With a single place, one good test would have been enough."}

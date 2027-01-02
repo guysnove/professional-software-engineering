@@ -503,3 +503,36 @@ ch16-11:
 ch16-12:
   question: "How can trying again bring down a system?"
   points: ["All come back at once.", "The system has no time to recover.", "Growing pauses with some chance help.", "Upper limits, and testing the emergency."]
+ch17-1:
+  question: "A friend says: “Tests only cost time.” What do you answer?"
+  points: ["At first, they take longer.", "Testing by hand costs time each time again.", "Later, I can change something without fear.", "The earlier a mistake is found, the cheaper it is."]
+ch17-2:
+  question: "What is a unit test, and why do you need other tests, too?"
+  points: ["One rule, alone, in milliseconds.", "If it is red, I know where.", "It does not say whether the parts fit together.", "So: many small ones, and a few large ones."]
+ch17-3:
+  question: "How is a good test built, and what should it be called?"
+  points: ["Prepare, do one thing, check.", "The name says the situation and the result.", "No if and no loop.", "A check that says what came out instead."]
+ch17-4:
+  question: "How do you choose the cases for a rule?"
+  points: ["Groups that are treated in the same way.", "Both sides of each edge.", "Special ones: nothing, zero, very large.", "Combinations only where rules touch each other."]
+ch17-5:
+  question: "Name three ways in which a green test can lie."
+  points: ["It checks nothing.", "It calculates with the same mistake.", "It checks something that is almost always true.", "I trust it after I have seen it in red."]
+ch17-6:
+  question: "What makes code hard to test, and how do you free the rule?"
+  points: ["Clock, file, network and screen in the middle.", "Hand in values.", "Give back results.", "The outside world stays at the edge, without rules."]
+ch17-7:
+  question: "How do you decide between a stub, a fake and a spy?"
+  points: ["Does my code ask, or does it tell?", "Ask: a stub with a fixed answer.", "A fake behaves like the real one, only simpler.", "Tell: a spy that remembers."]
+ch17-8:
+  question: "Why should a test not check each step?"
+  points: ["Then nobody can tidy up any more.", "Red tests without a mistake.", "Check what others notice.", "Exception: the call itself is the result."]
+ch17-9:
+  question: "What is coverage good for, and what is it not good for?"
+  points: ["It shows lines that no test has ever run.", "It does not show whether something was checked.", "Look at the gaps, and not at the number.", "A target leads to empty tests."]
+ch17-10:
+  question: "Tell the story of the broken observer in TaskFlow."
+  points: ["The task was saved, and then an observer failed.", "The user would have seen an error page.", "A new test was red and showed it.", "Now it is written down, and the others still hear about it."]
+ch17-11:
+  question: "What went wrong in the doubled line, and what would have helped?"
+  points: ["It was carried out each time and skipped the check.", "Everything was accepted.", "A test in which something must be refused.", "Braces, formatting, warnings, and no copies."]

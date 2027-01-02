@@ -90,3 +90,8 @@ stop: {run: 16/Stop}
 until: {run: 16/Until}
 tickets: {run: 16/Tickets}
 worker: {run: 16/Worker}
+firsttests: {run: 17/FirstTests}
+lies: {run: 17/Lies}
+latefees: {run: 17/LateFees}
+standins: {run: 17/StandIns}
+gotofail: {run: 17/GotoFail}

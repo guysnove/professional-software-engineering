@@ -1838,3 +1838,105 @@ go-on:
     - {label: "three good jobs", add: 'Console.WriteLine(Work(new([() => { }, () => { }, () => { }]), default));', say: "3 done", lines: ["(3, 0, 0)"], hint: "Count each job that ends without an exception."}
     - {label: "a broken one in the middle", add: 'Console.WriteLine(Work(new([() => { }, () => throw new IOException(), () => { }]), default));', say: "2 done, 1 failed", lines: ["(2, 1, 0)"], hint: "Catch the exception inside the loop."}
     - {label: "the second job cancels", add: 'var s1 = new CancellationTokenSource(); Console.WriteLine(Work(new([() => { }, () => s1.Cancel(), () => { }, () => { }]), s1.Token));', say: "2 done, 2 left", lines: ["(2, 0, 2)"], hint: "Look at the token before each job."}
+catch-them:
+  chapter: 17
+  title: Catch the wrong ones
+  task: "The rule: from 10 pieces on, 10 percent off. `AllFine` gets a program that calculates the price, tries some cases, and gives back `true` only if all are right. Choose the cases so that you **catch** all wrong programs. We will hand you one right program and five wrong ones."
+  start: |
+    static bool AllFine(Func<int, decimal, decimal> price)
+    {
+        return price(1, 10m) == 10m;
+    }
+
+    Console.WriteLine(AllFine((count, each) => count * each * (count >= 10 ? 0.9m : 1m)));
+  hints:
+    - "Join the cases with `&&`: `price(1, 10m) == 10m && price(9, 10m) == 90m && …`"
+    - "Both sides of the edge: 9 pieces cost 90, and 10 pieces cost 90 as well. Then a larger number, and zero."
+  solution: 17/Catch
+  tests:
+    - {label: "the right program", add: 'Console.WriteLine(AllFine((c, e) => c * e * (c >= 10 ? 0.9m : 1m)));', say: "passes: True", lines: ["True"], hint: "One of your expected prices is wrong. 10 pieces at 10 cost 90."}
+    - {label: "“more than 10” in place of “from 10 on”", add: 'Console.WriteLine(AllFine((c, e) => c * e * (c > 10 ? 0.9m : 1m)));', say: "is caught: False", lines: ["False"], hint: "Test exactly 10 pieces."}
+    - {label: "the discount from 9 on, and never at all", add: 'Console.WriteLine($"{AllFine((c, e) => c * e * (c >= 9 ? 0.9m : 1m))} {AllFine((c, e) => c * e)}");', say: "both are caught", lines: ["False False"], hint: "Test 9 pieces, and also 10."}
+    - {label: "10 off in place of 10 percent", add: 'Console.WriteLine(AllFine((c, e) => c >= 10 ? c * e - 10m : c * e));', say: "is caught: False", lines: ["False"], hint: "With 10 pieces at 10 euros, both are the same. Take another number, such as 20."}
+    - {label: "the discount only for the pieces after the tenth", add: 'Console.WriteLine(AllFine((c, e) => c * e - Math.Max(0, c - 9) * e * 0.1m));', say: "is caught: False", lines: ["False"], hint: "10 pieces must cost 90, and not 99."}
+opening-hours:
+  chapter: 17
+  title: Free the clock
+  task: "The shop is open from 9 to 18 o’clock, but not on Sundays. Nobody can test it, because it looks at the real clock. Change `Shop` so that it gets a function `now` in its constructor and asks this one."
+  start: |
+    var shop = new Shop(() => new DateTime(2026, 11, 20, 10, 0, 0));
+    Console.WriteLine(shop.IsOpen());
+
+    class Shop(Func<DateTime> now)
+    {
+        public bool IsOpen()
+        {
+            DateTime t = DateTime.Now;
+            return t.DayOfWeek != DayOfWeek.Sunday && t.Hour > 9 && t.Hour <= 18;
+        }
+    }
+  hints:
+    - "`DateTime t = now();`, and ask only once, so that the time does not change in between."
+    - "Now that you can test the edges: what about 9:00 and 18:00? One of them is open."
+  solution: 17/Opening
+  tests:
+    - {label: "9:00 on a Friday", add: 'Console.WriteLine(new Shop(() => new DateTime(2026, 11, 20, 9, 0, 0)).IsOpen());', say: "open", lines: ["True"], hint: "From 9 on: `>= 9`. The mistake was there before. Only nobody could test it."}
+    - {label: "17:59 and 18:00", add: 'Console.WriteLine($"{new Shop(() => new DateTime(2026, 11, 20, 17, 59, 0)).IsOpen()} {new Shop(() => new DateTime(2026, 11, 20, 18, 0, 0)).IsOpen()}");', say: "open, and then closed", lines: ["True False"], hint: "At 18:00, it closes: `< 18`."}
+    - {label: "a Sunday at noon", add: 'Console.WriteLine(new Shop(() => new DateTime(2026, 11, 22, 12, 0, 0)).IsOpen());', say: "closed", lines: ["False"], hint: "November 22, 2026 is a Sunday."}
+write-a-spy:
+  chapter: 17
+  title: Write a spy
+  task: "`Reminder` should write to each address that is not empty. Write `SpyMail`, which remembers in `Sent` to whom something was sent. Then repair `Reminder`: your spy will show that something is wrong with it."
+  start: |
+    var spy = new SpyMail();
+    new Reminder(spy).Run(["ana@example.com", "", "ben@example.com"]);
+    Console.WriteLine(spy.Sent.Count);
+
+    interface IMail { void Send(string to, string text); }
+
+    class SpyMail : IMail
+    {
+        public List<string> Sent { get; } = [];
+        public void Send(string to, string text) { }
+    }
+
+    class Reminder(IMail mail)
+    {
+        public void Run(string[] addresses)
+        {
+            foreach (string address in addresses)
+            {
+                if (address == "") break;
+                mail.Send(address, "Your book is due tomorrow.");
+            }
+        }
+    }
+  hints:
+    - "`public void Send(string to, string text) => Sent.Add(to);`"
+    - "`break` ends the whole loop. What should happen with Ben?"
+  solution: 17/Spy
+  tests:
+    - {label: "the spy alone", add: 'var s1 = new SpyMail(); s1.Send("x@example.com", "hi"); Console.WriteLine(string.Join(",", s1.Sent));', say: "remembers the address", lines: ["x@example.com"], hint: "Put `to` into the list."}
+    - {label: "an empty address in the middle", add: 'var s2 = new SpyMail(); new Reminder(s2).Run(["a@example.com", "", "b@example.com"]); Console.WriteLine(string.Join(",", s2.Sent));', say: "the others still get their message", lines: ["a@example.com,b@example.com"], hint: "Skip the empty one, and go on: `continue`, or an `if` around the sending."}
+    - {label: "nobody", add: 'var s3 = new SpyMail(); new Reminder(s3).Run([]); Console.WriteLine(s3.Sent.Count);', say: "nothing is sent", num: [0], hint: "An empty list is no mistake."}
+free-the-rule:
+  chapter: 17
+  title: Free the rule
+  task: "A library charges 0.50 for each day that a book is late. Sundays do not count, and it is at most 10. So far, the rule reads the clock and prints the result. Write `Fee(due, today)`, which gets both days and **gives back** the amount."
+  start: |
+    static decimal Fee(DateOnly due, DateOnly today)
+    {
+        int days = today.DayNumber - due.DayNumber;
+        Console.WriteLine(days * 0.50m);
+        return 0;
+    }
+
+    Console.WriteLine(Fee(new DateOnly(2026, 11, 20), new DateOnly(2026, 11, 23)));
+  hints:
+    - "Go from day to day: `for (var day = due.AddDays(1); day <= today; day = day.AddDays(1))`, and count the days that are no Sunday."
+    - "At the end: `return Math.Min(days * 0.50m, 10m);`, and print nothing."
+  solution: 17/Fees
+  tests:
+    - {label: "due today, and due tomorrow", add: 'Console.WriteLine($"{Fee(new(2026, 11, 20), new(2026, 11, 20)):0.00} {Fee(new(2026, 11, 21), new(2026, 11, 20)):0.00}");', say: "both cost nothing", lines: ["0.00 0.00"], hint: "The loop starts on the day after the due date. Print nothing in the method."}
+    - {label: "from Friday to Monday", add: 'Console.WriteLine($"{Fee(new(2026, 11, 20), new(2026, 11, 23)):0.00}");', say: "two days, because Sunday does not count", lines: ["1.00"], hint: "Saturday and Monday count."}
+    - {label: "the upper limit", add: 'Console.WriteLine($"{Fee(new(2026, 1, 2), new(2026, 11, 20)):0.00}");', say: "10.00", lines: ["10.00"], hint: "Math.Min(…, 10m)"}

@@ -237,3 +237,11 @@ aws
 repo
 nullreferenceexception
 aggregateexception
+caf
+café
+goto
+heartbleed
+xunit
+hasher
+nsubstitute
+goodhart

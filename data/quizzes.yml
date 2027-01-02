@@ -1023,3 +1023,67 @@
 - question: "Explain in one or two sentences why the click in TaskFlow must not simply start the sending and forget it."
   answer: "Then nobody would own the task: a mistake would be lost, a mail server that hangs would hold on to more and more connections, and when the app stops, nobody would know what is missing. A queue with a worker answers all of this."
   read: [10-the-click-of-four-seconds.md, "TaskFlow: a click that takes four seconds"]
+17:
+- question: Which property does a unit test **not** need?
+  options: ["It is quick", "It uses the real database", "It gives the same answer each time", "It decides itself: green or red"]
+  right: 1
+  why: "With a real database, it is a larger test. Those are important, too, but there are fewer of them."
+  read: [2-small-and-quick.md, "Small and quick"]
+- question: In which order do the parts of a test come?
+  options: ["Check, do, prepare", "Do, prepare, check", "Prepare, do, check", "The order does not matter"]
+  right: 2
+  why: "And in the middle, exactly one thing."
+  read: [3-prepare-do-check.md, "Prepare, do, check"]
+- question: "“At most 5 wrong passwords.” Which two cases find `>` in place of `>=`?"
+  options: ["4 and 5", "1 and 2", "10 and 100", "0 and 1"]
+  right: 0
+  why: "The mistake sits exactly at the edge."
+  read: [4-at-the-edge.md, "At the edge"]
+- question: What is wrong with `Assert.Equal(price * 0.95m, Discount(price))`?
+  options: ["`Assert.Equal` is out of date", "It has no name", "The price is missing", "It calculates in the same way as the code"]
+  right: 3
+  why: "Then both can contain the same mistake."
+  read: [5-tests-that-lie.md, "Tests that lie"]
+- question: An asynchronous check has no `await` in front of it. What happens?
+  options: ["It is red each time", "It is green, whatever happens", "It is twice as fast", "The compiler repairs it"]
+  right: 1
+  why: "The test is over before the check has begun."
+  read: [5-tests-that-lie.md, "Tests that lie"]
+- question: What is a good place for reading a file?
+  options: ["In the middle of the rule", "In each test", "At the edge, without rules around it", "In the constructor of a rule"]
+  right: 2
+  why: "The rule then gets the lines as a value."
+  read: [6-easy-to-test.md, "Code that is easy to test"]
+- question: What does a spy do?
+  options: ["It remembers what it was told", "It gives a fixed answer", "It slows down the test", "It replaces the clock"]
+  right: 0
+  why: "Afterward, the test looks into its notes."
+  read: [7-stand-ins.md, "The right stand-in"]
+- question: What does the real password hasher have to do with slow tests?
+  options: ["Nothing", "It needs the network", "It writes files", "It is slow on purpose"]
+  right: 3
+  why: "This protects against guessing. For the rule with the five tries, a stub is enough."
+  read: [7-stand-ins.md, "The right stand-in"]
+- question: Which check holds on to the steps, and not to the result?
+  options: ["The total is 95", "`LoadStepsAsync` was called once", "The task is done", "One e-mail was sent to Ana"]
+  right: 1
+  why: "Nobody outside would notice if the steps were loaded in another way."
+  read: [8-result-not-steps.md, "The result, and not the steps"]
+- question: Why is “at least 90 percent coverage” a bad target?
+  options: ["It is too low", "Nobody can measure it", "It leads to tests that check nothing", "It costs too much memory"]
+  right: 2
+  why: "The quickest way to the number is a test that only runs lines."
+  read: [9-white-spots.md, "White spots on the map"]
+- question: Why did nobody notice the mistake in `TaskEvents` earlier?
+  options: ["The case occurs very rarely", "The tests were switched off", "It was in a comment", "The compiler had warned"]
+  right: 0
+  why: "Everybody had taken the sunny way, and the tests, too."
+  read: [10-a-test-finds-a-mistake.md, "TaskFlow: a test finds a mistake"]
+- question: What did Apple’s doubled line cause?
+  options: ["The phones got slower", "A page was shown twice", "Nobody could sign in", "An impostor was accepted"]
+  right: 3
+  why: "The real check was skipped, and the result was “no error”."
+  read: [11-one-line-twice.md, "Case study: one line, twice"]
+- question: "Explain in one or two sentences why a test for a check must also try something wrong."
+  answer: "A check that simply says yes to everything passes each test with good input. Only a case that must be refused shows that it really looks."
+  read: [11-one-line-twice.md, "Case study: one line, twice"]

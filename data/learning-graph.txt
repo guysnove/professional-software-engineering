@@ -309,3 +309,15 @@ work-queue | A Queue with a Worker | 16/9 | task-owner cancel
 quick-click | The Click Does Not Wait | 16/10 | work-queue time-limit
 later-tests | Tests for What Happens Later | 16/11 | quick-click
 retry-storm | Retry Storm | 16/12 | polite time-limit
+@ TEST | Testing
+test-courage | Courage to Change | 17/1 | characterization
+unit-test | Small and Quick | 17/2 | test-courage
+three-parts | Prepare, Do, Check | 17/3 | unit-test
+edge-cases | Both Sides of the Edge | 17/4 | three-parts
+lying-tests | Tests That Lie | 17/5 | three-parts
+testable | Easy to Test | 17/6 | unit-test ask-for
+right-double | The Right Stand-In | 17/7 | doubles testable
+result-steps | The Result, Not the Steps | 17/8 | right-double
+coverage | Coverage | 17/9 | lying-tests
+bug-test | A Mistake Gets a Test | 17/10 | coverage observer
+say-no | Test That It Says No | 17/11 | edge-cases

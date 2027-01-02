@@ -80,5 +80,10 @@
  "stop": "page 1 written\npage 2 written\ncleaning up: 2 of 10 pages were written\nCanceled. This is no error: somebody wanted it.\n",
  "until": "A: stop waiting\nA: we have gone.\nA: The slow service has finished, and has sent the invoice.\nB: stop the work\nB: we have gone.\nB: and nothing more came.\n",
  "tickets": "no protection: 99 tickets left\none at a time: 0 tickets left\none step:      0 tickets left\n",
- "worker": "The requests have answered. 6 photos are waiting.\nbeach: smaller now\ncat: smaller now\nbroken: This is no picture. The next one, please.\nparty: smaller now\nThe app stops.\nNot finished: the current one, and 1 that were still waiting.\n"
+ "worker": "The requests have answered. 6 photos are waiting.\nbeach: smaller now\ncat: smaller now\nbroken: This is no picture. The next one, please.\nparty: smaller now\nThe app stops.\nNot finished: the current one, and 1 that were still waiting.\n",
+ "firsttests": "green  nine pens cost the full price\nRED    ten pens are 10 percent cheaper: expected 9.00, but got 10.00\ngreen  eleven pens are, too\ngreen  no pens cost nothing\n",
+ "lies": "green  1. nothing is checked\ngreen  2. the same mistake twice\ngreen  3. checks far too little\nRED    4. an honest test: expected 95, but got 105.00\n",
+ "latefees": "Dune: 5 days late, 1.00\nUlysses: 58 days late, 5.00\nTrue\nTrue\nTrue\nTrue\n",
+ "standins": "with a coupon: 40\nreceipts: ana@example.com: You have paid 50\nwithout a code: 50\nSPRING and spring are the same: True\n",
+ "gotofail": "the real bank is accepted:     True\nan impostor is refused:        False\n"
 }

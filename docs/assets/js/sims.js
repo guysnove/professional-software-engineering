@@ -1290,4 +1290,73 @@
       b.append(range("How many too many:", 1, 5, 3, v => { p = v; draw(); }, v => v * 100 + " requests"), row(pick("Whoever gets no answer:", [["same", "tries again at once"], ["grow", "waits longer, with some chance"], ["none", "gives up"]], v => { k = v; draw(); })), g, el("p", "small", "Dashed line: what the network can handle."), s); draw();
     } };
 
+  /* ---------- chapter 17 ---------- */
+  S.hooks = { at: [17, 1], title: "How often do you click?", intro: "You check a rule by hand: start the program, sign in, click, look. Or you write a test. When does it pay off?", tip: "Put in your own numbers.",
+    run(b) {
+      let h = 2, w = 10, n = 12; const s = say(), g = svg(420, 96, "Time by hand and with a test"); const draw = () => { const A = h * n, B = w, m = Math.max(A, B, 1); g.clear(); [["By hand", A, "badhead"], ["With a test", B, "hit"]].forEach(([t, v, c], i) => { g.add("text", { x: 4, y: 30 + i * 40, class: "soft" }, t); g.add("rect", { x: 100, y: 12 + i * 40, width: Math.max(1, v / m * 230), height: 28, class: c }); g.add("text", { x: 106 + v / m * 230, y: 31 + i * 40, class: "bold" }, `${v} min`); }); const be = Math.ceil(w / h); s.className = "say " + (A > B ? "ok" : ""); s.textContent = A > B ? `The test has paid off after about ${plural(be, "time")}. And it is also run on the days on which you would not have thought of it.` : `So far, clicking is cheaper. From the ${be + (A === B ? 1 : 0)}th time on, the test wins.`; };
+      b.append(range("Checking by hand:", 1, 5, 2, v => { h = v; draw(); }, v => plural(v, "minute")), range("Writing the test:", 6, 30, 10, v => { w = v; draw(); }, v => v + " minutes"), range("How often in a year:", 1, 60, 12, v => { n = v; draw(); }, v => plural(v, "time")), g, s); draw();
+    } };
+
+  S.pyramid = { at: [17, 2], title: "How long do you wait?", intro: "Choose how many tests of each kind you have. How long does a run take, and how exact is the answer?", tip: "Assumed: 5 milliseconds for a small test, 0.3 seconds for a middle one, 10 seconds for a large one.",
+    run(b) {
+      const n = [100, 30, 3]; const s = say(), out = el("p", "big"); const draw = () => { const t = n[0] * 0.005 + n[1] * 0.3 + n[2] * 10; out.textContent = t < 60 ? `One run: ${t.toFixed(1)} seconds` : `One run: ${(t / 60).toFixed(1)} minutes`; s.className = "say " + (t < 60 ? "ok" : "bad"); s.textContent = n[0] < 20 && n[1] + n[2] > 0 ? "If something is red, the search begins: no small test shows the place." : n[1] + n[2] === 0 ? "Quick and exact. But nobody has checked whether the parts fit together." : t < 15 ? "So quick that you run it after each change." : t < 60 ? "Good before you hand something in. After each change, run only the small ones." : `You will run this ${t > 300 ? "once a day at most" : "seldom"}. Mistakes are found late.`; };
+      b.append(range("Small:", 0, 500, 100, v => { n[0] = v; draw(); }), range("Middle:", 0, 200, 30, v => { n[1] = v; draw(); }), range("Large:", 0, 40, 3, v => { n[2] = v; draw(); }), out, s); draw();
+    } };
+
+  S.threeparts = { at: [17, 3], title: "Which part is it?", intro: "The lines of a test. To which part does each one belong?",
+    run: sorter([["p", "Prepare"], ["d", "Do"], ["c", "Check"]], [
+      ["var clock = new FakeTimeProvider(…);", "p", "The clock must stand still before we begin.", { d: "This is not what the test is about.", c: "Nothing is compared." }],
+      ["await RegisterAsync(\"ana@example.com\");  in the test “a taken address is refused”", "p", "Ana has to exist before Ben can try the same address.", { d: "The thing in question is the second registration.", c: "Nothing is compared." }],
+      ["var again = await RegisterAsync(\"ANA@example.com\");", "d", "This is the one thing that the test is about.", { p: "After this line, we already have the result.", c: "The comparison comes afterward." }],
+      ["Assert.Null(again);", "c", "Null means: refused.", { p: "The test ends with this.", d: "It only looks at the result." }]]) };
+
+  S.fence = { at: [17, 4], title: "Catch the mistake", intro: "The rule: from 10 pieces on, 10 percent off. Choose a wrong program and the numbers that you test. Is it caught?",
+    run(b) {
+      const W = { gt: ["“more than 10”", c => c > 10 ? 0.9 * c : c], nine: ["“from 9 on”", c => c >= 9 ? 0.9 * c : c], never: ["never a discount", c => c], all: ["the discount for all", c => 0.9 * c] }, R = c => c >= 10 ? 0.9 * c : c; let w = "gt"; const on = { 5: true, 9: false, 10: false, 20: true }, o = el("div", "pipe"), s = say(); const draw = () => { const T = Object.keys(on).filter(k => on[k]).map(Number), red = T.filter(c => Math.abs(W[w][1](c) - R(c)) > 1e-9); o.replaceChildren(...T.map(c => el("span", "step" + (red.includes(c) ? " hot" : ""), `${c} pieces: ${red.includes(c) ? `RED, expected ${R(c)}, got ${+W[w][1](c).toFixed(1)}` : "green"}`))); s.className = "say " + (red.length ? "ok" : "bad"); s.textContent = T.length === 0 ? "Without a test, each wrong program passes." : red.length ? "Caught." : "All green, and the program is wrong. Go closer to the edge."; };
+      b.append(row(pick("The wrong program:", Object.entries(W).map(([k, x]) => [k, x[0]]), v => { w = v; draw(); })), ...[5, 9, 10, 20].map(k => row(check(` Test ${k} pieces`, on[k], v => { on[k] = v; draw(); }))), o, s); draw();
+    } };
+
+  S.detector = { at: [17, 5], title: "Press the test button", intro: "Four tests for “members pay 5 percent less”. Choose what the program does, and see which lights change.",
+    run(b) {
+      const P0 = { ok: ["is right: 95", 95], more: ["mixes it up: 105", 105], none: ["forgets it: 100", 100], zero: ["gives it away: 0", 0] }; const o = el("div", "servers"), s = say(); const draw = k => { const v = P0[k][1], L = [["checks nothing", true], ["price > 0", v > 0], ["copies the formula", true], ["expects 95", v === 95]]; o.replaceChildren(...L.map(([n, g]) => { const d = el("div", "srv" + (g ? " two" : " bad")); d.append(el("b", "", n), el("span", "", g ? "green" : "RED")); return d; })); const red = L.filter(x => !x[1]).length; s.className = "say " + (k === "ok" ? "ok" : "bad"); s.textContent = k === "ok" ? "All four are green. Now you cannot tell them apart. Break the program!" : `${red === 1 ? "Only one" : red} of four ${red === 1 ? "has" : "have"} noticed it. “Copies the formula” contains the same mistake as the program.`; };
+      b.append(row(pick("The program:", Object.entries(P0).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("ok");
+    } };
+
+  S.unscrew = { at: [17, 6], title: "Free the rule", intro: "The rule about late books depends on three things. Free them one by one, and see what a test needs.",
+    run(b) {
+      const f = { file: false, clock: false, screen: false }, T = { file: ["a real file on the disk", "hands in two lines of text"], clock: ["the computer’s date to be right", "hands in November 20, 2026"], screen: ["to catch what is printed", "gets a list back"] }, o = el("div", "pipe"), s = say(); const draw = () => { const n = Object.values(f).filter(Boolean).length; o.replaceChildren(...Object.keys(T).map(k => el("span", "step" + (f[k] ? "" : " hot"), f[k] ? `The test ${T[k][1]}.` : `The test needs ${T[k][0]}.`))); s.className = "say " + (n === 3 ? "ok" : n ? "" : "bad"); s.textContent = ["Nobody writes a test for this. It would be longer than the program.", "A beginning. But it still takes effort.", "Almost free. One thing is still in the way.", "A test is a single line now. And the rule can be used elsewhere, too."][n]; };
+      b.append(...[["file", " Hand in the lines"], ["clock", " Hand in the day"], ["screen", " Give back the result"]].map(([k, t]) => row(check(t, false, v => { f[k] = v; draw(); }))), o, s); draw();
+    } };
+
+  S.casting = { at: [17, 7], title: "Who gets the part?", intro: "Choose the stand-in for each scene.",
+    run: sorter([["b", "Stub"], ["f", "Fake"], ["s", "Spy"], ["r", "The real one"]], [
+      ["The code asks for today’s exchange rate. The test needs 1.10.", "b", "One fixed answer is enough.", { f: "You do not need a whole bank for one number.", s: "Nothing goes out here.", r: "Tomorrow, the rate is another one." }],
+      ["Was exactly one receipt sent to Ana?", "s", "Something goes out. The spy has written it down.", { b: "It answers, but it remembers nothing.", f: "Possible, but you need only its notes.", r: "Ana would be surprised about the many receipts." }],
+      ["Twenty tests register users, sign in, and look for them again.", "f", "It has to behave like a store, and many tests use it.", { b: "You would have to prepare each answer in advance, twenty times.", s: "Notes alone do not find a user.", r: "Possible in a few larger tests. For twenty small ones, it is slow." }],
+      ["A class Money with an amount and a currency.", "r", "Quick, without connections, and surely right.", { b: "What would be simpler than the real one?", f: "You would write the class a second time.", s: "Nothing goes out here." }]]) };
+
+  S.bread = { at: [17, 8], title: "Tidy up, and see who complains", intro: "Two tests watch the same method. You change the code. Which one turns red, and is it right?",
+    run(b) {
+      const C = { same: ["nothing", 0, 0, "Both are green."], tidy: ["load the steps together with the task (better)", 1, 0, "The user notices nothing, and the program got faster. Still, the left test complains."], name: ["rename a private method", 1, 0, "Nobody outside can see it. The left test has to be rewritten anyway."], bug: ["forget to mark the task as done (a mistake)", 0, 1, "All steps were carried out, so the left test is happy. Only the right one asks for the bread."] }, o = el("div", "cols"), s = say(); const draw = k => { const [, a, r, t] = C[k]; o.replaceChildren(box(a ? "bad" : "ok", "Checks the steps", P(a ? "RED" : "green")), box(r ? "bad" : "ok", "Checks the result", P(r ? "RED" : "green"))); s.className = "say " + (k === "same" ? "ok" : ""); s.textContent = t; };
+      b.append(row(pick("You change:", Object.entries(C).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("same");
+    } };
+
+  S.whitespots = { at: [17, 9], title: "Ran, or checked?", intro: "Six lines with a rule. Switch on tests, and watch which lines run and which are really checked.",
+    run(b) {
+      const L = ["if (age < 0) refuse", "price = 10", "if (age < 6) price = 0", "if (age >= 65) price = 7", "if (member) price = price − 1", "return price"]; const T = [["Adult, 30 years: expects 10", [0, 1, 5], [1, 5]], ["Child, 4 years: expects 0", [0, 1, 2, 5], [2, 5]], ["Runs 70 years as a member, and checks nothing", [0, 1, 3, 4, 5], []], ["70 years, member: expects 6", [0, 1, 3, 4, 5], [3, 4, 5]]], on = [true, false, false, false]; const o = el("div", "pipe"), s = say(), out = el("p", "big"); const draw = () => { const ran = new Set(), chk = new Set(); T.forEach((t, i) => on[i] && (t[1].forEach(x => ran.add(x)), t[2].forEach(x => chk.add(x)))); o.replaceChildren(...L.map((l, i) => el("span", "step" + (ran.has(i) ? " hot" : ""), l + (chk.has(i) ? ": ✓ checked" : ran.has(i) ? ": ran" : ": never")))); out.textContent = `Coverage: ${Math.round(ran.size / 6 * 100)} %`; s.className = "say"; s.textContent = on[2] && !on[3] ? "The number jumped up, and nobody knows whether 6 came out." : ran.size === 6 ? "All lines ran. And still, no test has tried a negative age: line one was only walked past." : "The lines without a color are white spots. Is there a rule in them?"; };
+      b.append(...T.map((t, i) => row(check(" " + t[0], on[i], v => { on[i] = v; draw(); }))), out, o, s); draw();
+    } };
+
+  S.announcer = { at: [17, 10], title: "One of them fails", intro: "Ana completes a task. Three observers want to hear about it. Choose which one fails, and which version of TaskFlow she uses.",
+    run(b) {
+      const N = ["News", "Statistics", "Calendar"]; let f = 0, n = false; const o = el("div", "servers"), s = say(); const draw = () => { o.replaceChildren(...N.map((x, i) => { const st = i === f ? "fails" : n || i < f || f < 0 ? "knows it" : "never heard of it", d = el("div", "srv" + (st === "knows it" ? " two" : st === "fails" ? " bad" : "")); d.append(el("b", "", x), el("span", "", st)); return d; })); const bad = f >= 0 && !n; s.className = "say " + (bad ? "bad" : "ok"); s.textContent = f < 0 ? "All is well, in both versions. This is why nobody had noticed it." : n ? "Ana sees: done. The log says who has failed, and all others know about it." : `Ana sees an error page, although the task is done. ${f < 2 ? "And " + N.slice(f + 1).join(" and ") + " learned nothing." : ""}`; };
+      b.append(row(pick("Who fails:", [[0, "News"], [1, "Statistics"], [2, "Calendar"], [-1, "nobody"]], v => { f = +v; draw(); })), row(check(" With the repair", false, v => { n = v; draw(); })), o, s); draw();
+    } };
+
+  S.impostor = { at: [17, 11], title: "Where does it jump?", intro: "Choose who knocks, and whether the line stands there twice. Follow the steps.",
+    run(b) {
+      let w = "bank", t = true; const o = el("div", "pipe"), s = say(); const draw = () => { const S0 = [["Is the message there? Yes.", 1], [t ? "goto fail (the second one: each time)" : "no jump, because nothing was wrong", 1], ["Compare the signature", !t], ["fail: return error == 0", 1]]; o.replaceChildren(...S0.map(([x, r]) => el("span", "step" + (r ? " hot" : ""), x + (r ? "" : ": never reached")))); const ok = t || w === "bank"; s.className = "say " + (ok === (w === "bank") ? "ok" : "bad"); s.textContent = ok ? (w === "bank" ? (t ? "Accepted, and rightly so. A test with the real bank is green, with and without the mistake." : "Accepted, because the signature is right.") : "Accepted! Nobody has compared the signature.") : "Refused. This is the test that was missing."; };
+      b.append(row(pick("Who knocks:", [["bank", "the real bank"], ["bad", "an impostor"]], v => { w = v; draw(); })), row(check(" The line stands there twice", true, v => { t = v; draw(); })), o, s); draw();
+    } };
+
 })();

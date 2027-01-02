@@ -835,3 +835,27 @@
   name: retry storm
   chapter: 16
   meaning: Repeated tries of many clients that keep a system down.
+- id: unit-test
+  name: unit test
+  chapter: 17
+  meaning: A quick test that checks one rule alone, without a database, network or real clock.
+- id: integration-test
+  name: integration test
+  chapter: 17
+  meaning: A test in which several real parts work together.
+- id: test-pyramid
+  name: test pyramid
+  chapter: 17
+  meaning: The idea of having many small tests, fewer middle ones, and very few large ones.
+- id: stub
+  name: stub
+  chapter: 17
+  meaning: A stand-in that gives a fixed answer.
+- id: coverage
+  name: coverage
+  chapter: 17
+  meaning: The part of the lines that ran during the tests.
+- id: boundary
+  name: boundary
+  chapter: 17
+  meaning: The edge at which a rule starts to behave differently.
