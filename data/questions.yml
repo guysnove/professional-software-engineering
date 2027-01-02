@@ -347,3 +347,33 @@ ch10-10:
 ch10-11:
   - {question: "What was wrong with a new `HttpClient` for each request?", options: ["It could not read answers", "It asked the directory too often", "The doors of the computer ran out under heavy load"], right: 2, why: "A socket is not free at once after the client was thrown away. With many requests, none are left."}
   - {question: "What does the factory use again?", options: ["The part with the connections", "The answers of the other server", "The same client for all callers"], right: 0, why: "It is the expensive part. It is also retired after some time, so that a move of the service is noticed."}
+ch11-1:
+  - {question: "What is the most important question in software design?", options: ["How many lines does each file have?", "What does each part know about the others?", "Which drawing tool do we use?"], right: 1, why: "What a part knows decides whether it must change when another one changes."}
+  - {question: "What makes a decision “architecture”?", options: ["It is expensive to change", "It was made by an architect", "It is drawn in a picture"], right: 0, why: "The line is not sharp. But the choice of the database costs more to change than the name of a method."}
+ch11-2:
+  - {question: "Which module is deep?", options: ["Twelve methods that must be called in order", "A folder with all interfaces", "One method that does much for you"], right: 2, why: "A small door, and a lot behind it."}
+  - {question: "“What could you change inside without anybody noticing?” – “Nothing.” What does this mean?", options: ["The module hides nothing", "The module is finished", "The module is tested well"], right: 0, why: "Then it is only a folder, and others depend on all its details."}
+ch11-3:
+  - {question: "How do you recognize a good abstraction?", options: ["It contains at least one interface", "You can use it without reading what is inside", "It shows all details"], right: 1, why: "You can think about what it does, and forget how it does it."}
+  - {question: "`GetAll()` looked like a simple collection, and the page became slow. What is this called?", options: ["A memory leak", "A mistake in the compiler", "An abstraction that leaks"], right: 2, why: "A hidden detail shows through, here in the speed."}
+ch11-4:
+  - {question: "Why can `OpenCount` in the second class not be wrong?", options: ["It is calculated from the data each time", "All callers are careful", "It is stored twice"], right: 0, why: "There is no second place that could contradict the first."}
+  - {question: "`public List<string> Tasks { get; } = [];` What can a caller do?", options: ["Only read the list", "Nothing at all", "Add and remove tasks, past each check"], right: 2, why: "The property cannot be replaced, but the list itself is handed out."}
+ch11-5:
+  - {question: "A folder `Utils` contains dates, passwords and mails. What is missing?", options: ["Coupling", "Cohesion", "Comments"], right: 1, why: "These things have nothing to do with each other and change for different reasons."}
+  - {question: "Which call has the loosest coupling?", options: ["`PriceFor(city, weight)`", "`PriceFor(order)`, where only the city and the weight are used", "`PriceFor()`, which reads shared variables"], right: 0, why: "It hands over exactly what is needed, and nobody has to know what an order looks like."}
+ch11-6:
+  - {question: "How did Parnas suggest cutting a program?", options: ["One module for each step", "One module for each developer", "One module for each decision that may change"], right: 2, why: "Then a change of the decision stays inside one module."}
+  - {question: "In both cuts, the letters stood in one long list. Why was the change so much cheaper in cut 2?", options: ["The list was shorter", "Only one class knew about it", "It had more tests"], right: 1, why: "The data was the same. The difference is who knew it."}
+ch11-7:
+  - {question: "What belongs to the contract of a method but is not checked by the compiler?", options: ["That it never sends the same news twice", "That it takes a message", "That it gives back a `bool`"], right: 0, why: "Names and types are checked. The behavior must be written down and tested."}
+  - {question: "Why do borders without a guard disappear?", options: ["The compiler removes them", "People do not like borders", "The shortcut is quicker today"], right: 2, why: "On a busy day, the quick way wins, and the next person copies it."}
+ch11-8:
+  - {question: "Why did we move `Today()` into a module of its own?", options: ["`Data` needed it, and so there was a circle", "It was too long", "It was used only once"], right: 0, why: "`Data` used `Services` only for this helper, and `Services` uses `Data`."}
+  - {question: "The test for the borders fails after your change. What do you do first?", options: ["Delete the test, because it is out of date", "Ask whether the arrow is a shortcut or a decision", "Add the arrow to the table, and go on working"], right: 1, why: "If it is a shortcut, go through the service. If it is a decision, change the table and the document, with the reason."}
+ch11-9:
+  - {question: "What does “replay the change” mean?", options: ["Undo the last change and build it again", "Run all tests twice, before and after a change", "Think a likely change through, and see what it touches"], right: 2, why: "It takes ten minutes and shows weak places before the change comes."}
+  - {question: "For which of these is “not yet” the wrong answer?", options: ["How data is stored that will live for years", "A second kind of formatting", "A settings page for colors"], right: 0, why: "Stored data is expensive to change later."}
+ch11-10:
+  - {question: "Which cut of the index fits “each team hides its tables”?", options: ["The first, by steps", "The second, by decisions", "Neither"], right: 1, why: "How a team stores its data is a decision that it hides behind its interface."}
+  - {question: "Why should TaskFlow not become five programs now?", options: ["C# does not allow it", "Five programs are always faster", "The price is high, and a small team has little use for it"], right: 2, why: "Networks, tracing and stable interfaces cost much. They pay off when many teams get in each other’s way."}

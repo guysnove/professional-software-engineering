@@ -237,3 +237,16 @@ null-object | Null Object and Composite | 10/8 | strategy
 message-key | The Same News Once | 10/9 | observer decorator
 lightest | The Lightest Answer | 10/10 | design-pattern enough-abstraction
 pooled | A Factory for a Difficult Recipe | 10/11 | factory decorator
+@ CODE | Code That Reads Well
+sw-design | Who Knows What | 11/1 | coupling doors
+module | A Small Door | 11/2 | sw-design isp
+abstraction-view | Leave Things Out | 11/3 | module one-job
+encapsulation | Keep the Rules Inside | 11/4 | abstraction-view
+together | Together and Apart | 11/5 | cohesion module
+hide-decision | Hide a Decision | 11/6 | module together
+contract | Contract | 11/7 | hide-decision lsp
+border-guard | A Guard for the Border | 11/7 | contract
+arch-test | A Design That Is Checked | 11/8 | border-guard cycle
+replay | Replay the Change | 11/9 | hide-decision trade-off
+yagni | Not Yet | 11/9 | replay lightest
+no-back-doors | No Back Doors | 11/10 | hide-decision replay

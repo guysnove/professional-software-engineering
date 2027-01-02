@@ -639,3 +639,67 @@
 - question: "Explain in one or two sentences why you should begin with the simple version and not with the pattern."
   answer: "Most guesses about later wishes are wrong, and a pattern costs something from the first day. Simple code is easy to change into a pattern when the need is real."
   read: [10-when-to-leave-it-out.md, "When to leave it out"]
+11:
+- question: What is a module?
+  options: ["A file with more than 500 lines of code", "Each class that is marked as public", "A part with one purpose and a small door", "A program that is sold and installed alone"]
+  right: 2
+  why: "It can be a class, a folder or a project. The size does not decide."
+  read: [2-a-small-door.md, "A small door to a large room"]
+- question: Which one shows all lines at the same height?
+  options: ["Find the order, calculate the price, send the bill", "Find the order, `i++`, send the bill", "`x = y * 0.9`, send the bill", "Open the file, calculate the price, `total += 1`"]
+  right: 0
+  why: "Each line is a step of the story. Details stand one floor below."
+  read: [3-leave-things-out.md, "Leave things out"]
+- question: What is an invariant?
+  options: ["A variable that is never used", "A rule that must hold at all times", "A method without parameters", "A constant number"]
+  right: 1
+  why: "For example: the counter is the number of open tasks. An object with private data can promise it."
+  read: [4-keep-the-rules-inside.md, "Keep the rules inside"]
+- question: How do you make sure that a total always fits the list of items?
+  options: ["A comment that asks for care", "A test each night", "A button “recalculate”", "Calculate it from the list, and do not store it"]
+  right: 3
+  why: "What is not stored cannot be out of date."
+  read: [4-keep-the-rules-inside.md, "Keep the rules inside"]
+- question: What do you want?
+  options: ["High coupling and low cohesion", "High cohesion inside, and low coupling between the parts", "Both as low as possible", "Both as high as possible"]
+  right: 1
+  why: "What belongs together is together, and the parts know little about each other."
+  read: [5-together-and-apart.md, "Together and apart"]
+- question: The way of storing lines changed. How many classes had to change in the cut by steps?
+  options: ["None", "One", "Two", "All five"]
+  right: 3
+  why: "All of them knew how the letters were stored."
+  read: [6-two-ways-to-cut.md, "Two ways to cut"]
+- question: An interface for lines has the method `GetLetters(from, to)`. What is wrong?
+  options: ["It tells how the lines are stored", "It is too short", "Interfaces must not have methods with two parameters", "Nothing"]
+  right: 0
+  why: "The secret looks through the door. “Word 2 of line 5” would hide it."
+  read: [6-two-ways-to-cut.md, "Two ways to cut"]
+- question: What did Conway observe?
+  options: ["Programs get slower each year", "Small programs have no design", "A system looks like the organization that built it", "Interfaces are always better"]
+  right: 2
+  why: "So draw the borders of modules along the borders of teams."
+  read: [7-borders-need-a-guard.md, "Borders need a guard"]
+- question: Why must the web in TaskFlow not use `Data` directly?
+  options: ["Each page would become much slower", "It could show the tasks of other users", "The compiler does not allow it", "The folder has too many files"]
+  right: 1
+  why: "This rule stands in the services. Who goes past them goes past the rule."
+  read: [8-taskflow-measures-itself.md, "TaskFlow measures itself"]
+- question: Which helper may live in `Common`?
+  options: ["One that sends a mail to the owner of a task", "One that loads all projects", "One that checks a password", "One that turns a time into a date"]
+  right: 3
+  why: "It knows nothing about TaskFlow and needs nothing from it."
+  read: [8-taskflow-measures-itself.md, "TaskFlow measures itself"]
+- question: The same small thing is needed for the second time. What does the rule of thumb say?
+  options: ["Notice it, and accept it for now", "Extract it at once", "Write a framework", "Delete the first one"]
+  right: 0
+  why: "With the third one, you know what really differs."
+  read: [9-not-yet.md, "Not yet"]
+- question: What was the fence between the teams at Amazon?
+  options: ["A test", "A friendly request", "The network", "The compiler"]
+  right: 2
+  why: "There was no way to the data except through the interface of the team."
+  read: [10-no-back-doors.md, "Case study: no back doors"]
+- question: "Explain in one or two sentences why you should cut a program by decisions and not by steps."
+  answer: "The steps all need the same knowledge, such as how the data is stored, so a change of it touches all of them. If each module hides one decision, a change of this decision stays inside one module."
+  read: [6-two-ways-to-cut.md, "Two ways to cut"]

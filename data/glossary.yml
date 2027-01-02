@@ -591,3 +591,35 @@
   name: DNS
   chapter: 10
   meaning: The directory of the internet. It translates names into the numbers of computers.
+- id: software-design
+  name: software design
+  chapter: 11
+  meaning: Deciding how a program is divided into parts, and what each part knows about the others.
+- id: architecture
+  name: architecture
+  chapter: 11
+  meaning: The design decisions about the whole system that are expensive to change.
+- id: module
+  name: module
+  chapter: 11
+  meaning: A part of a program with one purpose, a small door, and the rest kept inside.
+- id: encapsulation
+  name: encapsulation
+  chapter: 11
+  meaning: Private data that can be changed only by methods that keep the rules.
+- id: invariant
+  name: invariant
+  chapter: 11
+  meaning: A rule about an object that must hold at all times.
+- id: information-hiding
+  name: information hiding
+  chapter: 11
+  meaning: Letting each module hide one decision from the others.
+- id: contract
+  name: contract
+  chapter: 11
+  meaning: Everything that the callers of a module may rely on, not only names and types.
+- id: conway-s-law
+  name: Conway’s law
+  chapter: 11
+  meaning: A system looks like the organization that built it.

@@ -63,3 +63,5 @@ adapter: {run: 10/Adapter}
 decorator: {run: 10/Decorator}
 repository: {run: 10/Repository}
 small: {run: 10/Small}
+leaky: {run: 11/Leaky}
+indexhidden: {run: 11/IndexHidden}

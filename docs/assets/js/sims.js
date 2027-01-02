@@ -876,4 +876,74 @@
       b.append(row(pick("How:", [["new", "a new client each time"], ["one", "one client forever"], ["fac", "the factory"]], v => { w = v; draw(); })), range("Requests a second:", 10, 500, 50, v => { r = v; draw(); }), row(check(" The service moves to another computer", false, v => { mv = v; draw(); })), g, s); draw();
     } };
 
+  /* ---------- chapter 11 ---------- */
+  S.ripple = { at: [11, 1], title: "How far does a change spread?", intro: "Eight parts. Choose how many others each part knows, and change one. A part that knows the changed one may have to change too.", tip: "Here, each part knows the next ones in the circle. The worst case is shown: each change spreads to all who know about it.",
+    run(b) {
+      let k = 1, hit = null; const g = svg(420, 260, "Eight parts and who knows whom"), s = say(), P8 = [...Array(8)].map((_, i) => [210 + 105 * Math.cos(i * Math.PI / 4 - Math.PI / 2), 130 + 100 * Math.sin(i * Math.PI / 4 - Math.PI / 2)]);
+      const E = () => { const e = []; for (let i = 0; i < 8; i++) for (let j = 1; j <= k; j++) if (k > 1 || i % 2 === 0) e.push([i, (i + j) % 8]); return e; };
+      const draw = () => { const e = E(), set = new Set(hit == null ? [] : [hit]); let more = hit != null; while (more) { more = false; e.forEach(([a, c]) => { if (set.has(c) && !set.has(a)) { set.add(a); more = true; } }); } g.clear(); if (k) e.forEach(([a, c]) => g.add("line", { x1: P8[a][0], y1: P8[a][1], x2: P8[c][0], y2: P8[c][1], class: "thin" })); P8.forEach(([x, y], i) => { g.add("circle", { cx: x, cy: y, r: 16, class: i === hit ? "badhead" : set.has(i) ? "stale" : "hit" }); g.add("text", { x, y: y + 5, "text-anchor": "middle", class: set.has(i) ? "w" : "" }, "ABCDEFGH"[i]); }); s.textContent = hit == null ? "Change a part." : set.size === 1 ? `${"ABCDEFGH"[hit]} changes, and nobody else notices.` : `${"ABCDEFGH"[hit]} changes, and up to ${set.size - 1} of the 7 others may have to change too.`; };
+      b.append(range("Each part knows:", 0, 3, 1, v => { k = v; draw(); }, v => v === 0 ? "nobody" : v === 1 ? "half of them know one other" : `${v} others`), row(btn("Change a part", () => { hit = hit == null ? 1 : (hit + 1) % 8; draw(); }, "btn")), g, s); draw();
+    } };
+
+  S.deep = { at: [11, 2], title: "Deep or shallow?", intro: "The width is the door: what callers must learn. The depth is what the module does for them. Compare some real ones.",
+    run(b) {
+      const M = [["File.WriteAllText", 1, 5, "One call opens, writes and closes the file. Deep."], ["Open, set mode, write, flush, close", 5, 2, "Five calls in the right order. Each caller must know the order. Shallow."], ["TaskFlow’s Notifier", 1, 6, "One method. Behind it: known news, wishes of the user, channels, errors. Deep."], ["A class that only passes calls on", 4, 1, "Four methods, and each calls another one with the same name. It is all door and no room."], ["List<T>", 4, 6, "Many methods, but each is easy, and much happens inside. Wide and deep is fine too."]];
+      const g = svg(420, 200, "Width and depth of a module"), s = say(); const draw = v => { const [, w, d, t] = M[v]; g.clear(); g.add("line", { x1: 10, x2: 410, y1: 26, y2: 26, class: "axis" }); g.add("rect", { x: 210 - w * 32, y: 26, width: w * 64, height: 8, class: "badhead" }); g.add("rect", { x: 210 - w * 32, y: 34, width: w * 64, height: d * 26, class: "stale" }); g.add("text", { x: 210, y: 16, "text-anchor": "middle" }, w === 1 ? "the door: 1 thing to learn" : `the door: ${w} things to learn`); s.textContent = t; };
+      b.append(row(pick("Module:", M.map((m, i) => [i, m[0]]), v => draw(+v))), g, s); draw(0);
+    } };
+
+  S.floors = { at: [11, 3], title: "On which floor?", intro: "A method tells how an order is handled. Decide whether each line belongs to the story or one floor below.",
+    run: sorter([["u", "The story"], ["d", "One floor below"]], [
+      ["CheckStock(order);", "u", "A step that you can read like a sentence.", { d: "How it checks stands below. That it checks belongs to the story." }],
+      ["for (int i = 0; i < order.Lines.Count; i++)", "d", "A detail of some step. Which step is it? Give it a name.", { u: "Would you tell this to a colleague who asks what happens with an order?" }],
+      ["total = Math.Round(total * 1.19m, 2);", "d", "This is how the tax is added. In the story, it says AddTax(total).", { u: "The reader of the story does not need the formula." }],
+      ["SendConfirmation(order);", "u", "What happens, and not how.", { d: "You do not see a mail server here. That is a good sign." }]]) };
+
+  S.bank = { at: [11, 4], title: "The notebook or the counter?", intro: "Several people add and complete tasks. Some of them forget to change the counter. Compare both classes.",
+    run(b) {
+      let f = 20, kind = "o"; const s = say(), o = el("div", "cols"); let real = 0, cnt = 0, calls = 0, slips = 0; const rnd = n => { let x = Math.sin(n * 91.7) * 1e4; return x - Math.floor(x); };
+      const reset = () => { real = cnt = calls = slips = 0; draw(); }, draw = () => { const c = kind === "o" ? cnt : real; o.replaceChildren(box("", "Really open", P(real)), box(c === real ? "ok" : "bad", "The counter says", P(c))); s.className = "say " + (c === real ? "ok" : "bad"); s.textContent = !calls ? "Nothing has happened yet." : kind === "o" ? `${plural(calls, "change")}, and the counter was forgotten ${slips === 1 ? "once" : slips + " times"}. ${c === real ? "It is still right, for now." : "Nobody gets an error message."}` : `${plural(calls, "change")}. The counter is calculated, so there is nothing to forget.`; };
+      b.append(row(pick("Class:", [["o", "everybody may change everything"], ["c", "private data and methods"]], v => { kind = v; reset(); })), range("Forgotten:", 0, 50, 20, v => { f = v; reset(); }, v => v + " of 100 times"), row(btn("20 people work with it", () => { for (let i = 0; i < 20; i++) { calls++; const add = real === 0 || rnd(calls) < 0.6, d = add ? 1 : -1; real += d; if (rnd(calls + 500) * 100 < f) slips++; else cnt += d; } draw(); }, "btn"), btn("Start again", reset, "btn alt")), o, s); draw();
+    } };
+
+  S.rooms = { at: [11, 5], title: "Which kind of coupling?", intro: "Decide for each example whether the two parts are coupled tightly or loosely.",
+    run: sorter([["t", "Tightly"], ["l", "Loosely"]], [
+      ["The shop and the report both write into the global variable CurrentOrder.", "t", "Shared data. Each can destroy the work of the other.", { l: "What happens if the report changes the order?" }],
+      ["The shop calls Distance(\"Boston\", \"Denver\") and gets a number.", "l", "Only values go in and out.", { t: "What does the shop know about the inside of Distance? Nothing." }],
+      ["The page calls Save(task, withLog: true, retry: 3, useOldFormat: false).", "t", "The page tells the other part how to do its job.", { l: "Each of these settings is knowledge about the inside." }],
+      ["The tax module gets the whole customer with orders and passwords, and reads the country.", "t", "It needs one word and now depends on the whole class. And it sees things that are none of its business.", { l: "Much more is handed over than is needed." }],
+      ["TaskFlow’s observer calls NotifyAsync(message).", "l", "A small interface. It does not know which channels exist.", { t: "Which details must the observer know? None." }]]) };
+
+  S.parnas = { at: [11, 6], title: "Four changes, two cuts", intro: "Choose a change. Which classes must be opened in each version?",
+    run(b) {
+      const A = ["Store", "Reader", "Rotator", "Sorter", "Printer"], B = ["Lines", "Reader", "Rotator", "Sorter", "Printer"], C = [["Store lines as lists of words", [0, 1, 2, 3, 4], [0], "We built this one."], ["Titles come with a comma between the words", [1, 2, 3, 4], [1], "In cut 1, the others look for spaces in the shared letters too."], ["Print a web page", [4], [4], "Both cuts have a class for the output. Here they are equally good."], ["Store a turned line as a text", [0, 2, 3, 4], [2], "In cut 1, the turned lines are shared data as well."], ["No line may start with “the” or “of”", [2], [2], "Nobody had thought of this decision. In cut 1, the words must first be found among the letters, but it is one class in both."]], o = el("div", "cols"), s = say();
+      const draw = v => { const [, a, c, t] = C[v]; o.replaceChildren(box(a.length > 1 ? "bad" : "ok", "Cut by steps", ...A.map((n, i) => P((a.includes(i) ? "✎ " : "– ") + n, a.includes(i) ? "" : "small"))), box("ok", "Cut by decisions", ...B.map((n, i) => P((c.includes(i) ? "✎ " : "– ") + n, c.includes(i) ? "" : "small")))); s.textContent = `${a.length} ${a.length === 1 ? "class" : "classes"} against ${c.length}. ${t}`; };
+      b.append(row(pick("Change:", C.map((c, i) => [i, c[0]]), v => draw(+v))), o, s); draw(0);
+    } };
+
+  S.erosion = { at: [11, 7], title: "How long does a border hold?", intro: "Each month, some changes are made in a hurry. Choose the fence and let time pass.", tip: "Simple model: in 20 changes a month, one in ten would be quicker with a shortcut. A reviewer notices seven out of ten of them.",
+    run(b) {
+      let f = "n"; const g = svg(420, 130, "Shortcuts over two years"), s = say(); const draw = () => { const r = { n: 2, r: 0.6, t: 0 }[f]; g.clear(); g.add("line", { x1: 30, x2: 410, y1: 104, y2: 104, class: "axis" }); for (let m = 0; m < 24; m++) { const n = Math.round(r * (m + 1)); if (n) g.add("rect", { x: 32 + m * 15.7, y: 104 - n * 1.9, width: 12, height: n * 1.9, class: "stale" }); } g.add("text", { x: 30, y: 122, class: "soft" }, "today"); g.add("text", { x: 410, y: 122, "text-anchor": "end", class: "soft" }, "in two years"); const e = Math.round(r * 24); s.className = "say " + (e > 20 ? "bad" : "ok"); s.textContent = e ? `After two years: ${e} shortcuts across the border.` + (f === "r" ? " A careful reviewer helps, but he is a human being." : " Nobody can say any more where the border was.") : "No shortcuts. Each one was stopped within minutes, while the developer still had the file open."; };
+      b.append(row(pick("Fence:", [["n", "a sentence in the handbook"], ["r", "a careful reviewer"], ["t", "a test in each run"]], v => { f = v; draw(); })), g, s); draw();
+    } };
+
+  S.modules = { at: [11, 8], title: "Draw an arrow", intro: "You are about to write a line with “using”. Which module uses which? See what the test says.",
+    run(b) {
+      const N = ["Controllers", "Notifications", "Services", "Data", "Models", "Common"], A = { Controllers: ["Notifications", "Services", "Models", "Common"], Notifications: ["Services", "Data", "Models", "Common"], Services: ["Data", "Models", "Common"], Data: ["Models", "Common"], Models: [], Common: [] }; let f = "Controllers", t = "Data"; const s = say();
+      const draw = () => { const ok = A[f].includes(t), up = A[t].includes(f); s.className = "say " + (f === t || ok ? "ok" : "bad"); s.textContent = f === t ? "Inside a module, everything may use everything." : ok ? `${f} uses ${t}: allowed.` : `Not allowed by the design: ${f} uses ${t}. ` + (up ? `${t} uses ${f} already, so this would close a circle.` : f === "Controllers" ? "Ask a service." : `The arrow points up. ${f} should know nothing about ${t}.`); };
+      b.append(row(pick("This module:", N.map(n => [n, n]), v => { f = v; draw(); })), row(pick("uses:", ["Data", "Services", "Notifications", "Models", "Common", "Controllers"].map(n => [n, n]), v => { t = v; draw(); })), s); draw();
+    } };
+
+  S.replay = { at: [11, 9], title: "Prepare now, or later?", intro: "Preparing for a change costs something each month. Changing later costs more at once. Compare.",
+    run(b) {
+      let p = 20, now = 2, each = 1, late = 5; const s = say(), o = el("div", "cols"); const f = x => x.toFixed(1); const draw = () => { const a = now + each * 24 / 10, c = p / 100 * late; o.replaceChildren(box(a <= c ? "ok" : "", "Prepare now", P(`${f(a)} days`), P(`${now} to build, ${f(each * 2.4)} for reading it in two years`, "small")), box(c < a ? "ok" : "", "Not yet", P(`${f(c)} days on average`), P(`${late} days, in ${p} of 100 cases`, "small"))); s.textContent = a <= c ? "Preparing pays off here. The change is likely enough." : `Wait. Most of the time, in ${100 - p} of 100 cases, the change never comes, and you would have paid for nothing.`; };
+      b.append(range("How likely is the change in two years?", 0, 100, 20, v => { p = v; draw(); }, v => v + " %"), range("Changing it later costs:", 1, 30, 5, v => { late = v; draw(); }, v => plural(v, "day")), range("Extra reading each month:", 0, 5, 1, v => { each = v; draw(); }, v => f(v / 10) + " days"), o, s, el("p", "small", "The preparation itself costs 2 days here. Move the second slider to 30: this is what stored data or public addresses feel like.")); draw();
+    } };
+
+  S.mandate = { at: [11, 10], title: "When does it pay off?", intro: "Each team that reads foreign tables may be disturbed by each other team. Interfaces over the network cost a fixed effort for each team.", tip: "A simple model with invented numbers: each pair of teams costs 2 hours a month with shared tables, and each team costs 30 hours a month for its interface.",
+    run(b) {
+      const g = svg(420, 170, "Costs with shared tables and with interfaces"), s = say(), X = n => 34 + n * 9.3, Y = h => 146 - Math.min(132, h * 132 / 1600); const sh = n => n * (n - 1) / 2 * 2, it = n => n * 30; const draw = n => { g.clear(); g.add("line", { x1: 34, x2: 410, y1: 146, y2: 146, class: "axis" }); g.add("line", { x1: 34, x2: 34, y1: 10, y2: 146, class: "axis" }); [["l1", sh], ["l2", it]].forEach(([c, f]) => g.add("polyline", { class: c, fill: "none", points: [...Array(41)].map((_, i) => `${X(i)},${Y(f(i))}`).join(" ") })); g.add("line", { x1: X(n), x2: X(n), y1: 10, y2: 146, class: "thin" }); g.add("text", { x: 410, y: 164, "text-anchor": "end", class: "soft" }, "40 teams"); g.add("text", { x: 34, y: 164, class: "soft" }, "0"); s.textContent = `${plural(n, "team")}: ${sh(n).toLocaleString("en-US")} hours a month with shared tables (solid line), ${it(n).toLocaleString("en-US")} with interfaces (dashed line). ` + (sh(n) > it(n) ? "The interfaces are cheaper now." : sh(n) === it(n) ? "Both cost the same." : "Shared tables are cheaper."); };
+      b.append(range("Teams:", 1, 40, 5, draw), g, s); draw(5);
+    } };
+
 })();

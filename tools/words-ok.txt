@@ -187,3 +187,13 @@ DueReminders
 NotificationFactory
 RetryingEmailSender
 SmtpEmailSender
+Yegge
+namespace
+Ousterhout
+Parnas
+AddTax
+CurrentOrder
+withLog
+useOldFormat
+NotifyAsync
+ViewComponents

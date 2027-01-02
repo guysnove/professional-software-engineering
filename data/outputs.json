@@ -54,5 +54,7 @@
  "adapter": "The sensor says 71.6 °F, and our program reads 22 °C.\n",
  "decorator": "timer outside  10800 USD, slow calls: 1, the timer saw 1000 calls\ntimer inside   10800 USD, slow calls: 1, the timer saw 1 calls\n",
  "repository": "GetAll, then filter: 1, 2, 3, 5, 6   rows loaded: 1000\nFirstOpen(5):        1, 2, 3, 5, 6   rows loaded: 5\n",
- "small": "Mail    [mail: Ready!]\nAll     [mail: Ready!] [phone: Ready!]\nNobody\n"
+ "small": "Mail    [mail: Ready!]\nAll     [mail: Ready!] [phone: Ready!]\nNobody\n",
+ "leaky": "open:   0 tasks left, says the counter\nclosed: 1 task left, says the counter\nclosed: There is no task “Buy a horse”.\n",
+ "indexhidden": "and Peace | War\nand the Sea | The Old Man\nMan and the Sea | The Old\nOld Man and the Sea | The\nPeace | War and\nSea | The Old Man and the\nThe Old Man and the Sea\nthe Sea | The Old Man and\nWar and Peace\n"
 }

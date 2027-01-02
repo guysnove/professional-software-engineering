@@ -1206,3 +1206,105 @@ oven-adapter:
     - {label: "180 degrees", add: 'var o1 = new OvenAdapter(new OldOven()); o1.SetCelsius(180); Console.WriteLine(o1.Log);', say: "turns the knob to 356F", lines: ["knob at 356F"], hint: "180 × 9 / 5 + 32 = 356. Do not forget the F."}
     - {label: "200 degrees", add: 'var o2 = new OvenAdapter(new OldOven()); o2.SetCelsius(200); Console.WriteLine(o2.Log);', say: "turns the knob to 392F", lines: ["knob at 392F"], hint: "Multiply first, and then divide: with whole numbers, `9 / 5` alone gives 1."}
     - {label: "through the interface", add: 'IOven o3 = new OvenAdapter(new OldOven()); o3.SetCelsius(0); Console.WriteLine(((OvenAdapter)o3).Log);', say: "0 degrees are 32F", lines: ["knob at 32F"], hint: "0 × 9 / 5 + 32 = 32."}
+wallet:
+  chapter: 11
+  title: A wallet that keeps its rules
+  task: "Write the class `Wallet`. `Balance` can be read by all, but set only inside. `Add(amount)` increases it. `TrySpend(amount)` gives back `false` and changes nothing if there is not enough money. Both refuse 0 and negative amounts with an `ArgumentException`."
+  start: |
+    var wallet = new Wallet();
+    wallet.Add(20);
+    Console.WriteLine(wallet.Balance);
+
+    class Wallet
+    {
+        public decimal Balance { get; private set; }
+
+        public void Add(decimal amount)
+        {
+        }
+
+        public bool TrySpend(decimal amount)
+        {
+            return false;
+        }
+    }
+  hints:
+    - "First check the amount: `if (amount <= 0) throw new ArgumentException(...)`."
+    - "In `TrySpend`: if `amount > Balance`, give back `false` before anything is changed."
+  solution: 11/Wallet
+  tests:
+    - {label: "add 20, spend 15", add: 'var a = new Wallet(); a.Add(20); Console.WriteLine($"{a.TrySpend(15)} {a.Balance:0}");', say: "True, and 5 are left", lines: ["True 5"], hint: "Take the amount away from `Balance`, and give back `true`."}
+    - {label: "spend too much", add: 'var b = new Wallet(); b.Add(20); Console.WriteLine($"{b.TrySpend(21)} {b.Balance:0}");', say: "False, and 20 are still there", lines: ["False 20"], hint: "Check before you change something."}
+    - {label: "spend everything", add: 'var c = new Wallet(); c.Add(20); Console.WriteLine($"{c.TrySpend(20)} {c.Balance:0}");', say: "True, and 0 are left", lines: ["True 0"], hint: "Exactly enough is enough: use `>` and not `>=`."}
+    - {label: "a negative amount", add: 'var d = new Wallet(); d.Add(5); foreach (Action x in new Action[] { () => d.Add(-3), () => d.TrySpend(-3), () => d.Add(0) }) { try { x(); Console.Write("accepted "); } catch (ArgumentException) { Console.Write("refused "); } } Console.WriteLine(d.Balance.ToString("0"));', say: "is refused each time, and 5 are still there", lines: ["refused refused refused 5"], hint: "Who spends -3 would get richer. Check both methods."}
+hidden-scores:
+  chapter: 11
+  title: Hide how it is stored
+  task: "Write the class `Scores` for a game: `Add(name, points)`, `Total(name)` (0 for an unknown name), `Best` (the name with the most points, or `null`), and `Count` (how many players). How you store the points is your decision, and nobody outside may see it."
+  start: |
+    var scores = new Scores();
+    scores.Add("Ana", 7);
+    Console.WriteLine(scores.Total("Ana"));
+
+    class Scores
+    {
+        public void Add(string name, int points)
+        {
+        }
+
+        public int Total(string name) => 0;
+        public string? Best => null;
+        public int Count => 0;
+    }
+  hints:
+    - "A private dictionary fits well: `private readonly Dictionary<string, int> _totals = [];`"
+    - "`_totals.GetValueOrDefault(name)` gives 0 for an unknown name."
+    - "`_totals.MaxBy(t => t.Value).Key` is the name with the most points. First check that there is somebody."
+  solution: 11/Scores
+  tests:
+    - {label: "Ana twice, Ben once", add: 'var s1 = new Scores(); s1.Add("Ana", 7); s1.Add("Ben", 9); s1.Add("Ana", 4); Console.WriteLine($"{s1.Total("Ana")} {s1.Best} {s1.Count}");', say: "Ana has 11 and is the best of 2", lines: ["11 Ana 2"], hint: "The points of the same name are added up. Count the players, not the calls."}
+    - {label: "an unknown name", add: 'Console.WriteLine(new Scores().Total("Zoe"));', say: "has 0 points", num: [0], hint: "Do not throw an exception for an unknown name."}
+    - {label: "nobody has played", add: 'Console.WriteLine($"{new Scores().Best ?? "nobody"} {new Scores().Count}");', say: "there is no best one", lines: ["nobody 0"], hint: "`MaxBy` fails on an empty collection. Check the number first."}
+    - {label: "nothing can be seen from outside", add: 'Console.WriteLine(typeof(Scores).GetFields().Length + " " + typeof(Scores).GetProperties().Length);', say: "no public fields, and only two properties", lines: ["0 2"], hint: "Make the collection `private`."}
+forbidden-arrows:
+  chapter: 11
+  title: Guard the border
+  task: "`uses` says which module really uses which others. `allowed` says what the design permits. Give back a list with entries such as `Web uses Data` for each arrow that is not allowed, in the order of `uses`. A module that is missing in `allowed` may use nothing."
+  start: |
+    static List<string> Forbidden(Dictionary<string, string[]> uses, Dictionary<string, string[]> allowed)
+    {
+        return [];
+    }
+
+    Console.WriteLine(string.Join("; ", Forbidden(
+        new() { ["Web"] = ["Services", "Data"] },
+        new() { ["Web"] = ["Services"] })));
+  hints:
+    - "Two loops: `foreach (var (module, targets) in uses)`, and inside `foreach (string target in targets)`."
+    - "`allowed.TryGetValue(module, out var list)` is `false` if the module is missing. Then the arrow is forbidden."
+  solution: 11/Forbidden
+  tests:
+    - {label: "one shortcut", add: 'Console.WriteLine(string.Join("; ", Forbidden(new() { ["Web"] = ["Services", "Data"], ["Services"] = ["Data"] }, new() { ["Web"] = ["Services"], ["Services"] = ["Data"] })));', say: "Web uses Data", lines: ["Web uses Data"], hint: "`Data` is not in the list of `Web`."}
+    - {label: "all is well", add: 'Console.WriteLine(Forbidden(new() { ["Web"] = ["Services"] }, new() { ["Web"] = ["Services", "Settings"] }).Count);', say: "nothing is forbidden, and not each permission must be used", num: [0], hint: "Look only at the arrows that exist."}
+    - {label: "a module that the design does not know", add: 'Console.WriteLine(string.Join("; ", Forbidden(new() { ["Chat"] = ["Data", "Web"] }, new())));', say: "both arrows are reported", lines: ["Chat uses Data; Chat uses Web"], hint: "A module that is missing in `allowed` may use nothing."}
+affected-modules:
+  chapter: 11
+  title: Who may feel the change?
+  task: "`uses` says who uses whom. A module `changed` gets a new door. Give back all modules that could be affected, directly or through others, sorted by name. The changed module itself does not belong in the list, unless there is a circle."
+  start: |
+    static List<string> Affected(Dictionary<string, string[]> uses, string changed)
+    {
+        return [];
+    }
+
+    Console.WriteLine(string.Join(", ", Affected(
+        new() { ["Web"] = ["Services"], ["Services"] = ["Data"] }, "Data")));
+  hints:
+    - "This is a walk through a graph, against the direction of the arrows (Chapter 4)."
+    - "A queue of modules to look at, and a set of those already found. Begin with `changed`."
+    - "For each module in the queue: all whose `targets` contain it are affected. `found.Add(user)` is `true` only the first time."
+  solution: 11/Affected
+  tests:
+    - {label: "a chain", add: 'Console.WriteLine(string.Join(", ", Affected(new() { ["Web"] = ["Services"], ["Services"] = ["Data"], ["Mail"] = [] }, "Data")));', say: "Services and Web", lines: ["Services, Web"], hint: "`Web` does not use `Data` directly, but it uses `Services`, which does."}
+    - {label: "nobody uses it", add: 'Console.WriteLine(Affected(new() { ["Web"] = ["Services"], ["Services"] = [] }, "Web").Count);', say: "nobody is affected", num: [0], hint: "Who is used by nobody can be changed freely."}
+    - {label: "a circle", add: 'Console.WriteLine(string.Join(", ", Affected(new() { ["A"] = ["B"], ["B"] = ["A"] }, "A")));', say: "both, and the program still ends", lines: ["A, B"], hint: "Remember which modules you have found, or you run in a circle forever."}

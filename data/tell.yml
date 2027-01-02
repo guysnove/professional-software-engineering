@@ -311,3 +311,33 @@ ch10-10:
 ch10-11:
   question: "What were the two wrong ways, and how does the factory avoid both?"
   points: ["A new client each time used up the sockets.", "One client forever did not notice when a service moved.", "The factory uses the connections again.", "It replaces them after some time."]
+ch11-1:
+  question: "Explain software design with the example of a house."
+  points: ["It is about the parts and how they are connected.", "Each room can be fine and the whole still bad.", "Some things are easy to change, others are not.", "Each house has a design, on purpose or not."]
+ch11-2:
+  question: "Describe a deep module that you use often. What is its door, and what is behind it?"
+  points: ["The door is small: a few calls.", "I can say what it does for me.", "I do not have to know how it works.", "Something inside could change without my noticing."]
+ch11-3:
+  question: "What is an abstraction, and what does it mean that it leaks?"
+  points: ["A simple view that leaves things out.", "I can use it without the details.", "Sometimes a detail shows through, in speed or errors.", "An example, such as a list or a database."]
+ch11-4:
+  question: "Why is private data more than politeness?"
+  points: ["The rules stand in one place.", "Nobody can forget them.", "Values that can be calculated cannot be wrong.", "A public list can be changed past all checks."]
+ch11-5:
+  question: "Explain cohesion and coupling with a kitchen, or with an example of your own."
+  points: ["Cohesion: what belongs together is together.", "Coupling: how much one part depends on another.", "I want much of the first and little of the second."]
+ch11-6:
+  question: "Tell the story of the two cuts. What was changed, and what came out?"
+  points: ["One cut by steps, with shared data.", "One cut by decisions, each hidden in a module.", "The way of storing lines changed.", "Five classes had to change in one, and in the other only a new class and one line."]
+ch11-7:
+  question: "What is a contract of a module, and how do you guard a border?"
+  points: ["Everything that callers may rely on.", "More than names and types.", "Tests can describe it.", "A test or the compiler can guard the border."]
+ch11-8:
+  question: "How did TaskFlow find its own mistakes?"
+  points: ["A tool reads which folder uses which.", "A document says how it should be.", "A test compares both.", "It found a circle and a shortcut."]
+ch11-9:
+  question: "How do you decide whether to prepare for a change now?"
+  points: ["How likely is it?", "What would it touch?", "What does the preparation cost each day?", "Is it expensive to change later?"]
+ch11-10:
+  question: "What did Amazon win and pay with its rule, and why would you not copy it for a small team?"
+  points: ["Teams became independent.", "Interfaces were good enough for strangers.", "Calls through the network are slower and can fail.", "The problem of thousands of developers does not exist in a small team."]
