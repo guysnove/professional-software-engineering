@@ -1,0 +1,9 @@
+Id,Title,Points,Priority,Needs,Requirement
+T1,Try out: how do a team and its tasks fit into the database?,2,Must,,FR-TEAM-2
+T2,Create a team and invite somebody,5,Must,T1,FR-TEAM-1
+T3,Only members see the tasks of a team,5,Must,T2,FR-TEAM-2
+T4,Give a task to a member,5,Must,T3,FR-TEAM-3
+T5,Tell somebody that a task is theirs now,3,Must,T4,FR-NOTE-1
+T6,Leave a team,3,Must,T3,FR-TEAM-2
+T7,The lead sees who works on what,8,Should,T4,FR-TEAM-4
+T8,Chat in the team,13,Won't,T2,FR-CHAT-1

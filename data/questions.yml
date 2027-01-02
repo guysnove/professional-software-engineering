@@ -701,3 +701,36 @@ ch21-10:
 ch21-11:
   - {question: "What did the server forget to check?", options: ["Whether the word is really that long", "Whether it is midnight", "Whether the word is polite"], right: 0, why: "It believed a number that came from outside."}
   - {question: "The change had been reviewed. What does this teach us?", options: ["Reviews are useless", "A review is one net of many", "Nobody should work on holidays"], right: 1, why: "A test with a false length would have been another one."}
+ch22-1:
+  - {question: "When do small steps help the most?", options: ["If everything is known", "If you are still finding out what is needed", "If nobody has time"], right: 1, why: "Then each step shows you whether the direction is right."}
+  - {question: "What belongs to the end of each step?", options: ["A thick document with all details", "A party with the whole team", "Something that somebody tries out"], right: 2, why: "Otherwise, you learn nothing from the step."}
+ch22-2:
+  - {question: "What does the manifesto say about plans?", options: ["They have value, and reacting has more", "They are forbidden", "They must be kept"], right: 0, why: "Both sides have value. It says which one wins if you cannot have both."}
+  - {question: "What do you need in order to be able to change quickly?", options: ["Colorful notes", "Good tests and readable code", "A longer contract"], right: 1, why: "Without them, each change is a danger, and nobody dares to make it."}
+ch22-3:
+  - {question: "Who decides how much fits into a sprint?", options: ["The product owner", "The customer", "The developers"], right: 2, why: "Those who build it know best. The product owner decides what is most valuable."}
+  - {question: "Not everything is ready at the end of the sprint. What happens?", options: ["You show less", "You wait a week", "You show a drawing"], right: 0, why: "The end is fixed. So everybody notices early where you really are."}
+ch22-4:
+  - {question: "The column “In progress” is full, and you are free. What do you do?", options: ["Begin something in secret", "Help to finish something", "Raise the limit"], right: 1, why: "So cards get done, instead of only being begun."}
+  - {question: "6 cards are in progress, and 2 are finished each day. How long does a card take on average?", options: ["12 days", "4 days", "3 days"], right: 2, why: "6 divided by 2. This is Little’s law."}
+ch22-5:
+  - {question: "Why does “Create a team” come first, although it has little value?", options: ["The others need it", "It is the smallest one", "Maya likes it"], right: 0, why: "Nothing may come before what it needs."}
+  - {question: "What is a spike?", options: ["A very large story", "A short experiment to find something out", "An urgent repair"], right: 1, why: "It brings no value to users yet, but it makes the rest less uncertain."}
+ch22-6:
+  - {question: "In planning poker, one says 2, and another one says 8. What now?", options: ["Take 5", "The boss decides", "Both explain why"], right: 2, why: "One of them knows something that the others do not know."}
+  - {question: "What happens if a team is supposed to reach more points?", options: ["The points get larger", "The work gets faster", "The code gets better"], right: 0, why: "A 3 is now called a 5, and nothing else changes."}
+ch22-7:
+  - {question: "Which answer to “when?” is the most useful one?", options: ["“In exactly 3.4 sprints from today.”", "“Probably in 4, almost certainly in 5.”", "“When it is finished, of course.”"], right: 1, why: "It says how sure you are. So others can decide with it."}
+  - {question: "Where do the numbers for the 10,000 futures come from?", options: ["From a book", "From the boss", "From sprints that really happened"], right: 2, why: "The past is played through again and again in a different order."}
+ch22-8:
+  - {question: "How many points does a story count that is 90 percent done?", options: ["0", "90 percent of them", "All of them"], right: 0, why: "Nobody can use 90 percent of a story."}
+  - {question: "When should you write the list of what “done” means?", options: ["On the last evening", "Before you begin", "After the first complaint"], right: 1, why: "Later, everybody finds good reasons to leave something out."}
+ch22-9:
+  - {question: "How many things should a retrospective decide on?", options: ["As many as possible", "None", "One or two"], right: 2, why: "Of ten decisions, usually none is carried out."}
+  - {question: "Which decision is a good one?", options: ["For two weeks, at most two pull requests may wait", "From now on, we all communicate much better", "Everybody tries harder"], right: 0, why: "You can do it, and afterward you can see whether it has helped."}
+ch22-10:
+  - {question: "Why is the chat on the list, although it will not be built?", options: ["By mistake", "So that everybody knows it is not coming", "To have more points"], right: 1, why: "Otherwise, somebody will wait for it, and be disappointed."}
+  - {question: "Why are teams switched off until the end of step 2?", options: ["To save electricity", "Maya is on vacation", "Before that, nothing protects their tasks"], right: 2, why: "The rule that only members see them comes in step 2."}
+ch22-11:
+  - {question: "What did the steps of two weeks change for Sentinel?", options: ["Mistakes became visible early", "There were no mistakes", "The task became smaller"], right: 0, why: "For example, the weak servers were noticed before the start."}
+  - {question: "Who had worked with the first program before it was given up?", options: ["All agents", "None of the agents", "Half of the agents"], right: 1, why: "So for years, nobody could say whether it fits."}

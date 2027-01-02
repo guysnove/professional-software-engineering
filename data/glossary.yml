@@ -991,3 +991,39 @@
   name: hook (Git)
   chapter: 21
   meaning: A small program that Git runs at a certain moment, such as before a commit.
+- id: agile
+  name: agile
+  chapter: 22
+  meaning: Deciding with what you know today, finding out quickly where you are wrong, and being able to change.
+- id: scrum
+  name: Scrum
+  chapter: 22
+  meaning: Working in steps of the same length, each with a goal and something that works at the end.
+- id: sprint
+  name: sprint
+  chapter: 22
+  meaning: One step in Scrum, at most one month long.
+- id: product-owner
+  name: product owner
+  chapter: 22
+  meaning: The person who decides what is most valuable and comes next.
+- id: kanban
+  name: Kanban
+  chapter: 22
+  meaning: Work on a board whose columns have a limit, so that things are finished before new ones begin.
+- id: work-in-progress-wip
+  name: work in progress (WIP)
+  chapter: 22
+  meaning: Everything that has been begun and is not finished yet.
+- id: backlog
+  name: backlog
+  chapter: 22
+  meaning: One list of everything that could be built, in one order.
+- id: story-points
+  name: story points
+  chapter: 22
+  meaning: A number for the size of a story, found by comparing it with other ones.
+- id: retrospective
+  name: retrospective
+  chapter: 22
+  meaning: A meeting in which a team looks at how it works, and changes one or two things.

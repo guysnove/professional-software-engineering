@@ -1632,4 +1632,79 @@
       b.append(range("“It has … letters”:", 1, 78, 4, v => { n = v; draw(); }), row(check(" The server checks the length", false, v => { c = v; draw(); })), pre, s); draw();
     } };
 
+  /* ---------- chapter 22 ---------- */
+  S.fog = { at: [22, 1], title: "To the lighthouse", intro: "Your first direction is wrong by 12 degrees, and each later one a little, too. Choose how often you stop and look.",
+    run(b) {
+      const E = [12, -9, 7, -10, 8, -6, 9, -8, 6, -7, 8, -9]; const g = svg(420, 170, "The way to the lighthouse"), s = say(); const draw = n => { g.clear(); const X = 380, Y = 85, step = 360 / n; let x = 20, y = 85, pts = [[x, y]]; for (let i = 0; i < n; i++) { const a = Math.atan2(Y - y, X - x) + E[i % 12] * Math.PI / 180; x += step * Math.cos(a); y += step * Math.sin(a); pts.push([x, y]); } g.add("circle", { cx: X, cy: Y, r: 9, class: "stale" }); g.add("text", { x: X, y: Y + 28, "text-anchor": "middle" }, "lighthouse"); pts.slice(1).forEach((p, i) => g.add("line", { x1: pts[i][0], y1: pts[i][1], x2: p[0], y2: p[1], class: "l1" })); pts.forEach(p => g.add("circle", { cx: p[0], cy: p[1], r: 3.5, class: "badhead" })); const off = Math.hypot(X - x, Y - y); const m = Math.round(off / 360 * 10000 / 10) * 10; s.className = "say " + (m < 400 ? "ok" : m < 1200 ? "" : "bad"); s.textContent = `On a walk of 10 kilometers, you arrive about ${m.toLocaleString("en-US")} meters away. ` + (n === 1 ? "You were not stupid. You only looked once." : m < 400 ? "Each direction was wrong, and it did not matter." : "Better. And still a swim."); };
+      b.append(range("Steps:", 1, 12, 1, draw), g, s); draw(1);
+    } };
+
+  S.called = { at: [22, 2], title: "Agile, or only called so?", intro: "Decide for each team.",
+    run: sorter([["y", "Agile"], ["n", "Only called so"]], [
+      ["Each two weeks, three customers try out the new version, and the plan changes.", "y", "They learn and react. What their meetings are called does not matter.", { n: "What do they do with what they learn?" }],
+      ["A meeting each morning. The program will be shown in autumn.", "n", "Nobody can tell them until autumn whether they are right.", { y: "Who tells them whether they are right?" }],
+      ["“We write nothing down. We are agile.”", "n", "Documents have value, too. They only must not replace the program.", { y: "Read the last sentence of the manifesto again." }],
+      ["They have a plan for six months. Each month, they throw away a part of it.", "y", "A plan that may change is a good plan.", { n: "Plans are allowed. What counts is whether they may change." }],
+      ["Each wish is taken at once. But nobody dares to change the old part of the program.", "n", "They want to change, but they cannot. Tests and tidying up would help.", { y: "Being able to change is part of it." }]]) };
+
+  S.whodecides = { at: [22, 3], title: "Who decides this?", intro: "Assign each question to the right person.",
+    run: sorter([["p", "Product owner"], ["d", "Developers"], ["s", "Scrum Master"]], [
+      ["Should the search or the export come first?", "p", "This is about value.", { d: "They may advise. But what is more valuable for the users?", s: "He takes care of how you work together, and not of the product." }],
+      ["Do five stories fit into this sprint, or only four?", "d", "Those who build it know best.", { p: "Then the answer would be: all.", s: "He cannot know this, either." }],
+      ["Do we need an index for this query?", "d", "This is about how.", { p: "She decides what, and not how.", s: "No. He is no technical boss." }],
+      ["For a week, we have been waiting for access to the test server. Who takes care of it?", "s", "Clearing obstacles away is his job.", { p: "She could. But somebody has this as his job.", d: "They should be programming meanwhile." }],
+      ["May the story be delivered without the logo in the PDF?", "p", "What may be missing is a question of value, too.", { d: "They can say what it costs. But who knows whether users miss it?", s: "He does not decide about the product." }]]) };
+
+  S.juggle = { at: [22, 4], title: "All at once, or one after the other?", intro: "Each piece of work takes 2 days. One person does all of it. Choose how.", tip: "In reality, it is even worse: each time you switch, you have to think your way in again.",
+    run(b) {
+      let n = 4, all = true; const g = svg(420, 190, "When each piece of work is finished"), s = say(); const draw = () => { g.clear(); const total = 2 * n, w = 340 / total; let sum = 0; for (let i = 0; i < n; i++) { const y = 10 + i * 28; g.add("text", { x: 8, y: y + 15 }, String.fromCharCode(65 + i)); const D = all ? [i, n + i] : [2 * i, 2 * i + 1]; D.forEach(d => g.add("rect", { x: 30 + d * w, y, width: w - 1.5, height: 20, class: "stale" })); const end = D[1] + 1; sum += end; g.add("text", { x: 34 + end * w, y: y + 15 }, String(end)); } const avg = sum / n; s.className = "say " + (all ? "" : "ok"); s.textContent = `On average, somebody waits ${avg.toFixed(1)} days. ` + (all ? `The first result comes after ${n + 1} days.` : "The first result comes after 2 days. And the last one is not a day later than before."); };
+      b.append(range("Pieces of work:", 2, 6, 4, v => { n = v; draw(); }), row(pick("How?", [["all", "a little of everything each day"], ["one", "one after the other"]], v => { all = v === "all"; draw(); })), g, s); draw();
+    } };
+
+  S.pullnext = { at: [22, 5], title: "What comes next?", intro: "Put the stories into an order by clicking. The value is in brackets.",
+    run(b) {
+      const S0 = { a: ["Assign a task (9)", "m"], m: ["Only members see it (8)", "c"], c: ["Create a team (6)", null], l: ["Leave a team (4)", "c"], o: ["Overview for the lead (7)", "a"] }; let done; const o = el("div"), r = row(), s = say(); const start = () => { done = []; draw("", "Begin."); }; const draw = (c, t) => { o.replaceChildren(...done.map((k, i) => P(`${i + 1}. ${S0[k][0]}`, "small"))); r.replaceChildren(...Object.keys(S0).filter(k => !done.includes(k)).map(k => btn(S0[k][0], () => go(k), "btn alt")), btn("Start again", start, "btn")); s.className = "say " + c; s.textContent = t; }; const go = k => { const need = S0[k][1]; if (need && !done.includes(need)) return draw("bad", `This needs “${S0[need][0].replace(/ \(.*/, "")}”, and it is not there yet.` + (k === "a" && done.includes("c") ? " Everybody could read the tasks of the team." : "")); done.push(k); draw("ok", done.length === 5 ? (done.indexOf("a") === 2 ? "A good order: the most valuable story came as early as possible." : "It works. But could “Assign a task”, the most valuable one, have come earlier?") : "Good. What next?"); };
+      b.append(r, o, s); start();
+    } };
+
+  S.poker = { at: [22, 6], title: "Cards on the table", intro: "The story: “Delete a project.” Choose your card. Then all turn theirs over.",
+    run(b) {
+      const o = el("div", "cols"), s = say(); const V = [1, 2, 3, 5, 8, 13]; const draw = v => { o.replaceChildren(box("", "You", P(String(v), "small")), box("", "Ben", P("2", "small")), box("", "Ana", P("8", "small")), box("", "Cleo", P("3", "small"))); s.className = "say ok"; s.textContent = "Ben: “A button and one line of SQL. What should be difficult about it?” Ana: “And what happens to the tasks in it? Are they deleted, too? And the ones that wait for them?” Silence. Nobody had written this down. " + (v >= 8 ? "You had a feeling for it, too." : v <= 3 ? "You had only thought of the button, like most people." : "You had suspected something."); };
+      b.append(row(...V.map(v => btn(String(v), () => draw(v), "btn alt"))), o, s); s.textContent = "Choose one. Nobody sees it yet.";
+    } };
+
+  S.futures = { at: [22, 7], title: "Two teams, the same average", intro: "Both finish 12 points in a sprint, on average. The one nearly always does. The other one, sometimes. Choose how much is left.", tip: "2,000 futures for each picture, calculated in your browser.",
+    run(b) {
+      const T = { even: [11, 12, 13, 12], wild: [2, 24, 4, 18] }; let t = "even", left = 48; const g = svg(420, 170, "How many futures need how many sprints"), s = say(); const draw = () => { const c = {}; const R = []; for (let i = 0; i < 2000; i++) { let d = 0, n = 0; while (d < left) { d += T[t][Math.floor(Math.random() * 4)]; n++; } c[n] = (c[n] || 0) + 1; R.push(n); } R.sort((a, x) => a - x); g.clear(); const lo = R[0], hi = Math.min(R[1999], lo + 13), w = 400 / (hi - lo + 1), mx = Math.max(...Object.values(c)); for (let n = lo; n <= hi; n++) { const h = 125 * (c[n] || 0) / mx; g.add("rect", { x: 12 + (n - lo) * w, y: 140 - h, width: Math.max(4, Math.min(w - 4, 60)), height: h, class: "stale" }); g.add("text", { x: 12 + (n - lo) * w + Math.min(w - 4, 60) / 2, y: 158, "text-anchor": "middle" }, String(n)); } const a = R[999], z = R[1899]; s.className = "say " + (z - a < 2 ? "ok" : ""); s.textContent = `Probably within ${a}, almost certainly within ${z} sprints.` + (z - a < 2 ? " This team can give a date." : " The average is the same. But this team should be careful with dates, and find out why its sprints differ so much."); };
+      b.append(row(pick("The team:", [["even", "about the same each time"], ["wild", "sometimes 2, sometimes 24"]], v => { t = v; draw(); })), range("Points left:", 12, 96, 48, v => { left = v; draw(); }), g, s); draw();
+    } };
+
+  S.reallydone = { at: [22, 8], title: "What does “finished” mean here?", intro: "“It is finished!” Check what was really done, and see what is still waiting.", tip: "The days are invented, but ask around.",
+    run(b) {
+      const W = [["the code runs on my computer", 0, ""], ["each example is a test", 1, "the case with the empty list"], ["somebody else has read it", 1, "a question that leads to a change"], ["the documents fit", 0.5, "a wrong instruction"], ["somebody else has used it", 1, "a page without styles"]]; const on = W.map((_, i) => i === 0), s = say(), out = el("p", "big"); const draw = () => { const m = W.filter((_, i) => !on[i]), d = m.reduce((a, x) => a + x[1], 0); out.textContent = on[0] ? (d ? `Hidden: about ${d} ${d === 1 ? "day" : "days"}` : "Done") : "Not even begun"; s.className = "say " + (!on[0] ? "bad" : d ? "" : "ok"); s.textContent = !on[0] ? "Well." : d ? "It will come back: " + m.map(x => x[2]).join(", ") + "." : "Now everybody means the same. And nobody has to ask again next week."; };
+      b.append(...W.map(([t], i) => row(check(" " + t, on[i], v => { on[i] = v; draw(); }))), out, s); draw();
+    } };
+
+  S.actions = { at: [22, 9], title: "Will anything change?", intro: "These sentences are on the wall at the end of a retrospective.",
+    run: sorter([["y", "Yes, probably"], ["n", "No"]], [
+      ["We should all communicate better.", "n", "Who does what tomorrow? Nobody knows.", { y: "How would you check it in two weeks?" }],
+      ["Until the 15th, Ana writes one page about how to set up the project. The next new colleague tries it out.", "y", "Somebody, something, a date, and a check.", { n: "Look: a name, a date, and a way to see whether it worked." }],
+      ["Ben must make fewer mistakes.", "n", "And next time, Ben will tell you nothing any more.", { y: "What would have caught the mistake, no matter who made it?" }],
+      ["For two weeks, we begin nothing new after Wednesday. Then we look at how many stories are open on Friday.", "y", "An experiment with an end and a number.", { n: "It may turn out to be wrong. But then you know it." }],
+      ["Use all 14 ideas from the wall.", "n", "Choose one. The best ones will come up again.", { y: "When, and who?" }]]) };
+
+  S.ready = { at: [22, 10], title: "May this story begin?", intro: "Check each story against our list.",
+    run: sorter([["y", "It may begin"], ["n", "Not yet"]], [
+      ["T1: Try out in two days how a team fits into the database. At the end, we decide.", "y", "A spike needs a question and an end. Both are there.", { n: "It needs nothing else, and is small." }],
+      ["T4: Give a task to a member. T3 is not finished yet.", "n", "What it needs is not there.", { y: "Look at what it needs." }],
+      ["Notifications, all of them: 13 points.", "n", "Too large. Divide it, for example by occasion.", { y: "At most 8 points." }],
+      ["T2: Create a team. Examples: a name that exists already, an invitation to somebody unknown, more than 10 invitations a day.", "y", "Clear, small enough, and somebody has thought about misuse.", { n: "The examples are there, also for what must not happen." }],
+      ["Make the overview nicer.", "n", "For whom, and how will we know that it is nicer?", { y: "When would it be done?" }]]) };
+
+  S.twoways = { at: [22, 11], title: "How long until somebody tries it?", intro: "A program takes 36 months. Somewhere, there is a wrong idea in it. Choose how often somebody tries it out.",
+    run(b) {
+      const s = say(), out = el("p", "big"), g = svg(420, 60, "36 months, and the moments at which somebody tries it out"); const draw = k => { const n = +k; g.clear(); g.add("rect", { x: 10, y: 20, width: 396, height: 18, class: "axis", fill: "none" }); for (let m = n; m <= 36.01; m += n) g.add("rect", { x: 10 + m * 11 - 1.5, y: 12, width: 3, height: 34, class: "stale" }); const weeks = Math.round(n * 4.35); out.textContent = n === 36 ? "Built on the wrong idea: up to 36 months" : `Built on the wrong idea: up to ${n < 1 ? "2 weeks" : plural(n, "month")}`; s.className = "say " + (n < 2 ? "ok" : n < 12 ? "" : "bad"); s.textContent = n < 2 ? "You throw away a little, often, and it does not hurt." : n < 12 ? "Unpleasant. But the project survives it." : n < 36 ? "A year in the wrong direction. Who will dare to say it?" : "On the day of the delivery, everybody finds out at the same time."; };
+      b.append(row(pick("Somebody tries it out:", [["36", "once, at the end"], ["12", "once a year"], ["6", "each half year"], ["1", "each month"], ["0.5", "every two weeks"]], draw)), g, out, s); draw("36");
+    } };
+
 })();

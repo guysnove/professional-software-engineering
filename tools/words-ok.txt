@@ -287,3 +287,7 @@ macos
 bacchelli
 wip
 endswith
+FBI
+Goldstein
+IEEE
+Schwaber

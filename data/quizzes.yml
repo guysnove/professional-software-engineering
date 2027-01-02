@@ -1343,3 +1343,67 @@
 - question: "Explain in one or two sentences why you should not rebase commits that others have already."
   answer: "A rebase writes the commits anew, and they get new ids. The others still have the old ones, so Git sees two different things with the same content, and there are duplicates and strange conflicts."
   read: [4-moving-your-work.md, "Moving your work"]
+22:
+- question: Which project fits a large plan in advance best?
+  options: ["A new app that nobody knows yet", "A fixed task that has been solved many times before", "An experiment", "A program for users whom nobody has asked"]
+  right: 1
+  why: "If you know the way, you do not need to look for it."
+  read: [1-walking-in-fog.md, "Walking in fog"]
+- question: Which question shows whether a team is agile?
+  options: ["How long is your daily meeting?", "Which tool do you use?", "Do you have notes on the wall?", "What did you change because of a user?"]
+  right: 3
+  why: "The meetings are only a means. What counts is that you learn and react."
+  read: [2-more-important-than.md, "More important than"]
+- question: What does the product owner do?
+  options: ["Decides what is most valuable", "Hands out tasks", "Writes the tests", "Leads the daily meeting"]
+  right: 0
+  why: "How it is built, and how much fits in, is decided by the developers."
+  read: [3-a-rhythm.md, "A rhythm"]
+- question: What is the daily scrum for?
+  options: ["To report to the boss", "To show the program", "To see whether the goal can still be reached", "To estimate stories"]
+  right: 2
+  why: "It is a quarter of an hour for the team itself."
+  read: [3-a-rhythm.md, "A rhythm"]
+- question: What does a WIP limit do?
+  options: ["It limits how much is in progress at once", "It limits the working hours", "It limits the size of the team", "It limits the length of the code"]
+  right: 0
+  why: "So things are finished, instead of only being begun."
+  read: [4-begin-less-finish-more.md, "Begin less, finish more"]
+- question: You want each card to take half as long. What helps without working faster?
+  options: ["Twice as many cards at once", "Half as many cards at once", "Larger cards", "A second board"]
+  right: 1
+  why: "Time is what is in progress, divided by what is finished each day."
+  read: [4-begin-less-finish-more.md, "Begin less, finish more"]
+- question: What is wrong with ten stories of priority 1?
+  options: ["Nothing", "Ten is too few", "They must be numbered with letters", "The list does not say what comes next"]
+  right: 3
+  why: "Then each person decides alone, usually for the nicest one."
+  read: [5-one-list-one-order.md, "One list, one order"]
+- question: Why are all cards turned over at the same time in planning poker?
+  options: ["It is more fun", "It saves time", "Nobody is influenced by the first number", "The rules of poker demand it"]
+  right: 2
+  why: "If the most experienced person begins, everybody else follows."
+  read: [6-larger-or-smaller.md, "Larger or smaller?"]
+- question: What is the trouble with “on average, 3.4 sprints”?
+  options: ["It hides how uncertain this is", "It is calculated wrongly", "Sprints cannot be counted", "It is too pessimistic"]
+  right: 0
+  why: "Three may be enough, and five may be needed. The average does not show it."
+  read: [7-ten-thousand-futures.md, "Ten thousand futures"]
+- question: The date is too early. Which way out works almost always?
+  options: ["More people at once", "Leaving out tests", "Leaving out a story", "Hoping"]
+  right: 2
+  why: "New people must first be trained, and missing tests cost more later."
+  read: [7-ten-thousand-futures.md, "Ten thousand futures"]
+- question: “It is done, only the tests are missing.” What is it?
+  options: ["Done", "Not done", "Half done", "Done for today"]
+  right: 1
+  why: "The list holds for each story, without exceptions."
+  read: [8-almost-finished.md, "Almost finished"]
+- question: With what does a good retrospective begin?
+  options: ["With the guilty person", "With new ideas", "With the numbers of other teams", "With what was decided last time"]
+  right: 3
+  why: "If nobody looks at it again, decisions are worth nothing."
+  read: [9-look-back.md, "Look back"]
+- question: "Explain in one or two sentences why a team finishes more if it begins less at once."
+  answer: "If many things are in progress, each one gets only a little time and waits for the rest. With few things at once, each one is finished sooner, and the others can already use it."
+  read: [4-begin-less-finish-more.md, "Begin less, finish more"]

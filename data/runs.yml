@@ -109,3 +109,6 @@ salt: {run: 20/Salt}
 merge: {run: 21/Merge}
 ids: {run: 21/Ids}
 bisect: {run: 21/Bisect}
+flow: {run: 22/Flow}
+order: {run: 22/Order}
+forecast: {run: 22/Forecast}

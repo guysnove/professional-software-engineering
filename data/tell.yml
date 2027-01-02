@@ -665,3 +665,36 @@ ch21-10:
 ch21-11:
   question: "Explain Heartbleed with the word “bird”."
   points: ["Repeat my word, it has 4 letters.", "The liar says 64,000.", "The server sends whatever lies behind it.", "Nobody had checked the length, and the review had not noticed it."]
+ch22-1:
+  question: "Explain with the lighthouse why small steps help."
+  points: ["In fog, each direction is a guess.", "Whoever looks often is never far off.", "Each step ends with something that somebody tries out.", "If you know the way, you do not need it."]
+ch22-2:
+  question: "What does agile mean, and what does it not mean?"
+  points: ["Deciding with what you know today.", "Finding out quickly where you are wrong.", "Being able to change, thanks to tests and good code.", "It does not mean: no plan."]
+ch22-3:
+  question: "Describe a sprint from the first to the last day."
+  points: ["A goal, and the stories for it.", "15 minutes each day: what is in the way?", "The program is shown to those who need it.", "Then the team looks at how it has worked."]
+ch22-4:
+  question: "Why does a card take less time if fewer cards are in progress?"
+  points: ["Somebody who does eight things at once finishes none.", "Time = in progress ÷ finished per day.", "So half as many at once means half the time.", "If a column is full, help to finish."]
+ch22-5:
+  question: "How do you put a backlog in order?"
+  points: ["Much value for little work first.", "But nothing before what it needs.", "The most uncertain part early.", "And delete what nobody wants any more."]
+ch22-6:
+  question: "Why do teams compare instead of guessing hours?"
+  points: ["People compare better than they guess.", "Hours quickly become a promise.", "All show their cards at once.", "The conversation about the difference is the useful part."]
+ch22-7:
+  question: "How do you answer the question “when will it be finished?”"
+  points: ["With what was really finished in the past.", "Played through 10,000 times.", "Probably …, almost certainly …", "With the conditions, and anew after each step."]
+ch22-8:
+  question: "What is a definition of done good for?"
+  points: ["Everybody means the same by “done”.", "It makes the invisible work visible.", "If one point is missing, it counts as 0.", "It is written before, and not on the last evening."]
+ch22-9:
+  question: "How does a retrospective really change something?"
+  points: ["Facts first, and no guilty person.", "Only one or two things.", "With a name, a date, and a way to check it.", "Next time, begin with it."]
+ch22-10:
+  question: "Explain the order of the stories for the teams."
+  points: ["First a spike, because the database is uncertain.", "Then the team itself.", "Then who may see it, and only then giving tasks.", "Until then, it is switched off."]
+ch22-11:
+  question: "What was different in the second half of Sentinel?"
+  points: ["A small team at the FBI itself.", "Something to show every two weeks.", "It was late, too, but it was noticed before the start.", "The task itself had not become easier."]

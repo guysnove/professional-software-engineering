@@ -1,0 +1,3 @@
+# The same ends of lines for everybody. Otherwise, a file saved on Windows looks as if each line had changed.
+* text=auto eol=lf
+*.png binary

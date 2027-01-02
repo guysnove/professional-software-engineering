@@ -2261,3 +2261,79 @@ check-message:
     - {label: "empty, and too long", add: 'Console.WriteLine($"{Problem("")} {Problem("   ")} {Problem(new string(''A'', 73))}");', say: "empty, empty, too long", lines: ["empty empty too long"], hint: "Use Trim() for the first one."}
     - {label: "form", add: 'Console.WriteLine($"{Problem("Add a filter.")} {Problem("add a filter")}");', say: "period, capital letter", lines: ["period capital letter"], hint: "EndsWith('.') and char.IsLower(line[0])."}
     - {label: "says nothing", add: 'Console.WriteLine($"{Problem("WIP")} {Problem("Fix")} {Problem("Fix the rounding") ?? "fine"}");', say: "the first two say nothing, and the third one is fine", lines: ["says nothing says nothing fine"], hint: "Compare the whole line, and not only its beginning."}
+count-sprints:
+  chapter: 22
+  title: How many sprints?
+  task: "`left` points are still to be done. `finished` contains what was finished in the last sprints. Assume that they repeat in the same order, again and again from the front. Give back after how many sprints nothing is left."
+  start: |
+    static int Sprints(int left, int[] finished)
+    {
+        return left / finished[0];
+    }
+
+    Console.WriteLine(Sprints(47, [13, 18, 9]));
+  hints:
+    - "A loop, as long as `left` is greater than 0. Count along."
+    - "`finished[sprints % finished.Length]` begins at the front again after the last one."
+  solution: 22/Sprints
+  tests:
+    - {label: "once around and a little more", add: 'Console.WriteLine(Sprints(47, [13, 18, 9]));', say: "4, because 13 + 18 + 9 is only 40", lines: ["4"], hint: "After three sprints, 7 points are left. They need a fourth one."}
+    - {label: "exactly finished", add: 'Console.WriteLine(Sprints(40, [13, 18, 9]));', say: "3", lines: ["3"], hint: "If 0 are left, no further sprint is needed."}
+    - {label: "nothing to do, and a bad sprint", add: 'Console.WriteLine($"{Sprints(0, [5])} {Sprints(10, [5, 0])}");', say: "0 and 3", lines: ["0 3"], hint: "5, then 0, then 5 again: three sprints."}
+too-early:
+  chapter: 22
+  title: Nothing before what it needs
+  task: "`order` is the planned order of some stories. `needs` says for some of them which other one must be there before. Give back all stories that come too early, in the order of the plan."
+  start: |
+    static List<string> TooEarly(string[] order, Dictionary<string, string> needs)
+    {
+        return [];
+    }
+
+    Console.WriteLine(string.Join(", ", TooEarly(["assign", "team"], new() { ["assign"] = "team" })));
+  hints:
+    - "Go through the order, and remember in a `HashSet` what is there already."
+    - "`needs.TryGetValue(story, out string? need)` tells you whether this story needs anything at all."
+  solution: 22/TooEarly
+  tests:
+    - {label: "in the wrong order", add: 'Console.WriteLine(string.Join(", ", TooEarly(["assign", "team"], new() { ["assign"] = "team" })));', say: "assign", lines: ["assign"], hint: "When assign comes, team is not there yet."}
+    - {label: "in the right order", add: 'Console.WriteLine(TooEarly(["team", "assign", "chat"], new() { ["assign"] = "team", ["chat"] = "team" }).Count);', say: "0", lines: ["0"], hint: "Add each story to the set after you have looked at it."}
+    - {label: "two of them, and one that is missing altogether", add: 'Console.WriteLine(string.Join(", ", TooEarly(["c", "a", "b"], new() { ["c"] = "b", ["a"] = "login" })));', say: "c, a", lines: ["c, a"], hint: "What is not in the plan at all is not there, either."}
+fill-sprint:
+  chapter: 22
+  title: What fits in?
+  task: "Go through the backlog from top to bottom, and take each story that still fits into the `room` that is left. What does not fit stays where it is, and the next, smaller one may still fit. Give back the titles."
+  start: |
+    static List<string> Fill(List<(string Title, int Size)> backlog, int room)
+    {
+        return backlog.Select(s => s.Title).ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Fill([("a", 5), ("b", 8), ("c", 3)], 10)));
+  hints:
+    - "`foreach (var (title, size) in backlog)`, and inside it one `if`."
+    - "After taking a story, there is less room: `room -= size;`"
+  solution: 22/Fill
+  tests:
+    - {label: "one is too large", add: 'Console.WriteLine(string.Join(", ", Fill([("a", 5), ("b", 8), ("c", 3)], 10)));', say: "a, c", lines: ["a, c"], hint: "After a, there is room for 5. b does not fit, c does."}
+    - {label: "exactly full", add: 'Console.WriteLine(string.Join(", ", Fill([("a", 5), ("b", 5), ("c", 1)], 10)));', say: "a, b", lines: ["a, b"], hint: "If the size is exactly as large as the room, it still fits."}
+    - {label: "nothing fits", add: 'Console.WriteLine(Fill([("a", 5), ("b", 8)], 4).Count);', say: "0", lines: ["0"], hint: "Then the sprint stays empty."}
+what-is-missing:
+  chapter: 22
+  title: Is it done?
+  task: "The team has agreed on four things: `criteria`, `tests`, `review`, `docs`. `done` contains what has been done for a story. Give back what is still missing, in the order of the agreement. Other entries do not matter."
+  start: |
+    static List<string> Missing(HashSet<string> done)
+    {
+        return done.ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Missing(["criteria", "review"])));
+  hints:
+    - "Put the four words into an array."
+    - "`agreed.Where(a => !done.Contains(a)).ToList()`"
+  solution: 22/IsDone
+  tests:
+    - {label: "two are missing", add: 'Console.WriteLine(string.Join(", ", Missing(["criteria", "review"])));', say: "tests, docs", lines: ["tests, docs"], hint: "Go through the agreement, and not through what was done."}
+    - {label: "all done", add: 'Console.WriteLine(Missing(["docs", "review", "tests", "criteria"]).Count);', say: "0", lines: ["0"], hint: "The order in which it was done does not matter."}
+    - {label: "busy with something else", add: 'Console.WriteLine(string.Join(", ", Missing(["logo", "tests"])));', say: "criteria, review, docs", lines: ["criteria, review, docs"], hint: "A logo is not in the agreement."}

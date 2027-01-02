@@ -368,3 +368,15 @@ review | Four Eyes | 21/8 | short-branch
 tone | How You Say It | 21/9 | review
 answer-code | Answer with Code | 21/10 | tone bug-test
 many-nets | One Net of Many | 21/11 | review attacker-eyes
+@ TEAM | Working Together
+small-rounds | Walking in Fog | 22/1 | riskiest-first
+agile | Able to Change | 22/2 | small-rounds test-courage
+scrum | A Rhythm | 22/3 | agile
+kanban | Begin Less, Finish More | 22/4 | scrum queue
+backlog | One List, One Order | 22/5 | scrum riskiest-first
+points | Larger or Smaller? | 22/6 | backlog
+forecast | Ten Thousand Futures | 22/7 | points
+done | Almost Finished | 22/8 | gate scrum
+look-back | Look Back | 22/9 | scrum
+plan-checked | A Plan That Can Be Checked | 22/10 | backlog forecast req-id
+early-seen | Mistakes Seen Early | 22/11 | small-rounds done

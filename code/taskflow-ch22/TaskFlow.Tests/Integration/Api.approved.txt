@@ -1,0 +1,68 @@
+GET /api/tasks/{taskId}/steps  takes taskId (path)
+GET /api/tasks/{taskId}/steps  answers 200
+GET /api/tasks/{taskId}/steps  answers 404
+POST /api/tasks/{taskId}/steps  takes taskId (path)
+POST /api/tasks/{taskId}/steps  answers 201
+POST /api/tasks/{taskId}/steps  answers 400
+POST /api/tasks/{taskId}/steps  answers 404
+GET /api/tasks/{taskId}/steps/{stepId}  takes taskId (path)
+GET /api/tasks/{taskId}/steps/{stepId}  takes stepId (path)
+GET /api/tasks/{taskId}/steps/{stepId}  answers 200
+GET /api/tasks/{taskId}/steps/{stepId}  answers 404
+DELETE /api/tasks/{taskId}/steps/{stepId}  takes taskId (path)
+DELETE /api/tasks/{taskId}/steps/{stepId}  takes stepId (path)
+DELETE /api/tasks/{taskId}/steps/{stepId}  answers 204
+DELETE /api/tasks/{taskId}/steps/{stepId}  answers 404
+POST /api/tasks/{taskId}/steps/{stepId}/toggle  takes taskId (path)
+POST /api/tasks/{taskId}/steps/{stepId}/toggle  takes stepId (path)
+POST /api/tasks/{taskId}/steps/{stepId}/toggle  answers 200
+POST /api/tasks/{taskId}/steps/{stepId}/toggle  answers 404
+GET /api/tasks  takes done (query)
+GET /api/tasks  takes page (query)
+GET /api/tasks  takes pageSize (query)
+GET /api/tasks  answers 200
+GET /api/tasks  answers 400
+POST /api/tasks  answers 201
+POST /api/tasks  answers 400
+POST /api/tasks  answers 422
+GET /api/tasks/{id}  takes id (path)
+GET /api/tasks/{id}  answers 200
+GET /api/tasks/{id}  answers 404
+PUT /api/tasks/{id}  takes id (path)
+PUT /api/tasks/{id}  answers 200
+PUT /api/tasks/{id}  answers 400
+PUT /api/tasks/{id}  answers 404
+PUT /api/tasks/{id}  answers 409
+DELETE /api/tasks/{id}  takes id (path)
+DELETE /api/tasks/{id}  answers 204
+DELETE /api/tasks/{id}  answers 404
+POST /api/tasks/{id}/done  takes id (path)
+POST /api/tasks/{id}/done  answers 204
+POST /api/tasks/{id}/done  answers 404
+ProblemDetails has type: null or string
+ProblemDetails has title: null or string
+ProblemDetails has status: integer or null or string, int32
+ProblemDetails has detail: null or string
+ProblemDetails has instance: null or string
+StepDto has id: integer or string, int32
+StepDto has text: string
+StepDto has done: boolean
+StepDto has position: integer or string, int32
+StepInput has text: null or string
+TaskDto has id: integer or string, int32
+TaskDto has title: string
+TaskDto has priority: string
+TaskDto has due: null or string, date
+TaskDto has done: boolean
+TaskDto has notes: null or string
+TaskDto has projectId: integer or null or string, int32
+TaskDto has projectName: null or string
+TaskDto has createdOn: null or string, date
+TaskDto has version: integer or string, int32
+TaskInput has title: null or string
+TaskInput has priority: string
+TaskInput has due: null or string, date
+TaskInput has projectId: integer or null or string, int32
+TaskInput has version: integer or string, int32
+TaskInput has allowDuplicate: boolean
+TaskInput has notes: null or string
