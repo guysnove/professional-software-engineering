@@ -67,3 +67,8 @@ leaky: {run: 11/Leaky}
 indexhidden: {run: 11/IndexHidden}
 library: {run: 12/Library}
 flip: {run: 12/Flip}
+weekend: {run: 13/Weekend}
+container: {run: 13/Container}
+lifetimes: {run: 13/Lifetimes}
+basket: {run: 13/Basket}
+hello: {run: 13/Hello}

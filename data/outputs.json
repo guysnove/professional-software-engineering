@@ -58,5 +58,10 @@
  "leaky": "open:   0 tasks left, says the counter\nclosed: 1 task left, says the counter\nclosed: There is no task “Buy a horse”.\n",
  "indexhidden": "and Peace | War\nand the Sea | The Old Man\nMan and the Sea | The Old\nOld Man and the Sea | The\nPeace | War and\nSea | The Old Man and the\nThe Old Man and the Sea\nthe Sea | The Old Man and\nWar and Peace\n",
  "library": "Mar 1: Ana wants “Clean Code”: yes, until March 22\nMar 1: Ben wants “clean code”: no, somebody has it\nMar 6: Ana wants “Refactoring”: yes, until March 27\nMar 31: Ana wants “Design Patterns”: no, first bring back the overdue one\n",
- "flip": "1 message: Write report is due in 3 days.\n"
+ "flip": "1 message: Write report is due in 3 days.\n",
+ "weekend": "Friday: 1 sent\nSaturday: 0 sent\nMonday: 1 sent\n",
+ "container": "Reminder: create a Reminder\n  IMail: create a ConsoleMail\n  Texts: create a Texts\nMail: Hello Ana, these are your tasks.\n",
+ "lifetimes": "Request 1\n  page: transient #1, scoped #2, singleton #3\n  menu: transient #4, scoped #2, singleton #3\nRequest 2\n  page: transient #5, scoped #6, singleton #3\n  menu: transient #7, scoped #6, singleton #3\n",
+ "basket": "Ana sees: Book\nBen sees: Book, Lamp\n",
+ "hello": "The page for Ana says: Hello, Ben!\nThe page for Ben says: Hello, Ben!\n"
 }

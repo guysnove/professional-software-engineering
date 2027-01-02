@@ -261,3 +261,14 @@ projects | The Compiler as a Guard | 12/7 | dep-rule border-guard
 root | One Place Knows All Layers | 12/8 | projects one-use-case comp-root
 enough-walls | A Wall When It Hurts | 12/9 | projects yagni decision-record
 mod-monolith | Modular Monolith | 12/10 | enough-walls no-back-doors
+@ DEC | Deciding
+hidden-helper | Hidden Helpers | 13/1 | injection
+ask-for | Ask for Them | 13/2 | hidden-helper dep-rule
+container | Container | 13/3 | ask-for recursion
+lifetime | Three Lifetimes | 13/4 | container
+captive | Captive | 13/5 | lifetime
+no-memory | No Memory About Anybody | 13/6 | captive global-state
+few-helpers | Too Many Helpers | 13/7 | ask-for srp
+check-start | Fail at the Start | 13/8 | captive root
+doubles | Test Doubles | 13/9 | container fake
+pooling | Borrowed and Washed | 13/10 | captive pooled

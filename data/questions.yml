@@ -407,3 +407,33 @@ ch12-9:
 ch12-10:
   - {question: "Two parts are tangled. What happens if you put a network between them?", options: ["They stay tangled, and calls can fail", "They are untangled by the network", "They become faster and safer"], right: 0, why: "First untangle, and then separate, if it is still necessary."}
   - {question: "What makes a monolith modular?", options: ["It runs on several computers at once", "Strong walls inside, with small doors", "It is cut into many small programs"], right: 1, why: "It is still one program that is built and released as a whole."}
+ch13-1:
+  - {question: "Which line hides a helper?", options: ["`var list = new List<string>();`", "`if (DateTime.Now.Hour > 18)`", "`int sum = a + b;`"], right: 1, why: "It uses the clock of the computer, and nobody can see or exchange this from outside."}
+  - {question: "Why does nobody write a test for `WeldedReminder`?", options: ["It needs a mail server and a Saturday", "It has too many lines", "Reminders cannot be tested"], right: 0, why: "Both helpers are built in, so the test cannot choose them."}
+ch13-2:
+  - {question: "What is dependency injection?", options: ["A library that you install", "A kind of attack on a program", "Helpers are handed in from outside"], right: 2, why: "You can do it by hand, in a single line."}
+  - {question: "A class gets the whole container and takes out what it needs. What is the problem?", options: ["Its helpers are hidden again", "It runs too slowly", "The container becomes empty"], right: 0, why: "The constructor only says “I need a box”."}
+ch13-3:
+  - {question: "How does the container know what a class needs?", options: ["You tell it in a comment", "It reads the constructor", "It tries all classes"], right: 1, why: "For each parameter, it looks for a recipe and creates this helper first."}
+  - {question: "Two recipes for `TimeProvider` are registered. Who wins if you ask for one?", options: ["The first one", "Neither, it is a mistake", "The last one"], right: 2, why: "Tests use this to replace the real clock."}
+ch13-4:
+  - {question: "In one request, three classes ask for the same scoped service. How many objects are created?", options: ["One", "Three", "None"], right: 0, why: "One for each scope, and a request is one scope."}
+  - {question: "Which lifetime fits a database context in a web application?", options: ["Singleton", "Scoped", "It does not matter"], right: 1, why: "It remembers the changes of one request, and it cannot serve two requests at the same time."}
+ch13-5:
+  - {question: "A singleton holds a scoped object. What happens?", options: ["The program does not compile", "The object is created anew each time", "The first one is kept for all requests"], right: 2, why: "The singleton is created once, and with it the helper that it holds."}
+  - {question: "Why do you rarely notice it while testing by hand?", options: ["You are the only visitor", "The mistake needs a slow computer", "The browser hides it"], right: 0, why: "With one visitor, the prisoner is the right one."}
+ch13-6:
+  - {question: "Why does the container not complain about the note on the door?", options: ["It is switched off", "All lifetimes are allowed here", "The note is too short"], right: 1, why: "A singleton without scoped helpers is legal. What it remembers is your business."}
+  - {question: "What is the simplest repair?", options: ["Wait a little longer", "Write the name twice", "Hand the name on as a parameter"], right: 2, why: "A parameter belongs to one call, and nobody else can overwrite it."}
+ch13-7:
+  - {question: "A constructor has nine parameters. What does this tell you?", options: ["The class probably has several jobs", "The class is finished", "The class needs a base class"], right: 0, why: "Each job brings its own helpers along."}
+  - {question: "Nine helpers are packed into one parameter `Helpers`. What is gained?", options: ["The class is smaller", "Nothing, they are only hidden", "The class is faster"], right: 1, why: "It needs the same nine as before."}
+ch13-8:
+  - {question: "We put a wrong lifetime into TaskFlow. What did it do in production?", options: ["It crashed at the first click", "It repaired the mistake", "It started as if all were fine"], right: 2, why: "The framework checks only in development. Now TaskFlow checks everywhere."}
+  - {question: "Why is it good if an app refuses to start?", options: ["You notice the mistake at once", "It saves electricity", "Users do not need it"], right: 0, why: "A mistake at the start is loud. Mixed-up users are silent."}
+ch13-9:
+  - {question: "What was replaced in the test with the two days?", options: ["The database and the pages", "Only the clock", "The whole app"], right: 1, why: "All the other parts are real, so mistakes between them are found too."}
+  - {question: "A channel in a test remembers what was sent. What is it called?", options: ["A dummy", "A stub", "A spy"], right: 2, why: "It takes notes, and the test reads them afterwards."}
+ch13-10:
+  - {question: "Why is a context from a pool not a captive?", options: ["One request at a time, and washed in between", "It is created anew each time", "It is a singleton"], right: 0, why: "Nobody uses it at the same time, and it forgets the last request."}
+  - {question: "You add a field `CurrentUserId` to a pooled context. What can happen?", options: ["Nothing", "The next request finds the old user in it", "The pool becomes empty"], right: 1, why: "Entity Framework washes out only what it knows."}

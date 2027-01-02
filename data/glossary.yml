@@ -655,3 +655,47 @@
   name: microservices
   chapter: 12
   meaning: Many small programs that talk to each other through the network.
+- id: dependency
+  name: dependency
+  chapter: 13
+  meaning: Something that a class needs for its job but does not do itself.
+- id: service-locator
+  name: service locator
+  chapter: 13
+  meaning: A class gets the whole container and searches in it. Its helpers are hidden.
+- id: container
+  name: container
+  chapter: 13
+  meaning: A machine with a list of recipes that puts objects and their helpers together.
+- id: lifetime
+  name: lifetime
+  chapter: 13
+  meaning: How long an object from the container lives, and who shares it.
+- id: transient
+  name: transient
+  chapter: 13
+  meaning: A new object each time somebody asks.
+- id: scoped
+  name: scoped
+  chapter: 13
+  meaning: One object for each scope. In a web application, this is one request.
+- id: singleton
+  name: singleton
+  chapter: 13
+  meaning: One object for all, as long as the program runs.
+- id: captive-dependency
+  name: captive dependency
+  chapter: 13
+  meaning: An object that is held by something that lives longer, such as a scoped object in a singleton.
+- id: test-double
+  name: test double
+  chapter: 13
+  meaning: Something that takes the place of the real thing in a test.
+- id: spy
+  name: spy
+  chapter: 13
+  meaning: A test double that takes notes about what happened.
+- id: pool
+  name: pool
+  chapter: 13
+  meaning: A store of objects that are borrowed, cleaned and used again.

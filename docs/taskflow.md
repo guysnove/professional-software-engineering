@@ -49,6 +49,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [10](chapters/ch10/9-news-from-taskflow.md) | Notifications: a task is due soon, or can start now. In TaskFlow, and by e-mail if you like | 109 | [taskflow-ch10](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch10) |
 | [11](chapters/ch11/8-taskflow-measures-itself.md) | The modules are written down, and a test guards their borders. Users see no difference | 113 | [taskflow-ch11](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch11) |
 | [12](chapters/ch12/8-taskflow-in-four-projects.md) | Four projects. The rules no longer know the database. Users see no difference | 121 | [taskflow-ch12](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch12) |
+| [13](chapters/ch13/8-taskflow-checks-itself.md) | TaskFlow checks its services at each start, in production too, and a test travels in time | 130 | [taskflow-ch13](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch13) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

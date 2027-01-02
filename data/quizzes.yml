@@ -767,3 +767,67 @@
 - question: "Explain in one or two sentences how a class with a rule can use a database without knowing it."
   answer: "It asks an interface that belongs to it and is written in its own words. Outside, an adapter implements this interface with the database, and one place at the start puts the two together."
   read: [3-turn-the-arrow.md, "Turn the arrow around"]
+13:
+- question: Which class shows honestly what it needs?
+  options: ["One that creates its mail program inside", "One that reads `DateTime.Now`", "One with all helpers in the constructor", "One that uses `Settings.Instance`"]
+  right: 2
+  why: "Whoever creates it sees the list, and the compiler asks for it."
+  read: [1-hidden-helpers.md, "Hidden helpers"]
+- question: Which helper should be handed in?
+  options: ["The mail service", "A list of texts", "The number 7", "A new `TaskItem`"]
+  right: 0
+  why: "It reaches outside. The others are values and things."
+  read: [1-hidden-helpers.md, "Hidden helpers"]
+- question: When does a helper **not** need an interface?
+  options: ["If tests need a fake for it", "If there are several versions", "If it connects two layers", "If there is one version and no fake is needed"]
+  right: 3
+  why: "`CompleteTask` is handed in as a plain class."
+  read: [2-ask-for-them.md, "Ask for them"]
+- question: What does the container do first when you ask for a `Reminder`?
+  options: ["It calls its method `Send`", "It gets the helpers that the constructor needs", "It deletes the old `Reminder`", "It asks the user"]
+  right: 1
+  why: "The helpers must exist before the object can be created."
+  read: [3-the-machine.md, "The machine that puts it together"]
+- question: You ask for `IEnumerable<INewTaskRule>`. What do you get?
+  options: ["The last rule", "The first rule", "An error", "All registered rules, in order"]
+  right: 3
+  why: "So a new rule needs only one more registration."
+  read: [3-the-machine.md, "The machine that puts it together"]
+- question: Which one is scoped in TaskFlow?
+  options: ["Who is signed in", "The clock", "The settings", "The e-mail sender"]
+  right: 0
+  why: "It is somebody else in each request."
+  read: [4-how-long-does-it-live.md, "How long does it live?"]
+- question: Which combination is forbidden?
+  options: ["Scoped holds singleton", "Scoped holds scoped", "Singleton holds scoped", "Transient holds scoped"]
+  right: 2
+  why: "The singleton would keep the object of the first request for all others."
+  read: [5-somebody-elses-basket.md, "Somebody else’s basket"]
+- question: A background job needs the database once an hour. What does it do?
+  options: ["It holds one context for its whole life", "It opens a scope for each run and closes it", "It uses the context of the last visitor", "It makes the context a singleton"]
+  right: 1
+  why: "Each run gets a fresh context."
+  read: [5-somebody-elses-basket.md, "Somebody else’s basket"]
+- question: A singleton stores the name of the visitor in a field. Who finds this mistake?
+  options: ["The compiler", "The container at the start", "Nobody can find it", "A reviewer, or a test with two requests at once"]
+  right: 3
+  why: "All lifetimes are legal. The problem is what is remembered."
+  read: [6-hello-ben.md, "Hello, Ben!"]
+- question: Mail, PDF and statistics are all reactions to a new order. What helps the class with nine helpers?
+  options: ["Announcing the order, and letting others react", "A longer constructor", "A static class", "A base class with all helpers"]
+  right: 0
+  why: "Then the class no longer needs to know them."
+  read: [7-too-many-helpers.md, "Too many helpers"]
+- question: Why are the checks now on in production too?
+  options: ["They make the app faster", "The law demands it", "A wrong lifetime started there without a word", "The tests are switched off there"]
+  right: 2
+  why: "The framework checks only in development, unless you tell it otherwise."
+  read: [8-taskflow-checks-itself.md, "TaskFlow checks its services"]
+- question: What should you not replace in a test?
+  options: ["The clock", "The inside of Entity Framework", "The mail service", "A web service of another company"]
+  right: 1
+  why: "The mistakes that you look for are in the translation into SQL. Use a real database in memory."
+  read: [9-two-days-later.md, "Two days later"]
+- question: "Explain in one or two sentences why a singleton must not hold a database context."
+  answer: "The context belongs to one request and remembers what it has loaded and changed. A singleton would keep the first one and share it with all later requests, also at the same time, so users would get wrong or foreign data."
+  read: [5-somebody-elses-basket.md, "Somebody else’s basket"]

@@ -1445,3 +1445,106 @@ notebook-adapter:
     - {label: "twice the same name", add: 'var n2 = new Notebook(); ISettings s2 = new NotebookSettings(n2); s2.Set("color", "red"); s2.Set("color", "blue"); Console.WriteLine($"{s2.Get("color")} {n2.Lines.Count}");', say: "the new value counts, and there is one line", lines: ["blue 1"], hint: "Remove the old line first."}
     - {label: "similar names", add: 'ISettings s3 = new NotebookSettings(new Notebook()); s3.Set("color", "red"); Console.WriteLine(s3.Get("col") ?? "nothing");', say: "“col” is not “color”", lines: ["nothing"], hint: "Look for `name + \"=\"` and not only for `name`."}
     - {label: "a value with an equals sign", add: 'ISettings s4 = new NotebookSettings(new Notebook()); s4.Set("rule", "a=b"); Console.WriteLine(s4.Get("rule"));', say: "comes back complete", lines: ["a=b"], hint: "Cut only after the first `=`. `Split` would cut too much."}
+greeter-clock:
+  chapter: 13
+  title: Ask for the clock
+  task: "`Greeter` looks at the clock of the computer. Change it, so that it gets a `TimeProvider` in the constructor and uses `GetUtcNow().Hour`. Before 12: “Good morning, Ana!”. Before 18: “Good afternoon, Ana!”. Otherwise: “Good evening, Ana!”."
+  start: |
+    Console.WriteLine(new Greeter().Greet("Ana"));
+
+    class Greeter
+    {
+        public string Greet(string name)
+        {
+            int hour = DateTime.Now.Hour;
+            if (hour < 12) return $"Good morning, {name}!";
+            return $"Good evening, {name}!";
+        }
+    }
+
+    class StoppedClock(int hour) : TimeProvider { public override DateTimeOffset GetUtcNow() => new(2027, 3, 1, hour, 0, 0, TimeSpan.Zero); }
+  hints:
+    - "`class Greeter(TimeProvider clock)`, and then `int hour = clock.GetUtcNow().Hour;`"
+    - "The first line must hand in a clock now: `new Greeter(TimeProvider.System)`."
+  solution: 13/Greeter
+  tests:
+    - {label: "at 8", add: 'Console.WriteLine(new Greeter(new StoppedClock(8)).Greet("Ana"));', say: "says good morning", lines: ["Good morning, Ana!"], hint: "Take the hour from the clock that is handed in."}
+    - {label: "at 12 and at 17", add: 'Console.WriteLine(new Greeter(new StoppedClock(12)).Greet("Ana") + " " + new Greeter(new StoppedClock(17)).Greet("Ana"));', say: "says good afternoon twice", lines: ["Good afternoon, Ana! Good afternoon, Ana!"], hint: "From 12 on, the morning is over. Before 18, it is not evening yet."}
+    - {label: "at 18", add: 'Console.WriteLine(new Greeter(new StoppedClock(18)).Greet("Ben"));', say: "says good evening", lines: ["Good evening, Ben!"], hint: "18 is the first hour of the evening."}
+no-note:
+  chapter: 13
+  title: No note on the door
+  task: "There is one object of `Pages` for all visitors. It writes down who is asking, and the visitors get mixed up. Repair `HelloAsync`, so that each visitor is greeted with the right name. Keep the `await Task.Delay(workMs)`."
+  start: |
+    var pages = new Pages();
+    Console.WriteLine(string.Join(" ", await Task.WhenAll(pages.HelloAsync("Ana", 60), pages.HelloAsync("Ben", 10))));
+
+    class Pages
+    {
+        private string _name = "";
+
+        public async Task<string> HelloAsync(string name, int workMs)
+        {
+            _name = name;
+            await Task.Delay(workMs);
+            return $"Hello {_name}!";
+        }
+    }
+  hints:
+    - "The field `_name` is shared by all visitors."
+    - "The parameter `name` belongs to this one call. Use it directly, and delete the field."
+  solution: 13/NoHolder
+  tests:
+    - {label: "two visitors at once", add: 'var p1 = new Pages(); Console.WriteLine(string.Join(" ", await Task.WhenAll(p1.HelloAsync("Ana", 60), p1.HelloAsync("Ben", 10))));', say: "each one reads the right name", lines: ["Hello Ana! Hello Ben!"], hint: "While Ana waits, Ben overwrites the field."}
+    - {label: "three visitors", add: 'var p2 = new Pages(); Console.WriteLine(string.Join(" ", await Task.WhenAll(p2.HelloAsync("A", 30), p2.HelloAsync("B", 60), p2.HelloAsync("C", 5))));', say: "nobody is mixed up", lines: ["Hello A! Hello B! Hello C!"], hint: "Do not store the name anywhere in the object."}
+    - {label: "nothing is remembered", add: 'Console.WriteLine(typeof(Pages).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Length);', say: "the class has no fields any more", num: [0], hint: "Delete the field `_name`."}
+scope-memory:
+  chapter: 13
+  title: One for each scope
+  task: "Write the heart of “scoped”: `Get(name, create)` calls `create` the first time and remembers the object. If somebody asks for the same name again, he gets the same object. Another scope has its own objects."
+  start: |
+    var scope = new Scope();
+    Console.WriteLine(scope.Get("text", () => "hello"));
+
+    class Scope
+    {
+        public T Get<T>(string name, Func<T> create) where T : notnull
+        {
+            return create();
+        }
+    }
+  hints:
+    - "You need a private dictionary: `Dictionary<string, object>`."
+    - "`if (!_made.TryGetValue(name, out object? thing)) _made[name] = thing = create();`"
+    - "The dictionary stores `object`, so you must convert: `return (T)thing;`"
+  solution: 13/Scope
+  tests:
+    - {label: "ask twice", add: 'var s1 = new Scope(); int n1 = 0; s1.Get("x", () => ++n1); s1.Get("x", () => ++n1); Console.WriteLine(n1);', say: "it is created once", num: [1], hint: "Look into your memory before you call `create`."}
+    - {label: "the same object", add: 'var s2 = new Scope(); Console.WriteLine(ReferenceEquals(s2.Get("list", () => new List<int>()), s2.Get("list", () => new List<int>())));', say: "both get the same one", lines: ["True"], hint: "Give back the object that you have stored."}
+    - {label: "another scope", add: 'var s3 = new Scope(); var s4 = new Scope(); Console.WriteLine(ReferenceEquals(s3.Get("list", () => new List<int>()), s4.Get("list", () => new List<int>())));', say: "has its own", lines: ["False"], hint: "The memory must not be `static`."}
+    - {label: "two names", add: 'var s5 = new Scope(); Console.WriteLine(s5.Get("a", () => 1) + s5.Get("b", () => 2));', say: "are two different things: 3", num: [3], hint: "Remember the objects by their name."}
+find-captives:
+  chapter: 13
+  title: Find the prisoners
+  task: "You get a list of services. Each one has a lifetime and the names of the services that it needs. Give back a text such as `Notifier holds Database` for each **singleton** that needs something **scoped**."
+  start: |
+    var services = new Dictionary<string, (string Life, string[] Needs)>
+    {
+        ["Notifier"] = ("singleton", ["Database", "Clock"]),
+        ["Database"] = ("scoped", []),
+        ["Clock"] = ("singleton", []),
+    };
+    Console.WriteLine(string.Join("; ", Captives(services)));
+
+    static List<string> Captives(Dictionary<string, (string Life, string[] Needs)> services)
+    {
+        return [];
+    }
+  hints:
+    - "`foreach (var (name, (life, needs)) in services)`, and inside, go through `needs`."
+    - "`services[need].Life` is the lifetime of the helper."
+  solution: 13/Captives
+  tests:
+    - {label: "one prisoner", add: 'Console.WriteLine(string.Join("; ", Captives(new() { ["Notifier"] = ("singleton", ["Database", "Clock"]), ["Database"] = ("scoped", []), ["Clock"] = ("singleton", []) })));', say: "Notifier holds Database", lines: ["Notifier holds Database"], hint: "A singleton may hold a singleton, but nothing scoped."}
+    - {label: "scoped holds scoped", add: 'Console.WriteLine(Captives(new() { ["Page"] = ("scoped", ["Database"]), ["Database"] = ("scoped", []) }).Count);', say: "is fine", num: [0], hint: "Only singletons can take prisoners here."}
+    - {label: "two singletons", add: 'Console.WriteLine(Captives(new() { ["A"] = ("singleton", ["X"]), ["B"] = ("singleton", ["X", "Y"]), ["X"] = ("scoped", []), ["Y"] = ("scoped", []) }).Count);', say: "three prisoners", num: [3], hint: "Report each pair."}

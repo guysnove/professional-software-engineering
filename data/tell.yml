@@ -371,3 +371,33 @@ ch12-9:
 ch12-10:
   question: "Why did Shopify not cut its program into many small ones?"
   points: ["The parts were tangled.", "A network would have made each tangle slower and less safe.", "They built walls inside and let a tool check them.", "Separate programs are for other reasons."]
+ch13-1:
+  question: "What is a hidden helper, and why is it a problem? Give an example."
+  points: ["Something that the class needs but does not show.", "For example the clock, a file, or something created with `new`.", "A test cannot exchange it.", "You notice it only when it hurts."]
+ch13-2:
+  question: "Explain dependency injection without using the word “injection”."
+  points: ["The class does not create its helpers.", "It says in the constructor what it needs.", "Somebody else decides what it gets.", "In a test, it gets stand-ins."]
+ch13-3:
+  question: "Describe how a container builds an object with two helpers."
+  points: ["It looks up the recipe.", "It reads the constructor.", "It creates the helpers first, in the same way.", "Then it creates the object and hands them in."]
+ch13-4:
+  question: "Explain the three lifetimes with things in a hotel, or with an example of your own."
+  points: ["New each time.", "One for each stay or request.", "One for all.", "I can name an example from TaskFlow."]
+ch13-5:
+  question: "How could Ben see Ana’s book?"
+  points: ["The checkout was created only once.", "It kept the basket of the first visitor.", "All later visitors used the same checkout.", "A check at the start could have found it."]
+ch13-6:
+  question: "Tell step by step how Ana gets to read “Hello, Ben!”."
+  points: ["Ana’s request writes her name on a shared note.", "While she waits, Ben’s request overwrites it.", "Ana’s page reads the note.", "With a parameter in place of a note, it cannot happen."]
+ch13-7:
+  question: "What do you do with a class that needs nine helpers?"
+  points: ["I ask which jobs it has.", "I divide it, or I announce something and let others react.", "I do not hide the helpers in a bundle.", "I do not divide by number."]
+ch13-8:
+  question: "Why did we put a mistake into TaskFlow on purpose, and what did we learn?"
+  points: ["To see whether our guards notice it.", "The tests did.", "In production, the app started in spite of it.", "Now it is checked everywhere."]
+ch13-9:
+  question: "How can a test wait for two days in a millisecond?"
+  points: ["All classes ask for the clock.", "The test registers its own clock at the end.", "It moves this clock two days ahead.", "Everything else is real."]
+ch13-10:
+  question: "What is the difference between a pool and a captive?"
+  points: ["Borrowed by one at a time.", "Washed in between.", "Done on purpose, with rules.", "Own fields are not washed."]

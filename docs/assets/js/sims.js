@@ -1012,4 +1012,67 @@
       b.append(range("Calls between the two parts:", 10, 300, 100, v => { c = v; draw(); }), row(check(" A network between them", true, v => { net = v; draw(); })), row(check(" Untangled first", false, v => { u = v; draw(); })), o, s); draw();
     } };
 
+  /* ---------- chapter 13 ---------- */
+  S.hidden = { at: [13, 1], title: "Does it hide a helper?", intro: "Read each line. Could a test choose what happens here?",
+    run: sorter([["h", "Hidden helper"], ["n", "No problem"]], [
+      ["var rates = File.ReadAllText(\"rates.csv\");", "h", "A file on this computer. In a test or on the server, it may be missing.", { n: "What happens if the file is not there?" }],
+      ["var total = new Money(12.50m);", "n", "A value. It does nothing by itself.", { h: "A test has no reason to replace it." }],
+      ["if (_clock.GetUtcNow().Hour > 18)", "n", "The clock was handed in, so the test chooses the time.", { h: "Look at the underscore: it is a field that came through the constructor." }],
+      ["var code = Random.Shared.Next(1000, 9999);", "h", "Chance. A test cannot know what comes out.", { n: "Which value would your test expect?" }],
+      ["await new HttpClient().GetStringAsync(url);", "h", "The network, and a helper that was created inside.", { n: "What does the test do without the internet?" }]]) };
+
+  S.handin = { at: [13, 2], title: "Choose the helpers", intro: "You test the rule “no reminder on weekends”. Choose what the class gets.",
+    run(b) {
+      let c = "r", m = "r"; const s = say(); const draw = () => { const ok = c !== "r" && m === "f"; s.className = "say " + (ok ? "ok" : "bad"); s.textContent = m === "r" && c === "r" ? "You need a mail server, and you have to wait for the right day. Each run sends a real mail." : m === "r" ? "The day is fine, but each run of the test sends a real mail to Ana." : c === "r" ? "No mail goes out. But on Saturday, the test gives another result than on Friday." : c === "sa" ? "Saturday, whenever you like. Expected: 0 messages. The test takes a few milliseconds." : "Friday, whenever you like. Expected: 1 message. The test takes a few milliseconds."; };
+      b.append(row(pick("Clock:", [["r", "the real one"], ["fr", "stopped on a Friday"], ["sa", "stopped on a Saturday"]], v => { c = v; draw(); })), row(pick("Mail:", [["r", "the real server"], ["f", "one that takes notes"]], v => { m = v; draw(); })), s); draw();
+    } };
+
+  S.tree = { at: [13, 3], title: "Build the tree", intro: "Somebody asks for the TasksController. Go through the steps of the container.",
+    run(b) {
+      const E = [[0, "TasksController", "Is there a recipe? Yes. Its constructor needs CompleteTask."], [1, "CompleteTask", "Needs a repository and the events."], [2, "ITaskRepository → EfTaskRepository", "The recipe names another class than the one that was asked for. It needs the database context."], [3, "TaskFlowDbContext", "Needs only settings. It can be created: the first finished object."], [2, "TaskEvents", "Needs all observers."], [3, "ReadyTasksObserver", "Needs, among others, the database context. In this request, there is one already, so it is used again."]], o = el("div", "pipe"), s = say(); const draw = v => { o.replaceChildren(...E.slice(0, v).map(([d, n], i) => { const e = el("span", "step" + (i === v - 1 ? " hot" : ""), n); e.style.marginLeft = d * 14 + "px"; return e; })); s.textContent = v === E.length ? E[v - 1][2] + " Then everything is put together, from the bottom to the top." : E[v - 1][2]; };
+      b.append(range("Step:", 1, 6, 1, draw), o, s); draw(1);
+    } };
+
+  S.lives = { at: [13, 4], title: "Who shares it?", intro: "Choose a lifetime, and send requests. In each request, the page and the menu ask for the object.",
+    run(b) {
+      let l = "scoped", n = 0, last = 0, one = null, R = []; const o = el("div", "cols"), s = say(); const draw = () => { o.replaceChildren(...R.map(([a, c], i) => box("", `Request ${n - R.length + i + 1}`, P(`page: #${a}`), P(`menu: #${c}`)))); s.textContent = !n ? "No request yet." : `${plural(last, "object")} for ${plural(n, "request")}. ` + { transient: "Nobody shares anything.", scoped: "The page and the menu share one, and the next request gets a fresh one.", singleton: "All share one. It must not remember anything about anybody." }[l]; }; const reset = () => { n = last = 0; one = null; R = []; draw(); };
+      b.append(row(pick("Lifetime:", ["scoped", "transient", "singleton"].map(x => [x, x]), v => { l = v; reset(); })), row(btn("Send a request", () => { n++; let r; if (l === "singleton") { one ??= ++last; r = [one, one]; } else if (l === "scoped") { ++last; r = [last, last]; } else r = [++last, ++last]; R = [...R, r].slice(-4); draw(); }, "btn"), btn("Start again", reset, "btn alt")), o, s); draw();
+    } };
+
+  S.captive = { at: [13, 5], title: "Two visitors, one shop", intro: "Choose the lifetimes, and let Ana and Ben shop.",
+    run(b) {
+      let c = "singleton", k = "scoped", v = false; const o = el("div", "cols"), s = say(); const draw = () => { const cap = c === "singleton" && k === "scoped"; if (v && cap) { o.replaceChildren(); s.className = "say bad"; s.textContent = "The program does not start: Cannot consume scoped service 'Basket' from singleton 'Checkout'. Nobody sees a foreign basket."; return; } const shared = c === "singleton" || k === "singleton"; o.replaceChildren(box("ok", "Ana sees", P("Book")), box(shared ? "bad" : "ok", "Ben sees", P(shared ? "Book, Lamp" : "Lamp"))); s.className = "say " + (shared ? "bad" : "ok"); s.textContent = k === "singleton" ? "One basket for the whole shop. The check says nothing, because this is legal, and it is still nonsense." : cap ? "The checkout was created for Ana and keeps her basket. No error message appears." : "Each visitor has a checkout and a basket of his own."; };
+      b.append(row(pick("Checkout:", [["singleton", "singleton"], ["scoped", "scoped"]], x => { c = x; draw(); })), row(pick("Basket:", [["scoped", "scoped"], ["singleton", "singleton"]], x => { k = x; draw(); })), row(check(" Check at the start", false, x => { v = x; draw(); })), o, s); draw();
+    } };
+
+  S.hellorace = { at: [13, 6], title: "When does it go wrong?", intro: "Ana’s request begins at 0. Ben’s begins a little later. Both write on the same note, and read it when the database has answered.",
+    run(b) {
+      let d = 50, w = 200, p = false; const g = svg(420, 110, "Two requests over time"), s = say(); const draw = () => { const X = t => 60 + t * 0.58; g.clear(); [["Ana", 0, w, 18], ["Ben", d, d + 60, 58]].forEach(([n, a, e, y]) => { g.add("text", { x: 6, y: y + 15 }, n); g.add("rect", { x: X(a), y, width: Math.max(3, X(e) - X(a)), height: 20, class: n === "Ana" ? "stale" : "hit" }); }); g.add("text", { x: 60, y: 102, class: "soft" }, "0 ms"); g.add("text", { x: 408, y: 102, "text-anchor": "end", class: "soft" }, "600 ms"); const bad = !p && d < w; s.className = "say " + (bad ? "bad" : "ok"); s.textContent = p ? "The name travels with the call. The times do not matter." : bad ? `Ben writes his name at ${d} ms, while Ana is still waiting. At ${w} ms, her page reads: Hello, Ben!` : `Ana is finished at ${w} ms, before Ben comes at ${d} ms. This time, all is well.`; };
+      b.append(range("Ben comes after:", 0, 400, 50, v => { d = v; draw(); }, v => v + " ms"), range("Ana’s database needs:", 20, 500, 200, v => { w = v; draw(); }, v => v + " ms"), row(check(" Hand the name on as a parameter", false, v => { p = v; draw(); })), g, s); draw();
+    } };
+
+  S.crowd = { at: [13, 7], title: "Who really belongs here?", intro: "The class accepts an order. Take out the helpers that only react to it.",
+    run(b) {
+      const H = [["Orders", 1], ["Stock", 1], ["Prices", 1], ["Payments", 1], ["Mail", 0], ["PDF", 0], ["Statistics", 0]], on = H.map(() => true), o = el("div", "cols"), s = say(); const draw = () => { const n = on.filter(Boolean).length, wrong = H.filter((h, i) => h[1] && !on[i]), left = H.filter((h, i) => !h[1] && on[i]); o.replaceChildren(box(n > 5 ? "bad" : "ok", "The constructor asks for", ...H.filter((h, i) => on[i]).map(h => P(h[0], "small"))), box("", "Listen to “order accepted”", ...H.filter((h, i) => !on[i]).map(h => P(h[0], "small")))); s.className = "say " + (wrong.length ? "bad" : left.length ? "" : "ok"); s.textContent = wrong.length ? `Without ${wrong[0][0].toLowerCase()}, the order cannot be accepted at all. This is no reaction.` : left.length ? `${plural(n, "helper")}. Would the order still be valid if ${left[0][0] === "PDF" ? "the PDF" : left[0][0].toLowerCase()} came a minute later?` : "Four helpers, one job: accept the order. The others react when it is done."; };
+      H.forEach((h, i) => b.append(row(check(" " + h[0], true, v => { on[i] = v; draw(); })))); b.append(o, s); draw();
+    } };
+
+  S.gap = { at: [13, 8], title: "Where is it noticed?", intro: "Somebody writes AddSingleton<Notifier>(). Choose which guards exist.",
+    run(b) {
+      let t = false, p = false, r = false; const s = say(), o = el("div", "pipe"); const draw = () => { const G = [["On his own computer, in development", r], ["The tests, before the release", t], ["The start in production", p], ["The users", true]], k = G.findIndex(g => g[1]); o.replaceChildren(...G.map((g, i) => el("span", "step" + (i === k ? " hot" : ""), g[0] + (i === k ? ": noticed here" : i < k ? ": not noticed" : "")))); s.className = "say " + (k === 3 ? "bad" : "ok"); s.textContent = ["Within a minute. The file is still open.", "After some minutes. Nothing was released.", "The new version does not start, and the old one keeps running. Annoying, but nobody saw foreign data.", "After days or weeks, when somebody complains. Until then, data was mixed up."][k]; };
+      b.append(row(check(" He starts the app before he saves his work", false, v => { r = v; draw(); })), row(check(" A test checks the services", false, v => { t = v; draw(); })), row(check(" The app checks itself in production", false, v => { p = v; draw(); })), o, s); draw();
+    } };
+
+  S.timetravel = { at: [13, 9], title: "Turn the clock", intro: "“Send invoice” is due on November 20. Turn the clock of the app, and read what the menu says.",
+    run(b) {
+      let d = 19, done = false; const s = say(), o = el("div", "cols"); const draw = () => { const od = !done && d > 20, soon = !done && d <= 20 && 20 - d <= 2; o.replaceChildren(box("", "Today", P(`November ${d}`)), box(od ? "bad" : "ok", "The menu says", P(od ? "1 overdue task" : "No overdue tasks"), ...(soon ? [P("1 due in the next 2 days", "small")] : []))); s.textContent = done ? "Done tasks are never overdue, no matter how far you turn the clock." : d === 20 ? "On the last day itself, it is not overdue yet. Good tests look at exactly this day." : od ? `The task is ${plural(d - 20, "day")} late.` : `There ${20 - d === 1 ? "is" : "are"} still ${plural(20 - d, "day")} left.`; };
+      b.append(range("The clock of the app:", 15, 30, 19, v => { d = v; draw(); }, v => "November " + v), row(check(" The task is done", false, v => { done = v; draw(); })), o, s); draw();
+    } };
+
+  S.pool = { at: [13, 10], title: "Borrow, use, wash", intro: "Requests borrow a context from the pool. Somebody has added a field for the user, and Entity Framework does not know it.",
+    run(b) {
+      let own = false, n = 0, user = null; const N = ["Ana", "Ben", "Cleo", "Dan"], o = el("div", "cols"), s = say(); const draw = t => { o.replaceChildren(box("", "The context before the request", P("loaded tasks: none (washed)", "small"), P("own field: " + (own ? user ?? "empty" : "there is none"), "small"))); s.textContent = t; }; const reset = () => { n = 0; user = null; s.className = "say"; draw("The context waits in the pool."); };
+      b.append(row(check(" The context has a field of its own", false, v => { own = v; reset(); })), row(btn("The next request", () => { const who = N[n % 4], old = user; n++; const bad = own && old; s.className = "say " + (bad ? "bad" : "ok"); user = who; draw(bad ? `${who} borrows the context and finds “${old}” in the field. If the code forgets to set it, ${who} sees ${old}’s tasks.` : `${who} borrows the context, works with it, and gives it back. Entity Framework washes it.`); }, "btn"), btn("Start again", reset, "btn alt")), o, s); reset();
+    } };
+
 })();
