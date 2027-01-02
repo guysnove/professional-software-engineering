@@ -404,3 +404,14 @@ few-first | A Few People First | 24/7 | build-once
 way-back | First Add, Then Take Away | 24/8 | few-first
 turn-around | It Turns Around by Itself | 24/9 | way-back no-guilt
 build-attack | Whoever Controls the Build | 24/10 | exact threat-model
+@ OPS | Running It
+container-box | The Kitchen in a Box | 25/1 | build-once
+image | The Mold and the Cakes | 25/2 | container-box
+two-stages | The Workshop Stays Behind | 25/3 | image
+layer-order | From Rare to Often | 25/4 | two-stages
+outside-settings | Settings from Outside | 25/5 | image build-once
+localhost | localhost Means Myself | 25/6 | image
+volume | What Stays | 25/7 | image
+compose | One Command | 25/8 | localhost volume outside-settings
+never-run | What Has Never Run | 25/9 | compose word-for-word
+layers-remember | Nothing Is Forgotten | 25/10 | layer-order secrets

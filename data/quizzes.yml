@@ -1535,3 +1535,67 @@
 - question: "Explain in one or two sentences why you should not remove a column in the same delivery in which the program stops using it."
   answer: "If something is wrong and you go back, the old version runs again and still needs this column. If it is removed one delivery later, both versions always get along with the database."
   read: [8-the-way-back.md, "The way back"]
+25:
+- question: Why does a container start so quickly?
+  options: ["It is compressed", "It does not have to start a system of its own", "It contains no program", "It has always been running"]
+  right: 1
+  why: "It uses the core that is already running on the computer."
+  read: [1-the-kitchen-in-a-box.md, "The kitchen in a box"]
+- question: What does the first number in `-p 8080:80` mean?
+  options: ["The port inside", "The number of users", "The memory", "The port on your computer"]
+  right: 3
+  why: "The port outside comes first, then the one inside the container."
+  read: [2-the-mold-and-the-cakes.md, "The mold and the cakes"]
+- question: What exactly does the digest of an image tell you?
+  options: ["That it is exactly this one", "That it is the newest one", "Who built it", "How large it is"]
+  right: 0
+  why: "A tag can be moved to another image. A fingerprint cannot."
+  read: [2-the-mold-and-the-cakes.md, "The mold and the cakes"]
+- question: What is in the delivered image of TaskFlow?
+  options: ["The source code", "The compiler", "The finished files and what they need to run", "The tests"]
+  right: 2
+  why: "Everything else stayed behind in the first stage."
+  read: [3-the-workshop-stays-behind.md, "The workshop stays behind"]
+- question: A recipe begins with `COPY . .` and then fetches the packages. What is the disadvantage?
+  options: ["All packages are fetched each time", "The code is missing in the image", "It is forbidden", "The image gets too small"]
+  right: 0
+  why: "The first layer changes with each letter, and all others stand on it."
+  read: [4-what-rarely-changes.md, "What rarely changes comes first"]
+- question: In the image, the port for e-mails is 587. From outside comes `Email__Port=25`. What holds?
+  options: ["587", "25", "Both", "An error"]
+  right: 1
+  why: "The setting from outside comes last, so it replaces the other one."
+  read: [5-the-same-box-everywhere.md, "The same box everywhere"]
+- question: The app in a container says “connection refused” for `localhost:5432`. Why?
+  options: ["The password is wrong", "The port is too high", "Docker is not running", "In the app container, there is no database"]
+  right: 3
+  why: "`localhost` is the container itself. The database is next door, and has a name."
+  read: [6-localhost-is-me.md, "“Here” is somewhere else"]
+- question: After each delivery, all users are signed out, although their tasks are there. What was forgotten?
+  options: ["The proxy", "The port", "The folder with the keys in the volume", "The name of the site"]
+  right: 2
+  why: "With new keys, the old cookies are worth nothing."
+  read: [7-what-stays.md, "What stays when the box is gone"]
+- question: What is the best sign that a backup works?
+  options: ["Somebody has put one back", "It is made each night", "It is large", "It is encrypted"]
+  right: 0
+  why: "Only then do you know that everything necessary is in it."
+  read: [7-what-stays.md, "What stays when the box is gone"]
+- question: Why should a program bear it that the database is missing for a moment, although Compose waits?
+  options: ["Compose is slow", "It also happens in the middle of the day", "Databases are never ready", "The tests demand it"]
+  right: 1
+  why: "Compose only helps at the start."
+  read: [8-one-command.md, "One command for everything"]
+- question: Why does TaskFlow not believe the header of each caller?
+  options: ["Headers are slow and take too long", "The header is encrypted", "It is too long", "An attacker could write anything into it"]
+  right: 3
+  why: "Then the limit for signing in would be useless."
+  read: [9-a-recipe-nobody-had-cooked.md, "TaskFlow: a recipe that nobody had ever cooked"]
+- question: How many images in the study contained secrets?
+  options: ["About one in a thousand", "More than half", "About one in twelve", "None"]
+  right: 2
+  why: "It was 8.5 percent of more than 300,000 images."
+  read: [10-nothing-is-forgotten.md, "Case study: nothing is forgotten"]
+- question: "Explain in one or two sentences why deleting a file in a later step does not remove it from the image."
+  answer: "Each step creates a layer of its own, and the earlier layers are not changed any more. The later one only hides the file, and whoever has the image can read the earlier layer."
+  read: [10-nothing-is-forgotten.md, "Case study: nothing is forgotten"]

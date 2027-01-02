@@ -1115,3 +1115,43 @@
   name: provenance
   chapter: 24
   meaning: A signed note that says from which commit a file was built, and by whom.
+- id: image
+  name: image
+  chapter: 25
+  meaning: The files of a program with its surroundings, and how to start it. It never changes.
+- id: dockerfile
+  name: Dockerfile
+  chapter: 25
+  meaning: The recipe from which an image is built.
+- id: registry
+  name: registry
+  chapter: 25
+  meaning: A place from which images can be fetched.
+- id: digest
+  name: digest
+  chapter: 25
+  meaning: The fingerprint of an image. It belongs to exactly one.
+- id: layer-image
+  name: layer (image)
+  chapter: 25
+  meaning: The result of one step of the recipe. It stays as it is, and can be reused.
+- id: multi-stage-build
+  name: multi-stage build
+  chapter: 25
+  meaning: Building in a large image, and delivering only the result in a small one.
+- id: volume
+  name: volume
+  chapter: 25
+  meaning: A place for data that lives outside of all containers.
+- id: docker-compose
+  name: Docker Compose
+  chapter: 25
+  meaning: A tool that starts several containers that belong together from one file.
+- id: reverse-proxy
+  name: reverse proxy
+  chapter: 25
+  meaning: A program in front of the app that takes all requests and hands them on.
+- id: virtual-machine
+  name: virtual machine
+  chapter: 25
+  meaning: A whole computer with an operating system of its own, which exists only as a program.

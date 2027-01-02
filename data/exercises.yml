@@ -2489,3 +2489,79 @@ way-back:
     - {label: "renamed in one step", add: 'Console.WriteLine(string.Join(", ", Breaks(["Title"], ["Name"], ["Name"])));', say: "no way back: Title", lines: ["no way back: Title"], hint: "The new one is happy. The old one misses Title."}
     - {label: "first added", add: 'Console.WriteLine(Breaks(["Title"], ["Title", "Name"], ["Title", "Name"]).Count);', say: "0", lines: ["0"], hint: "Everything that both need is there."}
     - {label: "a forgotten migration, and something removed", add: 'Console.WriteLine(string.Join(", ", Breaks(["Title", "Color"], ["Title", "Team"], ["Title"])));', say: "new needs Team, no way back: Color", lines: ["new needs Team, no way back: Color"], hint: "First the new one, then the old one."}
+built-again:
+  chapter: 25
+  title: Which steps run again?
+  task: "`recipe` contains the steps of a Dockerfile, and for each one the files that it reads. The file `changed` has changed. Docker can reuse all steps before the first one that reads it. Give back the names of the steps that run again."
+  start: |
+    static List<string> Again((string Step, string[] Reads)[] recipe, string changed)
+    {
+        return recipe.Where(s => s.Reads.Contains(changed)).Select(s => s.Step).ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Again([("restore", ["app.csproj"]), ("copy", ["Program.cs"]), ("build", [])], "Program.cs")));
+  hints:
+    - "Everything after the changed step runs again, too, even if it reads nothing itself."
+    - "`SkipWhile` leaves out entries from the front as long as a condition holds."
+  solution: 25/Again
+  tests:
+    - {label: "the code has changed", add: 'Console.WriteLine(string.Join(", ", Again([("restore", ["app.csproj"]), ("copy", ["Program.cs"]), ("build", [])], "Program.cs")));', say: "copy, build", lines: ["copy, build"], hint: "build reads no files itself, but it stands on top of copy."}
+    - {label: "a package has changed", add: 'Console.WriteLine(Again([("restore", ["app.csproj"]), ("copy", ["Program.cs"]), ("build", [])], "app.csproj").Count);', say: "3, so everything", lines: ["3"], hint: "From restore on, everything."}
+    - {label: "something that nobody reads", add: 'Console.WriteLine(Again([("restore", ["app.csproj"]), ("build", [])], "README.md").Count);', say: "0", lines: ["0"], hint: "Then Docker reuses all steps."}
+settings-from-outside:
+  chapter: 25
+  title: What comes from outside wins
+  task: "`inImage` contains the settings that are in the image. `fromOutside` contains lines such as `Email__Port=25`. Two underscores stand for a colon. Give back all settings: what comes from outside replaces what is in the image. Do not change `inImage`."
+  start: |
+    static Dictionary<string, string> Settings(Dictionary<string, string> inImage, string[] fromOutside)
+    {
+        return inImage;
+    }
+
+    Console.WriteLine(Settings(new() { ["Email:Port"] = "587" }, ["Email__Port=25"])["Email:Port"]);
+  hints:
+    - "Begin with a copy: `new Dictionary<string, string>(inImage)`."
+    - "Cut at the **first** equals sign, with `IndexOf('=')`. A value may contain one, too. Then `Replace(\"__\", \":\")` only in the name."
+  solution: 25/Settings
+  tests:
+    - {label: "replaced", add: 'Console.WriteLine(Settings(new() { ["Email:Port"] = "587" }, ["Email__Port=25"])["Email:Port"]);', say: "25", lines: ["25"], hint: "Email__Port is Email:Port."}
+    - {label: "an equals sign in the value", add: 'Console.WriteLine(Settings(new(), ["ConnectionStrings__TaskFlow=Data Source=/data/a__b.db"])["ConnectionStrings:TaskFlow"]);', say: "Data Source=/data/a__b.db", lines: ["Data Source=/data/a__b.db"], hint: "Cut only at the first =, and leave the value as it is."}
+    - {label: "the image stays as it is", add: 'var image1 = new Dictionary<string, string> { ["A"] = "1" }; var all1 = Settings(image1, ["A=2", "B=3"]); Console.WriteLine($"{all1.Count} {all1["A"]} {image1["A"]}");', say: "2 settings, A is 2, and in the image still 1", lines: ["2 2 1"], hint: "Work with a copy."}
+who-reaches-whom:
+  chapter: 25
+  title: Who can reach whom?
+  task: "`networks` says for each network which containers are in it. `published` contains those with an open port. From `\"my computer\"`, you reach only published ones. A container reaches all others that are in at least one common network with it. Can `from` reach `to`?"
+  start: |
+    static bool CanReach(string from, string to, Dictionary<string, string[]> networks, HashSet<string> published)
+    {
+        return true;
+    }
+
+    Console.WriteLine(CanReach("my computer", "db", new() { ["net"] = ["app", "db"] }, ["app"]));
+  hints:
+    - "First treat `\"my computer\"`: there, only `published` counts."
+    - "`networks.Values.Any(n => n.Contains(from) && n.Contains(to))`"
+  solution: 25/Reach
+  tests:
+    - {label: "from my computer", add: 'Console.WriteLine($"{CanReach("my computer", "app", new() { ["net"] = ["app", "db"] }, ["app"])} {CanReach("my computer", "db", new() { ["net"] = ["app", "db"] }, ["app"])}");', say: "app yes, db no", lines: ["True False"], hint: "Only what has an open port."}
+    - {label: "in the same network", add: 'Console.WriteLine(CanReach("app", "db", new() { ["net"] = ["app", "db"] }, []));', say: "True, without an open port", lines: ["True"], hint: "Inside a network, no port has to be published."}
+    - {label: "two networks", add: 'Console.WriteLine($"{CanReach("proxy", "app", new() { ["front"] = ["proxy", "app"], ["back"] = ["app", "db"] }, ["proxy"])} {CanReach("proxy", "db", new() { ["front"] = ["proxy", "app"], ["back"] = ["app", "db"] }, ["proxy"])}");', say: "app yes, db no", lines: ["True False"], hint: "proxy and db have no common network. That app knows both does not help."}
+start-order:
+  chapter: 25
+  title: Who begins?
+  task: "`needs` says for each service which ones have to be ready before it. Give back an order in which all can start. If several could be next, take the first one by name. If it is a circle, and nobody can begin, give back an empty list."
+  start: |
+    static List<string> StartOrder(Dictionary<string, string[]> needs)
+    {
+        return needs.Keys.Order().ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", StartOrder(new() { ["proxy"] = ["app"], ["app"] = ["db"], ["db"] = [] })));
+  hints:
+    - "Repeat: look for a service that is not in the order yet, and of which all needs are in it."
+    - "`needs.Keys.Order().FirstOrDefault(s => !order.Contains(s) && needs[s].All(order.Contains))`. If this is `null`, nobody can begin."
+  solution: 25/StartOrder
+  tests:
+    - {label: "one after the other", add: 'Console.WriteLine(string.Join(", ", StartOrder(new() { ["proxy"] = ["app"], ["app"] = ["db"], ["db"] = [] })));', say: "db, app, proxy", lines: ["db, app, proxy"], hint: "db needs nobody."}
+    - {label: "one that needs two", add: 'Console.WriteLine(string.Join(", ", StartOrder(new() { ["app"] = ["db", "mail"], ["mail"] = [], ["db"] = [] })));', say: "db, mail, app", lines: ["db, mail, app"], hint: "app has to wait for both."}
+    - {label: "a circle", add: 'Console.WriteLine(StartOrder(new() { ["a"] = ["b"], ["b"] = ["a"], ["c"] = [] }).Count);', say: "0", lines: ["0"], hint: "c can start, but then nobody else. Give back an empty list."}

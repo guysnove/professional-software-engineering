@@ -61,6 +61,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [22](chapters/ch22/10-a-plan-for-the-teams.md) | How we plan, a plan for the teams, and a program that plays through when it will be finished | 234 | [taskflow-ch22](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch22) |
 | [23](chapters/ch23/11-the-house-without-a-door.md) | A README, a map of all documents, instructions that were tried out, and checks for links and missing pages | 240 | [taskflow-ch23](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch23) |
 | [24](chapters/ch24/9-it-turns-around-by-itself.md) | Exact versions, a package that is built once, and a delivery that goes back by itself if it is not healthy | 243 | [taskflow-ch24](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch24) |
+| [25](chapters/ch25/9-a-recipe-nobody-had-cooked.md) | An image that really starts, and the whole system with one command, behind a proxy | 247 | [taskflow-ch25](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch25) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

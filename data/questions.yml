@@ -800,3 +800,33 @@ ch24-9:
 ch24-10:
   - {question: "Why did nobody find anything in the source code of SolarWinds?", options: ["Nobody looked", "The file was exchanged only while building", "It was encrypted"], right: 1, why: "And then the original was put back."}
   - {question: "What does a signature tell you?", options: ["That it is safe", "What is in it", "Who has sent it"], right: 2, why: "SolarWinds itself had signed the update with the back door."}
+ch25-1:
+  - {question: "What is a container?", options: ["A small computer with its own system", "A fenced-in process", "A zipped folder"], right: 1, why: "It shares the core of the system with the computer, so it starts quickly."}
+  - {question: "You have changed a file inside a running container. What happens at the next new one?", options: ["The change is still there", "It asks you", "The change is gone"], right: 2, why: "A new container begins again with what is in the image."}
+ch25-2:
+  - {question: "Image and container are like …", options: ["class and object", "file and folder", "user and password"], right: 0, why: "From one image, you can start as many containers as you like."}
+  - {question: "`docker ps` shows nothing, although you have just started it. What do you do?", options: ["Install Docker again", "Look with `ps -a` and `logs`", "Build a new image"], right: 1, why: "It has ended already, and its last words are in the log."}
+ch25-3:
+  - {question: "Why does the recipe have two stages?", options: ["For two kinds of users", "It looks tidier", "The compiler stays behind"], right: 2, why: "Only the finished files get into the image that is delivered."}
+  - {question: "When does `RUN` run?", options: ["While building the image", "At each start", "Once a day"], right: 0, why: "What runs at the start is called `ENTRYPOINT`."}
+ch25-4:
+  - {question: "What belongs at the top of the recipe?", options: ["What changes most often", "What rarely changes", "The longest step"], right: 1, why: "Then Docker can reuse these layers almost always."}
+  - {question: "You have changed step 3 of 6. What is done again?", options: ["Only step 3", "All six", "Steps 3 to 6"], right: 2, why: "Each layer stands on the one below it."}
+ch25-5:
+  - {question: "How do you set the name of the site for the trial server?", options: ["From outside, when starting", "With a new image", "In the code"], right: 0, why: "So the trial server runs the same image as the real one."}
+  - {question: "An important setting is missing. What should the program do?", options: ["Guess a value", "Stop at once and say which one", "Wait"], right: 1, why: "A guess causes trouble later, in another place."}
+ch25-6:
+  - {question: "The app in a container wants to reach the database in another one. Which address?", options: ["`localhost`", "`127.0.0.1`", "The name of the other container"], right: 2, why: "`localhost` would be the app itself."}
+  - {question: "You do not publish the port of the database. What does this mean?", options: ["Only its neighbors can reach it", "Nobody at all can use it any more", "It is slower"], right: 0, why: "And this is usually exactly what you want."}
+ch25-7:
+  - {question: "Where does data belong that has to stay?", options: ["Into the image", "Into a volume", "Into the container"], right: 1, why: "It lives outside of the containers and is not thrown away with them."}
+  - {question: "Why is a volume no backup?", options: ["It is too small", "It is encrypted", "It is on the same disk"], right: 2, why: "If the disk breaks, or somebody deletes it, the data is gone."}
+ch25-8:
+  - {question: "What does `condition: service_healthy` do?", options: ["It waits until the other one is really ready", "It restarts it each hour", "It checks the disk"], right: 0, why: "A program that has started may still need some seconds until it answers."}
+  - {question: "What does `docker compose down` do with the volume?", options: ["It deletes it", "It leaves it there", "It copies it"], right: 1, why: "Only with `--volumes` is it deleted."}
+ch25-9:
+  - {question: "Why could TaskFlow not write into /data?", options: ["The disk was full", "The folder did not exist", "The folder belonged to somebody else"], right: 2, why: "It belonged to the administrator, and TaskFlow runs as `app`."}
+  - {question: "Why was everybody locked out after five wrong tries of one person?", options: ["All seemed to have the address of the proxy", "The password was the same", "The limit was too low"], right: 0, why: "TaskFlow counts for each address, and did not know who was really asking."}
+ch25-10:
+  - {question: "A password was copied into the image and deleted in the next step. Where is it?", options: ["Gone", "Still in the layer before", "In the container"], right: 1, why: "Each layer stays. The next one only hides the file."}
+  - {question: "You have published such an image. What do you do first?", options: ["Delete the image", "Change its name", "Exchange the password"], right: 2, why: "Somebody may have fetched the image already."}

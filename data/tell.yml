@@ -764,3 +764,33 @@ ch24-9:
 ch24-10:
   question: "How did the back door get into the program of SolarWinds, and what helps against it?"
   points: ["On the build server, one file was exchanged for a moment.", "The code was clean, and the signature genuine.", "Fresh computers, few rights, exact versions.", "A proof of origin, or building it twice."]
+ch25-1:
+  question: "Explain a container with the food truck, and the difference from a virtual machine."
+  points: ["It brings everything along that it needs.", "The host only needs a parking space.", "It is a process with a fence around it.", "A virtual machine brings a whole house along."]
+ch25-2:
+  question: "What is the difference between an image, a container and a Dockerfile?"
+  points: ["The Dockerfile is the recipe.", "The image is made from it, and never changes.", "A container is a running example.", "What it writes is gone together with it."]
+ch25-3:
+  question: "Why two stages, and what is better then?"
+  points: ["The SDK is only needed for building.", "The second stage fetches only the finished files.", "The image is much smaller.", "No source code, no tools for a burglar."]
+ch25-4:
+  question: "Why are the project files copied first, and then the code?"
+  points: ["Each step is a layer that can be reused.", "From the first changed one on, all are done again.", "Packages rarely change, the code often does.", "So building stays quick."]
+ch25-5:
+  question: "How can the same image run in different places?"
+  points: ["No setting for a certain place is in it.", "They come from outside when it starts.", "What comes from outside wins.", "If something is missing, it stops and says what."]
+ch25-6:
+  question: "What does localhost mean in a container, and how do containers find each other?"
+  points: ["localhost is the container itself.", "In a common network, they have names.", "An open port is a door from outside.", "Without one, only neighbors can come in."]
+ch25-7:
+  question: "What happens to the data if you throw a container away?"
+  points: ["What was in the container is gone.", "What was in a volume stays.", "The keys for signing in belong there, too.", "A volume is no backup."]
+ch25-8:
+  question: "What is in compose.yaml, and why is this useful?"
+  points: ["All parts, and how they are connected.", "Settings, volumes, open ports.", "Who waits for whom.", "It is also a document that is right."]
+ch25-9:
+  question: "Which two mistakes did TaskFlow have in the container, and why had nobody found them?"
+  points: ["The data folder belonged to somebody else.", "Everybody shared one limit, because all came from the proxy.", "The tests run without a container and a proxy.", "The recipe had never been run."]
+ch25-10:
+  question: "How do secrets get into images, and what do you do about it?"
+  points: ["Somebody copies the whole folder into the image.", "Deleting later only hides it.", "A .dockerignore, two stages, secrets only when starting.", "If it has happened: exchange the secret."]

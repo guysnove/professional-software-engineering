@@ -1849,4 +1849,68 @@
       ["More tests for the functions of the program", "n", "Everything worked. The back door kept quiet.", { y: "A back door does not make any test red." }],
       ["A fresh computer for each build", "y", "It would not have found it, but the helper would have been gone each time.", { n: "Where would it have been waiting?" }]]) };
 
+  /* ---------- chapter 25 ---------- */
+  S.truck = { at: [25, 1], title: "What does the host have to bring?", intro: "Choose how you deliver your program, and see what has to be right at the other end.",
+    run(b) {
+      const W = { f: ["as files", ["the right version of .NET", "the right libraries of the system", "a user and folders with the right rights", "the settings"], "about 40 MB", "Small. But each item on this list is a sentence that begins with “At my place, it works …”."], v: ["as a virtual machine", ["something that runs virtual machines", "the settings"], "several GB", "Hardly anything can be different. But you deliver a whole operating system, and somebody has to keep it up to date."], c: ["as a container", ["something that runs containers", "the settings"], "about 400 MB", "Almost as independent as the house, and almost as light as the files."] }, o = el("div", "pipe"), out = el("p", "big"), s = say(); const draw = k => { out.textContent = W[k][2]; o.replaceChildren(...W[k][1].map(t => el("span", "step", t))); s.className = "say " + (k === "c" ? "ok" : ""); s.textContent = W[k][3]; };
+      b.append(row(pick("Deliver it", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), out, o, s); draw("f");
+    } };
+
+  S.cookies = { at: [25, 2], title: "One image, many containers", intro: "Start containers, change something in one, throw it away. What happens to the image?",
+    run(b) {
+      let L, n; const o = el("div", "cols"), r = row(), s = say(); const start = () => { L = []; n = 0; draw("", "The image is there. Nothing is running yet."); }; const draw = (c, t) => { o.replaceChildren(box("", "Image: star", P("★", "small")), ...L.map(x => box("ok", "Container " + x.id, P(x.v, "small")))); r.replaceChildren(...(L.length < 4 ? [btn("docker run", () => { n++; L.push({ id: n, v: "★" }); draw("ok", `Container ${n} looks exactly like the image.`); }, "btn")] : []), ...(L.length ? [btn("Change the last one", () => { L[L.length - 1].v = "★ with icing"; draw("", "Only this one has changed. The image and the others do not know about it."); }, "btn alt"), btn("docker rm the last one", () => { const x = L.pop(); draw(x.v === "★" ? "" : "bad", x.v === "★" ? "Gone. The image is still there." : "Gone, together with the icing. If you want it in each one, it has to go into the recipe."); }, "btn alt")] : [])); s.className = "say " + c; s.textContent = t; };
+      b.append(o, r, s); start();
+    } };
+
+  S.suitcase = { at: [25, 3], title: "What goes into the box?", intro: "TaskFlow is being delivered. What belongs into the image?",
+    run: sorter([["y", "Into the image"], ["n", "Leave it out"]], [
+      ["TaskFlow.dll, and the packages that it uses", "y", "Without them, nothing runs.", { n: "What should be started then?" }],
+      ["The compiler", "n", "It stays in the first stage.", { y: "Nobody builds anything on the server." }],
+      ["The styles and pictures of the pages", "y", "You remember (18.10).", { n: "Then it is healthy, and looks terrible." }],
+      ["The folder .git", "n", "The whole history, with everything that was ever in it.", { y: "What should the server do with it?" }],
+      ["The password for the mail server", "n", "It comes from outside, when it starts.", { y: "Whoever has the image then has the password, too." }],
+      ["The tests", "n", "They ran before the image was built.", { y: "The users do not start any." }]]) };
+
+  S.cakelayers = { at: [25, 4], title: "Which layers are made anew?", intro: "Choose the recipe, and what you have changed.",
+    run(b) {
+      const R = { bad: [["copy everything", "cp", 1], ["fetch the packages", "", 20], ["build", "", 12]], good: [["copy the project files", "p", 1], ["fetch the packages", "", 20], ["copy the code", "c", 1], ["build", "", 12]] }; let r = "bad", c = "c"; const o = el("div", "pipe"), out = el("p", "big"), s = say(); const draw = () => { let dirty = false, t = 0; o.replaceChildren(...R[r].map(([n, k, sec]) => { if (k.includes(c)) dirty = true; if (dirty) t += sec; return el("span", "step" + (dirty ? " hot" : ""), dirty ? `${n}: again, ${sec} s` : `${n}: CACHED`); })); out.textContent = `${t} seconds`; s.className = "say " + (t < 20 ? "ok" : c === "p" ? "" : "bad"); s.textContent = t < 20 ? "The packages are still the same, and Docker knows it." : c === "p" ? "Here, everything has to be done again, and rightly so. But it does not happen often." : "For one changed letter, all packages are fetched again. Twenty times a day."; };
+      b.append(row(pick("The recipe:", [["bad", "first copy everything"], ["good", "first only the project files"]], v => { r = v; draw(); })), row(pick("Changed:", [["c", "one line of code"], ["p", "the version of a package"]], v => { c = v; draw(); })), o, out, s); draw();
+    } };
+
+  S.whowins = { at: [25, 5], title: "Who wins?", intro: "The name of the site can be set in several places. Switch them on and off.",
+    run(b) {
+      const L = [["in the code", "TaskFlow"], ["in appsettings.json", "Our TaskFlow"], ["with ENV in the recipe", "TaskFlow in a box"], ["with -e when starting", "TaskFlow (trial)"]], on = [1, 1, 0, 0]; let typo = false; const out = el("p", "big"), s = say(); const draw = () => { let i = 3; while (i > 0 && (!on[i] || (i === 3 && typo))) i--; out.textContent = L[i][1]; s.className = "say " + (on[3] && typo ? "bad" : ""); s.textContent = on[3] && typo ? "TaskFlow_SiteName: nobody reads this variable, and nobody complains. You can look at it for a long time." : `This is what was set ${L[i][0]}. ` + (i === 3 ? "The last one has the last word." : "Nobody after it has said anything else."); };
+      b.append(...L.map(([t, v], i) => row(check(` ${t}: “${v}”`, on[i], x => { on[i] = x; draw(); }))).slice(1), row(check(" with only one underscore in -e", false, v => { typo = v; draw(); })), out, s); draw();
+    } };
+
+  S.names25 = { at: [25, 6], title: "Can you reach it?", intro: "Two containers in one network: proxy with an open port 8080, and app without one. Who calls whom, and under which address?",
+    run(b) {
+      let f = "me", a = "l80"; const R = { me: { l80: ["ok", "Your computer has opened this port, and hands it on to the proxy."], app: ["bad", "Your computer does not know this name. Only the containers have this telephone book."], self: ["bad", "Nothing is open there. The app has no door to the outside, and this is on purpose."] }, proxy: { l80: ["bad", "In the proxy itself, nobody is listening on 8080. “Here” is the proxy now."], app: ["ok", "In the same network, the name is enough. No open port is needed."], self: ["bad", "Here, nobody is listening on 5000, either."] }, app: { l80: ["ok", "This works, but watch out: the app is calling itself."], app: ["ok", "It reaches itself, under its own name."], self: ["bad", "TaskFlow listens on 8080 in the container, and not on 5000."] } }; const s = say(); const draw = () => { const [c, t] = R[f][a]; s.className = "say " + c; s.textContent = t; };
+      b.append(row(pick("From:", [["me", "my computer"], ["proxy", "the container proxy"], ["app", "the container app"]], v => { f = v; draw(); })), row(pick("To:", [["l80", "localhost:8080"], ["app", "app:8080"], ["self", "localhost:5000"]], v => { a = v; draw(); })), s); draw();
+    } };
+
+  S.room25 = { at: [25, 7], title: "The new version comes", intro: "Ana has entered three tasks. Now the container is replaced by a new one. Choose where the data is.",
+    run(b) {
+      let d = false, k = false; const o = el("div", "cols"), s = say(); const draw = () => { o.replaceChildren(box(d ? "ok" : "bad", "The tasks", P(d ? "3 tasks" : "none", "small")), box(k ? "ok" : "bad", "Ana’s sign-in", P(k && d ? "still valid" : "gone", "small"))); s.className = "say " + (d && k ? "ok" : d ? "" : "bad"); s.textContent = d && k ? "Ana does not notice anything at all." : d ? "All tasks are there. But Ana has to sign in again, after each delivery." : k ? "The cookie would still be valid. But there is no Ana any more." : "An empty TaskFlow, as on the first day. And the old container has been thrown away."; };
+      b.append(row(check(" The database is in the volume", false, v => { d = v; draw(); })), row(check(" The keys for the sign-in are in the volume", false, v => { k = v; draw(); })), o, s); draw();
+    } };
+
+  S.orchestra = { at: [25, 8], title: "Who begins?", intro: "The app needs 4 seconds until it is ready. Choose what the proxy waits for.",
+    run(b) {
+      const W = { no: ["nothing", 0, "bad", "The proxy starts first. It does not know the name “app” yet, and ends."], st: ["the app has been started", 1, "", "The proxy is running, and for three seconds, all visitors get an error. “Started” is not “ready”."], he: ["the app is healthy", 5, "ok", "The door is opened when there is somebody behind it."] }, g = svg(420, 92, "When the app and the proxy are ready"), s = say(); const draw = k => { g.clear(); const u = 55, x0 = 60, p = W[k][1]; g.add("text", { x: 4, y: 29 }, "app"); g.add("rect", { x: x0, y: 14, width: 4 * u, height: 22, class: "axis", fill: "none" }); g.add("text", { x: x0 + 8, y: 30 }, "starting"); g.add("rect", { x: x0 + 4 * u, y: 14, width: 2 * u, height: 22, class: "stale" }); g.add("text", { x: 4, y: 69 }, "proxy"); g.add("rect", { x: x0 + p * u, y: 54, width: k === "no" ? u / 2 : (6 - p) * u, height: 22, class: k === "no" ? "badhead" : "stale" }); s.className = "say " + W[k][2]; s.textContent = W[k][3]; };
+      b.append(row(pick("The proxy waits for this:", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), g, s); draw("no");
+    } };
+
+  S.lockedout = { at: [25, 9], title: "Who is asking?", intro: "Three people are behind a proxy. Ben mistypes his password again and again. After 5 tries, TaskFlow blocks the address.",
+    run(b) {
+      let t = "no", n; const N = ["Ana", "Ben", "an attacker"], o = el("div", "cols"), r = row(), s = say(); const start = () => { n = { Ana: 0, Ben: 0, "an attacker": 0 }; draw("Click."); }; const key = w => t === "no" ? "the proxy" : t === "own" ? w : w === "an attacker" ? w + n[w] : w; const cnt = w => t === "no" ? N.reduce((a, x) => a + n[x], 0) : t === "all" && w === "an attacker" ? 0 : n[w]; const draw = m => { o.replaceChildren(...N.map(w => box(cnt(w) >= 5 ? "bad" : "ok", w, P(cnt(w) >= 5 ? "blocked" : "may try", "small")))); r.replaceChildren(...N.slice(1).map(w => btn(`${w}: 5 wrong tries`, () => { n[w] += 5; draw(); }, "btn alt")), btn("Start again", start, "btn")); const ana = cnt("Ana") >= 5, any = n.Ben + n["an attacker"]; s.className = "say " + (ana ? "bad" : t === "all" && n["an attacker"] ? "bad" : any ? "ok" : ""); s.textContent = m || (ana ? "Ana has done nothing, and cannot get in." : t === "all" && n["an attacker"] ? "He writes a new invented address into each request. TaskFlow never sees five from the same one." : "Each one only blocks himself."); };
+      b.append(row(pick("TaskFlow believes the header", [["no", "from nobody"], ["all", "from everybody"], ["own", "only from our proxy"]], v => { t = v; start(); })), r, o, s); start();
+    } };
+
+  S.peel = { at: [25, 10], title: "Lift the sheet", intro: "Three layers. You see what the container shows. Now look at the single layers.",
+    run(b) {
+      const L = [["FROM …", "bin, etc, usr …", "The system. Nothing special."], ["COPY the whole folder", "app/Dockerfile\napp/.env    PASSWORD=sunshine11", "There it is. It took one click."], ["RUN rm /app/.env", "app/.env    (hidden)", "This layer only contains a note: do not show this file."]], pre = el("pre"), s = say(); const show = i => { if (i < 0) { pre.textContent = "ls /app\nDockerfile"; s.className = "say"; s.textContent = "The container shows no .env. It looks as if everything were fine."; } else { pre.textContent = L[i][1]; s.className = "say " + (i === 1 ? "bad" : ""); s.textContent = L[i][2]; } };
+      b.append(row(btn("The running container", () => show(-1), "btn")), ...L.map(([t], i) => row(btn(`Layer ${i + 1}: ${t}`, () => show(i), "btn alt"))), pre, s); show(-1);
+    } };
+
 })();

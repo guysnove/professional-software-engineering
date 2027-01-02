@@ -46,11 +46,14 @@ A **question** is something that only the business can answer.
 A **recursive** method needs a base case, and each call must work on a smaller problem.
 A **set** holds each item at most once, and it answers quickly whether an item is in it.
 A **topological order** lists all nodes of a graph so that every arrow points forward.
+A .dockerignore, two stages, secrets only when starting.
 A 3 is now called a 5, and nothing else changes.
+A Compose file for trying out, and something completely different on the server**, which nobody has ever compared.
 A GET changes nothing.
 A README, a map of all documents, instructions that were tried out, and checks for links and missing pages
 A around a call without .** It catches nothing, because at this moment, nothing has happened yet.
 A back door does not make any test red.
+A backup that nobody has ever put back is a hope.
 A base class that carries the helpers** for all its children.
 A base class with all helpers
 A beautiful sentence, all links are fine, and it is wrong:
@@ -78,6 +81,8 @@ A climber puts a hook into the rock every few meters.
 A command exists only in the workflow, and nobody can run it at home.
 A comment explains what the code cannot show:
 A constraint is a known limit that the team must work within.
+A container does not have to start any system, because it is already running.
+A container reaches all others that are in at least one common network with it.
 A context can do only one thing at a time.
 A copy of all files
 A copy or a read-only type avoids this.
@@ -175,11 +180,15 @@ A parameter belongs to one call, and nobody else can overwrite it.
 A password in the code of the app**, “only for the tests”.
 A pattern must earn its place
 A perfect change that has been waiting for three weeks helps nobody.
+A place for data that lives outside of all containers.
+A place for data, **outside** of all containers
 A plan for a year, day by day.** After three weeks, nobody looks at it any more.
 A plan with one big step called “clean up”.** Nobody can review it, and nobody knows when it is finished.
+A port that you do not open with cannot be reached from outside.
 A priority is not just any text.
 A program cannot do anything with it.
 A program for users whom nobody has asked
+A program in front of the app that takes all requests and hands them on.
 A program reads a million order numbers and must skip those that it has seen before.
 A program that calls the API cannot answer.
 A program that is only pure would be useless:
@@ -222,9 +231,11 @@ A script checks that all servers have the same program The old, unused code was 
 A search that nobody waits for
 A second build may contain something else, and nobody has tried it out.
 A second check of every payment spends time to buy safety.
+A secret in **any** layer is in the image.
 A server has only a limited number of them, and a web request spends most of its time waiting for the database.
 A set does not read all its items.
 A setting reached the server, and nothing had tried it out before
+A setting that holds if nobody says anything else
 A short message such as “only 5 filters left”
 A short way for signing in belongs **only** into the test project.
 A single slash at the beginning is fine, also if nothing follows.
@@ -300,6 +311,7 @@ A warning for lines that can never be reached.** C# gives one:
 A way back that nobody has ever tried out.
 A way of working that goes through all kinds of work once, one after the other.
 A web project gets it for free, and a plain one must ask for it.
+A whole computer with an operating system of its own, which exists only as a program.
 A window is closed, but it never said .
 A wrong call is impossible, or it gives a clear message.
 A wrong document is worse than none, because somebody **believes** it.
@@ -323,6 +335,7 @@ After a restart, all books are back on the shelf.
 After an accident, which question helps the team most?
 After an argument about the name of one of his packages, the programmer Azer Koçulu took all of his packages out of npm.
 After each change, run only the small ones.
+After each delivery, all users are signed out, although their tasks are there.
 After each slice, somebody must be able to try something.
 After ten of them, the work has doubled, and nobody ever decided that it should.
 After that, each started hour costs 2 euros, from the beginning, and a day costs at most 12.
@@ -356,6 +369,7 @@ All classes ask for the clock.
 All come back at once.
 All commits of the branch, and one that joins them
 All commits, in a straight line
+All containers use the same core of the system.
 All copies for n items together stay below 2n steps.
 All details live somewhere else.
 All edges were tested
@@ -391,6 +405,7 @@ All of them affect the program or are affected by it, even if some never open it
 All of them knew how the letters were stored.
 All of them read “100”, all take a coin, and all write “99”.
 All of them used computers of Amazon Web Services, AWS, in Northern Virginia.
+All of this is written nowhere.
 All other actions concern one thing with an :
 All other notes stay exactly as they are.
 All other places are at first.
@@ -399,11 +414,13 @@ All others ask there and get an interface.
 All others change no row, and get a no.
 All others stand in the corridor.
 All our tests so far have described friendly people.
+All packages are fetched each time
 All pages are secret
 All pages still work, and all numbers are right.
 All pairs with earlier customers have been compared already, and itself is not a partner.
 All parts are green, and nobody has ever clicked through it
 All parts are ready and lie on the table, like a model airplane before the glue.
+All parts, and how they are connected.
 All photos, on your computer
 All places that call it are red.
 All programs are connected, and nobody has to type anything any more
@@ -415,12 +432,14 @@ All results stay the same.
 All rows agree, and all are out of date.
 All rows are read
 All rows travel, even if you need five
+All seemed to have the address of the proxy
 All shops must update each year
 All show their cards at once.
 All smaller keys are on the left and all larger keys are on the right, at each node.
 All steps were carried out, so the left test is happy.
 All tables of the database
 All tables of the database, for each feature that is planned
+All tasks are there.
 All tasks in the database
 All tasks of user 7 stand together, sorted by date.
 All tasks, or nothing
@@ -462,6 +481,7 @@ All who come later use the same checkout, with Ana’s basket.
 All who had open work had to adapt it.
 All work hangs on a board, as cards.
 All would stand in line for a tiny sum.
+All you have is its last sentence.
 Almost all of them tell you the same.
 Almost always, several nets must tear (20.11).
 Almost everybody says yes to this.
@@ -491,6 +511,7 @@ An honest gap is better than an alarm that nobody believes.
 An hour afterward, nobody knows any more whether the restart came before or after the message.
 An hour later, everybody remembers it differently.
 An id in a cookie must look the same everywhere, whatever the language of the server is.
+An image is such a pile, and some people have hidden their most important keys in it.
 An improvement that nobody knows about is a mistake waiting to be found.
 An index for user **and** date can answer each question about the user as well, just as a phone book sorted by last name and first name also finds all Smiths.
 An index for user and date also finds all rows of one user.
@@ -525,8 +546,10 @@ And all observers after the broken one learn nothing.
 And an exception must not leave the door closed.
 And at the end, there was nothing left to do:
 And because *one* worker sends all e-mails, there is at most one try at a time, no matter how many users click.
+And because an image can only be the *same* everywhere if nobody can change it afterward.
 And because the line is on each page, all pages gained.
 And before the second story is finished, everybody could read the tasks of everybody else.
+And containers are removed **all the time**:
 And delete what nobody wants any more.
 And do it in the one place through which all doors lead.
 And everybody can see at the first glance:
@@ -573,14 +596,17 @@ And the program does not compile any more.
 And then it is good to know why everybody gets so nervous about .
 And then it says “all is well”.
 And then make it impossible, or harmless:
+And then shows nothing.
 And there are people who have tried it for two weeks, and never again.
 And there is always something to do:
 And there is no , because the size of an array never changes.
 And they cannot repair it quickly, because the programmer is on vacation, or is long gone.
 And time that goes into polishing a file that nobody opens is missing elsewhere.
+And when we built the recipe of TaskFlow for the first time, we found out that it had never worked.
 And which promise is checked by no test at all?
 And whose task it is comes from the sign-in, and never from the request.
 And why did nobody notice it?
+And why not simply believe everybody?
 And you are the only one who knows at the moment of writing:
 And you can stop after any step and still have something better than before.
 And you cannot go back to the old version.
@@ -635,6 +661,7 @@ At the end, the goal is missed, and nobody knows why.
 At the end, the list must be empty.
 At the end, when it is most expensive
 At the first bracket, nothing is open.
+At the next start, all of it is gone.
 At the top, in the wind, with the summit in front of them, nobody decides well any more.
 At the very end, when nobody uses it any more
 Attackers cannot count to 1,000
@@ -671,6 +698,7 @@ Before, each move of a class would cost more, and you would get nothing for it.
 Beginning with the most beautiful part.** Begin with the part that costs the most interest.
 Behind it are the check for news that was already sent, the wishes of the user, all channels, and errors.
 Being a guest does not open every room.
+Believing all headers from outside.
 Believing that blameless means “nobody is responsible”.** The team is responsible for the repair, and each improvement needs a name and a date.
 Believing that has sent it.** Only does.
 Believing that reliable means “never fails”.** Machines and networks do fail.
@@ -699,6 +727,7 @@ Both work with any programming language, and some of the best work here happens 
 Breaks only if a person would be confused, too
 BrightCart has only 64 lines, so writing it again would be possible.
 BrightCart, the shop from Chapter 1, had debts of several kinds, and nobody had written them down.
+Building in a large image, and delivering only the result in a small one.
 Building programs:** a project that others need must be compiled first.
 But 3 + 3 needs only **two**.
 But 80 changes influence each other, and nobody can test all combinations.
@@ -707,6 +736,7 @@ But all 2,000 entries are in one bucket, and each new key is compared with all t
 But all three are about *things* and *connections* between them, and one picture fits all three.
 But also the slowest, and the one with the most moving parts:
 But at that time, the calculation of the hash code was fixed, and everybody could know it.
+But behind the proxy, *all* visitors come from the same address:
 But check that it is really only yours.
 But code cannot say what you did **not** do, and why.
 But could “Assign a task”, the most valuable one, have come earlier?
@@ -753,6 +783,7 @@ But then nobody could have a task called “Check if a < b”.
 But then nobody would own it:
 But then somebody has to start it, choose a free port, clean up afterward, and the clock cannot be turned.
 But then tests cannot run side by side any more, because one would sweep away the data of the other.
+But there is no Ana any more.
 But there was not a single day on which nothing worked.
 But there were no colors, no layout, no buttons, only black text on white, like a page from 1993.
 But they found four sentences that all of them could sign.
@@ -834,8 +865,10 @@ Compare normal names with names that all collide.
 Compare the whole line, and not only its beginning.
 Compare with all before Ask a hash table With so few things, nobody notices the loop.
 Complicated code that nobody touches costs little.
+Compose only helps at the start.
 Constraint.** We must use the company’s e-mail service and stay below its daily limit.
 Constraints only, without a check in the program.** Then users read “CHECK constraint failed”.
+Containers because everybody has them.** Copying files and starting them is fine for many programs.
 Copy only this one commit there.
 Copy only this one commit there:
 Costs over a year Nobody touches this code, so the debt costs nothing.
@@ -849,11 +882,13 @@ Counting only the packages in your project file.** Most of the code comes in ind
 Coverage only says that each line ran during the tests.
 Creates all objects and hands them to each other
 Cut only after the first .
+Cut only at the first =, and leave the value as it is.
 Cutting and improving in the same step.** Tempting, and the most common cause of trouble.
 Cutting at random places.** and help nobody.
 Cutting before you know what changes.** For a small program that nobody changes, one class is fine.
 Cutting by the type of code:** all checks here, all texts there, all numbers in a third file.
 Dan must move from place 2 to place 3 before Cat can go to place 2.
+Databases are never ready
 Databases cannot store pairs
 Debt is not always a mistake.
 Debt is not always bad.
@@ -866,6 +901,8 @@ Deep JSON is always wrong
 Delete does nothing, because the disk is read-only.
 Delete it, because obviously nobody needs these tests
 Delete nothing, and prepare nothing.
+Deleting it later only hides it.
+Deleting later only hides it.
 Deleting with .** A search engine or a browser that loads pages in advance follows all links, and empties your library.
 Developing new things on the release branch.** It is only for repairs.
 Did nobody test this?
@@ -878,6 +915,8 @@ Do we know all the special cases?
 Do you need all four from the beginning?
 Do you need rebase at all?
 Do you try them all?
+Docker Compose* has it all in one file:
+Docker can reuse all steps before the first one that reads it.
 Does everybody in the team have to do it?
 Does everyone want them?
 Does it always come to an end?
@@ -906,6 +945,7 @@ Each one changed only their own row
 Each one is code from strangers that runs with all the rights of your program.
 Each one is code that runs in TaskFlow, and we wrote none of it.
 Each one must be updated when something is written
+Each one only blocks himself.
 Each order is compared with all earlier orders.
 Each part is simple, and nobody sees the whole any more.
 Each person only adds something
@@ -917,6 +957,7 @@ Each rule alone, and then only the combinations in which the rules **touch each 
 Each sentence names two good things, and says which one wins if you cannot have both:
 Each slice goes through all layers.
 Each socket in the wall costs money, also the ones that nobody uses.
+Each step creates a layer of its own, and the earlier layers are not changed any more.
 Each switch needs a **name that is never used again**, and a date on which it is removed.
 Each test creates what it needs, **itself**, with names that nobody else has.
 Each thing was then stored in a list, but only if it was not in the list yet.
@@ -952,12 +993,14 @@ Everybody brings small changes to often.
 Everybody brings their own data
 Everybody can change the list and the total, and they can contradict each other.
 Everybody can do it, and the damage is great.
+Everybody can play, but who begins?
 Everybody can read it, even without knowing anything about programming.
 Everybody can read it.
 Everybody can see how hard he is working.
 Everybody can see that the wish was heard, and what was decided.
 Everybody can see that.
 Everybody can set them
+Everybody else can, too.
 Everybody had taken the sunny way, and the tests, too.
 Everybody has the password, old versions are running with known holes, and sometimes, e-mails are sent “just to try it out”.
 Everybody has to carry them along forever
@@ -967,6 +1010,7 @@ Everybody may send a at any time, because it should change nothing.
 Everybody means the same by “done”.
 Everybody notices it, and the lead sees everything
 Everybody on the Internet
+Everybody shared one limit, because all came from the proxy.
 Everybody switches it on for himself.
 Everybody was affected, and now you have to build and deliver the old one again.
 Everybody was affected, but the switch is back at once.
@@ -976,11 +1020,15 @@ Everybody would be in trouble.
 Everybody, for the first five minutes
 Everyone believes it, but nobody has looked.
 Everyone who follows it gets the same list.
+Everything after the changed step runs again, too, even if it reads nothing itself.
+Everything behind it is reachable only from inside.}}
 Everything else is only text.
+Everything green, all five questions of the smoke test ok.
 Everything is a Must.** Then nothing is, and the choice is made in the last week, in a hurry.
 Everything is “very important”.** Then nothing decides.
 Everything that the callers of a module may rely on, not only names and types.
 Everything would still work, only more slowly.
+Exactly the version that you need, and a fresh one at any time
 Exceptions “only this time”.
 Exchange only one thing
 Explain in one or two sentences what a test can find out about a document, and what it cannot.
@@ -1048,6 +1096,7 @@ For each request that **changes** something, demand a proof that the strange pag
 For each thing, the program must also ask whether this person may do this with it.
 For most larger programs that people use every day, small steps are the safer choice.
 For most projects, it would be a mistake to write a database driver or an encryption library themselves.
+For one changed letter, all packages are fetched again.
 For ordinary users nothing changes.
 For shipping zones, a table is right, because only numbers differ.
 For something that must answer each time within a thousandth of a second, such as the control of a machine, yes.
@@ -1064,6 +1113,7 @@ For this question, a job is only a name, a number of hours, and a deadline.
 For three months, no date was missed because nobody knew
 For two weeks, at most two pull requests may wait
 For two weeks, we begin nothing new after Wednesday.
+For your own programs next to each other, the fence is fine, above all if nobody inside is the administrator (25.9).
 Forbidding what you should only question.** The user may know something that the program does not.
 Forgetting after an exception.** The door stays closed, and all wait forever.
 Forgetting an end for the waiting.** After the repair, the second request can never get to the meeting point.
@@ -1073,6 +1123,7 @@ Forgetting which nodes were seen.** In a graph with a circle, the search would n
 Forgetting who needs the old order.** Turning a list around *in place* changes it for everybody who uses it.
 Forms cannot check dates
 Fresh computers for each run.** Nobody can hide for months on a computer that is thrown away after ten minutes.
+From , you reach only published ones.
 From its own point of view, everything was all right.
 From now on, nobody finds this word any more.
 From now on, only in TaskFlow.
@@ -1080,6 +1131,7 @@ From now on, we all communicate much better
 From outside, it looks as if it needed nothing.
 From outside, looks as if it needed nothing:
 From outside, nothing changes.
+From the first changed one on, all are done again.
 From this far away, she sees only one box.
 Functions in a dictionary A new way is a new line, and all places use the same dictionary.
 Git cannot store it
@@ -1093,7 +1145,9 @@ Give back all lines that have **disappeared**, in the old order.
 Give back all modules that could be affected, directly or through others, sorted by name.
 Give back all others, in the order of the code.
 Give back all problems:
+Give back all settings:
 Give back all stories that come too early, in the order of the plan.
+Give back an order in which all can start.
 Give back which version is running at the end, or if none has ever been healthy.
 Giving only one number.** People only remember the number.
 Giving out the inner list**, “only for reading”.
@@ -1131,6 +1185,7 @@ Here is a list of such questions for any code that you review:
 Here is a small list, made for names only.
 Here is one for the problem that started it all:
 Here is “compare everybody with everybody”.
+Here, nobody is listening on 5000, either.
 Here, nothing is carried out:
 Here, only the title and a link are sent, and this is decided in one place.
 Here, the number of days must get smaller in *each* round.
@@ -1218,6 +1273,7 @@ If it changes none, there was not enough.
 If it does matter after all, the answer will be wrong.
 If it does none of these things, it is only one more layer.
 If it is 2, somebody else was there, and nothing is written.
+If it is a circle, and nobody can begin, give back an empty list.
 If it is impossible, the whole plan changes, and it is far better to learn that in week 1 than in month 3.
 If it is no address (no , or nothing in front of it), give back only three stars, so that nothing gets through.
 If it is really on fire, she changes the plan **with the team**, and everybody can see it.
@@ -1254,6 +1310,7 @@ If only one of the first three had been different, this accident would probably 
 If only the rate differs, a table is enough.
 If she leaves the school, somebody must decide:
 If six of them are hanging in “In review”, it does not help if everybody programs faster.
+If somebody breaks into the left one, he finds tools, our code, and has all rights.
 If somebody does **not understand** something, do not explain it only in the reply.
 If somebody exchanged the package on the server, it would not match any more.
 If somebody had removed it by mistake, nobody would have noticed.
@@ -1301,6 +1358,7 @@ If there is nothing to go back to, does nothing.
 If there is only one more with 4 points, it will take a fifth.
 If they are at home, you also search all of them, and find nothing.
 If they are in the last one, you search all of them.
+If this is , nobody can begin.
 If we build all three and show them to her after three months, we have bet three months on a guess.
 If we ever change the database, we must change the rule too.
 If yes, and nothing under *must* is open, then approve.
@@ -1314,6 +1372,7 @@ If you cannot solve an example by hand, you are not ready to write the program.
 If you cut it into layers, one guest gets only cream.
 If you did not know the answer already, you would now have to search all changes for the cause.
 If you do not, perhaps none.
+If you forget those, all data is still there, but after each delivery, everybody is signed out.
 If you have seen only the first one, write a silly answer, and look again.
 If you have time for only one large test, take this one.
 If you know the way, you save nothing.
@@ -1339,6 +1398,7 @@ In .NET, a stack overflow cannot be caught.
 In .NET, and cannot stop it.
 In .NET, is a hash table with keys only.
 In 2010, it was late, more expensive than planned, and only half was there.
+In 2023, researchers at RWTH Aachen University looked at 337,171 images, most of them from a large public registry.
 In Chapter 1, a VIP customer got 20% off, and nobody knew whether that was right.
 In Chapter 20, we found a check that everybody believed was a gate, and it had never stopped anything.
 In October 2011, 700 people tried it out all over the country, and the servers were too weak.
@@ -1379,6 +1439,7 @@ In return, nobody can change the promise by accident any more.
 In return, you know that the test runs, that it can be green, and that from now on, only the rule is missing.
 In the Friday story, what would most likely have caught the mistake before Monday?
 In the classes of TaskFlow, we had to change **nothing** for the new tests in this chapter.
+In the clumsy one, all files are copied first, and then the packages are fetched.
 In the end, all numbers are lies, and everybody knows it.
 In the end, delivering is something that nobody is afraid of any more.
 In the end, nobody finds the command for starting any more.
@@ -1395,11 +1456,14 @@ In the messy method, you must remember what , , and are, while you follow three 
 In the new version, the calculator only knows that there *are* discounts:
 In the notifier, the observers, the controllers and the other channels, **nothing** changes.
 In the other place, nobody would have exchanged anything.
+In the proxy itself, nobody is listening on 8080.
 In the repository, there is a , and nobody can change it.
 In the same month, Joel Spolsky wrote an essay about it with the title *Things You Should Never Do, Part I*.
 In the second version, the work is done on a copy, and only at the very end, in a single step, it becomes valid.
+In the volume is not only the database, but also the folder with the **keys** for the sign-in.
 In the worst case, each item passes all the others.
 In this chapter, a test is added that lists all open doors:
+In this chapter, we pack not only the cake, but the whole kitchen.
 In this order, and the most important one first:
 In your own program, repair it now.** You know all callers.
 In your own program, you can find all callers and change them.
@@ -1418,6 +1482,7 @@ Instructions are finished when somebody has followed them **word for word**, on 
 Interest from left to right, influence from bottom to top Ask them only when it is needed They have little influence and little interest.
 Interfaces are always better
 Interfaces must not have methods with two parameters
+Into the image Leave it out TaskFlow.dll, and the packages that it uses Without them, nothing runs.
 Invented numbers for the pushes, all of the same size.
 Is a README important, if only three of us work on it?
 Is a test that lies worse than none?
@@ -1435,6 +1500,7 @@ Is the thing **possible at all**?
 Is there nothing in the answer that should not get out?
 Is there nothing more important to do?
 Is this not only a question of taste?
+Is this only good for starting quickly?
 Is told before what must happen, and checks it
 IsNullOrWhiteSpace covers all three.
 It adds something that the system must do.
@@ -1444,6 +1510,7 @@ It answers, but it remembers nothing.
 It appeared only on one kind of computer
 It arises, or gets lost, in the lines that you write every day.
 It asks all rules in the list, and it does not know them by name.
+It asks without , because is not in the image, and we did not want to put it in only for this.
 It avoids an exception if nobody has registered
 It can be called only once
 It can be changed only by methods that keep the rules.
@@ -1471,6 +1538,7 @@ It comes into *this* release only if something of about the same size goes out.
 It comes to an end, and it is right for every allowed input.
 It concerns only one task, so it can stand on the task.
 It copies all items and uses the new array.
+It copies only the files that say **which packages** we need.
 It costs a jump for each reader and gives nothing back.
 It costs time, and from the street it looks as if nothing happens.
 It counts only its own data.
@@ -1495,9 +1563,11 @@ It hands over exactly what is needed, and nobody has to know what an order looks
 It hangs there, between all the friendly words.
 It happened once in a thousand times, and only on busy days.
 It happened, and nobody knows.
+It happens all the time
 It has , , with one class , and an observer that nobody has registered for.
 It has a number and the conditions, so everyone can measure it and get the same answer.
 It has all rights of the page.
+It has always been running
 It has been broken since 9:10, and not only since 9:20.
 It has been proved that such a sort needs about n log n comparisons in the worst case.
 It has no rules of its own any more.
@@ -1592,6 +1662,7 @@ It only has better clothes.
 It only knows for sure which value is the smallest.
 It only looks at the result.
 It only makes bad borders more expensive.
+It only means “nobody wrote anything”.
 It only needs somebody who says “works”
 It only needs what you have:
 It only notices a crash.
@@ -1725,6 +1796,7 @@ Many form fields whose names all have the same hash code
 Many people read only the first sentence.
 Many reviews begin at number 6 and never get to number 1, because brackets are easier to see.
 Many teams deliver every three months.
+Many teams prefer to pay somebody who does nothing else
 Many tests must be changed
 Marking everything as urgent.** Then nothing is.
 May *you* do *this* with *this thing*?** This must be asked each time, for each thing.
@@ -1758,11 +1830,13 @@ Most lines have a direct partner in C#:
 Most of our services are scoped because of one thing:
 Most of the tests were green at once, and after we had broken the code for a moment, red.
 Most of them did not use it directly.
+Most of them had probably just written .
 Most of these pages fit on one screen.
 Most of this chapter is about the last part of the rule.
 Most people remember the solution and skip the price.
 Most people said that reviews are for finding mistakes.
 Most people think of finding mistakes.
+Most people think of it.
 Most people would draw it like this:
 Most people would write it down.
 Most people write the version into the address.
@@ -1796,6 +1870,7 @@ Never change old code that still works
 Never doing the third phase.** Then you have two ways forever, and that is worse than before.
 Never looking at it again.** Whenever a new border is added, it is time.
 Never paste a text from outside into a command.
+Never put a secret into the recipe.
 Never trust what comes in
 Never trust what comes in* (20.1).
 Never updating.** Old versions have known weak points.
@@ -1827,6 +1902,7 @@ No**, so do nothing
 No, first it must be green
 No, it only keeps the steps in order
 No, seven stays seven, and nobody will notice
+Nobody after it has said anything else.
 Nobody asked how this change could go wrong.
 Nobody asks every person “are you seat 12?”.
 Nobody asks for users
@@ -1834,6 +1910,9 @@ Nobody asks the electric company before building a new lamp.
 Nobody asks which one is better.
 Nobody asks whose invoice it is, or whether this person may delete.
 Nobody at TaskFlow knows this program.
+Nobody at all can use it any more
+Nobody builds a new house because somebody with another name moves in.
+Nobody builds anything on the server.
 Nobody calls anybody directly any more
 Nobody can bring it back.
 Nobody can bring the data back.
@@ -1846,6 +1925,7 @@ Nobody can order -3 lamps.
 Nobody can read so much with attention.
 Nobody can say this.
 Nobody can see from the finished code whether the test was there five minutes before or after.
+Nobody can see it any more.
 Nobody can tell them until autumn whether they are right.
 Nobody can tell which change altered the results
 Nobody can test it, because it looks at the real clock.
@@ -1883,6 +1963,7 @@ Nobody had changed them.
 Nobody had checked that the program followed it.
 Nobody had checked the length, and the review had not noticed it.
 Nobody had done anything wrong.
+Nobody had done this on purpose.
 Nobody had ever asked.
 Nobody had ever checked whether this happens.
 Nobody had installed it
@@ -1996,6 +2077,7 @@ Nobody will change it.
 Nobody will ever ask for the click that marked a task as done, so the first way is enough.
 Nobody would draw both on **one** sheet:
 Nobody would have decided it.
+Nobody would have noticed it.
 Nobody would hire the stuntman for the lighting test.
 Nobody would put the ticket at the end.
 Nobody writes a test for this.
@@ -2019,6 +2101,7 @@ Not for a single call that is only passed on.
 Not for every question.
 Not getting smaller.** inside never reaches the base case.
 Not signed in No such task Not Found Not Found Not Found Too many requests Too Many Requests Only a number.
+Not the saw, not the glue, not the sawdust, and not the drawing with all the notes.
 Not “a class does only one thing”.** has five steps.
 Not “one method for each class”.** A class can have ten methods that all serve the same purpose.
 Notes that are empty or consist only of spaces become .
@@ -2028,6 +2111,7 @@ Nothing belongs to the address.
 Nothing can be done
 Nothing changes **by itself**.
 Nothing changes by itself.
+Nothing collects over the months.
 Nothing compared the eight servers, and nobody checked the work.
 Nothing else has matched:
 Nothing else to do
@@ -2037,6 +2121,7 @@ Nothing had been raised.
 Nothing has been done yet.
 Nothing has been lost.
 Nothing has changed there.
+Nothing has changed, has it?
 Nothing has changed, so nothing will ever change.
 Nothing has to move
 Nothing has to move here.
@@ -2050,7 +2135,9 @@ Nothing is divided here.
 Nothing is given away there, and errors look as they do for the users.
 Nothing is left out here.
 Nothing is missed in this list.
+Nothing is open there.
 Nothing is open, so nothing is wrong.
+Nothing is running yet.
 Nothing is sent anywhere.
 Nothing is taken out.
 Nothing is written twice.
@@ -2101,6 +2188,7 @@ Now replace the loop over all days by a search by halves.
 Now somebody must decide.
 Now the data gives **two answers** to one question, and it cannot tell you which one is right.
 Now the rule can be tested on each day, with a stopped clock and a mail service that only takes notes:
+Now the second part begins **anew**, from a much smaller image that can only *run* programs:
 Now you cannot tell them apart.
 Nowhere.** It is in the heads of all who use the class.
 Null object:** an object that fits the interface and does nothing, so nobody has to check for .
@@ -2203,6 +2291,7 @@ Only if there are tests that tell you whether everything else still works.
 Only in the old version
 Only in the shared kitchen, and only on Tuesdays, does it taste of onion.
 Only into the test project
+Only its neighbors can reach it
 Only its own class can call it directly.
 Only large tests.** They are slow, so nobody runs them.
 Only letters, digits, spaces and hyphens stay.
@@ -2241,10 +2330,12 @@ Only the cases that customers use most
 Only the changed lines
 Only the clock and the mail server are replaced
 Only the column Due DueAt is added, still empty The old rows are filled Both columns are full Due is removed The table Due was renamed to DueAt Old program New program Until the last server has the new version, a part of the pages fails.
+Only the containers have this telephone book.
 Only the database sees both of them.
 Only the database sees both.
 Only the factor 4.45 is real.
 Only the few entries in this bucket are compared.
+Only the finished files get into the image that is delivered.
 Only the first kind still tells you something.
 Only the first mistake.** Then he has to send it three times for three mistakes.
 Only the good cases
@@ -2284,6 +2375,7 @@ Only their own, or also what a team shares?
 Only then can one look at the middle rule out a whole half.
 Only then can the difference show what we have changed.
 Only then can the second try have the same one.
+Only then do you know that everything necessary is in it.
 Only then do you know that it can turn red.
 Only then do you know whether the direction is right.
 Only then does he draw.
@@ -2296,12 +2388,15 @@ Only those on main
 Only treat it differently:
 Only values go in and out.
 Only what disappears breaks other programs.
+Only what has an open port.
 Only what lies outside is replaced.}}
 Only what nobody else has.
+Only what you fetch out of it gets into the image
 Only when a task becomes mine, and before it is due.
 Only when equal things have equal keys
 Only whoever counts “tasks with notes”
 Only whole words count, so is not a find.
+Only with is it deleted.
 Only you**, in a review, or a test with two requests at once
 Only you, until you push
 Only your own room opens.
@@ -2328,6 +2423,7 @@ Otherwise, it can eat all the memory
 Otherwise, it gives back and changes nothing.
 Otherwise, nobody notices if it is broken
 Otherwise, nobody notices that it happens each day.
+Otherwise, only would notice it.
 Otherwise, only you stop waiting, and the work goes on.
 Otherwise, you do not know whether it can turn red at all.
 Otherwise, you learn nothing from the step.
@@ -2359,6 +2455,7 @@ Put a new version in place without hurting everybody
 Queries with a rule that must hold each time
 Question for the business Design debt Order 1005 disappears, and nobody is told.
 Quick**, so that you run it all the time.
+RUN rm /app/.env This layer only contains a note:
 Read all 64 lines of BrightCart, and list **at least ten**.
 Read every file of the project, from A to Z, until it appears
 Read it, just like any other code.
@@ -2412,6 +2509,7 @@ Say what must not happen
 Say when all this is too much
 Say which mistakes only a large test can find
 Search for every place that uses the page.
+Searching only the last layer.
 Seconds cannot be measured
 See which classes must be opened in each version.
 Sees only what was asked
@@ -2449,7 +2547,9 @@ So a new circle must go through the *new* arrow.
 So a new circle must use the new arrow.
 So a new rule needs only one more registration.
 So a new rule needs only one new line.
+So a single person who mistypes five times each minute could have locked out **everybody**.
 So all n calls together need fewer than 3n steps, about three for each.
+So all packages are fetched again after each change.
 So all tasks of Ana stand together, and inside, they are sorted by date.
 So an attacker could prepare many field names that all have **the same** hash code and send them in one request.
 So an important skill is to understand code that is not yours, quickly enough to be useful and carefully enough to break nothing.
@@ -2466,10 +2566,12 @@ So follow only addresses on your **own** site.
 So for everything that comes from outside, ask about the worst case, not only about the average.
 So for years, nobody could say whether it fits.
 So going back also takes back a **wrong setting**, and not only wrong code.
+So if you change a single letter in your code, all packages are fetched again.
 So it costs nothing to make one for each small change.
 So it decided to throw most of it away and to write it again.
 So it gets only the errors.
 So it has a field that only the form needs.
+So it is built anew regularly, also if there is nothing new in TaskFlow.
 So it is quick if all is well, and patient on a slow computer.
 So it only depends on **where** they are.
 So never let the *user* decide how deep a recursion goes without a limit.
@@ -2483,6 +2585,7 @@ So nobody knows for sure what it does in each case.
 So nothing that was left over from yesterday can hide a mistake.
 So nothing was overwritten, and still the rule is broken.
 So our gate would have reported each hole in a place where nobody reads, and then opened.
+So people who do not trust each other at all should not put their programs onto the same computer in containers only.
 So refuse the most frequent passwords.
 So staging is never completely the same.
 So that a stranger cannot fill the stack
@@ -2534,6 +2637,7 @@ Something that people believe, but nobody has checked yet.
 Something that the system must do.
 Something to show every two weeks.
 Something was added, and nobody is broken
+Somewhere in between is the difference that nobody has looked at.
 Soon, nobody looks any more.
 Sooner or later, people say “it is always red, just run it again”.
 Sort the list by title and no longer by date You had never promised the order.
@@ -2543,9 +2647,11 @@ Sorting in a loop after each new item.** Add all, then sort once.
 Spread over all calls, that is about one extra step for each.
 Sprints cannot be counted
 Stacks are all around you
+Start again Ana has done nothing, and cannot get in.
 Start all, and then wait for all.
 Start the **real app**, and replace only what lies **outside**.
 Start the real app inside a test, and replace only what is outside
+Starting with a small image at any price.** There are some that do not even contain a shell.
 Starting with the clever version.** If it is wrong, you have nothing to compare it with.
 Steps are always smaller numbers
 Stop work that nobody needs any more
@@ -2572,9 +2678,12 @@ Taking turns**, if you must look first and then write.
 Talking only to the person who pays.** She may never use the program.
 TaskFlow asks the database for the task list every time somebody opens the page.
 TaskFlow declares that a title has at most 80 characters.
+TaskFlow did not believe it, because it trusts only a proxy on the **same computer**.
 TaskFlow does it like this, and so do most .NET programs.
 TaskFlow does not start any more if the number of attempts is wrong
 TaskFlow has 157 tests, and all of them are green.
+TaskFlow is ready about three seconds after , and most of that time is its own first start.
+TaskFlow never sees five from the same one.
 TaskFlow should show only the overdue tasks, if somebody wants it.
 TaskFlow starts an app with its own file for each test class, runs all migrations, and throws it away afterward.
 TaskFlow takes 100 at most, and answers 400 above that, with a sentence that says why.
@@ -2597,6 +2706,7 @@ Testing a tree only with mixed numbers.** Test it with sorted ones too.
 Testing it seems impossible:
 Testing only as the owner.** The interesting visitor is the one who should not get in.
 Testing only in the middle.** 50, 60 and 70 all test the same thing.
+Testing only the parts**, and never everything together.
 Testing only values that are there.** Test the first, the last, one between two others, and an empty array.
 Testing only whether the app starts on your own computer.
 Testing only with sorted data.** You may be measuring the best case.
@@ -2624,12 +2734,14 @@ That the page works only at night
 The **Scrum Master** helps everybody to work well like this, and clears away what blocks them.
 The **best case** is the luckiest input, the **worst case** is the unluckiest, and the **average case** is what you get over many typical inputs.
 The **contract** of a module is everything that callers may rely on, and not only the names and types.
+The **image** never changes.
 The **main path** is the way when all goes well.
 The **product owner** decides **what** is most valuable.
 The 10 planned ones for teams have none yet, and the report says so.
 The API had never checked the date.
 The C# book teaches all of that from zero.
 The CSV reader looks for the first and the last quotation mark, and it splits at every comma before them
+The SDK is only needed for building.
 The VIP rule must still work for small orders.
 The action (the list of all accounts):
 The answers must stay the same.
@@ -2727,6 +2839,7 @@ The files only look alike.
 The filter runs in your program, after all rows have been loaded.
 The filter shows nothing at all any more.
 The first base is 100, and each next one is twice as long, but at most 2,000.
+The first layer changes with each letter, and all others stand on it.
 The first line must hand in a clock now:
 The first line of the program must hand in a bell:
 The first one **checks nothing**.
@@ -2749,6 +2862,10 @@ The golden master only says that something is different.
 The greedy plan takes the 4 and cannot pay the rest.
 The greedy plan takes the 4 and never goes back.
 The helpers must exist before the object can be created.
+The host only needs a parking space and a power socket.
+The host only needs a parking space.
+The image contains **no** setting that holds only for a certain place.
+The image is made from it, and never changes.
 The in line 18 is there because perhaps nobody listens.
 The index was used only for the user.
 The input that makes a method do the most work.
@@ -2764,6 +2881,7 @@ The last move went in last and must come out first.
 The last one is the most common.
 The last one is the most often forgotten.
 The last part is the one that is left out most often, and it is the most useful one.
+The later one only hides the file, and whoever has the image can read the earlier layer.
 The lead cannot see who works on what
 The light has only ever told you that the battery is full.
 The limit keeps the worst case small.
@@ -2795,6 +2913,7 @@ The mistake shows itself only on the last day of a leap year.
 The module hides nothing
 The most annoying case:
 The most expensive loop is often the one that nobody wrote down.
+The most important commands
 The most important journey
 The most important row
 The most important sentence comes last.
@@ -2813,6 +2932,7 @@ The new node points to the old first one, and nothing has to move.
 The new task and the kept answer are saved **together**, or not at all.
 The new way works only after it
 The next day, it is the most valuable thing that you have.
+The next one only hides the file.
 The next week, you ask why the customer never answered.
 The nodes are spread in memory, so reading all of them is slower.
 The notification *in* TaskFlow is saved in any case.
@@ -2880,6 +3000,7 @@ The program writes all three, and still reads the old one.
 The programming language only
 The project may cost at most $8,000 this year.
 The property cannot be replaced, but the list itself is handed out.
+The proxy is running, and for three seconds, all visitors get an error.
 The queries looked like normal ones, only there were many more of them.
 The query that finds all unpaid orders
 The question is always the same:
@@ -2893,6 +3014,7 @@ The reader cannot tell what true and false mean
 The real sign-in is not tested any more.
 The reason must come from you.
 The reason was a package with eleven lines of code, and many of the people with a broken build had never heard of it.
+The recipe had never been run.
 The redirect back to the list after a click Only browsers know redirects.
 The refactoring is a part of the feature, and nobody has to ask for a “refactoring week”.
 The rename changes nothing, and the repair changes the result.
@@ -2930,6 +3052,7 @@ The scope is closed, and with it all the objects that hold something open, such 
 The search now shows **all** notes of **all** people.
 The second cannot jump to page 50.
 The second one is a good aim for almost everybody.
+The second stage fetches only the finished files.
 The server never stops
 The shop grows The game compares each new thing with all things before it.
 The shop must not stand still, and you want to be able to go back at any time.
@@ -2944,6 +3067,7 @@ The system must offer it.
 The table Old program New program Some weeks later, when nobody writes or reads Due any more.
 The task list shows all tasks, so it is no surprise that it grows.
 The task was deleted, and there is nothing to say.
+The tasks Ana’s sign-in Ana does not notice anything at all.
 The team cannot change it, and it shapes the design.
 The team must work within it.
 The test was red, we looked, and now they are there, in all versions.
@@ -2954,6 +3078,7 @@ The tests stay green all the time.
 The text must follow the same rule as the price.
 The text “at most 80 characters”
 The third one checks something that is almost always true.
+The third one only says:
 The third row is almost always missing.
 The third wonders who may remove a member, and asks nobody.
 The time does not matter here, only the place.
@@ -2963,6 +3088,7 @@ The update is installed The passwords are not in a file The guard is awake Only 
 The user does not notice any difference.
 The user notices nothing, and the program got faster.
 The users can only notice it when they see the program.
+The users do not start any.
 The usual place is a parameter of the constructor, where everybody can see it.
 The value did not fit any more.
 The value had always fitted.
@@ -2981,6 +3107,8 @@ The worst thing for many companies was not the repair.
 The yellow part of the line shows every order total for which the two places disagree.
 Their growth, which decides at 40,000 items, cannot be seen at one small size.
 Then 10, then all
+Then Docker can reuse these layers almost always.
+Then Docker reuses all steps.
 Then a person must decide.
 Then all threads are standing around, and even the page that needs no database does not answer.
 Then all turn theirs over.
@@ -3009,11 +3137,13 @@ Then nobody tests the migrations, until the day on which they have to work.
 Then nobody would own the task:
 Then nothing can be forgotten, because the steps do not stand in the doors.
 Then nothing would have broken.
+Then only in the name.
 Then only tidy up inside the pieces.
 Then people begin to push in the evening, so that nobody notices.
 Then something is different that you cannot see:
 Then the app would die, together with all that was waiting.
 Then the cache works for one class only.
+Then the change is gone, and nobody knows that there ever was one.
 Then the comparison would fail each time, and after two days nobody would look at it any more.
 Then the data gives two answers, and nobody knows which one is right.
 Then the database refuses the second one, because the pair of user and key must be unique there.
@@ -3059,6 +3189,7 @@ There is one object of for all visitors.
 There is one rule at most, and one developer.
 There is only one 10.
 There is only one group here.
+There is only one stage.
 There is only one statement, but what does it mean?
 There was no version 5, only small updates of version 4.
 There was nothing in it.
@@ -3072,6 +3203,7 @@ These things have nothing to do with each other and change for different reasons
 They all inherit from each other
 They all land in one bucket.
 They all need something from you, and each one needs something different.
+They all run without a container, without a proxy.
 They all tell you the same
 They are all talking about quality, but about different parts of it.
 They are also more stable, in most cases
@@ -3161,6 +3293,7 @@ This trap is open for all who have a very good tool.
 This version only **counts** the brackets.
 This way, Eli waits for a desk, and nobody in the shop knows.
 This works because TaskFlow has never written , from the first book on.
+This works only if nothing important is in it.
 This would be *better*, and the user would notice nothing.
 Those that nobody else has
 Those who build it know best.
@@ -3198,6 +3331,7 @@ Two customers match if their postal codes are equal **and** their names differ b
 Two letters for the same person end up together, although nobody ever compared the two letters.
 Two locks, and nobody moves
 Two of the best-known class libraries in the world, those of Java and of .NET, have such places.
+Two places that must fit together, and nobody who compares them:
 Two plans for nine boxes In slices In layers Nothing is built yet.
 Two requests at the same time can only be seen there.
 Two rules matter most:
@@ -3256,6 +3390,7 @@ What can it do that DbSet cannot?
 What can only a human being write?
 What cannot be understood cannot be tested.** Complexity is a risk, not a question of taste.
 What changed in the checker when the rule “at most five years”
+What changes most often
 What costs most is that nobody can answer the question.
 What could you test then that you cannot test now?
 What decides most about the architecture?
@@ -3264,11 +3399,14 @@ What do all attacks of this family have in common?
 What do all pages have in common?
 What do you do with a problem that you have never seen?
 What does not exist cannot be broken into.
+What has never run **does not work**.
+What has never run does not work
 What holds for at any time?
 What if every key gives the same number?
 What if nobody does?
 What if the thing is not there any more?
 What if you are the only one in your project?
+What is almost always right
 What is an end-to-end test, and why do you write only a few?
 What is lost in a crash?** Is this all right?
 What is missing goes onto the page, and not only into an answer.
@@ -3278,6 +3416,8 @@ What is missing:** the page of one task still loads all tasks for its list “ma
 What is missing:** the search looks only at titles, only at whole words, and it does not put the best result first.
 What is not in the delivered program cannot be opened by mistake.
 What is not in the plan at all is not there, either.
+What is not sent along at all
+What is not sent along cannot slip in
 What is not stored cannot be out of date.
 What is so bad about joining two things that only look alike?
 What is stored, or is nothing stored?
@@ -3286,6 +3426,7 @@ What is the best answer?
 What is the best first step when somebody asks for a feature?
 What is the best reason for clean code?
 What is the best repair in the long run?
+What is the best sign that a backup works?
 What is the best way?
 What is the danger of only stopping to wait?
 What is the most common reason?
@@ -3296,6 +3437,7 @@ What it costs if nothing is there
 What it needs, it must fetch.
 What matters most depends on what changes most often.
 What must be done before we can deploy?
+What must be right at the other end
 What must be true before you can use binary search?
 What must it endure?
 What must not be in the record
@@ -3385,6 +3527,7 @@ Which sentence in instructions is the most helpful one?
 Which tasks count?** Only your own open tasks.
 Which test is most likely to find a wrong ?
 Which three files in your project would do the most damage if something were wrong in them?
+Which two mistakes did TaskFlow have in the container, and why had nobody found them?
 Which way of finding a field is the most stable one?
 Which way out works almost always?
 While is red, nobody can deliver.
@@ -3420,6 +3563,7 @@ Why did we not simply repair all 87 warnings?
 Why did we put in a mistake on purpose, if all was fine?
 Why does .NET not simply report it if a task fails and nobody waits?
 Why does Ana get the news only once?
+Why does Docker keep the layers at all, if this is dangerous?
 Why does nobody notice it while testing?
 Why does nobody write a test for ?
 Why does still give back all tasks if you send no parameters?
@@ -3443,9 +3587,11 @@ Why only *one* thing in the middle?
 Why should a branch live only for a short time?
 Why should only one place know which class is created?
 Why should you test an order of exactly 100, and not only one of 50 and one of 200?
+Why was everybody locked out after five wrong tries of one person?
 Why was nobody more careful?
 Why whole photos, and not only what has changed?
 With , all 1,000 rows leave the database, and the program throws 995 of them away.
+With , it is open only for your own computer.
 With , it only checks
 With , it would take the right one, and the sort would not be stable any more.
 With , the build server takes exactly this, or nothing.
@@ -3456,6 +3602,7 @@ With 10 items, the methods are all quick and hardly differ.
 With 2 places and 2 students, nobody fits in any more:
 With 86 warnings, nobody notices number 87, even if it is the important one.
 With 9 and 10, you catch the most frequent mistake of all:
+With SQLite, this is easy, it is only a file.
 With a 0 in front, nothing is promised yet.
 With a bit of chance in each pause, they come one by one, and the service is never overloaded again.
 With a field that does not exist, nothing can be filled.
@@ -3471,6 +3618,7 @@ With a stack, the code can only do what Undo needs, and everyone who reads it un
 With a thousand tests, more than every second run is red, for nothing.
 With all at once
 With all services and the whole middleware, only without a network.
+With all the holes that have been repaired since.
 With an e-mail to everybody
 With code, it is the same, only that nobody sends you a bill.
 With coins of 2, nobody can pay 3.
@@ -3480,6 +3628,7 @@ With every pair, twice as many letters mean about four times as much work.
 With fewer than three scores, give back all of them, the highest first.
 With many requests each second, all doors are soon taken, and the program cannot reach anybody any more.
 With many requests, none are left.
+With new keys, the old cookies are worth nothing.
 With one new place each time, every must copy everything.
 With one word, there is no comma at all.
 With the **refactoring hat**, you change only the structure.
@@ -3497,6 +3646,7 @@ Without inputs, nothing can be compared.
 Without it, line 8 would empty the index for everybody.
 Without it, you only hope that nothing has changed.
 Without jobs, nothing can be late.
+Without one, only neighbors can come in.
 Without saved results, you cannot see what a change really changed.
 Without signing in, nobody gets to the orders.
 Without tests, nobody could see whether a repair changes something else by accident.
@@ -3556,6 +3706,7 @@ You cannot find anything
 You cannot know this.
 You cannot learn anything here.
 You cannot lock a row for so long, and conflicts are rare.
+You cannot quickly look inside, because it has ended already.
 You cannot remove every doubt, and you should not try.
 You cannot say yet.
 You cannot search or guard the single tags.
@@ -3589,6 +3740,7 @@ You have sent You know In the shop The order was created, and only the answer go
 You know all the tools already:
 You know all this before you have read a single class.
 You may change hats often, but you wear only **one at a time**.
+You may move the chairs and scatter your things all over.
 You must answer one single question about an unsorted list.
 You must buy food before you cook.
 You must change a method that has no tests and that nobody understands.
@@ -3608,6 +3760,7 @@ You need just the most urgent item, not the order of all.
 You need two visitors to see it, and in the best case a machine that checks it without any visitors.
 You notice it only when it hurts.
 You now know something about charts, and nothing about Paul’s problem.
+You only have to lift the sheet.
 You only looked once.
 You only need to know whether a card number is on the list of blocked cards.
 You only save some work.
@@ -3617,6 +3770,7 @@ You read a million numbers and must skip those that you have seen before.
 You see it every day.
 You send an important letter and hear nothing.
 You should know the structures from Chapter 3, above all the stack, the queue and the dictionary.
+You start a container, and shows nothing.
 You start a task, nobody waits for it, and it fails.
 You start all three, and they finish when they finish.
 You use them all day:
@@ -3626,6 +3780,7 @@ You want to show all lines, not take the newest one off.
 You will get an old one, with thousands of lines, written by people you may never meet.
 You will meet them again in every part of this book.
 You will not always use them in this order, and you often go back and forth.
+You would be surprised if all of this were standing in your living room.
 You would not notice any difference, and would deliver the quick one.
 You would only test your idea of it.
 You write dozens of them each day, and nothing else that you do costs so little and helps so much.
@@ -3648,7 +3803,9 @@ a gap, or a change that nobody can notice.
 a layer in between would only pass on calls and hide nothing.
 a mistake would be lost, a mail server that hangs would hold on to more and more connections, and when the app stops, nobody would know what is missing.
 a mistake would be lost, a server that hangs would collect more and more open connections, and when stopping, nobody would know what is missing.
+a place that lives outside of all containers, and is hung into one of them.
 a proof, or a test against a slow program that tries every possibility.
+a recipe that nobody had ever cooked
 a secret that is only in **your** form.
 a task matches if **every** word of the search is a **whole word** of its title.
 adds up all numbers of an array.
@@ -3658,6 +3815,7 @@ all names after it would change, too.
 all of them suddenly pointed to a new, malicious commit.
 all or only open tasks, three orders, one project, a search.
 all requests and the worker must use the same one.
+all results here are real.
 all the time is no longer heard.** If 20 warnings a day are harmless, people click away the twenty-first, too.
 all wait for each other.
 all whose contain it are affected.
@@ -3677,8 +3835,10 @@ became , and all are green
 became , in a place where only the *order* counts.
 because he was bored, and everybody came running.
 best, average or worst.
+browser proxy app volume 8080 app:8080 the only open door reachable only from inside
 by key, in order, most urgent, can I get there?
 by nothing Turn the chain of ifs into a switch Give the number 30 a name Let “half”
+c can start, but then nobody else.
 can be read by all, but set only inside.
 can be thrown away with , so everybody threw it away.
 cannot be divided by a rule.
@@ -3716,7 +3876,9 @@ expects 0 Runs 70 years as a member, and checks nothing The number jumped up, an
 fast, easy, all, always, soon, like.
 fast, easy, soon, always, instant.
 feature/show-overdue A red test, and a line of code “Show only what is late.”
+fetches only the finished files.
 finished, no date, nobody works on it.
+first the drums, then the strings, and the singer only when all others are ready.
 first the tests, **then** the moves, one by one, and nothing else in between.
 first, suddenly everybody thinks 3.
 five branches with the same calculation, and only the numbers were different.
@@ -3741,6 +3903,7 @@ in the text, it thinks that all is well, and your own statistics say so too.
 in two places.** One day you change only one of them.
 is a message that nobody wants to write.
 is always fit to be delivered.
+is always where the speaker is standing.
 is due tomorrow, and nobody has opened TaskFlow since Monday.
 is it a number at all, and is it at least 1?
 is not a valid number there, so every order fails, and the empty hides all of it.
@@ -3768,6 +3931,7 @@ line one was only walked past.
 list is useful, although nothing on it is built.
 list the ideas of the book, connect each one to the ideas it needs, and never make a circle
 list.** It saves you the same discussion every week.
+look for a service that is not in the order yet, and of which all needs are in it.
 looking up all of them took about 1 millisecond in a tree from mixed numbers, and about 84 milliseconds in a tree from sorted ones.
 looks again and again until the link is there, for five seconds at most.
 make all letters small, remove extra spaces, remove the marks at the end.
@@ -3797,6 +3961,7 @@ no, only the layer directly below may be used.
 nobody *can* go on until somebody reads.
 nobody can wait for it or learn that it failed.
 nobody has it now, the same person has it, I gave it to myself, somebody else gave it.
+nobody reads this variable, and nobody complains.
 nobody sees who uses it, and a test cannot replace it.
 nobody tries out** a new setting before it reaches the server.
 nobody wants to pay twice because a train went into a tunnel.
@@ -3821,6 +3986,8 @@ only makes sense for a given input.
 only one may write at a time.
 only recognize, never read.
 only says “expected True”.
+only when the app answers does the proxy begin.
+opens the door for **everybody** in the network:
 or , in order, all on one day.
 parts that never talk to each other.
 present every night, 100 percent.
@@ -3844,9 +4011,11 @@ shall not start a line any more.
 shares something that all can change
 should promise only what it can do.
 show what nobody had thought of.
+shows nothing, although you have just started it.
 something must be dropped, moved or given to somebody else.
 something new, nothing breaks.
 something that worked before does not work any more.
+star Container Change the last one Only this one has changed.
 starting again from nothing
 takes the most urgent item first.
 tells you whether this story needs anything at all.
@@ -3867,6 +4036,7 @@ the last sentence is the only one that she has to **do** something about, and it
 the most valuable story came as early as possible.
 the protected password travels around the world, because it is a property like all others.
 the queue must grow
+the quick building (25.4), and that ten images with the same beginning need the space only once.
 the result is as if all had come one after the other.
 the same for everybody.
 the saved results because they look wrong.** Change them only together with a change that you meant to make.
@@ -3877,6 +4047,7 @@ there is little data, and all access goes through EF Core.
 there is no magic that exists only there.
 there is nothing yet.
 there is one, and all guests use it, as long as the hotel stands.
+there is only the way through the proxy.
 they are in the last one, or not there at all.
 they will be reached, with tests that check nothing.
 this line exists only in the old version.
@@ -3889,6 +4060,7 @@ up to 30 minutes free, then 2 for each started hour, at most 12.
 use only what matters, such as dates and prices.
 used only for this helper, and uses .
 waiting needs nobody who stands around.
+was the most valuable line of the whole file.
 we hope that nobody comes, and we notice if somebody does.
 what callers must learn.
 what is in both ( ), what is in either ( ), and what is only in the first ( ).
@@ -3942,6 +4114,7 @@ you only have to recognize whether somebody knows the right word.
 “It is all about invoices”, says its author.
 “It is done, only the tests are missing.”
 “It is only a type.”** Types carry behavior:
+“It is only an internal registry.”** Internal is what 200 people can read.
 “It is only for a microsecond.”** With a million requests a day, this microsecond comes.
 “It is only red sometimes.
 “It must run on our own server.”

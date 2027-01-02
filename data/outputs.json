@@ -105,5 +105,6 @@
  "forecast": "On average 13.7 points: 3.4 sprints\nIn 50 of 100 futures, it is finished after at most 4 sprints\nIn 85 of 100 futures, it is finished after at most 4 sprints\nIn 95 of 100 futures, it is finished after at most 5 sprints\n",
  "links": "README.md  -> setup.md                     ok\nREADME.md  -> settings.md                  no such file\nsetup.md   -> api.md#auth                  no such heading\napi.md     -> setup.md#2-run-the-tests     ok\n",
  "order24": "As they came:        8.2 minutes\nFrom quick to slow:  1.6 minutes\n",
- "checksum": "package:        34dfed334118a742398fb0c9\nonce more:      34dfed334118a742398fb0c9\none character:  b84711f983e1663839907113\n"
+ "checksum": "package:        34dfed334118a742398fb0c9\nonce more:      34dfed334118a742398fb0c9\none character:  b84711f983e1663839907113\n",
+ "layers": "Changed: code      clumsy 33 s, clever 13 s\nChanged: packages  clumsy 33 s, clever 34 s\n"
 }
