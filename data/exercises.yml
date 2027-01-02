@@ -2723,7 +2723,7 @@ full-fridge:
     - {label: "room for two", add: 'Console.WriteLine(Hits(["a", "b", "a", "c", "a", "b"], 2));', say: "2: both times it is a", lines: ["2"], hint: "When c comes, b has to go, because a was used more recently."}
     - {label: "enough room", add: 'Console.WriteLine(Hits(["a", "b", "a", "b", "a"], 5));', say: "3", lines: ["3"], hint: "Only the first a and the first b are missing."}
     - {label: "always one too few", add: 'Console.WriteLine(Hits(["a", "b", "c", "a", "b", "c", "a"], 2));', say: "0: exactly the one that is needed next has just gone", lines: ["0"], hint: "Here, a cache brings nothing at all."}
-what-now:
+again-or-stop:
   chapter: 28
   title: Again, or not?
   task: "You have called another service. `status` is its answer, or `null` for silence. `mayBeRepeated` says whether doing it twice would be harmless. Give back `\"done\"` for 200 to 299. `\"stop\"` for 400, 401, 403, 404 and 422: it would be the same again. For everything else, it may turn out differently next time: `\"again\"` if it may be repeated, and otherwise `\"ask\"` (a person has to look)."
@@ -2881,26 +2881,25 @@ who-is-silent:
     - {label: "two of three", add: 'Console.WriteLine(string.Join(", ", Silent([("backup", 100), ("mail", 590), ("guard", 400)], 600, 60)));', say: "backup, guard", lines: ["backup, guard"], hint: "The backup has been silent for 500 minutes, and the guard for 200."}
     - {label: "exactly at the limit", add: 'Console.WriteLine(Silent([("a", 540)], 600, 60).Count);', say: "0", lines: ["0"], hint: "60 minutes are not **more** than 60."}
     - {label: "the order", add: 'Console.WriteLine(string.Join(" ", Silent([("x", 30), ("y", 10), ("z", 20)], 1000, 5)));', say: "y z x", lines: ["y z x"], hint: "Not by name, and not as in the list."}
-next-version:
+may-i-update:
   chapter: 30
-  title: The next number
-  task: "`version` is a text such as `\"1.0.3\"`. `changes` contains `\"fix\"`, `\"new\"` and `\"breaks\"`. Give back the next version: the largest change decides. The numbers to the right of the one that goes up begin again with 0."
+  title: May I update?
+  task: "In Chapter 21, you worked out the next number. Now stand on the other side: you use version `mine`, and there is a version `theirs`. Give back `\"nothing new\"` if theirs is the same or older, `\"read first\"` if something may break, `\"there is something new\"` if it only brings more, and `\"just do it\"` if something was only repaired."
   start: |
-    static string Next(string version, string[] changes)
+    static string MayIUpdate(string mine, string theirs)
     {
-        int[] v = [.. version.Split('.').Select(int.Parse)];
-        return $"{v[0]}.{v[1]}.{v[2] + 1}";
+        return mine == theirs ? "nothing new" : "just do it";
     }
 
-    Console.WriteLine(Next("1.0.3", ["fix", "new", "fix"]));
+    Console.WriteLine(MayIUpdate("1.4.2", "1.4.3"));
   hints:
-    - "Ask for the largest one first: `if (changes.Contains(\"breaks\")) …`"
-    - "For something new: `$\"{v[0]}.{v[1] + 1}.0\"`."
-  solution: 30/Version
+    - ".NET has a class for this: `Version.Parse(\"1.4.2\")`. You can compare two of them with `<=`, and they have `Major` and `Minor`."
+    - "First `theirs <= mine`, then the first number, and then the second one."
+  solution: 30/MayIUpdate
   tests:
-    - {label: "only repaired", add: 'Console.WriteLine(Next("2.4.9", ["fix", "fix"]));', say: "2.4.10", lines: ["2.4.10"], hint: "9 is followed by 10, and not by 0."}
-    - {label: "something new", add: 'Console.WriteLine(Next("1.0.3", ["fix", "new", "fix"]));', say: "1.1.0", lines: ["1.1.0"], hint: "The last number begins again with 0."}
-    - {label: "somebody has to do something", add: 'Console.WriteLine(Next("1.7.3", ["new", "breaks", "new"]));', say: "2.0.0", lines: ["2.0.0"], hint: "One single thing that breaks is enough."}
+    - {label: "only repaired", add: 'Console.WriteLine($"{MayIUpdate("1.4.9", "1.4.10")} / {MayIUpdate("1.4.2", "1.4.2")}");', say: "just do it / nothing new", lines: ["just do it / nothing new"], hint: "10 is more than 9. If you compare them as texts, it is the other way around."}
+    - {label: "more than before", add: 'Console.WriteLine(MayIUpdate("1.0.3", "1.1.0"));', say: "there is something new", lines: ["there is something new"], hint: "The second number has gone up."}
+    - {label: "something may break, and an older one", add: 'Console.WriteLine($"{MayIUpdate("1.9.0", "2.0.0")} / {MayIUpdate("2.0.0", "1.9.9")}");', say: "read first / nothing new", lines: ["read first / nothing new"], hint: "Ask for “older” before you look at the single numbers."}
 requirement-gaps:
   chapter: 30
   title: Built, but not tested

@@ -22,7 +22,7 @@ The simple list accepts the same address twice. The database does not, because i
 Test the gap to the database with the **same kind** of database that runs in production.
 :::
 
-{{sim bridge}}
+{{sim bridge18}}
 
 ## The choice
 

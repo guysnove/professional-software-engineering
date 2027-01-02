@@ -21,7 +21,7 @@ The difference is *where* `await` stands. At the top, we wait after each start. 
 If the steps do **not** need each other, start them all, and wait for them together. If one needs the result of the other, wait in between.
 :::
 
-{{sim kitchen}}
+{{sim kitchen16}}
 
 ## When not?
 

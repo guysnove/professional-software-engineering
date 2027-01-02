@@ -2,7 +2,8 @@
 (() => {
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   function start() {
-    const root = document.getElementById("graph"); if (!root || root.dataset.on) return; root.dataset.on = 1;
+    const root = document.getElementById("graph"); if (!root?.querySelector(".cols") || root.dataset.on) return;      // the glossary has a word "graph", too
+    root.dataset.on = 1;
     const map = root.querySelector(".map"), cols = root.querySelector(".cols"), box = root.querySelector(".idea"), pick = root.querySelector(".pick");
     let done = {}; try { done = JSON.parse(localStorage.getItem("sebook:done") || "{}"); } catch { /* no storage */ }
     const N = new Map([...cols.querySelectorAll("a")].map(a => { const ch = +a.closest("section").dataset.ch, d = a.dataset; return [+d.id, { id: +d.id, a, ch, lesson: +d.lesson, label: a.textContent, group: d.group, cis: +d.cis, needs: d.needs ? d.needs.split(" ").map(Number) : [], next: [], done: !!done[`${ch}-${d.lesson}`], color: a.querySelector("i").style.background }]; }));

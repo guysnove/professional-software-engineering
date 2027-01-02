@@ -40,7 +40,7 @@ Strategy does nearly the same by wrapping. In your own code, prefer strategy. If
 You may still want just *one* object. Create one where the program starts, and hand it to whoever needs it. In ASP.NET Core: `AddSingleton`. The class stays quite normal.
 :::
 
-{{sim names}}
+{{sim names10}}
 
 ::: example Which one is it?
 - A folder and a file both have a size. The size of a folder is the sum of its contents. → Composite

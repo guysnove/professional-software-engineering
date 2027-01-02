@@ -1373,6 +1373,7 @@ Give back all problems:
 Give back all settings:
 Give back all stories that come too early, in the order of the plan.
 Give back an order in which all can start.
+Give back if theirs is the same or older, if something may break, if it only brings more, and if something was only repaired.
 Give back which version is running at the end, or if none has ever been healthy.
 Give the page and the program to somebody, and ask for only one thing:
 Giving only one number.** People only remember the number.
@@ -1477,6 +1478,7 @@ If a measurement shows that copying is too slow, there are types in .NET that ca
 If a method comes to 15, do not only write 15 tests.
 If a new listener turns on the radio, nobody at the station has to do anything.
 If a new name belongs at index 0, all five names must move.
+If a number goes up, all numbers behind it go back to 0.
 If a page may take 10 seconds, a query inside it must not get 30.
 If a partner has failed several times in a row, **do not ask him any more** for a while.
 If a payment service breaks its promise, shops cannot sell anything.

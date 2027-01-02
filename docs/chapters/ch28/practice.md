@@ -11,7 +11,7 @@ Your work is saved in this browser.
 
 ## Four programs { #programs }
 
-{{exercise what-now}}
+{{exercise again-or-stop}}
 
 {{exercise growing-pause}}
 

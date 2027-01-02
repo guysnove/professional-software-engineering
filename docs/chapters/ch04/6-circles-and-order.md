@@ -21,7 +21,7 @@ The method is close to common sense:
 2. Take a task that waits for nothing. Put it into the order.
 3. The tasks after it now wait for one thing less. Go back to step 2.
 
-{{sim order}}
+{{sim order4}}
 
 {{code 04/Plan/Program.cs 10-29}}
 

@@ -23,7 +23,7 @@ It looks exemplary. But behind each `HttpClient` is a connection through a *sock
 
 So people were told: create one, and use it forever. The doors were safe. But now a connection could stay open for days. The name of a service, such as `api.example.com`, is translated into the number of a computer by a directory called *DNS*. If the service moves to another computer, the directory changes. A connection that stays open does not ask again.
 
-{{sim doors}}
+{{sim doors10}}
 
 ## The answer
 

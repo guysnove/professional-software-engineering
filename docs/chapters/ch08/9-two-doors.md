@@ -56,7 +56,7 @@ TheApi_RefusesABadDate(due: "2062-11-18")    FAILED   expected: BadRequest, actu
 
 The second line is no surprise, because the rule was new. But the third one is a real mistake, and it had been there since the first book. Through the API, you could add a task that was due in 2020.
 
-{{sim doors}}
+{{sim doors8}}
 
 The repair is short. The API asks the same checker:
 

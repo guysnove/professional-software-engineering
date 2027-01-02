@@ -34,7 +34,7 @@ After each step, run the test.
 | 4 | Both sections share `AddSection` | the second copy |
 | 5 | The 2 gets a name | none |
 
-{{sim steps}}
+{{sim steps7}}
 
 If a test fails, the last step was the cause. It is small, so you undo it and look again. This is the whole trick.
 

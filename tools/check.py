@@ -12,7 +12,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 ERR = []
 def bad(where, what): ERR.append(f"{where}: {what}")
 def read(p): return open(p, encoding="utf-8-sig").read()
-def data(n): return yaml.safe_load(read(f"data/{n}.yml")) or {}
+class Strict(yaml.SafeLoader):
+    """YAML quietly keeps the LAST of two entries with the same name. Then the page of the first one shows something wrong."""
+    def construct_mapping(self, node, deep=False):
+        names = [self.construct_object(k, deep=True) for k, _ in node.value]
+        for n in {n for n in names if names.count(n) > 1}: bad(FILE[0], f"the name {n} is there twice")
+        return super().construct_mapping(node, deep)
+FILE = [""]
+def data(n): FILE[0] = f"data/{n}.yml"; return yaml.load(read(f"data/{n}.yml"), Loader=Strict) or {}
 
 VIDEO = r"\b(videos?|on (the )?screen|narrat\w+|in this course|this course|slides?|subtitles?|transcripts?|recording|pause here|see you|welcome back|let['’]s dive|you['’]ll (see|hear)|dot net|c sharp|dot cs|equals equals)\b"
 BRITISH = r"\b(colou?rs?(?<!color)(?<!colors)|centre\w*|optimis(?!ti|m\b)\w+|organis\w+|behaviour\w*|favour\w*|recognis\w+|characteris\w+|analys(e|ed|ing)|grey|whilst|practise\w*|cancelled|licence|programme|judgement)\b"
@@ -154,4 +161,14 @@ for p, h in site.items():
             if u.fragment and u.fragment not in site[f].ids and not u.fragment.startswith("try-"): bad(p, f"no place #{u.fragment} in {f or 'the home page'}")
         elif not os.path.isfile("site/" + f): bad(p, f"broken link: {l}")
 
+# Each experiment has a name of its own, and stands in the lesson for which it was written.
+at = {}
+for name, c, l in re.findall(r"^  S\.(\w+) = \{ at: \[(\d+), (\d+)\]", read("docs/assets/js/sims.js"), re.M):
+    if name in at: bad("sims.js", f"the name {name} is there twice")
+    at[name] = (int(c), int(l))
+for p in glob.glob("docs/chapters/*/[0-9]*.md"):
+    here = int(re.search(r"ch(\d+)", p)[1]), int(os.path.basename(p).split("-")[0])
+    for name in re.findall(r"\{\{sim (\w+)\}\}", read(p)):
+        if at.get(name) != here: bad(os.path.relpath(p, "docs"), f"the experiment {name} belongs to {at.get(name)}")
+for n in ("runs", "programs", "exercises", "questions", "quizzes", "tell", "book"): data(n)
 print("\n".join(dict.fromkeys(ERR))); print(f"{len(site)} pages, {sum(len(h.links) for h in site.values())} links, {len(claims)} strong sentences, {len(set(ERR))} problems"); sys.exit(bool(ERR))

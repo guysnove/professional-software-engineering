@@ -3,7 +3,7 @@ chapter: 30
 lesson: 8
 needs:
   - "15.1 an API is a promise"
-  - "24.5 a number for each package"
+  - "21.6 three numbers"
 ---
 
 # What do we call it?
@@ -16,7 +16,7 @@ Twenty-nine chapters of work! Accounts for projects, a search, reminders, an out
 **A.B.C.** The third one goes up if something was only **repaired**. The second one if there is something **new**, and everything old goes on working. The first one if somebody who relies on the program has to **change** something.
 :::
 
-So the number does not say how much work it was. It answers the one question that the others have: “May I simply update, or do I have to read something first?”
+You know this from Chapter 21 (21.6). There, it was about repairing an old version. Here, it is about honesty: the number does not say how much work it was. It answers the one question that the others have: “May I simply update, or do I have to read something first?”
 
 {{code 30/Version/Program.cs 5-11}}
 

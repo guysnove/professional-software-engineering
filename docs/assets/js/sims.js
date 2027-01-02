@@ -364,7 +364,7 @@
       b.append(row(pick("Goal:", [["deploy", "deploy"], ["docs", "docs"], ["test", "test"]], v => { goal = v; again(); })), row(go, btn("Start again", again, "btn alt")), g, s); again();
     } };
 
-  S.order = { at: [4, 6], title: "Find an order", intro: "Select a task that is ready. Then add the bad rule and try again.",
+  S.order4 = { at: [4, 6], title: "Find an order", intro: "Select a task that is ready. Then add the bad rule and try again.",
     run(b) {
       let done, bad = false; const g = svg(420, 170, "The release plan"), r = el("div", "row2"), s = say(), names = Object.keys(RP);
       const draw = t => { const E = bad ? [...PLAN, ["deploy", "build", 1]] : PLAN, W = n => E.filter(e => e[1] === n && !done.includes(e[0])).map(e => e[0]), c = {}; names.forEach(n => { c[n] = done.includes(n) ? "stale" : W(n).length ? "empty" : "warnfill"; }); net(g, E, c); r.replaceChildren(...names.filter(n => !done.includes(n)).map(n => btn(n, () => { const w = W(n); if (w.length) draw(`${n} still waits for ${w.join(" and ")}.`); else { done.push(n); draw(`${n} is done.`); } }, "mini"))); const left = names.filter(n => !done.includes(n)); let x = t; if (!left.length) x = `A good order: ${done.join(", ")}.`; else if (left.every(n => W(n).length)) x = `${t} Now ${left.join(", ")} are left, and each of them waits for another one. There is a circle: build → test → deploy → build.`; s.textContent = x; };
@@ -624,7 +624,7 @@
       ["bool IsValid(order)   // also saves the order", "q", "Somebody will call it twice and wonder about the second order.", { m: "There is no number.", r: "Nothing is written twice.", b: "The problem is what happens inside." }],
       ["The text “at most 80 characters” in the page, and the check title.Length > 80 in the code", "r", "When the limit changes, one of them will be forgotten.", { m: "80 has no name either, but there is a worse problem: it is in two places.", b: "There is no parameter.", q: "The check changes nothing." }]]) };
 
-  S.steps = { at: [7, 7], title: "Step by step, with a net", intro: "Make the steps one by one. Decide how often you run the test. In one of the steps, a mistake slips in.",
+  S.steps7 = { at: [7, 7], title: "Step by step, with a net", intro: "Make the steps one by one. Decide how often you run the test. In one of the steps, a mistake slips in.",
     run(b) {
       const N = ["Rename the variables", "Loops become Where", "One method for the order", "One method for both sections", "A name for the number 2"]; let done, bad, each = true; const ul = el("ul", "trace"), s = say(); let wrong = 2;
       const draw = t => { ul.replaceChildren(...N.map((x, i) => { const li = el("li", i < done ? i === bad ? "bad" : "now" : ""); li.append(el("b", "", `Step ${i + 1}`), x); return li; })); go.disabled = done === 5 || (bad >= 0 && each); fix.disabled = !(bad >= 0 && (each || done === 5)); s.textContent = t; };
@@ -715,7 +715,7 @@
       b.append(range("Kinds of message:", 1, 6, 2, v => { k = v; draw(); }), range("Extras:", 0, 4, 1, v => { e = v; draw(); }), o, s); draw();
     } };
 
-  S.doors = { at: [8, 9], title: "Try both doors", intro: "Choose a date, a door and a version of TaskFlow. Today is November 18, 2026.",
+  S.doors8 = { at: [8, 9], title: "Try both doors", intro: "Choose a date, a door and a version of TaskFlow. Today is November 18, 2026.",
     run(b) {
       const D = [["2020-01-15", "p"], ["2026-11-18", ""], ["2027-03-01", ""], ["2031-11-18", ""], ["2031-11-19", "f"], ["2062-11-18", "f"]]; let d = 0, door = "a", now = false; const s = say(), R = { p: "A new task can’t be due in the past.", f: "The date is more than five years away. Please check the year." };
       const draw = () => { const k = D[d][1], asked = now || (door === "f" && k !== "f"), no = k && asked; s.className = "say " + (k ? no ? "ok" : "bad" : "ok"); s.textContent = no ? `Refused: “${R[k]}”` : k ? `Accepted, and this is wrong. ${door === "a" && k === "p" ? "The rule stood only in the method for the form." : "This rule did not exist yet."}` : "Accepted. This date is fine."; };
@@ -829,7 +829,7 @@
       b.append(range("Places that create a sender:", 1, 8, 5, v => { n = v; draw(); }), range("You forget:", 0, 3, 1, v => { m = v; draw(); }), row(check(" Use a factory", false, v => { f = v; draw(); })), g, s); draw();
     } };
 
-  S.plug = { at: [10, 5], title: "The vendor changes", intro: "Two vendors report the same temperature in their own way. Choose the vendor, and see what the program reads.",
+  S.plug10 = { at: [10, 5], title: "The vendor changes", intro: "Two vendors report the same temperature in their own way. Choose the vendor, and see what the program reads.",
     run(b) {
       let t = 22, v = "a", ad = true; const o = el("div", "cols"), s = say(); const draw = () => { const raw = v === "a" ? `"${(t * 9 / 5 + 32).toFixed(1)}"` : `${Math.round((t + 273.15) * 100)}`, wrong = v === "a" ? (t * 9 / 5 + 32).toFixed(1) : Math.round((t + 273.15) * 100); o.replaceChildren(box("", "The vendor says", P(raw), P(v === "a" ? "a text, in Fahrenheit" : "a whole number, in hundredths of a kelvin", "small")), box("", ad ? "The adapter" : "No adapter", P(ad ? (v === "a" ? "(number − 32) × 5 / 9" : "number / 100 − 273.15") : "–")), box(ad ? "ok" : "bad", "The program reads", P(`${ad ? t : wrong} °C`))); s.className = "say " + (ad ? "ok" : "bad"); s.textContent = ad ? `The program reads ${t} °C with both vendors. Only the adapter is different.` : `${wrong} degrees Celsius? The value was taken over without translating it.`; };
       b.append(range("Real temperature:", -10, 40, 22, x => { t = x; draw(); }, x => x + " °C"), row(pick("Vendor:", [["a", "North"], ["b", "South"]], x => { v = x; draw(); })), row(check(" With an adapter", true, x => { ad = x; draw(); })), o, s); draw();
@@ -847,7 +847,7 @@
       b.append(range("Rows in the table:", 0, 4, 1, v => { r = v; draw(); }, v => R[v].toLocaleString("en-US")), range("Rows that you need:", 1, 50, 5, v => { k = v; draw(); }), g, el("p", "small", "Each step of the same length means about ten times as many rows."), s); draw();
     } };
 
-  S.names = { at: [10, 8], title: "Which small pattern?", intro: "Read the situation and choose the name.",
+  S.names10 = { at: [10, 8], title: "Which small pattern?", intro: "Read the situation and choose the name.",
     run: sorter([["c", "Composite"], ["n", "Null object"], ["k", "Command"], ["t", "Template method"]], [
       ["A menu entry can be a single dish or a whole menu. Both have a price.", "c", "A menu is a group, and it can be asked like a single dish.", { n: "Something happens here: the prices are added.", k: "Nobody stores a wish.", t: "No step is filled in." }],
       ["Each drawing step is stored, so that it can be taken back.", "k", "A stored wish that knows the way back.", { c: "The steps are a list, but the point is that each can be undone.", n: "The steps do something.", t: "No base class is mentioned." }],
@@ -870,7 +870,7 @@
       ["A general repository with GetAll and Add for each table, above Entity Framework.", "n", "It does less than the layer below it, and it loads too much.", { y: "What can it do that DbSet cannot?" }],
       ["An interface for reports, because “there may be a second kind some day”.", "n", "Wait for the second kind. Then you also know what both have in common.", { y: "Most guesses about the future are wrong." }]]) };
 
-  S.doors = { at: [10, 11], title: "Run out of doors", intro: "A program sends requests. Each new client takes a door, and the door stays taken for some time after use.", tip: "Simple model: 16,000 doors, and a used door is free again after 120 seconds. The real numbers depend on the system.",
+  S.doors10 = { at: [10, 11], title: "Run out of doors", intro: "A program sends requests. Each new client takes a door, and the door stays taken for some time after use.", tip: "Simple model: 16,000 doors, and a used door is free again after 120 seconds. The real numbers depend on the system.",
     run(b) {
       let r = 50, w = "new", mv = false; const g = svg(420, 60, "Doors in use"), s = say(); const draw = () => { const used = w === "new" ? Math.min(16000, r * 120) : Math.min(r, 20), full = w === "new" && r * 120 > 16000, lost = w === "one" && mv; g.clear(); g.add("rect", { x: 6, y: 12, width: 408, height: 30, class: "hit" }); g.add("rect", { x: 6, y: 12, width: Math.max(2, 408 * used / 16000), height: 30, class: full ? "badhead" : "stale" }); s.className = "say " + (full || lost ? "bad" : "ok"); s.textContent = (full ? `All 16,000 doors are taken after about ${Math.round(16000 / r)} seconds. Further requests fail.` : w === "new" ? `About ${used.toLocaleString("en-US")} of 16,000 doors are taken, for ${r} requests a second.` : `About ${used} doors are enough, because the connections are used again.`) + (mv ? (lost ? " But the service has moved, and the open connection still goes to the old computer." : w === "fac" ? " The service has moved. After two minutes at most, new connections find it." : " The service has moved, and new connections find it at once.") : ""); };
       b.append(row(pick("How:", [["new", "a new client each time"], ["one", "one client forever"], ["fac", "the factory"]], v => { w = v; draw(); })), range("Requests a second:", 10, 500, 50, v => { r = v; draw(); }), row(check(" The service moves to another computer", false, v => { mv = v; draw(); })), g, s); draw();
@@ -1137,7 +1137,7 @@
       b.append(row(check(" Everything in one step", false, v => { q = v; draw(); })), range("Step:", 1, 5, 1, v => { k = v; draw(); }), o, s); draw();
     } };
 
-  S.flood = { at: [14, 11], title: "Many requests, one gap", intro: "An account has 10 coins. Somebody sends many requests at once: “move 10 coins to my other account”.", tip: "Simple model: one request arrives each tenth of a millisecond, and all that come before the first one has written see the old balance.",
+  S.flood14 = { at: [14, 11], title: "Many requests, one gap", intro: "An account has 10 coins. Somebody sends many requests at once: “move 10 coins to my other account”.", tip: "Simple model: one request arrives each tenth of a millisecond, and all that come before the first one has written see the old balance.",
     run(b) {
       let n = 100, gap = 5, p = false; const o = el("div", "cols"), s = say(); const draw = () => { const k = p ? 1 : Math.min(n, Math.max(1, Math.round(gap * 10))); o.replaceChildren(box("", "Requests that said yes", big(k)), box(k > 1 ? "bad" : "ok", "Coins in the other account", big(k * 10))); s.className = "say " + (k > 1 ? "bad" : "ok"); s.textContent = k > 1 ? `Out of 10 coins, ${k * 10} have become. ${n > k ? "Later requests were refused, but it was too late." : ""}` : p ? "The first request takes the coins. All others change no row, and get a no." : "This time, one request was finished before the next one came."; };
       b.append(range("Requests at once:", 1, 300, 100, v => { n = v; draw(); }), range("Time between looking and writing:", 0, 20, 5, v => { gap = v; draw(); }, v => v + " ms"), row(check(" One statement that looks and takes", false, v => { p = v; draw(); })), o, s); draw();
@@ -1164,7 +1164,7 @@
       ["Somebody else has saved the task in the meantime.", "4", "409: it does not fit the present state. Read it again first.", { 2: "His change was not saved.", 5: "Our program has done exactly the right thing." }],
       ["The task was deleted, and there is nothing to say.", "2", "204: done, without content.", { 4: "It was there, and now it is gone, as he wanted.", 5: "All is well." }]]) };
 
-  S.shapes = { at: [15, 4], title: "What goes out?", intro: "A colleague adds a property to the class User. Does the world see it?",
+  S.shapes15 = { at: [15, 4], title: "What goes out?", intro: "A colleague adds a property to the class User. Does the world see it?",
     run(b) {
       const F = ["Id", "Name", "PasswordHash", "PrivateNote", "FailedSignIns"]; let n = 3, m = "c"; const s = say(), o = el("div", "cols"); const draw = () => { const has = F.slice(0, n), out = m === "c" ? has : m === "i" ? has.filter(x => x !== "PasswordHash") : ["Id", "Name"]; const bad = out.filter(x => !["Id", "Name"].includes(x)); o.replaceChildren(box("", "The class has", ...has.map(x => P(x, "small"))), box(bad.length ? "bad" : "ok", "The world sees", ...out.map(x => P(x, "small")))); s.className = "say " + (bad.length ? "bad" : "ok"); s.textContent = bad.length ? (m === "i" ? `The password is hidden. But nobody thought of hiding ${bad[0]}.` : `${bad.join(" and ")} ${bad.length === 1 ? "goes" : "go"} out, because all properties are sent.`) : m === "d" ? "Only what stands in the shape goes out, whatever is added to the class." : "So far, nothing secret is among them."; };
       b.append(range("Properties of the class:", 2, 5, 3, v => { n = v; draw(); }), row(pick("We send:", [["c", "the class itself"], ["i", "the class, with the password hidden"], ["d", "a shape of its own"]], v => { m = v; draw(); })), o, s); draw();
@@ -1236,7 +1236,7 @@
       b.append(range("Waiters (threads):", 1, 10, 3, v => { n = v; draw(); }), row(check(" They do not wait at the kitchen (await)", false, v => { a = v; draw(); })), out, s); draw();
     } };
 
-  S.kitchen = { at: [16, 4], title: "Make a start page", intro: "Three calls: weather, news and calendar. Choose how long each one takes, and whether they run side by side.",
+  S.kitchen16 = { at: [16, 4], title: "Make a start page", intro: "Three calls: weather, news and calendar. Choose how long each one takes, and whether they run side by side.",
     run(b) {
       const t = [4, 3, 5], N = ["Weather", "News", "Calendar"]; let p = false; const g = svg(420, 130, "When each call runs"), s = say(); const draw = () => { const S0 = p ? [0, 0, 0] : [0, t[0], t[0] + t[1]], total = p ? Math.max(...t) : t[0] + t[1] + t[2]; g.clear(); N.forEach((n, i) => { g.add("text", { x: 4, y: 26 + i * 34, class: "soft" }, n); g.add("rect", { x: 76 + S0[i] * 10, y: 10 + i * 34, width: t[i] * 10, height: 24, class: p ? "hit" : "stale" }); }); g.add("line", { x1: 76 + total * 10, x2: 76 + total * 10, y1: 4, y2: 108, class: "l2" }); g.add("text", { x: 76 + total * 10, y: 124, "text-anchor": "middle", class: "bold" }, `${(total / 10).toFixed(1)} s`); s.className = "say " + (p ? "ok" : ""); s.textContent = p ? `As long as the slowest one: ${N[t.indexOf(Math.max(...t))]}. To get faster, work on this one.` : "All times add up. Each one waits for the one before, although it does not need it."; };
       b.append(...N.map((n, i) => range(n + ":", 1, 10, t[i], v => { t[i] = v; draw(); }, v => (v / 10).toFixed(1) + " s")), row(check(" Side by side", false, v => { p = v; draw(); })), g, s); draw();
@@ -1380,7 +1380,7 @@
       b.append(row(pick("The program has:", Object.entries(M).map(([k, x]) => [k, x[0]]), v => { m = v; draw(); })), range("The test asks:", 1, 3, 1, v => { d = v; draw(); }, v => plural(v, "question")), o, s); b.querySelector("select").value = "date"; draw();
     } };
 
-  S.bridge = { at: [18, 4], title: "Cardboard or steel?", intro: "Choose a mistake in the program and the database of your test. Do you find it?",
+  S.bridge18 = { at: [18, 4], title: "Cardboard or steel?", intro: "Choose a mistake in the program and the database of your test. Do you find it?",
     run(b) {
       const M = { uniq: ["the same address twice at the same moment", { list: 0, mem: 0, lite: 1, pg: 1 }], sql: ["a query that cannot be translated", { list: 0, mem: 0, lite: 1, pg: 1 }], pg: ["SQL that only PostgreSQL does not understand", { list: 0, mem: 0, lite: 0, pg: 1 }], rule: ["a wrong rule in C#", { list: 1, mem: 1, lite: 1, pg: 1 }] }, D = { list: "a list", mem: "EF “InMemory”", lite: "SQLite", pg: "PostgreSQL in a container" }; let m = "uniq", d = "list"; const s = say(); const draw = () => { const f = M[m][1][d]; s.className = "say " + (f ? "ok" : "bad"); s.textContent = f ? (m === "rule" ? "Found, with each of them. For rules, take the quickest one." : "Found, in the test and not at the first user.") : `Green. With ${D[d]}, this cannot be seen. In production, where PostgreSQL runs, it breaks.`; };
       b.append(P("In production, this program uses PostgreSQL.", "small"), row(pick("The mistake:", Object.entries(M).map(([k, x]) => [k, x[0]]), v => { m = v; draw(); })), row(pick("The test uses:", Object.entries(D), v => { d = v; draw(); })), s); draw();
@@ -1473,7 +1473,7 @@
       b.append(range("The floor:", 50, 90, 75, draw, v => v + "%"), g, s); draw(75);
     } };
 
-  S.rounds = { at: [19, 8], title: "Which examples are on your list?", intro: "Two versions of the rule. Switch on examples, and see which version passes.",
+  S.rounds19 = { at: [19, 8], title: "Which examples are on your list?", intro: "Two versions of the rule. Switch on examples, and see which version passes.",
     run(b) {
       const q = (c, d, done) => d !== null && d < 0 && !done ? "High" : d === 0 || d === 1 ? (c === "Low" ? "Medium" : "High") : c, r = (c, d, done) => done || d === null || d > 1 ? c : d < 0 || c !== "Low" ? "High" : "Medium", E = [["low, without a date", "Low", null, false, "Low"], ["low, overdue", "Low", -1, false, "High"], ["low, due today", "Low", 0, false, "Medium"], ["low, in two days", "Low", 2, false, "Low"], ["low, due today, finished", "Low", 0, true, "Low"]], on = [true, true, true, true, false], o = el("div", "cols"), s = say(); const draw = () => { const A = E.filter((e, i) => on[i]), f = fn => A.filter(e => fn(e[1], e[2], e[3]) !== e[4]), Q = f(q), R = f(r); o.replaceChildren(box(Q.length ? "bad" : "ok", "The quick version", ...A.map(e => P(`${e[0]}: ${q(e[1], e[2], e[3])}`, "small")), P(Q.length ? "RED" : "green")), box(R.length ? "bad" : "ok", "The version from the lesson", ...A.map(e => P(`${e[0]}: ${r(e[1], e[2], e[3])}`, "small")), P(R.length ? "RED" : "green"))); s.className = "say " + (Q.length ? "ok" : "bad"); s.textContent = Q.length ? "The example with the finished task tells the two apart." : "Both are green. You would not notice any difference, and would deliver the quick one."; };
       b.append(...E.map((e, i) => row(check(` ${e[0]}: expects ${e[4]}`, on[i], v => { on[i] = v; draw(); }))), o, s); draw();
@@ -1569,7 +1569,7 @@
       b.append(row(btn("git add", () => go("add"), "btn"), btn("git commit", () => go("commit"), "btn"), btn("git push", () => go("push"), "btn"), btn("Start again", start, "btn alt")), o, s); start();
     } };
 
-  S.drift = { at: [21, 2], title: "How wide does the crack get?", intro: "Your branch and main drift apart. Choose how many people work on main, and how long your branch lives.", tip: "A simple model: each person changes 3 of 200 files a day, and you, too.",
+  S.drift21 = { at: [21, 2], title: "How wide does the crack get?", intro: "Your branch and main drift apart. Choose how many people work on main, and how long your branch lives.", tip: "A simple model: each person changes 3 of 200 files a day, and you, too.",
     run(b) {
       let p = 4, d = 3; const s = say(), out = el("p", "big"); const draw = () => { const mine = 200 * (1 - Math.pow(1 - 3 / 200, d)), q = 1 - Math.pow(1 - 3 / 200, d * p), c = mine * q; out.textContent = `Files that both sides have changed: about ${c < 1 ? c.toFixed(1) : Math.round(c)}`; s.className = "say " + (c < 2 ? "ok" : c < 10 ? "" : "bad"); s.textContent = c < 2 ? "If there is a conflict at all, it is a small one. You still know what you were thinking." : c < 10 ? "An unpleasant afternoon. Bring main into your branch more often." : "Nobody knows any more what each change was good for. Now people begin to delete the work of others, so that it compiles."; };
       b.append(range("Other people:", 1, 20, 4, v => { p = v; draw(); }), range("Your branch lives:", 1, 60, 3, v => { d = v; draw(); }, v => plural(v, "day")), out, s); draw();
@@ -1581,7 +1581,7 @@
       b.append(row(pick("Ana:", opt, v => { a = v; draw(); })), row(pick("Ben:", opt, v => { c = v; draw(); })), o, s); const q = b.querySelectorAll("select"); q[1].value = O[2]; draw();
     } };
 
-  S.moving = { at: [21, 4], title: "May you rebase?", intro: "Decide for each situation.",
+  S.moving21 = { at: [21, 4], title: "May you rebase?", intro: "Decide for each situation.",
     run: sorter([["y", "Yes"], ["n", "Better not"]], [
       ["Three commits on your computer, not pushed yet.", "y", "Nobody else has them. Tidy up as you like.", { n: "Who could be bothered by it?" }],
       ["The branch main, because the history looks untidy.", "n", "Everybody has it. Everybody would be in trouble.", { y: "Each person in the team builds on these commits." }],
@@ -1602,7 +1602,7 @@
       b.append(row(pick("The new version:", Object.keys(V).map(k => [k, k]), draw)), s, P("This is what the numbers promise. Whether the authors keep to it, your tests will tell you.", "small")); draw("2.4.2");
     } };
 
-  S.halves = { at: [21, 7], title: "Find it yourself", intro: "One of 64 commits has broken something. From there on, everything is broken. You may try out single commits.",
+  S.halves21 = { at: [21, 7], title: "Find it yourself", intro: "One of 64 commits has broken something. From there on, everything is broken. You may try out single commits.",
     run(b) {
       let bad, lo, hi, n, mid; const g = svg(420, 50, "The commits that are still under suspicion"), s = say(), r = row(); const start = () => { bad = 1 + Math.floor(Math.random() * 64); lo = 0; hi = 64; n = 0; draw("Commit 0 worked. Commit 64 does not."); }; const tr = c => { n++; if (c < bad) lo = c; else hi = c; draw(`Commit ${c} ${c < bad ? "works. So it came later." : "is broken. So it was this one, or an earlier one."}`); }; const draw = m => { g.clear(); for (let i = 1; i <= 64; i++) g.add("rect", { x: 6 + i * 6.2, y: 12, width: 4.6, height: 26, class: i > lo && i <= hi ? "badhead" : "axis" }); const end = hi - lo === 1; mid = Math.floor((lo + hi) / 2); s.className = "say " + (end ? "ok" : ""); s.textContent = end ? `It was commit ${hi}. Found with ${plural(n, "try").replace("trys", "tries")}.` : `${m} ${hi - lo} are still under suspicion.`; r.replaceChildren(...(end ? [] : [btn(`Try commit ${lo + 1}, the first one`, () => tr(lo + 1), "btn alt"), btn(`Try commit ${mid}, in the middle`, () => tr(mid), "btn")]), btn("Another one", start, "btn alt")); };
       b.append(g, r, s); start();

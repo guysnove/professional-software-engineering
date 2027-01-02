@@ -28,7 +28,7 @@ This is known as *GitHub Flow*. There are heavier models with more branches, for
 
 While you are working on your branch, `main` goes on. The two drift apart. After two days, it is a crack. After two months, a canyon.
 
-{{sim drift}}
+{{sim drift21}}
 
 ## Three ways to merge
 

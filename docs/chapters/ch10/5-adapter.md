@@ -23,7 +23,7 @@ The sensor of the vendor gives a *text*, in *Fahrenheit*. Our program wants a *n
 
 You remember the Mars probe from Chapter 6, lost because two programs used different units. An adapter is the place where units are translated, once and visibly.
 
-{{sim plug}}
+{{sim plug10}}
 
 ## What belongs inside
 

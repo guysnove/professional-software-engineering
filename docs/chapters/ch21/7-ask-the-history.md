@@ -42,7 +42,7 @@ git bisect run dotnet test --filter RoundsOnlyOnce
 
 Then you get a coffee. When you come back, it says: `5d3c1a7 is the first bad commit`.
 
-{{sim halves}}
+{{sim halves21}}
 
 ::: example What you need for it
 Three things, and you know all of them: a **test** that shows the mistake. **Small commits**, so that the answer is a small one. And a `main` on which **each** commit can be built. If every third one is broken, the search gets stuck. This is why the good habits from the last lessons are more than neatness.
