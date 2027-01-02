@@ -26,7 +26,7 @@ Most of these pages fit on one screen.
 
 ## And who keeps them true?
 
-{{code taskflow-ch23/TaskFlow.Tests/Architecture/DocumentTests.cs 12-22}}
+{{code taskflow-ch23/TaskFlow.Tests/Architecture/DocumentTests.cs 12-21}}
 
 This test asks the **code** which settings there are, and then looks for each of them on the page. If somebody adds a new one tomorrow and does not explain it, the test turns red and names it. It cannot check whether the explanation is good. But it can check that there is one.
 

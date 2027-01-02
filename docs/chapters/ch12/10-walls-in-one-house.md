@@ -34,7 +34,7 @@ This is what Shopify built. Kirsten Westeinde described it in 2019:
 4. Each part got a public interface, and owns its data.
 5. A tool looks for calls that go past the door.
 
-Do you recognize the steps? Write down, move, let a tool check. TaskFlow did the same with about 100 files.
+Do you recognize the steps? Write down, move, let a tool check. TaskFlow did the same with about 60 files.
 
 {{sim tangles}}
 

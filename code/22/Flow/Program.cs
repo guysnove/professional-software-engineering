@@ -11,5 +11,5 @@ Console.WriteLine($"Half of the cards took up to {took[took.Length / 2 - 1]} day
 
 double atOnce = Enumerable.Range(1, days).Average(d => cards.Count(c => c.Begun <= d && d <= c.Done));
 double perDay = (double)cards.Length / days;
-Console.WriteLine($"On average, {atOnce:0.0} cards were in progress, and {perDay:0.00} were finished each day.");
-Console.WriteLine($"{atOnce:0.0} / {perDay:0.00} = {atOnce / perDay:0.0} days. And measured: {took.Average():0.0} days for a card.");
+Console.WriteLine($"On average, {atOnce:0.00} cards were in progress, and {perDay:0.00} were finished each day.");
+Console.WriteLine($"{atOnce:0.00} / {perDay:0.00} = {atOnce / perDay:0.0} days. And measured: {took.Average():0.0} days for a card.");

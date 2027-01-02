@@ -29,7 +29,7 @@ The form for editing also got three tests. One of them is for two browser window
 
 Filtering and sorting have nothing to do with web requests. They moved into a class of their own:
 
-{{code taskflow-ch09/TaskFlow/Services/TaskListQuery.cs 13-26}}
+{{code taskflow-ch09/TaskFlow/Services/TaskListQuery.cs 12-23}}
 
 This is what was left in the controller:
 

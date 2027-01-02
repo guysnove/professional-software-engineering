@@ -41,7 +41,7 @@ It has become larger, and yet easier to change. This does not happen by itself. 
 
 ## What we got wrong
 
-You have read it along the way: a list of steps that was copied from the first book and could not work. A recipe that nobody had cooked. A test that waited for twelve million ticks. An alarm that stayed silent, a backup that did not exist, a green line that was not true. We left all of this in the book on purpose.
+You have read it along the way: a check for dangerous packages that reported them and never stopped anything. A recipe that nobody had cooked. A test that waited for twelve million ticks. An alarm that stayed silent, a backup that did not exist, a green line that was not true. We left all of this in the book on purpose.
 
 Because this is what the work looks like from the inside. Good engineers do not make fewer mistakes because they are cleverer. They build things in such a way that mistakes **show** early, are small, and can be taken back. And they tell each other about them.
 

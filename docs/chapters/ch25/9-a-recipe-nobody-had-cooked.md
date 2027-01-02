@@ -38,7 +38,7 @@ Then TaskFlow was running behind the proxy. Everything green, all five questions
 200 200 200 200 200 429 429
 ```
 
-After five tries, it says “too many”. Very good, exactly as it should be (20.6). Then we tried it **from another computer**:
+After five tries, it says “too many”. Very good, exactly as it should be (20.2). Then we tried it **from another computer**:
 
 ```text
 429 429

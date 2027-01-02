@@ -30,7 +30,7 @@ A real mistake. Ana clicks on “Done”. The task is saved. Then a query for th
 
 {{code taskflow-ch17/TaskFlow.Application/Notifications/TaskEvents.cs 12-25}}
 
-The same rule as for the channels (10.2), now one step earlier. Catch here, because here we can do something useful: write it down, and go on with the next one (16.2).
+The same rule as for the channels (10.9), now one step earlier. Catch here, because here we can do something useful: write it down, and go on with the next one (16.2).
 
 ::: rule A mistake gets a test
 Before you repair a mistake, write a test that shows it. It is red, then you repair, and it turns green. And it stays there, so that the mistake cannot come back unnoticed.

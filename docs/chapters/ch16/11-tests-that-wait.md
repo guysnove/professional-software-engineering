@@ -28,7 +28,7 @@ If the e-mail is there after 30 milliseconds, the test goes on after at most a f
 
 How do you test what happens if a server hangs? With a server that hangs, each time:
 
-{{code taskflow-ch16/TaskFlow.Tests/Unit/EmailWorkerTests.cs 19-29}}
+{{code taskflow-ch16/TaskFlow.Tests/Unit/EmailWorkerTests.cs 18-27}}
 
 - The first e-mail hangs. After 0.3 seconds, it is given up, and Ana gets hers.
 - Another test stops the worker while an e-mail is hanging. It must be over within two seconds, and the log must say that three are missing.

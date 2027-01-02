@@ -45,7 +45,7 @@ May a page show a `TaskItem` from the domain directly? In **strict** layers: no,
 :::
 
 ::: why
-Look at the picture with the four floors again. In the classic form, infrastructure is at the *bottom*, and the domain stands on top of it. So the rules use the database. This is how many programs were built. In the next lesson, you will see why this is a problem, and how to turn it around.
+Look at the table with the four layers again. In the classic form, infrastructure is at the *bottom*, and the domain stands on top of it. So the rules use the database. This is how many programs were built. In the next lesson, you will see why this is a problem, and how to turn it around.
 :::
 
 ::: mistakes

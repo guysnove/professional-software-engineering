@@ -41,7 +41,7 @@ In the review, there was one comment:
 
 The one who had written it *knew* the answer. So he had not seen that it was not written anywhere. He did not answer with an explanation, but with a line in the test and a sentence in the requirement:
 
-{{code taskflow-ch21/TaskFlow.Tests/Unit/TaskListQueryTests.cs 47-57}}
+{{code taskflow-ch21/TaskFlow.Tests/Unit/TaskListQueryTests.cs 48-57}}
 
 ::: rule Answer with code
 If a question comes up in the review, others will have it, too. Put the answer where the next one will look for it: into a test, a name, a comment or a requirement.

@@ -19,7 +19,7 @@ A **thread** is a worker in your program. It carries out one line after the othe
 
 We measure it: 100 requests, and each one waits for 0.2 seconds.
 
-{{code 16/Threads/Program.cs 4-11}}
+{{code 16/Threads/Program.cs 4-10}}
 
 {{output threads}}
 

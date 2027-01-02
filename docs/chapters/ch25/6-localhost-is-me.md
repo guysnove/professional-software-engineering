@@ -46,7 +46,7 @@ A port that you do not open with `-p` cannot be reached from outside. This is no
 :::
 
 ::: why
-Why do the containers have names, and not simply fixed addresses? Because they come and go. If `app` is thrown away and started anew, it perhaps gets another address. The name stays. You know the idea: ask for a **role**, and not for a certain object (10.3). Whoever is called `app` today gets the calls.
+Why do the containers have names, and not simply fixed addresses? Because they come and go. If `app` is thrown away and started anew, it perhaps gets another address. The name stays. You know the idea: ask for a **role**, and not for a certain object (8.6). Whoever is called `app` today gets the calls.
 :::
 
 ::: mistakes

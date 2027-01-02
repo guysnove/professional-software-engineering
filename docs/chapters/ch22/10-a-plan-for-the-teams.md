@@ -17,7 +17,7 @@ Since Chapter 6, the requirements for the teams have been lying in a drawer. May
 
 Each story names the requirement from which it comes, and **what it needs**. And T8 is there on purpose: the chat was wished for, and we say aloud that it is *not* coming.
 
-Look at the beginning. T1 brings nothing to Maya. It is a spike: two days, in which we try out how a team fits into the database. If we are wrong there, everything after it is wrong, too. The most uncertain part comes first (1.4).
+Look at the beginning. T1 brings nothing to Maya. It is a spike: two days, in which we try out how a team fits into the database. If we are wrong there, everything after it is wrong, too. The most uncertain part comes first (22.5).
 
 ## The plan, and the question “when?”
 

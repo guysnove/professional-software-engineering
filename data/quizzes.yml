@@ -573,7 +573,7 @@
   why: "It works on each day, and each new part is used as soon as it is ready."
   read: [10-never-from-scratch.md, "Case study: starting again from nothing"]
 - question: "Explain in one or two sentences why a golden master is a better net than your own memory."
-  answer: "It asks the old code itself and compares thousands of answers in a moment, also for cases that you would not have thought of. We guessed 75.65 for one parcel, and the code said 99.88."
+  answer: "It asks the old code itself and compares thousands of answers in a moment, also for cases that you would not have thought of. We guessed 91.38 for one parcel, and the code said 99.88."
   read: [2-build-the-net.md, "First build the net"]
 10:
 - question: Several ways to deliver a message, and more will come. Which pattern fits?

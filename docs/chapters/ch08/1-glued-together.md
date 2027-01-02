@@ -16,7 +16,7 @@ In some old radios, the battery was soldered to the board. When it was empty, yo
 
 {{output tangled}}
 
-Read it as the owner of the shop. How can you see the Black Friday price today? Not at all. Line 18 asks the computer for the date. How can you test it without moving money? Not at all. Line 22 makes a real card gateway, *inside* the method.
+Read it as the owner of the shop. How can you see the Black Friday price today? Not at all. Line 16 asks the computer for the date. How can you test it without moving money? Not at all. Line 20 makes a real card gateway, *inside* the method.
 
 ## Two words for this
 

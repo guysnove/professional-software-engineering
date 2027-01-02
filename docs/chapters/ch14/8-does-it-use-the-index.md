@@ -14,7 +14,7 @@ On each page of TaskFlow, the menu says “1 overdue task”. In Chapter 5, we t
 
 The test lets the real repository ask its question, catches the SQL, and asks SQLite for the plan:
 
-{{code taskflow-ch14/TaskFlow.Tests/Integration/QueryPlanTests.cs 26-28}}
+{{code taskflow-ch14/TaskFlow.Tests/Integration/QueryPlanTests.cs 14-26}}
 
 It failed:
 
@@ -33,7 +33,7 @@ One line, with the column for `=` first and the one for the range second:
 
 Entity Framework made a *migration* from it, a change of the tables that can be repeated. It contains two steps:
 
-{{code taskflow-ch14/TaskFlow.Infrastructure/Migrations/20270102132907_IndexForUserAndDate.cs 13-21}}
+{{code taskflow-ch14/TaskFlow.Infrastructure/Migrations/20270102132907_IndexForUserAndDate.cs 13-20}}
 
 The old index for the user alone is gone. Why? An index for user **and** date can answer each question about the user as well, just as a phone book sorted by last name and first name also finds all Smiths.
 

@@ -46,7 +46,7 @@ TaskFlow takes the second one in the next lesson, and the third one in Chapter 1
 ::: example Borders follow people
 In 1968, Melvin Conway observed that a system looks like the organization that built it. Three teams build a compiler with three parts. This is called *Conway’s law*.
 
-So do not draw a border through the middle of a team, and do not give one module to two teams. A change inside one module should need only one conversation: none.
+So do not draw a border through the middle of a team, and do not give one module to two teams. For a change inside one module, a team should not have to ask another team.
 :::
 
 ::: why

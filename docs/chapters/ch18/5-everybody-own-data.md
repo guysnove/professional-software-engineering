@@ -13,7 +13,7 @@ In a shared kitchen, somebody has left half an onion on the board. The next pers
 
 Two tests share one database. Look at what happens if we run them twice, and then the other way around:
 
-{{code 18/Shared/Program.cs 1-22}}
+{{code 18/Shared/Program.cs 1-21}}
 
 {{output shared}}
 

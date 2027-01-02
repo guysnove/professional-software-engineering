@@ -38,7 +38,7 @@ It is easy to say: “Somebody forgot a server.” But look at how many decision
 | An old flag got a new meaning | Give a new thing a new name | Chapter 7 |
 | Copying was done by hand, without a check | Let a script publish the program, and let it compare the servers | Chapters 24 and 25 |
 | Messages about an error were not treated as alarms | Send real alarms to people who must act | Chapter 29 |
-| There was no quick and safe way to stop it | Plan a limit and a way back, and try them out | Chapter 29 |
+| There was no quick and safe way to stop it | Plan a limit and a way back, and try them out | Chapters 24 and 29 |
 
 If only one of the first three had been different, this accident would probably not have happened in this way.
 

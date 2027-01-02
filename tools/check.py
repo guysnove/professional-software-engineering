@@ -100,6 +100,9 @@ for (kind, arg), k in used.items():
     if kind == "code":
         f, span = arg.rsplit(" ", 1); a, b = map(int, span.split("-")); size = len(read("code/" + f).rstrip("\n").split("\n"))
         if not 1 <= a <= b <= size: bad(f, f"lines {span} do not exist, the file has {size}")
+        # a file that got longer or shorter moves the lines: the box would then begin or end in the wrong place
+        part = read("code/" + f).lstrip("\ufeff").split("\n")[a - 1:b] or [""]
+        if not part[0].strip() or not part[-1].strip() or (f.endswith(".cs") and part[0].strip() in "{}"): bad(f, f"lines {span} begin or end in the wrong place")
 for kind, have in {"ask": questions, "exercise": exercises, "tell": tell, "output": json.loads(read("data/outputs.json"))}.items():
     for x in have:
         if not used[kind, x]: bad(f"{kind} {x}", "is in no lesson")

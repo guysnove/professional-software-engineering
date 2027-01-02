@@ -8,7 +8,7 @@ needs:
 
 # Names for good ideas
 
-Two carpenters talk about a corner of a cupboard. “Dovetail?” “No, a simple butt joint, it is only the back.” Seven words, and both know exactly what will be built, how strong it will be, and how long it will take. A beginner would need half an hour of drawing. The names carry a whole experience.
+Two carpenters talk about a corner of a cupboard. “Dovetail?” “No, a simple butt joint, it is only the back.” A dozen words, and both know exactly what will be built, how strong it will be, and how long it will take. A beginner would need half an hour of drawing. The names carry a whole experience.
 
 ## What a pattern is
 

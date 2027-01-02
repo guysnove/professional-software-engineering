@@ -44,8 +44,8 @@ If a pushed branch belongs to you alone: `git push --force-with-lease`. It refus
 Ana has made five commits: “Add the currency”, “typo”, “typo again” … Nobody has them yet. So she tidies up:
 
 ```text
-git commit --fixup HEAD~2              belongs to the commit before the last one
-git rebase --interactive --autosquash  puts both together
+git commit --fixup HEAD~2              belongs to the commit two before the last one
+git rebase --interactive --autosquash main   puts both together
 ```
 
 Afterward, there is one clean commit. This is like reading a letter once more before you put it into the envelope.

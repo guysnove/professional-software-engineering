@@ -18,7 +18,7 @@ Which class is right is decided only while the program runs: by a setting, by a 
 **Factory:** put the decision *which class is created* into one place. All others ask there and get an interface.
 :::
 
-{{code 10/Factory/Program.cs 7-17}}
+{{code 10/Factory/Program.cs 7-16}}
 
 {{output factory}}
 

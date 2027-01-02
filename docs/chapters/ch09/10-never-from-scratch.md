@@ -8,13 +8,13 @@ needs:
 
 # Case study: starting again from nothing
 
-At the end of the 1990s, two companies fought over the browser, the program with which people look at web pages. One of them, Netscape, looked at its own code and found it terrible. So it decided to throw most of it away and to write it again. Almost three years lay between two large versions.
+At the end of the 1990s, two companies fought over the browser, the program with which people look at web pages. One of them, Netscape, looked at its own code and found it terrible. So it decided to throw most of it away and to write it again. More than three years lay between two large versions.
 
 ## What happened
 
 Netscape’s browser 4.0 had come out in 1997. The next one was called 6, and it reached its first public test version in April 2000. The finished version followed in November. There was no version 5, only small updates of version 4. The rival, Microsoft’s Internet Explorer, did not wait, and Netscape lost most of its users in these years.
 
-In the same month, Joel Spolsky wrote an essay about it with the title *Things You Should Never Do, Part I*. He called it the worst strategic mistake that a software company can make.
+In April 2000, in the days of that first test version, Joel Spolsky wrote an essay about it with the title *Things You Should Never Do, Part I*. He called it the worst strategic mistake that a software company can make.
 
 ## His reasons
 

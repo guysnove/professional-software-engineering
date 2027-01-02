@@ -20,7 +20,7 @@ One method, 79 lines, six parameters. It has a base price for each country, a su
 
 ## Ask the code, not your memory
 
-What does a member pay for 25 kg to Brazil? We guessed 75.65. Then we asked the code: **99.88**. We had forgotten the surcharge for heavy parcels.
+What does a member pay for 25 kg to Brazil? We guessed 91.38. Then we asked the code: **99.88**. We had forgotten the surcharge for heavy parcels.
 
 ::: idea Your guess is not the truth
 For old code, a test records what the code **does**. Write your guess, run it, and take the real value. The difference shows you what you had not understood.

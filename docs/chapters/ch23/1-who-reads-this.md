@@ -37,7 +37,7 @@ Nobody notices missing documents at first. You pay for them later, in small coin
 - At night, somebody tries out commands.
 
 ::: example One sentence in the right place
-In TaskFlow, there is the line `if (task.DueDate < today)`. Is today overdue? Since Chapter 21, there is a comment, a test and a sentence in the requirement: “A task that is due today is not overdue yet.” Nine words of text. They save each later reader the same ten minutes.
+In TaskFlow, there is the line `Due < today`. Is today overdue? Since Chapter 21, there is a comment, a test and a sentence in the requirement: “A task that is due today is not overdue yet.” Ten words of text. They save each later reader the same ten minutes.
 :::
 
 ## Less is more

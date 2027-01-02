@@ -21,7 +21,7 @@ It was called *Virtual Case File*. The requirements filled more than 800 pages. 
 | 2004 | Another test finds about 400 more problems |
 | April 2005 | The end. 170 million dollars have been spent |
 
-None of the agents had ever worked with it.
+Only one small part of it had ever been tried out: early in 2005, a few hundred people, most of them in one field office, tested for three months how documents are passed on and approved. Everybody else had never worked with it.
 
 ## The second attempt
 
@@ -67,4 +67,5 @@ Could the first attempt have been saved with sprints? Nobody knows. Other things
 ## Sources
 
 - Harry Goldstein, [Who Killed the Virtual Case File?](https://spectrum.ieee.org/who-killed-the-virtual-case-file), IEEE Spectrum, 2005.
+- Robert S. Mueller, [FBI’s Virtual Case File System](https://www.fbi.gov/news/testimony/fbis-virtual-case-file-system), testimony, February 2005 (for the trial).
 - U.S. Department of Justice, Office of the Inspector General, [Interim Report on the FBI’s Implementation of the Sentinel Project](https://www.oversight.gov/sites/default/files/oig-reports/a1238.pdf), 2012.

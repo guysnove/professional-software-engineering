@@ -80,7 +80,7 @@ Why “probably”? One measurement can be disturbed by other programs. We did t
 ::: mistakes
 - **Counting the loops that you see.** Ask for each call inside a loop: what does *it* cost?
 - **`ToList()` inside a loop.** Do it once before the loop.
-- **Asking the database once for each item.** This is so common that it has a name, the *N+1 problem*. Chapter 14 shows the repair.
+- **Asking the database once for each item.** This is so common that it has a name, the *N+1 problem*. Chapter 26 shows the repair.
 :::
 
 ## Quick check

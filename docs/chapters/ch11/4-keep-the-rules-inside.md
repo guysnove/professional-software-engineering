@@ -14,7 +14,7 @@ A bank could put its money on a table in the hall, with a notebook: “Please wr
 
 {{code 11/Leaky/Program.cs 15-20}}
 
-The rule is: `OpenCount` is the number of tasks that are not done. Where does this rule stand? **Nowhere.** It is in the heads of all who use the class. Each of them must think of it each time. In lines 6 to 8 of the program, one of them does not:
+The rule is: `OpenCount` is the number of tasks that are not done. Where does this rule stand? **Nowhere.** It is in the heads of all who use the class. Each of them must think of it each time. In line 3 of the program, one of them does not:
 
 {{code 11/Leaky/Program.cs 1-9}}
 

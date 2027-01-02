@@ -44,7 +44,7 @@ Without a goal and a measurement, “fast” and “slow” are only opinions.
 
 It would be nice to have the most of everything. Often you cannot, because more of one quality costs some of another.
 
-Here is an example that you will build in Chapter 27. TaskFlow asks the database for the task list every time somebody opens the page. A **cache** is a copy that is kept for a short time, so the page can use the copy and skip the database. That makes pages faster. But the copy can be out of date.
+Here is an example. You will build something like it in Chapter 27. TaskFlow asks the database for the task list every time somebody opens the page. A **cache** is a copy that is kept for a short time, so the page can use the copy and skip the database. That makes pages faster. But the copy can be out of date.
 
 {{sim cache}}
 

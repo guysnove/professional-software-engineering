@@ -42,7 +42,7 @@ And if the answer is too late? There are only a few honest ways:
 | **Less** | Leave out a story. This almost always works |
 | **Later** | Move the date |
 | **More people** | Helps later, if at all. First, they have to be trained, by those who should be programming |
-| **Worse** | Leave out the tests. You will pay for it with interest (1.8) |
+| **Worse** | Leave out the tests. You will pay for it with interest (9.8) |
 
 ::: example What the forecast does not know
 It plays the past again. If Ana goes on vacation for three weeks, this is not in it. If the list grows by five wishes each week, neither. So say it, too: “If nothing is added, and if we work as we did in the last three months.” A forecast without conditions is fortune-telling.

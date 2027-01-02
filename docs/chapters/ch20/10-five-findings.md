@@ -25,7 +25,7 @@ Who could do this? Somebody who watches when new programs are switched on, and i
 
 The repair: looking and writing are one unit.
 
-{{code taskflow-ch20/TaskFlow.Infrastructure/Data/EfAccountStore.cs 11-31}}
+{{code taskflow-ch20/TaskFlow.Infrastructure/Data/EfAccountStore.cs 11-27}}
 
 ## The others
 

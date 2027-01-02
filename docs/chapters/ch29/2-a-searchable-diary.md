@@ -25,7 +25,7 @@ logger.LogWarning("Order {OrderId} refused, total {Total}", orderId, total);   /
 
 The first line puts the text together **before** the log sees it. In the second one, there is no `$`. The log gets the pattern and the values separately, and keeps both. This small program shows what happens inside:
 
-{{code 29/Diary/Program.cs 7-13}}
+{{code 29/Diary/Program.cs 7-12}}
 
 {{output diary}}
 

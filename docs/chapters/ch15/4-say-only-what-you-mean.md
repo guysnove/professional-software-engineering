@@ -22,7 +22,7 @@ Look at the first line: the protected password travels around the world, because
 For answers and for requests, write small classes of their own that contain **exactly** what you want to say or accept. They are called **DTO**, *data transfer object*.
 :::
 
-{{code 15/Leak/Program.cs 30-31}}
+{{code 15/Leak/Program.cs 31-31}}
 
 ## Four reasons
 

@@ -700,7 +700,7 @@ ch22-10:
   - {question: "Why are teams switched off until the end of step 2?", options: ["To save electricity", "Maya is on vacation", "Before that, nothing protects their tasks"], right: 2, why: "The rule that only members see them comes in step 2."}
 ch22-11:
   - {question: "What did the steps of two weeks change for Sentinel?", options: ["Mistakes became visible early", "There were no mistakes", "The task became smaller"], right: 0, why: "For example, the weak servers were noticed before the start."}
-  - {question: "Who had worked with the first program before it was given up?", options: ["All agents", "None of the agents", "Half of the agents"], right: 1, why: "So for years, nobody could say whether it fits."}
+  - {question: "Who had worked with the first program before it was given up?", options: ["All agents", "A few hundred people, in a trial of one part", "Half of the agents"], right: 1, why: "So for years, nobody could say whether it fits."}
 ch23-1:
   - {question: "What do you ask before you write the first word?", options: ["How long should it be?", "Who reads it, and what do they want to do?", "Which program do I use?"], right: 1, why: "Then you know what may be left out."}
   - {question: "Why is a wrong document worse than none?", options: ["It needs memory", "It is ugly", "Somebody believes it"], right: 2, why: "Without a document, people ask. With a wrong one, they do the wrong thing."}

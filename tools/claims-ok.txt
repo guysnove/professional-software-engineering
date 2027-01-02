@@ -83,7 +83,6 @@ A call that nobody can read
 A cannot store most decimal fractions exactly.
 A car dealer who only says “fast”
 A certificate that is not renewed is noticed by everybody, on one single day.
-A change inside one module should need only one conversation:
 A change is **breaking** if a program that worked yesterday no longer works today, although nobody has touched it.
 A check in the page only.** The next caller is not a page.
 A check that has never been red is only a hope.
@@ -1203,6 +1202,7 @@ Everybody can see that the wish was heard, and what was decided.
 Everybody can see that.
 Everybody can set them
 Everybody else can, too.
+Everybody else had never worked with it.
 Everybody had taken the sunny way, and the tests, too.
 Everybody has a feeling about where his program is slow.
 Everybody has the password, old versions are running with known holes, and sometimes, e-mails are sent “just to try it out”.
@@ -1683,6 +1683,7 @@ In .NET, is a hash table with keys only.
 In 2010, it was late, more expensive than planned, and only half was there.
 In 2023, researchers at RWTH Aachen University looked at 337,171 images, most of them from a large public registry.
 In 29 chapters, nobody had built it.
+In April 2000, in the days of that first test version, Joel Spolsky wrote an essay about it with the title *Things You Should Never Do, Part I*.
 In Chapter 1, a VIP customer got 20% off, and nobody knew whether that was right.
 In Chapter 20, we found a check that everybody believed was a gate, and it had never stopped anything.
 In Chapter 25, we even found a recipe in our own folder that nobody had ever cooked.
@@ -1753,7 +1754,6 @@ In the other place, nobody would have exchanged anything.
 In the proxy itself, nobody is listening on 8080.
 In the repository, there is a , and nobody can change it.
 In the same backpack, there are three liters of water, although there is a spring every two hours on the way.
-In the same month, Joel Spolsky wrote an essay about it with the title *Things You Should Never Do, Part I*.
 In the second version, the work is done on a copy, and only at the very end, in a single step, it becomes valid.
 In the volume is not only the database, but also the folder with the **keys** for the sign-in.
 In the worst case, each item passes all the others.
@@ -2515,8 +2515,6 @@ Nobody writes this test.
 Nobody, and not even the compiler says anything.
 Nobody, at least not today.
 None is best for everything.
-None of the agents
-None of the agents had ever worked with it.
 None of the three could start.
 None of the two has seen more than 20.
 None of them ever waits for nothing.
@@ -2788,6 +2786,7 @@ Only one copy may do them
 Only one may be between looking and writing.
 Only one of them had thought of the day on which something has to be checked.
 Only one or two things.
+Only one small part of it had ever been tried out:
 Only one way.** Then it is not a proposal, but an announcement.
 Only p100 sees the slow one.
 Only p99 shows the slow ones.
@@ -3541,7 +3540,7 @@ The most important thing
 The most important thing first
 The most important thing in the first sentence.
 The most important tool of this chapter is not a trick, but a stopwatch.
-The most uncertain part comes first (1.4).
+The most uncertain part comes first (22.5).
 The most uncertain part early.
 The most urgent first
 The most urgent patient goes first.
@@ -4612,6 +4611,7 @@ Zero coupling as a goal.** Parts that do not know each other at all cannot work 
 a **limit for the time**, a rule for **trying again**, and a plan for the case that it **does not work at all**.
 a **time limit**, polite **repeating**, and a **plan** for the worst.
 a *hash*, a fingerprint that cannot be calculated backward.
+a check for dangerous packages that reported them and never stopped anything.
 a class depends only on the methods that it uses.
 a field without a label cannot be found.
 a gap, or a change that nobody can notice.
@@ -4698,6 +4698,7 @@ each change must wait until all have confirmed it.
 each change spreads to all who know about it.
 each piece wraps all the ones after it.
 each team gets a room of its own, and only its members have a key.
+early in 2005, a few hundred people, most of them in one field office, tested for three months how documents are passed on and approved.
 either **all** of them are saved, or **none**.
 every page is slower now
 every page needs a signed-in user, unless the page says something else.

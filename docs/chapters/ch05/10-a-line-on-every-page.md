@@ -79,7 +79,7 @@ Mistakes in such rules hide at the edges. Is a task that is due *today* overdue?
 
 All 75 tests pass, 74 from before and one new one.
 
-**What is missing:** the page of one task still loads all tasks for its list “may wait for”. And the task list still shows everything. Chapter 15 cuts it into pages.
+**What is missing:** the page of one task still loads all tasks for its list “may wait for”. And the task list still shows everything. Chapter 26 repairs both.
 
 ::: mistakes
 - **Loading objects in order to count them.** Let the database count.

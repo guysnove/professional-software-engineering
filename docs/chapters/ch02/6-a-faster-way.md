@@ -8,7 +8,7 @@ needs:
 
 # A faster way
 
-The program from lesson 5 is correct. For BrightCart’s 3,000 customers it makes about 4.5 million comparisons, and that is quick. But the shop is growing. With 300,000 customers, it would make about 45 *billion* comparisons. The customers grew by 100, and the work grew by 10,000. Time for the fourth phase: look back, and ask whether there is a better way.
+The program from lesson 5 is correct. For BrightCart’s 3,000 customers it makes about 4.5 million comparisons, and that is quick. But the shop is growing. With 300,000 customers, it would make about 45 *billion* comparisons. That is 100 times as many customers, but 10,000 times as much work. Time for the fourth phase: look back, and ask whether there is a better way.
 
 ## Sort them into pigeonholes
 
@@ -61,7 +61,7 @@ We also measured both with a stopwatch, in one run on one computer:
 | 5,000 | 468 milliseconds | 1.7 milliseconds |
 | 20,000 | 9,773 milliseconds | 24 milliseconds |
 
-Your numbers will be different, and a second run would give other numbers again. Look at the pattern. From 5,000 to 20,000 there are 4 times as many customers. The comparisons grow by 4 × 4 = 16. The measured time grew by about 21, because other things in the computer cost time as well. Chapter 5 shows how to measure more carefully, and gives this kind of growth a name.
+Your numbers will be different, and a second run would give other numbers again. Look at the pattern. From 5,000 to 20,000 there are 4 times as many customers. So there are 4 × 4 = 16 times as many comparisons. The measured time was about 21 times as long, because other things in the computer cost time as well. Chapter 5 shows how to measure more carefully, and gives this kind of growth a name.
 
 {{sim growth}}
 
