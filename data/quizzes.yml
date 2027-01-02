@@ -1279,3 +1279,67 @@
 - question: "Explain in one or two sentences why it is not enough to check that somebody is signed in."
   answer: "It only says who the person is. For each thing, the program must also ask whether this person may do this with it. Otherwise, each user can reach the data of all others by changing a number."
   read: [5-somebody-elses-number.md, "Somebody else’s number"]
+21:
+- question: What is in a commit?
+  options: ["Only the changed lines", "All files, and a reference to the commit before", "Only the message", "The names of the branches"]
+  right: 1
+  why: "So each version is complete by itself."
+  read: [1-photos-of-everything.md, "Photos of everything"]
+- question: A commit that others have already was wrong. What do you do?
+  options: ["`git revert`", "`git push --force`", "`git reset --hard`", "Nothing can be done"]
+  right: 0
+  why: "A new commit takes it back, and nobody’s history is rewritten."
+  read: [1-photos-of-everything.md, "Photos of everything"]
+- question: What holds for `main` at any time?
+  options: ["It is locked", "It is empty", "It contains experiments", "It can be delivered"]
+  right: 3
+  why: "Everything unfinished lives on branches, or behind a switch."
+  read: [2-a-branch-for-a-change.md, "A branch for each change"]
+- question: How many versions does Git look at when merging a line?
+  options: ["One", "Two", "Three", "All"]
+  right: 2
+  why: "Before, yours, and the other one. Only so can it see who has changed something."
+  read: [3-both-are-right.md, "Both are right"]
+- question: What is between `<<<<<<<` and `=======`?
+  options: ["The version from your own branch", "The deleted lines", "The newest version", "An error message"]
+  right: 0
+  why: "Below it, up to `>>>>>>>`, is the version that is coming in."
+  read: [3-both-are-right.md, "Both are right"]
+- question: What does `--force-with-lease` do that `--force` does not?
+  options: ["It is faster", "It refuses if somebody else has pushed", "It asks the boss", "It pushes to all branches"]
+  right: 1
+  why: "So you do not delete the work of a colleague by mistake."
+  read: [4-moving-your-work.md, "Moving your work"]
+- question: The first line of your message needs an “and”. What does this tell you?
+  options: ["It is too short", "Git cannot store it", "It is especially good", "These are probably two commits"]
+  right: 3
+  why: "Then each can be read, found and taken back alone."
+  read: [5-a-history-that-speaks.md, "A history that speaks"]
+- question: What is the difference between a tag and a branch?
+  options: ["There is none", "A tag is larger", "A tag does not move", "A tag is secret"]
+  right: 2
+  why: "`v1.0.0` is the same commit forever."
+  read: [6-repairing-an-old-version.md, "Repairing an old version"]
+- question: What does `git bisect` need from you?
+  options: ["An answer: works, or does not work", "The name of the author", "The number of lines", "A list of all mistakes"]
+  right: 0
+  why: "A test can give this answer by itself."
+  read: [7-ask-the-history.md, "Ask the history"]
+- question: A pull request has 2,000 changed lines. What will probably happen?
+  options: ["Many good questions", "It is skimmed and approved", "Git refuses it", "It is merged twice"]
+  right: 1
+  why: "Nobody can read so much with attention."
+  read: [8-four-eyes.md, "Four eyes"]
+- question: Somebody does not understand a place in your code. What is best?
+  options: ["Explain it in the reply", "Ignore it", "Ask somebody else", "Make the code clearer"]
+  right: 3
+  why: "The next reader will not find the reply."
+  read: [9-how-you-say-it.md, "How you say it"]
+- question: Which test could have found Heartbleed?
+  options: ["A very long word", "No word at all", "A short word with a false length", "The same word twice"]
+  right: 2
+  why: "The server should have refused it, and sent foreign memory instead."
+  read: [11-new-years-eve.md, "Case study: New Year’s Eve"]
+- question: "Explain in one or two sentences why you should not rebase commits that others have already."
+  answer: "A rebase writes the commits anew, and they get new ids. The others still have the old ones, so Git sees two different things with the same content, and there are duplicates and strange conflicts."
+  read: [4-moving-your-work.md, "Moving your work"]

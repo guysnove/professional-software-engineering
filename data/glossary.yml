@@ -951,3 +951,43 @@
   name: OWASP
   chapter: 20
   meaning: A foundation that collects knowledge about the security of web programs.
+- id: branch
+  name: branch
+  chapter: 21
+  meaning: A movable note on a commit, on which you work on one change.
+- id: pull-request
+  name: pull request
+  chapter: 21
+  meaning: The question to the team whether a change may go into the common code.
+- id: merge-conflict
+  name: merge conflict
+  chapter: 21
+  meaning: Two people have changed the same place in different ways, and somebody has to decide.
+- id: rebase
+  name: rebase
+  chapter: 21
+  meaning: Putting your own commits on top of a newer state. They get new ids.
+- id: tag
+  name: tag
+  chapter: 21
+  meaning: A name for a certain commit that does not move, such as `v1.0.0`.
+- id: semantic-versioning
+  name: semantic versioning
+  chapter: 21
+  meaning: Three numbers that say whether something breaks, something is new, or something was repaired.
+- id: cherry-pick
+  name: cherry-pick
+  chapter: 21
+  meaning: Copying a single commit to another branch.
+- id: bisect
+  name: bisect
+  chapter: 21
+  meaning: Finding the commit that has broken something by halving again and again.
+- id: code-review
+  name: code review
+  chapter: 21
+  meaning: Somebody else reads a change before it goes into the common code.
+- id: hook-git
+  name: hook (Git)
+  chapter: 21
+  meaning: A small program that Git runs at a certain moment, such as before a commit.

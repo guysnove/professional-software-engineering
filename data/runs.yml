@@ -106,3 +106,6 @@ sql: {run: 20/Sql}
 html: {run: 20/Html}
 notes: {run: 20/Notes}
 salt: {run: 20/Salt}
+merge: {run: 21/Merge}
+ids: {run: 21/Ids}
+bisect: {run: 21/Bisect}

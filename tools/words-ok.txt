@@ -278,3 +278,12 @@ hiv
 spoofing
 stride
 log4j
+openssl
+lwn
+rebase
+rebasing
+rebased
+macos
+bacchelli
+wip
+endswith

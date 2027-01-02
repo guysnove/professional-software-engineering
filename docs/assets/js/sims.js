@@ -1562,4 +1562,74 @@
       b.append(...W.map((w, i) => row(check(" " + w, false, v => { on[i] = v; draw(); }))), o, s); draw();
     } };
 
+  /* ---------- chapter 21 ---------- */
+  S.places = { at: [21, 1], title: "Where is your change?", intro: "You have changed a file. Choose commands, and watch where the change is, and who can see it.",
+    run(b) {
+      let st; const N = ["your folder", "the stage", "your repository", "origin"], o = el("div", "servers"), s = say(); const start = () => { st = { at: 0, msg: "You have typed something. So far, only your editor knows about it." }; draw(); }; const draw = () => { o.replaceChildren(...N.map((n, i) => { const h = i <= st.at, d = el("div", "srv" + (h ? " two" : "")); d.append(el("b", "", n), el("span", "", h ? "has the change" : "—")); return d; })); s.className = "say " + (st.bad ? "bad" : st.at === 3 ? "ok" : ""); s.textContent = st.msg; }; const go = c => { const A = { add: [0, "It will be on the next photo."], commit: [1, "The photo has been taken. It is on your computer, and will not get lost any more."], push: [2, "Now all others can fetch it."] }[c]; if (st.at === A[0]) st = { at: A[0] + 1, msg: A[1] }; else st = { at: st.at, bad: st.at < A[0], msg: st.at > A[0] ? "This has been done already. Nothing changes." : { commit: "“no changes added to commit”. The stage is empty: git add first.", push: "“Everything up-to-date”. There is no new photo yet. This surprises everybody once." }[c] }; draw(); };
+      b.append(row(btn("git add", () => go("add"), "btn"), btn("git commit", () => go("commit"), "btn"), btn("git push", () => go("push"), "btn"), btn("Start again", start, "btn alt")), o, s); start();
+    } };
+
+  S.drift = { at: [21, 2], title: "How wide does the crack get?", intro: "Your branch and main drift apart. Choose how many people work on main, and how long your branch lives.", tip: "A simple model: each person changes 3 of 200 files a day, and you, too.",
+    run(b) {
+      let p = 4, d = 3; const s = say(), out = el("p", "big"); const draw = () => { const mine = 200 * (1 - Math.pow(1 - 3 / 200, d)), q = 1 - Math.pow(1 - 3 / 200, d * p), c = mine * q; out.textContent = `Files that both sides have changed: about ${c < 1 ? c.toFixed(1) : Math.round(c)}`; s.className = "say " + (c < 2 ? "ok" : c < 10 ? "" : "bad"); s.textContent = c < 2 ? "If there is a conflict at all, it is a small one. You still know what you were thinking." : c < 10 ? "An unpleasant afternoon. Bring main into your branch more often." : "Nobody knows any more what each change was good for. Now people begin to delete the work of others, so that it compiles."; };
+      b.append(range("Other people:", 1, 20, 4, v => { p = v; draw(); }), range("Your branch lives:", 1, 60, 3, v => { d = v; draw(); }, v => plural(v, "day")), out, s); draw();
+    } };
+
+  S.combine = { at: [21, 3], title: "Be Git", intro: "The line was: “Tax: 20 percent”. Choose what Ana and Ben have made of it.",
+    run(b) {
+      const O = ["Tax: 20 percent", "Tax: 19 percent", "Tax: from the settings"], L = [["unchanged", O[0]], ["19 percent", O[1]], ["from the settings", O[2]]]; let a = O[0], c = O[2]; const o = el("div", "cols"), s = say(); const opt = L.map(([t, v]) => [v, t]); const draw = () => { const r = a === c ? a : a === O[0] ? c : c === O[0] ? a : null; o.replaceChildren(box("", "Ana", P(a, "small")), box("", "Ben", P(c, "small")), box(r ? "ok" : "bad", "Result", P(r || "CONFLICT", "small"))); s.className = "say " + (r ? "ok" : "bad"); s.textContent = r ? (a === c ? (a === O[0] ? "Nobody has changed anything." : "Both had the same idea. Nothing to decide.") : `Only ${a === O[0] ? "Ben" : "Ana"} has changed this line. So it is clear what is meant.`) : "Both have changed it, in different ways. Is the tax 19 percent, or in the settings? Perhaps both: 19 as the usual value in the settings. Only people can know this."; };
+      b.append(row(pick("Ana:", opt, v => { a = v; draw(); })), row(pick("Ben:", opt, v => { c = v; draw(); })), o, s); const q = b.querySelectorAll("select"); q[1].value = O[2]; draw();
+    } };
+
+  S.moving = { at: [21, 4], title: "May you rebase?", intro: "Decide for each situation.",
+    run: sorter([["y", "Yes"], ["n", "Better not"]], [
+      ["Three commits on your computer, not pushed yet.", "y", "Nobody else has them. Tidy up as you like.", { n: "Who could be bothered by it?" }],
+      ["The branch main, because the history looks untidy.", "n", "Everybody has it. Everybody would be in trouble.", { y: "Each person in the team builds on these commits." }],
+      ["Your branch, which Ben has fetched in order to help you.", "n", "He builds on your old commits. Merge, or talk to him first.", { y: "Then Ben has everything twice." }],
+      ["Your pushed branch, on which nobody else works.", "y", "With --force-with-lease, to be safe.", { n: "You may. But check that it is really only yours." }]]) };
+
+  S.album = { at: [21, 5], title: "What does it say on the back?", intro: "In two years, somebody reads this first line. Does it help?",
+    run: sorter([["g", "Helps"], ["w", "Write it again"]], [
+      ["Round the total once, at the end", "g", "It says what happens if you take the commit.", { w: "What would you still want to know? The reason belongs into the lines below." }],
+      ["Various improvements", "w", "Which ones? And why together?", { g: "Try to find out from it when the rounding was changed." }],
+      ["Changed < to <= in line 41", "w", "You can see this in the difference. Better: “Count a task that is due today as overdue”.", { g: "In two years, line 41 is somewhere else." }],
+      ["Add a discount and repair the login and update packages", "w", "Three commits in one. Try to take back only the login.", { g: "Look at the word “and”." }],
+      ["Refuse requests with a wrong length", "g", "Clear. This is the line that OpenSSL would have needed.", { w: "It says exactly what it does." }]]) };
+
+  S.numbers = { at: [21, 6], title: "May I update?", intro: "You use version 2.4.1 of a library. A new version has come out. What do you expect?",
+    run(b) {
+      const V = { "2.4.2": ["ok", "Only repairs. Take it soon, above all if it closes a security hole."], "2.5.0": ["ok", "New abilities, and everything that you use should still work. Run your tests."], "3.0.0": ["", "Something that you perhaps use has changed or disappeared. Read what they have written about it first."], "0.9.0": ["bad", "With a 0 in front, nothing is promised yet. And it would be older than yours."], "3.0.0-beta": ["bad", "Not finished yet. Try it out, but do not deliver with it."] }, s = say(); const draw = k => { s.className = "say " + V[k][0]; s.textContent = V[k][1]; };
+      b.append(row(pick("The new version:", Object.keys(V).map(k => [k, k]), draw)), s, P("This is what the numbers promise. Whether the authors keep to it, your tests will tell you.", "small")); draw("2.4.2");
+    } };
+
+  S.halves = { at: [21, 7], title: "Find it yourself", intro: "One of 64 commits has broken something. From there on, everything is broken. You may try out single commits.",
+    run(b) {
+      let bad, lo, hi, n, mid; const g = svg(420, 50, "The commits that are still under suspicion"), s = say(), r = row(); const start = () => { bad = 1 + Math.floor(Math.random() * 64); lo = 0; hi = 64; n = 0; draw("Commit 0 worked. Commit 64 does not."); }; const tr = c => { n++; if (c < bad) lo = c; else hi = c; draw(`Commit ${c} ${c < bad ? "works. So it came later." : "is broken. So it was this one, or an earlier one."}`); }; const draw = m => { g.clear(); for (let i = 1; i <= 64; i++) g.add("rect", { x: 6 + i * 6.2, y: 12, width: 4.6, height: 26, class: i > lo && i <= hi ? "badhead" : "axis" }); const end = hi - lo === 1; mid = Math.floor((lo + hi) / 2); s.className = "say " + (end ? "ok" : ""); s.textContent = end ? `It was commit ${hi}. Found with ${plural(n, "try").replace("trys", "tries")}.` : `${m} ${hi - lo} are still under suspicion.`; r.replaceChildren(...(end ? [] : [btn(`Try commit ${lo + 1}, the first one`, () => tr(lo + 1), "btn alt"), btn(`Try commit ${mid}, in the middle`, () => tr(mid), "btn")]), btn("Another one", start, "btn alt")); };
+      b.append(g, r, s); start();
+    } };
+
+  S.reviewer = { at: [21, 8], title: "How much do you still see?", intro: "You have half an hour for a review. Choose how large the change is.", tip: "A rough model. Real people differ, and get tired.",
+    run(b) {
+      const s = say(), out = el("p", "big"), g = svg(420, 50, "How much of the change is read with attention"); const draw = v => { const share = Math.min(1, 250 / v); g.clear(); g.add("rect", { x: 10, y: 12, width: 400, height: 26, class: "axis", fill: "none" }); g.add("rect", { x: 10, y: 12, width: 400 * share, height: 26, class: "stale" }); out.textContent = `${Math.round(share * 100)}% read with attention`; s.className = "say " + (share > 0.9 ? "ok" : share > 0.4 ? "" : "bad"); s.textContent = share > 0.9 ? "“question: What happens if the list is empty?”" : share > 0.4 ? "“nit: There is a space too many in line 12.” After that, the eyes get tired." : "“Looks good to me.”"; };
+      b.append(range("Changed lines:", 20, 2000, 100, draw), g, out, s); draw(100);
+    } };
+
+  S.sayit = { at: [21, 9], title: "What happens next?", intro: "The same discovery in a review: a division by zero. Choose how you say it, and see what the other person does.",
+    run(b) {
+      const C = { a: ["“Did you even test this?”", "bad", "Writes a long answer about how he *did* test it. The division by zero is still there. Next time, he asks somebody else."], b: ["“This is wrong.”", "", "Asks: “What is wrong?” You answer in the afternoon. A day is gone."], c: ["“must: With an empty list, Count is 0, and this divides by zero. What should the page show then?”", "ok", "Adds a test and two lines. Ten minutes later, it is done. And the question of what the page should show was a good one."], d: ["(You say nothing, so as not to hurt anybody)", "bad", "Thanks you, and merges. On Monday, a customer calls."] }, s = say(); const draw = k => { s.className = "say " + C[k][1]; s.textContent = C[k][2].replace(/\*/g, ""); };
+      b.append(row(pick("You write:", Object.entries(C).map(([k, x]) => [k, x[0]]), draw)), s); draw("a");
+    } };
+
+  S.wholeway = { at: [21, 10], title: "The whole way", intro: "Follow the small change from the wish to main.",
+    run(b) {
+      const S0 = [["A branch: feature/show-overdue", "main stays as it is. It could be delivered now."], ["A red test, and a line of code", "“Show only what is late.” Green."], ["A pull request", "What, why, how tested. The automatic checks run for some minutes."], ["A question in the review", "“Is a task that is due today overdue?”"], ["A second commit", "A line in the test, and a sentence in the requirement."], ["Squash and merge", "One commit on main. Its message contains the decision."], ["Two years later", "Somebody wants to turn < into <=. A test turns red. git blame leads to the message. He reads it, and leaves it as it is."]], o = el("div", "pipe"), s = say(); const draw = v => { o.replaceChildren(...S0.map(([t], i) => el("span", "step" + (i <= v ? " hot" : ""), t))); s.className = "say" + (v === 6 ? " ok" : ""); s.textContent = S0[v][1]; };
+      b.append(range("Step:", 0, 6, 0, draw, v => String(v + 1)), o, s); draw(0);
+    } };
+
+  S.heartbeat = { at: [21, 11], title: "Repeat my word", intro: "You send the word “bird”, and say how many letters it has. Lie.", tip: "An invented memory. The real answers were up to 64,000 characters long.",
+    run(b) {
+      const M = "bird|user=ana;password=sunshine11;|key=9F3A77C0|next visitor: ben@example.com|"; let n = 4, c = false; const pre = el("pre"), s = say(); const draw = () => { const ok = n <= 4; pre.textContent = c && !ok ? "(no answer)" : M.slice(0, n); s.className = "say " + (ok || c ? "ok" : "bad"); s.textContent = ok ? (n < 4 ? "You said less than you have sent. You get less back." : "4 letters, as promised. A polite server.") : c ? "The server compares: 4 letters have arrived, and somebody claims more. It does not answer. This is the whole repair." : `You have sent 4 letters and got ${n}. The rest was lying around in its memory.`; };
+      b.append(range("“It has … letters”:", 1, 78, 4, v => { n = v; draw(); }), row(check(" The server checks the length", false, v => { c = v; draw(); })), pre, s); draw();
+    } };
+
 })();

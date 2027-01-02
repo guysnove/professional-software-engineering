@@ -1,0 +1,24 @@
+# Book 2, chapter 7: the style of TaskFlow. Editors and "dotnet format" read this file.
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# Notes about speed for programs that write thousands of log lines in a second.
+# TaskFlow writes a line now and then, so we keep the simple calls. The editor still shows a hint.
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA1873.severity = suggestion
+
+# Written by a tool. Nobody edits these files by hand.
+[**/Migrations/*.cs]
+generated_code = true
+
+# Names of tests read like sentences: Ben_CannotReadOrDelete_AnasTask
+[TaskFlow.Tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none

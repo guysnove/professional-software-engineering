@@ -2180,3 +2180,84 @@ who-may:
     - {label: "the list of accounts", add: 'Console.WriteLine($"{WhoMay("ana", false, "accounts", "")} {WhoMay("eve", true, "accounts", "")}");', say: "403 for Ana, 200 for the administrator", lines: ["403 200"], hint: "Everybody knows that this page exists. So 403 is fine."}
     - {label: "my task, and somebody else’s", add: 'Console.WriteLine($"{WhoMay("ana", false, "delete", "ana")} {WhoMay("ben", false, "read", "ana")}");', say: "200 and 404", lines: ["200 404"], hint: "Compare the user with the owner."}
     - {label: "the administrator and Ana’s task", add: 'Console.WriteLine(WhoMay("eve", true, "read", "ana"));', say: "404: private stays private", num: [404], hint: "The role gives access to the list of accounts, and to nothing else."}
+combine-line:
+  chapter: 21
+  title: The heart of Git
+  task: "`Combine` gets three versions of a line: how it was `before`, and what `a` and `b` have made of it. Give back the line that results. If it is a real conflict, give back `null`."
+  start: |
+    static string? Combine(string before, string a, string b)
+    {
+        return a;
+    }
+
+    Console.WriteLine(Combine("20 percent", "20 percent", "from the settings"));
+  hints:
+    - "If both are the same, there is nothing to decide."
+    - "If `a` is still as before, only `b` has changed something. And the other way around."
+  solution: 21/Combine
+  tests:
+    - {label: "only b has changed something", add: 'Console.WriteLine(Combine("20 percent", "20 percent", "from the settings"));', say: "from the settings", lines: ["from the settings"], hint: "If a == before, take b."}
+    - {label: "only a has changed something", add: 'Console.WriteLine(Combine("black", "color", "black"));', say: "color", lines: ["color"], hint: "If b == before, take a."}
+    - {label: "both, in the same way", add: 'Console.WriteLine(Combine("black", "color", "color"));', say: "color, and no conflict", lines: ["color"], hint: "Compare a and b first."}
+    - {label: "both, in different ways", add: 'Console.WriteLine(Combine("20", "19", "21") is null);', say: "True: a person has to decide", lines: ["True"], hint: "Nothing else has matched: return null."}
+first-bad:
+  chapter: 21
+  title: Which commit was it?
+  task: "Commits 1 to `count`. Version 0 worked, and commit `count` does not. From one commit on, everything is broken. `works(c)` tries out commit `c`, which is expensive. Give back the **first** broken one, and use as few tries as possible."
+  start: |
+    static int FirstBad(int count, Func<int, bool> works)
+    {
+        int c = 1;
+        while (works(c)) c++;
+        return c;
+    }
+
+    Console.WriteLine(FirstBad(10, c => c < 7));
+  hints:
+    - "Keep two numbers: the last one that surely works (0), and one that is surely broken (count)."
+    - "Try the one in the middle, and move one of the two there, until they are next to each other."
+  solution: 21/FirstBad
+  tests:
+    - {label: "somewhere in the middle", add: 'Console.WriteLine($"{FirstBad(10, c => c < 7)} {FirstBad(1000, c => c < 637)}");', say: "7 and 637", lines: ["7 637"], hint: "Give back the first broken one, and not the last one that works."}
+    - {label: "the very first, and the very last", add: 'Console.WriteLine($"{FirstBad(10, c => false)} {FirstBad(10, c => c < 10)} {FirstBad(1, c => false)}");', say: "1, 10 and 1", lines: ["1 10 1"], hint: "Begin with good = 0 and bad = count. Do not try out the last one: it is known to be broken."}
+    - {label: "the number of tries for 1,000 commits", add: 'int n1 = 0; FirstBad(1000, c => { n1++; return c < 637; }); Console.WriteLine(n1 <= 10 ? "at most 10" : $"{n1} tries");', say: "at most 10", lines: ["at most 10"], hint: "One after the other takes 637 tries. Halve it."}
+next-version:
+  chapter: 21
+  title: The next number
+  task: "Version `1.4.2`, and a list of changes: `\"breaking\"`, `\"feature\"` or `\"repair\"`. Give back the next version. The strongest change decides. If a number goes up, all numbers behind it go back to 0. Without changes, the version stays."
+  start: |
+    static string Next(string version, params string[] changes)
+    {
+        return version;
+    }
+
+    Console.WriteLine(Next("1.4.2", "repair"));
+  hints:
+    - "`int[] v = version.Split('.').Select(int.Parse).ToArray();`"
+    - "Ask about `\"breaking\"` first, then `\"feature\"`, then `\"repair\"`."
+  solution: 21/Next
+  tests:
+    - {label: "only repairs", add: 'Console.WriteLine($"{Next("1.4.2", "repair")} {Next("1.4.9", "repair", "repair")}");', say: "1.4.3 and 1.4.10", lines: ["1.4.3 1.4.10"], hint: "These are numbers, and not digits: 9 becomes 10."}
+    - {label: "something new", add: 'Console.WriteLine(Next("1.4.2", "repair", "feature"));', say: "1.5.0", lines: ["1.5.0"], hint: "The feature is stronger than the repair, and the last number goes back to 0."}
+    - {label: "something breaks", add: 'Console.WriteLine(Next("1.4.2", "feature", "breaking", "repair"));', say: "2.0.0", lines: ["2.0.0"], hint: "Both numbers behind it go back to 0."}
+    - {label: "nothing has changed", add: 'Console.WriteLine(Next("1.4.2"));', say: "1.4.2", lines: ["1.4.2"], hint: "Then there is no new version."}
+check-message:
+  chapter: 21
+  title: The hook
+  task: "`Problem` looks at the first line of a commit message. Give back the first problem in this order: `\"empty\"` (also only spaces), `\"too long\"` (more than 72 characters), `\"period\"` (ends with a period), `\"capital letter\"` (begins with a small letter), `\"says nothing\"` (only the word fix, wip, update or changes, whatever its capitals). If all is well: `null`."
+  start: |
+    static string? Problem(string line)
+    {
+        return line.Length == 0 ? "empty" : null;
+    }
+
+    Console.WriteLine(Problem("Show only the overdue tasks") ?? "fine");
+  hints:
+    - "One `if` after the other, each with a `return`."
+    - "`char.IsLower(line[0])`, and for the last one: `line.ToLowerInvariant()` in a small list of words."
+  solution: 21/Message
+  tests:
+    - {label: "good ones", add: 'Console.WriteLine($"{Problem("Show only the overdue tasks") ?? "fine"} {Problem(new string(''A'', 72)) ?? "fine"}");', say: "fine, twice", lines: ["fine fine"], hint: "Exactly 72 characters are still allowed."}
+    - {label: "empty, and too long", add: 'Console.WriteLine($"{Problem("")} {Problem("   ")} {Problem(new string(''A'', 73))}");', say: "empty, empty, too long", lines: ["empty empty too long"], hint: "Use Trim() for the first one."}
+    - {label: "form", add: 'Console.WriteLine($"{Problem("Add a filter.")} {Problem("add a filter")}");', say: "period, capital letter", lines: ["period capital letter"], hint: "EndsWith('.') and char.IsLower(line[0])."}
+    - {label: "says nothing", add: 'Console.WriteLine($"{Problem("WIP")} {Problem("Fix")} {Problem("Fix the rounding") ?? "fine"}");', say: "the first two say nothing, and the third one is fine", lines: ["says nothing says nothing fine"], hint: "Compare the whole line, and not only its beginning."}

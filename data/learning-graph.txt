@@ -356,3 +356,15 @@ package-gate | A Gate for Packages | 20/8 | gate
 log-privacy | What the Log Tells | 20/9 | text-command catch-place
 findings | A Finding Becomes a Test | 20/10 | threat-model look-write bug-test
 silent-guard | A Guard Who Is Silent | 20/11 | package-gate secrets
+@ TEAM | Working Together
+photos | Photos of Everything | 21/1 |
+short-branch | A Branch for Each Change | 21/2 | photos gate
+conflict | Both Are Right | 21/3 | short-branch
+rebase | Moving Your Work | 21/4 | conflict
+messages | A History That Speaks | 21/5 | photos why-comments
+old-version | Repairing an Old Version | 21/6 | short-branch
+bisect | Ask the History | 21/7 | messages
+review | Four Eyes | 21/8 | short-branch
+tone | How You Say It | 21/9 | review
+answer-code | Answer with Code | 21/10 | tone bug-test
+many-nets | One Net of Many | 21/11 | review attacker-eyes

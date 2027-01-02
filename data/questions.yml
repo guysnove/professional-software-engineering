@@ -668,3 +668,36 @@ ch20-10:
 ch20-11:
   - {question: "Why did the device that checked the traffic not notice anything?", options: ["The strangers were too quick", "It was switched off on purpose", "Its certificate had expired"], right: 2, why: "And nobody had noticed that it had stopped checking."}
   - {question: "How do we make sure that an update is not forgotten?", options: ["The build fails", "We send an e-mail", "One person is responsible"], right: 0, why: "Nobody has to read or forward anything."}
+ch21-1:
+  - {question: "What is a branch in Git?", options: ["A copy of all files", "A movable note on a commit", "A folder on the server"], right: 1, why: "So it costs nothing to make one for each small change."}
+  - {question: "You have committed. Who can see it?", options: ["Everybody in the team", "Everybody on the Internet", "Only you, until you push"], right: 2, why: "The commit is in your repository. Only `push` sends it to the others."}
+ch21-2:
+  - {question: "Why should a branch live only for a short time?", options: ["It drifts away from main", "It costs memory", "Git deletes old ones"], right: 0, why: "The longer, the larger and more dangerous the way back gets."}
+  - {question: "What does “squash and merge” do?", options: ["It deletes the change", "It makes one commit of the whole branch", "It compresses the files"], right: 1, why: "One change, one commit: easy to read, and easy to take back."}
+ch21-3:
+  - {question: "Ana has changed line 3, and Ben line 90. What does Git do?", options: ["It reports a conflict", "It takes the newer one", "It takes both"], right: 2, why: "Each place was changed by only one of them, so there is nothing to ask."}
+  - {question: "The merge went through without a conflict. What do you do?", options: ["Build and run the tests", "Nothing", "Delete the repository"], right: 0, why: "Git compares lines, and does not understand the program."}
+ch21-4:
+  - {question: "Which commits may you rebase?", options: ["All", "Those that nobody else has", "Only those on main"], right: 1, why: "They are written anew. Others would then have them twice."}
+  - {question: "Why does a commit get a new id when it is rebased?", options: ["Git likes new numbers", "The content is different", "It now has another commit before it"], right: 2, why: "The id is calculated from the commit before as well."}
+ch21-5:
+  - {question: "Which first line is the best one?", options: ["Refuse a discount above 100 percent", "fix", "Changed line 14 in Invoice.cs"], right: 0, why: "It says what you get if you take this commit."}
+  - {question: "What belongs into the lines below?", options: ["A list of all files", "The reason", "The time of day"], right: 1, why: "What has changed is in the difference. Why, is not."}
+ch21-6:
+  - {question: "Version 2.4.1 gets a new ability, and nothing breaks. What is next?", options: ["2.4.2", "3.0.0", "2.5.0"], right: 2, why: "The middle number goes up, and the last one begins at 0 again."}
+  - {question: "Where do you repair a mistake that is in the old version and in main?", options: ["On main first", "Only in the old version", "In a new project"], right: 0, why: "Otherwise, it comes back with the next version."}
+ch21-7:
+  - {question: "About how many tries does `git bisect` need for 1,000 commits?", options: ["500", "10", "1,000"], right: 1, why: "In each step, half of them drop out."}
+  - {question: "What are you looking for with `git blame`?", options: ["Somebody who is to blame", "The size of the file", "The commit that explains a line"], right: 2, why: "The message tells you why the line is as it is."}
+ch21-8:
+  - {question: "What did the study at Microsoft find out about reviews?", options: ["They share knowledge above all", "They find every mistake", "They are useless"], right: 0, why: "Fewer mistakes were found than people expected, but much was learned."}
+  - {question: "What should a reviewer look at first?", options: ["The spaces", "Whether it solves the right problem", "The names of the files"], right: 1, why: "If the problem is the wrong one, all the rest does not matter."}
+ch21-9:
+  - {question: "Which comment helps the most?", options: ["“This is wrong.”", "“You should know this.”", "“With an empty list, this divides by zero.”"], right: 2, why: "It says what happens, and when. Then the other one can do something."}
+  - {question: "What does **nit:** in front of a comment mean?", options: ["A trifle", "A serious error", "A question"], right: 0, why: "Then the other one knows that the merge does not depend on it."}
+ch21-10:
+  - {question: "A reviewer asks whether today is overdue. What is the best answer?", options: ["“No.”", "A test and a sentence in the requirement", "“Read the code.”"], right: 1, why: "The next one will have the same question, and will not read the old discussion."}
+  - {question: "What does `CODEOWNERS` do?", options: ["It sells code", "It encrypts files", "It says who must be asked"], right: 2, why: "For certain files, GitHub asks these people for a review by itself."}
+ch21-11:
+  - {question: "What did the server forget to check?", options: ["Whether the word is really that long", "Whether it is midnight", "Whether the word is polite"], right: 0, why: "It believed a number that came from outside."}
+  - {question: "The change had been reviewed. What does this teach us?", options: ["Reviews are useless", "A review is one net of many", "Nobody should work on holidays"], right: 1, why: "A test with a false length would have been another one."}

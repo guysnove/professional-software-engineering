@@ -632,3 +632,36 @@ ch20-10:
 ch20-11:
   question: "What went wrong at Equifax, apart from the hole itself?"
   points: ["The message did not reach the right people.", "Passwords lay in a file.", "The guard had been asleep for months.", "A process depended on one person."]
+ch21-1:
+  question: "Explain commit, branch and push with the photographer."
+  points: ["A commit is a photo of everything, with a text on the back.", "Each one knows the one before.", "A branch is a note on a photo.", "Push hands copies to the others."]
+ch21-2:
+  question: "How does a small change get into main in your team?"
+  points: ["A new branch from the newest main.", "Small commits, pushed early.", "A pull request, automatic checks, somebody reads it.", "Merge, and delete the branch."]
+ch21-3:
+  question: "When does a conflict arise, and how do you solve it?"
+  points: ["Both have changed the same place.", "Git shows both versions.", "Often, the right one is a combination.", "Then build and test."]
+ch21-4:
+  question: "What is the difference between merge and rebase, and what is the golden rule?"
+  points: ["Merge joins two lines.", "Rebase puts my commits on top of the new state.", "They get new ids.", "Only what nobody else has."]
+ch21-5:
+  question: "What makes a good commit message, and for whom is it?"
+  points: ["“If you take this commit, it will …”", "The why in the lines below.", "One thought for each commit.", "For whoever asks in two years, often me."]
+ch21-6:
+  question: "How do you repair an old version while the new one is half finished?"
+  points: ["Repair it on main first, with a test.", "A branch from the tag of the old version.", "Copy only this one commit there.", "The last number goes up by one."]
+ch21-7:
+  question: "How does git bisect find one commit among a thousand?"
+  points: ["It takes the one in the middle.", "Works: the mistake came later. Does not work: earlier.", "Half drop out each time.", "I need a test and small commits."]
+ch21-8:
+  question: "What is a review good for, and how do you make it easy for the reader?"
+  points: ["Two people understand the change.", "Mistakes are found along the way.", "Small, with a description.", "Read it yourself first."]
+ch21-9:
+  question: "How do you tell somebody that something in his code is not right?"
+  points: ["About the code, and not the person.", "What happens, and why it matters.", "One way to go on.", "How important it is: must, question, idea, nit, nice."]
+ch21-10:
+  question: "What was the question in the review of TaskFlow, and why was it a good one?"
+  points: ["Is a task that is due today overdue?", "The author knew it, and had not written it down.", "The answer became a test and a sentence.", "So nobody has to ask again."]
+ch21-11:
+  question: "Explain Heartbleed with the word “bird”."
+  points: ["Repeat my word, it has 4 letters.", "The liar says 64,000.", "The server sends whatever lies behind it.", "Nobody had checked the length, and the review had not noticed it."]
