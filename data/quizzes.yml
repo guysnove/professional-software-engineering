@@ -1471,3 +1471,67 @@
 - question: "Explain in one or two sentences what a test can find out about a document, and what it cannot."
   answer: "A test can find out that something is missing or broken: a setting without an explanation, or a link that leads nowhere. It cannot find out whether a sentence is true or can be understood. For this, you need a reader."
   read: [11-the-house-without-a-door.md, "TaskFlow: the house without a door"]
+24:
+- question: What does continuous integration mean?
+  options: ["Everybody brings small changes to main often, and a machine checks them", "All programs are connected, and nobody has to type anything any more", "The server never stops", "The code is written by several people"]
+  right: 0
+  why: "Integration means bringing together. The more often, the smaller the trouble."
+  read: [1-small-and-boring.md, "Small and boring"]
+- question: What did DORA find out about fast teams?
+  options: ["They make more mistakes", "They are also more stable, in most cases", "They work at night", "They need no tests"]
+  right: 1
+  why: "Both come from small steps and automatic checks."
+  read: [1-small-and-boring.md, "Small and boring"]
+- question: A command exists only in the workflow, and nobody can run it at home. Why is this bad?
+  options: ["It is forbidden", "It is slower", "It costs more", "You can try it out only by pushing"]
+  right: 3
+  why: "And if it is red, you cannot repeat it on your computer."
+  read: [2-a-recipe-for-a-machine.md, "A recipe for a machine"]
+- question: The browser tests take six minutes, and the formatting ten seconds. What runs first?
+  options: ["The browser tests", "Both by turns", "The formatting", "It does not matter"]
+  right: 2
+  why: "If it is red, you have saved six minutes."
+  read: [3-from-quick-to-slow.md, "From quick to slow"]
+- question: A test is green at your place and red on the server. What is the most common reason?
+  options: ["Something that only you have", "The server is broken", "The test is too long", "Bad luck"]
+  right: 0
+  why: "A tool, a file, a setting. Your new colleague would not have it, either."
+  read: [4-red-what-now.md, "Red. What now?"]
+- question: The checksum does not match before the delivery. What happens?
+  options: ["It is calculated again until it matches", "Nothing is delivered", "It is delivered, with a note", "The checksum is changed"]
+  right: 1
+  why: "These are not the files that were tried out."
+  read: [5-build-it-once.md, "Build it once"]
+- question: Where do the settings of the real server belong?
+  options: ["Into the code, with an if", "Into the package", "Into the README", "Into its environment"]
+  right: 3
+  why: "So the same package can run everywhere."
+  read: [5-build-it-once.md, "Build it once"]
+- question: What is in a lock file?
+  options: ["The passwords", "The names of the developers", "The exact version of each package, and its checksum", "The locked lines of code"]
+  right: 2
+  why: "So each computer gets exactly the same packages."
+  read: [6-exactly-this-one.md, "Exactly this one"]
+- question: You have only one small server and 30 users. Which way fits?
+  options: ["A few first, with 1 percent", "Stop and replace", "Ten servers, one after the other", "None, never deliver"]
+  right: 1
+  why: "Two seconds of pause early in the morning hurt nobody."
+  read: [7-the-bird-in-the-mine.md, "A few people first"]
+- question: You want to rename a column. What is the first step?
+  options: ["Add the new one", "Delete the old one", "Stop the server", "Copy the database"]
+  right: 0
+  why: "Then the old version still works, and you can go back."
+  read: [8-the-way-back.md, "The way back"]
+- question: What is a smoke test?
+  options: ["A test with a real fire", "A test of all functions", "A test for the speed", "A few quick questions after starting"]
+  right: 3
+  why: "Is it alive, is the sign-in page there, are the styles there?"
+  read: [9-it-turns-around-by-itself.md, "TaskFlow: it turns around by itself"]
+- question: What would have made it harder to hide on the build server for months?
+  options: ["A longer password", "More reviews of the code", "A fresh computer for each build", "A faster compiler"]
+  right: 2
+  why: "What is thrown away after ten minutes is no good hiding place."
+  read: [10-the-code-was-clean.md, "Case study: the code was clean"]
+- question: "Explain in one or two sentences why you should not remove a column in the same delivery in which the program stops using it."
+  answer: "If something is wrong and you go back, the old version runs again and still needs this column. If it is removed one delivery later, both versions always get along with the database."
+  read: [8-the-way-back.md, "The way back"]

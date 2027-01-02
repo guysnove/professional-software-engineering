@@ -393,3 +393,14 @@ no-guilt | Without a Guilty Person | 23/9 | look-back
 their-words | In Their Words | 23/10 | reader-first forecast
 missing-red | Red When Missing | 23/11 | docs-code one-source
 message-doc | A Message Is a Document | 23/12 | reader-first no-guilt
+@ OPS | Running It
+small-delivery | Small and Boring | 24/1 | short-branch small-rounds
+recipe | A Recipe for a Machine | 24/2 | small-delivery word-for-word
+quick-first | Quick Ones First | 24/3 | recipe gate
+read-red | The First Red One | 24/4 | quick-first
+build-once | Build It Once | 24/5 | recipe
+exact | Exactly This One | 24/6 | build-once package-gate
+few-first | A Few People First | 24/7 | build-once
+way-back | First Add, Then Take Away | 24/8 | few-first
+turn-around | It Turns Around by Itself | 24/9 | way-back no-guilt
+build-attack | Whoever Controls the Build | 24/10 | exact threat-model

@@ -2413,3 +2413,79 @@ minutes-broken:
     - {label: "one failure", add: 'Console.WriteLine(MinutesBroken(["10:42 broken", "10:55 works"]));', say: "13", lines: ["13"], hint: "From 10:42 to 10:55."}
     - {label: "checked several times", add: 'Console.WriteLine(MinutesBroken(["09:00 works", "09:10 broken", "09:20 broken", "09:30 works", "09:40 works"]));', say: "20", lines: ["20"], hint: "It has been broken since 9:10, and not only since 9:20."}
     - {label: "twice, and once without an end", add: 'Console.WriteLine(MinutesBroken(["10:00 broken", "10:05 works", "11:58 broken", "12:03 works", "13:00 broken"]));', say: "10", lines: ["10"], hint: "5 and 5. The last one has no end yet."}
+skipped-jobs:
+  chapter: 24
+  title: What is skipped?
+  task: "`jobs` are in the order in which they begin. Some need another one that comes before them. The job `red` has failed. Give back all jobs that are skipped because of it, directly or indirectly, in their order."
+  start: |
+    static List<string> Skipped((string Job, string? Needs)[] jobs, string red)
+    {
+        return jobs.Where(j => j.Needs == red).Select(j => j.Job).ToList();
+    }
+
+    Console.WriteLine(string.Join(", ", Skipped([("test", null), ("package", "test"), ("try-out", "package")], "test")));
+  hints:
+    - "If a job is skipped, those that need *it* are skipped, too."
+    - "Keep a `HashSet` of all jobs that did not succeed. At the beginning, only `red` is in it."
+  solution: 24/Skipped
+  tests:
+    - {label: "one after the other", add: 'Console.WriteLine(string.Join(", ", Skipped([("test", null), ("package", "test"), ("try-out", "package")], "test")));', say: "package, try-out", lines: ["package, try-out"], hint: "try-out needs package, and package was skipped."}
+    - {label: "one that has nothing to do with it", add: 'Console.WriteLine(string.Join(", ", Skipped([("test", null), ("report", null), ("package", "test")], "test")));', say: "package", lines: ["package"], hint: "report needs nothing, so it runs."}
+    - {label: "the last one is red", add: 'Console.WriteLine(Skipped([("test", null), ("package", "test")], "package").Count);', say: "0", lines: ["0"], hint: "The red one itself was not skipped."}
+which-runs:
+  chapter: 24
+  title: Which version is running?
+  task: "A list of deliveries in their order: the version, and whether it was healthy. If one is not healthy, the version before it comes back by itself. Give back which version is running at the end, or `null` if none has ever been healthy."
+  start: |
+    static string? Running((string Version, bool Healthy)[] deliveries)
+    {
+        return deliveries.Last().Version;
+    }
+
+    Console.WriteLine(Running([("1.1", true), ("1.2", false)]));
+  hints:
+    - "Go from front to back, and remember which one is running now."
+    - "Only a healthy one replaces the one that is running."
+  solution: 24/Running
+  tests:
+    - {label: "the last one was not healthy", add: 'Console.WriteLine(Running([("1.1", true), ("1.2", false)]));', say: "1.1", lines: ["1.1"], hint: "1.2 has never become the running one."}
+    - {label: "two bad ones in a row, and then a good one", add: 'Console.WriteLine($"{Running([("1.1", true), ("1.2", false), ("1.3", false)])} {Running([("1.1", true), ("1.2", false), ("1.3", true)])}");', say: "1.1 and 1.3", lines: ["1.1 1.3"], hint: "After two bad ones, it is still 1.1."}
+    - {label: "never healthy, and nothing at all", add: 'Console.WriteLine($"{Running([("1.0", false)]) ?? "nothing"} {Running([]) ?? "nothing"}");', say: "nothing, twice", lines: ["nothing nothing"], hint: "Begin with null. And the list may be empty."}
+canary-step:
+  chapter: 24
+  title: Forward, back, or wait?
+  task: "A few users have the new version. Compare the share of errors. With fewer than 100 calls of the new one: `\"wait\"`. If its share is **more than twice** as large as that of the old one, **and** more than 1 percent: `\"back\"`. Otherwise `\"on\"`."
+  start: |
+    static string Next(int oldCalls, int oldErrors, int newCalls, int newErrors)
+    {
+        return newErrors > oldErrors ? "back" : "on";
+    }
+
+    Console.WriteLine(Next(9900, 20, 100, 5));
+  hints:
+    - "The old one has many more calls. So compare shares, and not numbers: errors divided by calls."
+    - "Watch out: `5 / 100` is 0 with whole numbers. Turn one of them into a `double` first."
+  solution: 24/Canary
+  tests:
+    - {label: "five out of a hundred", add: 'Console.WriteLine(Next(9900, 20, 100, 5));', say: "back: 5 percent instead of 0.2", lines: ["back"], hint: "20 errors of the old one are more, but out of 9,900 calls."}
+    - {label: "as good as the old one", add: 'Console.WriteLine($"{Next(9000, 90, 1000, 11)} {Next(9000, 0, 1000, 1)}");', say: "on, twice", lines: ["on on"], hint: "1.1 percent instead of 1 is not twice as much. And 0.1 percent is below 1 percent."}
+    - {label: "too early to say", add: 'Console.WriteLine(Next(9900, 20, 99, 50));', say: "wait", lines: ["wait"], hint: "First ask whether there are at least 100 calls."}
+way-back:
+  chapter: 24
+  title: Can we still go back?
+  task: "Before a delivery: `oldUses` and `newUses` are the columns that the old and the new version need, and `columns` are those that exist **after** the migration. Give back all problems: first `\"new needs X\"` for each column that the new version misses, then `\"no way back: X\"` for each one that the old version would miss."
+  start: |
+    static List<string> Breaks(string[] oldUses, string[] newUses, string[] columns)
+    {
+        return [];
+    }
+
+    Console.WriteLine(string.Join(", ", Breaks(["Title"], ["Name"], ["Name"])));
+  hints:
+    - "Two loops, one after the other, and a list."
+    - "`if (!columns.Contains(c)) problems.Add($\"no way back: {c}\");`"
+  solution: 24/TwoSteps
+  tests:
+    - {label: "renamed in one step", add: 'Console.WriteLine(string.Join(", ", Breaks(["Title"], ["Name"], ["Name"])));', say: "no way back: Title", lines: ["no way back: Title"], hint: "The new one is happy. The old one misses Title."}
+    - {label: "first added", add: 'Console.WriteLine(Breaks(["Title"], ["Title", "Name"], ["Title", "Name"]).Count);', say: "0", lines: ["0"], hint: "Everything that both need is there."}
+    - {label: "a forgotten migration, and something removed", add: 'Console.WriteLine(string.Join(", ", Breaks(["Title", "Color"], ["Title", "Team"], ["Title"])));', say: "new needs Team, no way back: Color", lines: ["new needs Team, no way back: Color"], hint: "First the new one, then the old one."}

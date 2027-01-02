@@ -770,3 +770,33 @@ ch23-11:
 ch23-12:
   - {question: "Why did the operator continue?", options: ["She was careless", "She had misread it", "Such pauses had always been harmless"], right: 2, why: "Many meaningless messages teach people to ignore them."}
   - {question: "What does a good message contain?", options: ["What happened, how serious it is, what to do", "A number and the time of day", "The name of the programmer"], right: 0, why: "In the words of the person who is standing in front of it."}
+ch24-1:
+  - {question: "Why are small deliveries safer?", options: ["They have fewer letters in them", "If something breaks, you know what it was", "Nobody notices them"], right: 1, why: "And whoever wrote it still remembers what he was thinking."}
+  - {question: "What is the difference between delivery and deployment?", options: ["None", "Delivery is for paper", "Whether a person presses the button"], right: 2, why: "With continuous deployment, what is green goes out by itself."}
+ch24-2:
+  - {question: "What is on the computer when a job begins?", options: ["Nothing of yours", "The result of yesterday", "Your settings"], right: 0, why: "So a leftover cannot hide a mistake."}
+  - {question: "What does `permissions: contents: read` do?", options: ["It makes the code public", "The jobs may only read the code", "Nobody may read the log"], right: 1, why: "If a step is malicious, it can do less damage."}
+ch24-3:
+  - {question: "Which check comes first?", options: ["The newest one", "The longest one", "The quickest one"], right: 2, why: "Then you find out about most mistakes after a short time."}
+  - {question: "How do you find out whether a check really stops the build?", options: ["Break something on purpose", "Read its name", "Ask the boss"], right: 0, why: "A check that has never been red is only a hope."}
+ch24-4:
+  - {question: "Six steps are red or skipped. Where do you begin?", options: ["At the last one", "At the first red one", "At the longest text"], right: 1, why: "The others are usually only a consequence of it."}
+  - {question: "`main` is red, and you do not find the reason. What now?", options: ["Wait until tomorrow", "Switch off the tests", "Take the change back"], right: 2, why: "Then the others can work, and you can look for it in peace."}
+ch24-5:
+  - {question: "Why is the program built only once?", options: ["What was tested is what the users get", "Building is forbidden", "It looks better"], right: 0, why: "A second build may contain something else, and nobody has tried it out."}
+  - {question: "What is different between the trial server and the real one?", options: ["The code", "The settings", "The programming language"], right: 1, why: "The package is the same. The settings come from the environment."}
+ch24-6:
+  - {question: "Why the long number, and not `@v7`?", options: ["It is easier to read", "It is faster", "A name can be moved"], right: 2, why: "The number belongs to exactly one commit."}
+  - {question: "What is the disadvantage of exact versions?", options: ["They get old, with all their holes", "They are slow", "They cost money"], right: 0, why: "This is why a robot suggests newer ones each week."}
+ch24-7:
+  - {question: "What does *canary* mean here?", options: ["A yellow button", "First only a few users get it", "A very fast server"], right: 1, why: "If something is wrong, it hits only these few."}
+  - {question: "What can you do with a switch in the program?", options: ["Save electricity", "Avoid tests", "Deliver code without showing it"], right: 2, why: "So delivering and switching on become two decisions."}
+ch24-8:
+  - {question: "Version 2 has renamed a column. What happens if you go back?", options: ["The old version does not find it any more", "Nothing", "The column goes back, too"], right: 0, why: "The code goes back, and the database stays as it is."}
+  - {question: "What is the rule for changes to the database?", options: ["Everything at once", "First add, and take away later", "Never change anything"], right: 1, why: "So the version before always gets along with it."}
+ch24-9:
+  - {question: "Going back has worked. Why does the script still report an error?", options: ["It is an error in the script", "To annoy people", "The new version is not running"], right: 2, why: "Somebody has to find out the reason."}
+  - {question: "Why does each version keep a copy of its settings?", options: ["A wrong setting goes back, too", "To need more space", "GitHub demands it"], right: 0, why: "Otherwise, the old version would start with the new, wrong setting."}
+ch24-10:
+  - {question: "Why did nobody find anything in the source code of SolarWinds?", options: ["Nobody looked", "The file was exchanged only while building", "It was encrypted"], right: 1, why: "And then the original was put back."}
+  - {question: "What does a signature tell you?", options: ["That it is safe", "What is in it", "Who has sent it"], right: 2, why: "SolarWinds itself had signed the update with the back door."}

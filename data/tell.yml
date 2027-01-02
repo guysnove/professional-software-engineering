@@ -734,3 +734,33 @@ ch23-11:
 ch23-12:
   question: "What can we learn from “Malfunction 54”?"
   points: ["A number alone says nothing.", "Many harmless warnings make people deaf.", "Say what happened, how serious it is, what to do.", "Believe people who report something."]
+ch24-1:
+  question: "Why should you do something more often if it hurts?"
+  points: ["Then each piece is small.", "If something breaks, it was the last one.", "A machine does the steps, the same way each time.", "In the end, it is boring, and that is good."]
+ch24-2:
+  question: "Explain workflow, job, step and runner with the kitchen."
+  points: ["The workflow is the recipe.", "A job is a part of it, in a fresh kitchen.", "The runner is this kitchen.", "A step is a single action that I could do myself, too."]
+ch24-3:
+  question: "In which order should the checks run, and why?"
+  points: ["Quick ones first.", "The first red one stops the rest.", "Then I know about it while I am still thinking about it.", "Slow ones later, or at night."]
+ch24-4:
+  question: "The build is red. What do you do?"
+  points: ["Find the first red step.", "Read the end of its text.", "Repeat the command on my computer.", "If it takes long, take the change back."]
+ch24-5:
+  question: "Why “build once”, and how do you know that it is the same?"
+  points: ["What was tried out is what the users get.", "A second build may be different.", "A checksum is a fingerprint of the files.", "Only the settings are different."]
+ch24-6:
+  question: "Why exact versions, and how do you still get updates?"
+  points: ["Nothing changes by itself.", "If something is different, we changed it.", "The checksum notices if a package was exchanged.", "A robot suggests newer ones, and the tests look at them."]
+ch24-7:
+  question: "Describe two ways to put a new version in place, with an advantage of each."
+  points: ["Stop and replace: simple.", "Two stages: back at once.", "A few first: a mistake hits few.", "A switch: delivering and showing are separate."]
+ch24-8:
+  question: "Why is going back difficult with a database, and what helps?"
+  points: ["The code goes back, the data does not.", "The old version misses what was removed.", "So first add, and take away later.", "A test watches over the migrations."]
+ch24-9:
+  question: "What does the script of TaskFlow do if the new version is not healthy?"
+  points: ["It shows the reason from the log.", "It stops the new one.", "It moves the sign back, and starts the old one with its old settings.", "It still reports an error."]
+ch24-10:
+  question: "How did the back door get into the program of SolarWinds, and what helps against it?"
+  points: ["On the build server, one file was exchanged for a moment.", "The code was clean, and the signature genuine.", "Fresh computers, few rights, exact versions.", "A proof of origin, or building it twice."]

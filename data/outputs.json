@@ -103,5 +103,7 @@
  "flow": "Half of the cards took up to 3 days, and the longest one 8.\nOn average, 2.7 cards were in progress, and 0.67 were finished each day.\n2.7 / 0.67 = 4.1 days. And measured: 4.1 days for a card.\n",
  "order": "Only by value for each point:\n  Assign a task\n  Only members see it\n  Leave a team\n  Create a team\n  Overview for the lead\nAnd nothing before what it needs:\n  Create a team\n  Only members see it\n  Assign a task\n  Leave a team\n  Overview for the lead\n",
  "forecast": "On average 13.7 points: 3.4 sprints\nIn 50 of 100 futures, it is finished after at most 4 sprints\nIn 85 of 100 futures, it is finished after at most 4 sprints\nIn 95 of 100 futures, it is finished after at most 5 sprints\n",
- "links": "README.md  -> setup.md                     ok\nREADME.md  -> settings.md                  no such file\nsetup.md   -> api.md#auth                  no such heading\napi.md     -> setup.md#2-run-the-tests     ok\n"
+ "links": "README.md  -> setup.md                     ok\nREADME.md  -> settings.md                  no such file\nsetup.md   -> api.md#auth                  no such heading\napi.md     -> setup.md#2-run-the-tests     ok\n",
+ "order24": "As they came:        8.2 minutes\nFrom quick to slow:  1.6 minutes\n",
+ "checksum": "package:        34dfed334118a742398fb0c9\nonce more:      34dfed334118a742398fb0c9\none character:  b84711f983e1663839907113\n"
 }

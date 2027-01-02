@@ -1063,3 +1063,55 @@
   name: drill
   chapter: 23
   meaning: An exercise for a failure, so that you know what to do when it is real.
+- id: continuous-integration-ci
+  name: continuous integration (CI)
+  chapter: 24
+  meaning: Small changes come to the common code often, and a machine builds and tests each one.
+- id: continuous-delivery-cd
+  name: continuous delivery (CD)
+  chapter: 24
+  meaning: Each change is ready to be delivered, and a person presses the button.
+- id: workflow
+  name: workflow
+  chapter: 24
+  meaning: A recipe in a file that a build server follows.
+- id: runner
+  name: runner
+  chapter: 24
+  meaning: The fresh computer on which a job runs.
+- id: artifact
+  name: artifact
+  chapter: 24
+  meaning: Files that a job keeps for later, such as the finished package.
+- id: staging
+  name: staging
+  chapter: 24
+  meaning: A trial server that is as similar as possible to the real one.
+- id: production
+  name: production
+  chapter: 24
+  meaning: The real server with the real users.
+- id: checksum
+  name: checksum
+  chapter: 24
+  meaning: A fingerprint of files. If anything changes, it is a different one.
+- id: lock-file
+  name: lock file
+  chapter: 24
+  meaning: A list of the exact version of each package, with its checksum.
+- id: canary-release
+  name: canary release
+  chapter: 24
+  meaning: First a few users get the new version, and then all.
+- id: blue-green
+  name: blue/green
+  chapter: 24
+  meaning: The new version runs next to the old one, and then a switch is flipped.
+- id: smoke-test
+  name: smoke test
+  chapter: 24
+  meaning: A few quick questions to a version that has just been started.
+- id: provenance
+  name: provenance
+  chapter: 24
+  meaning: A signed note that says from which commit a file was built, and by whom.

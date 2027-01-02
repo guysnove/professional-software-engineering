@@ -1786,4 +1786,67 @@
       b.append(row(pick("The screen:", [["a", "as it was"], ["b", "as on the sheet"], ["c", "as it could be"]], draw)), pre, s); draw("a");
     } };
 
+  /* ---------- chapter 24 ---------- */
+  S.suspects = { at: [24, 1], title: "Who was it?", intro: "Each change breaks something with a chance of 3 percent. Choose how many you deliver at once.",
+    run(b) {
+      const out = el("p", "big"), s = say(), g = svg(420, 74, "The changes in one delivery"); const draw = n => { const p = 1 - Math.pow(0.97, n); g.clear(); for (let i = 0; i < n; i++) g.add("rect", { x: 8 + (i % 27) * 15, y: 8 + Math.floor(i / 27) * 21, width: 11, height: 15, class: "badhead" }); out.textContent = `Something breaks in ${Math.round(p * 100)} of 100 deliveries`; s.className = "say " + (n < 4 ? "ok" : n < 20 ? "" : "bad"); s.textContent = n === 1 ? "And if so, you know who it was. He still has the file open." : `And if so, there are ${n} suspects. ` + (n < 20 ? "You will find it this afternoon." : "Some of them were written weeks ago. And perhaps it takes two of them together."); };
+      b.append(range("Changes in one delivery:", 1, 80, 40, draw), g, out, s); draw(40);
+    } };
+
+  S.freshkitchen = { at: [24, 2], title: "A fresh kitchen", intro: "Choose which steps are in the recipe, and watch where the job stops.",
+    run(b) {
+      const N = ["fetch the code", "install .NET", "restore the packages", "build", "test"], M = ["The folder is empty. “There is no project here.”", "“dotnet: command not found”. At your place, it has been installed for two years.", "“The package NSubstitute was not found.”", "With --no-build, the tests find nothing to run.", "Green! But nobody has tested anything. This is the most dangerous gap: it does not hurt."], on = N.map((_, i) => i !== 1), s = say(); const draw = () => { const i = on.findIndex(x => !x); s.className = "say " + (i < 0 ? "ok" : i === 4 ? "" : "bad"); s.textContent = i < 0 ? "Green. And it was the same as for everybody else, because nothing was there before." : M[i]; };
+      b.append(...N.map((t, i) => row(check(" " + t, on[i], v => { on[i] = v; draw(); }))), s); draw();
+    } };
+
+  S.sortchecks = { at: [24, 3], title: "Put them in order", intro: "Click on the checks in the order in which they should run. How long do you wait for bad news?", tip: "The same numbers as in the program above.",
+    run(b) {
+      const C = [["browser", 6, 5], ["large tests", 2, 10], ["formatting", 0.2, 15], ["small tests", 0.3, 20], ["build", 0.5, 10]]; let d; const r = row(), o = el("p", ""), s = say(); const start = () => { d = []; draw(); }; const draw = () => { r.replaceChildren(...C.map((c, i) => [c, i]).filter(([, i]) => !d.includes(i)).map(([c, i]) => btn(`${c[0]}: ${c[1]} min`, () => { if (!d.includes(i)) d.push(i); draw(); }, "btn alt")), btn("Start again", start, "btn")); o.textContent = d.map(i => C[i][0]).join(" → "); if (d.length < 5) { s.className = "say"; s.textContent = "Choose the next one."; return; } let t = 0, a = 0, f = 0; for (const i of d) { t += C[i][1]; a += t * C[i][2]; f += C[i][2]; } const w = a / f; s.className = "say " + (w < 1.7 ? "ok" : w < 4 ? "" : "bad"); s.textContent = `On average, you wait ${w.toFixed(1)} minutes until it turns red. ` + (d.indexOf(3) < d.indexOf(4) ? "(But can the small tests run before anything has been built?)" : w < 1.7 ? "It hardly gets better." : "Could a quick one come earlier?"); };
+      b.append(r, o, s); start();
+    } };
+
+  S.readlog = { at: [24, 4], title: "Where do you click?", intro: "The build is red. Choose the step that you look at.",
+    run(b) {
+      const L = [["✓ restore", "", "It is green. Nothing to see."], ["✓ format", "", "Green, too."], ["✗ build", "ok", "“InvoiceTests.cs(41): error CS1061: Invoice has no method Total”. Somebody has renamed it. Run dotnet build at home, and repair it."], ["– test", "", "Skipped, because the build was red. There is no text at all."], ["✗ notify the team", "bad", "“No test results found.” Of course not. This is a consequence. Whoever begins here repairs the wrong thing."]], s = say(); s.textContent = "✓ green, ✗ red, – skipped";
+      b.append(...L.map(([t, c, x]) => row(btn(t, () => { s.className = "say " + c; s.textContent = x; }, "btn alt"))), s);
+    } };
+
+  S.seal = { at: [24, 5], title: "The fingerprint", intro: "This is the package, as it was tried out. Change something, if you like, and then deliver it.", tip: "A much simpler fingerprint than the real one, so that you can look at it.",
+    run(b) {
+      const fp = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, "0"); }; const T0 = "limit = 72"; const i = el("input"); i.value = T0; i.setAttribute("aria-label", "The content of the package"); const o = el("div", "cols"), s = say(); const draw = () => { const a = fp(T0), c = fp(i.value), ok = a === c; o.replaceChildren(box("", "Written down when building", P(a, "small")), box(ok ? "ok" : "bad", "Calculated on the server", P(c, "small"))); s.className = "say " + (ok ? "ok" : "bad"); s.textContent = ok ? "The same. These are the files that were tried out." : "Different. Nothing is delivered. It does not say what has changed. But that something has."; }; i.addEventListener("input", draw);
+      b.append(row(i), o, s); draw();
+    } };
+
+  S.pinned24 = { at: [24, 6], title: "Nobody has changed anything", intro: "On Monday, the build was green. During the night, something happens outside. What is it like on Tuesday?",
+    run(b) {
+      let e = "new", p = false; const s = say(); const R = { new: [["bad", "Your build takes the new version by itself. It behaves a little differently, a test is red, and you look for the mistake in your own code."], ["ok", "Green, as yesterday. On Friday, the robot suggests the new one. The test is red in **its** pull request, and there, you know why."]], evil: [["bad", "The name v4 now points to something else. Your build runs it, with your keys."], ["ok", "The number still points to the old commit. Nothing happens."]], hole: [["ok", "Your build takes the repaired version by itself. Lucky this time."], ["", "You still have the old one. This is the price. The build says so (20.8), and the robot suggests the repair. Take it today."]] }; const draw = () => { const [c, t] = R[e][p ? 1 : 0]; s.className = "say " + c; s.textContent = t.replace(/\*/g, ""); };
+      b.append(row(pick("Outside:", [["new", "a package gets a new version"], ["evil", "somebody moves the name of an action"], ["hole", "a hole is found and repaired"]], v => { e = v; draw(); })), row(check(" Exact versions are written down", false, v => { p = v; draw(); })), s); draw();
+    } };
+
+  S.canary = { at: [24, 7], title: "How many does it hit?", intro: "10,000 users, and the new version has a serious mistake. You notice it after 5 minutes. Choose how you deliver.",
+    run(b) {
+      const W = { all: ["everybody at once", 10000, 10, "Everybody was affected, and now you have to build and deliver the old one again."], blue: ["two stages", 10000, 0, "Everybody was affected, but the switch is back at once."], can: ["first 1 percent", 100, 0, "100 people were affected. The others never find out that there was anything."], flag: ["a switch, and first only your own team", 5, 0, "You have annoyed only yourselves."] }, out = el("p", "big"), s = say(), g = svg(420, 50, "How many users were affected"); const draw = k => { const [, n, m, t] = W[k]; g.clear(); g.add("rect", { x: 10, y: 14, width: 400, height: 22, class: "axis", fill: "none" }); g.add("rect", { x: 10, y: 14, width: Math.max(2, 400 * n / 10000), height: 22, class: "badhead" }); out.textContent = `${n.toLocaleString("en-US")} people, for ${5 + m} minutes`; s.className = "say " + (n < 1000 ? "ok" : m ? "bad" : ""); s.textContent = t; };
+      b.append(row(pick("Deliver to", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), g, out, s); draw("all");
+    } };
+
+  S.fourbridge = { at: [24, 8], title: "From Title to Name", intro: "Go forward step by step. At each point, something may go wrong. Can you go back?",
+    run(b) {
+      const F = { one: [["Title", "the program uses Title"], ["Name", "the migration has renamed it"]], four: [["Title", "the program uses Title"], ["Title, Name", "writes both, reads Title"], ["Title, Name", "writes both, reads Name"], ["Title, Name", "uses only Name"], ["Name", "Title has been removed"]] }, U = { one: [["Title"], ["Name"]], four: [["Title"], ["Title", "Name"], ["Title", "Name"], ["Name"], ["Name"]] }; let w = "one", i = 0; const o = el("div", "cols"), s = say(), r = row(); const draw = m => { const [c, p] = F[w][i]; o.replaceChildren(box("", "Columns", P(c, "small")), box("", "The program", P(p, "small"))); r.replaceChildren(...(i < F[w].length - 1 ? [btn("Deliver the next one", () => { i++; draw(); }, "btn")] : []), ...(i > 0 ? [btn("Something is wrong: back!", back, "btn alt")] : [])); s.className = "say " + (m ? m[0] : ""); s.textContent = m ? m[1] : i === 0 ? "This is running at the moment." : i === F[w].length - 1 ? "You have arrived. And now imagine that somebody reports an error." : "It is running."; }; const back = () => { const cols = F[w][i][0].split(", "), miss = U[w][i - 1].filter(x => !cols.includes(x)); if (miss.length) return draw(["bad", `The version before is running again, and looks for ${miss[0]}. “no such column”. Now nothing works any more.`]); i--; draw(["ok", "The version before is running again. It finds all columns that it needs."]); F[w] = F[w]; };
+      b.append(row(pick("How?", [["one", "in one step"], ["four", "in four steps"]], v => { w = v; i = 0; draw(); })), o, r, s); draw();
+    } };
+
+  S.deliver = { at: [24, 9], title: "Deliver it", intro: "Version 1.1.0 is running. Choose what is wrong with 1.2.0, and deliver it.",
+    run(b) {
+      const W = { no: ["nothing", ["copy the files", "stop 1.1.0", "start 1.2.0", "healthy after 1 second", "five questions: all ok"], "ok", "1.2.0 is running. The build is green."], set: ["a wrong setting", ["copy the files", "stop 1.1.0", "start 1.2.0", "the process has ended", "start 1.1.0, with its own settings", "healthy"], "", "1.1.0 is running again. The build is red, so that somebody looks at it."], css: ["the styles are missing", ["copy the files", "stop 1.1.0", "start 1.2.0", "healthy after 1 second", "five questions: the styles are NOT there"], "bad", "Here, the script stops and reports it, but 1.2.0 is running: the questions come after deploy.sh. Would you go back in this case, too? Think about where you would build it in."] }, o = el("div", "pipe"), s = say(); const draw = k => { o.replaceChildren(...W[k][1].map((t, i) => el("span", "step" + (i === W[k][1].length - 1 ? " hot" : ""), t))); s.className = "say " + W[k][2]; s.textContent = W[k][3]; };
+      b.append(row(pick("Wrong with it:", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("no");
+    } };
+
+  S.oven = { at: [24, 10], title: "Who would have noticed it?", intro: "While building, a file is exchanged for a moment. Which of these would have found it?",
+    run: sorter([["y", "Would have"], ["n", "Would not"]], [
+      ["A review of each change to the code", "n", "The code was clean. Nothing was changed there.", { y: "What does the reviewer get to see?" }],
+      ["The signature of the manufacturer", "n", "It was genuine. It was put on afterward.", { y: "It says who sent it, and not what is in it." }],
+      ["Building the same code again in another place, and comparing the results", "y", "The two would not have been the same. This is how you find out.", { n: "In the other place, nobody would have exchanged anything." }],
+      ["More tests for the functions of the program", "n", "Everything worked. The back door kept quiet.", { y: "A back door does not make any test red." }],
+      ["A fresh computer for each build", "y", "It would not have found it, but the helper would have been gone each time.", { n: "Where would it have been waiting?" }]]) };
+
 })();

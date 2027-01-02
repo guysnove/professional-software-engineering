@@ -307,3 +307,13 @@ IsOnThePageAboutSettings
 GetTaskById
 dta
 cron
+SolarWinds
+workflow
+checksum
+CrowdStrike
+SecurityWeek
+malware
+CISA
+YAML
+USD
+dotnet
