@@ -569,3 +569,33 @@ ch18-10:
 ch18-11:
   question: "What does the mirror of Hubble have to do with your tests?"
   points: ["The instrument contained the mistake.", "Two other measurements had shown it.", "They were set aside.", "A test of the whole was missing."]
+ch19-1:
+  question: "Explain the three steps with the carpenter and his stick."
+  points: ["The stick is the test, and it comes first.", "Red: nothing fits yet.", "Green: the simplest thing that fits.", "Then make it nicer, and check again and again."]
+ch19-2:
+  question: "Why do you write a list before the first line of code?"
+  points: ["I think about the edges and questions early.", "I can do one thing at a time.", "New ideas go onto the list.", "When it is empty, I am finished."]
+ch19-3:
+  question: "What are the three ways to green, and when do you use which?"
+  points: ["Pretend: give back what the test wants.", "A second example forces the rule.", "Just write it, if it is small and clear.", "If it is not green at once, take a smaller step."]
+ch19-4:
+  question: "When would you work test-first, and when not?"
+  points: ["Rules with clear examples.", "Each repaired mistake.", "Not for the look of a page.", "If I do not know what I want: a spike first."]
+ch19-5:
+  question: "How would you find out whether the quality of a program is getting better?"
+  points: ["How many mistakes do users find?", "Early signs: coverage, mutants, unreliable tests.", "Numbers are questions.", "As a goal, they lose their meaning."]
+ch19-6:
+  question: "Explain mutation testing with the night watchman."
+  points: ["Somebody climbs over the fence on purpose.", "A small mistake in a copy of the code.", "Red: the tests are awake.", "Green: a gap, or a change that nobody can notice."]
+ch19-7:
+  question: "What makes a good gate?"
+  points: ["It is automatic, quick and reliable.", "It is about something that matters.", "It has really been closed once.", "It does not replace a person who reads."]
+ch19-8:
+  question: "How did the rule for the priorities come into being?"
+  points: ["A list of six examples.", "One round after the other.", "The fourth example showed the forgotten finished tasks.", "While tidying up, we used a rule that existed already."]
+ch19-9:
+  question: "What did the mistakes on purpose show in TaskFlow?"
+  points: ["45 of 56 were noticed.", "The filter by project had no small test.", "An error could have become a warning.", "The file written test-first had no survivor."]
+ch19-10:
+  question: "What do you learn from the forty seconds of Ariane 5?"
+  points: ["Code is tested for its old conditions.", "Nobody had tried out the new flight path.", "The calculation was not needed any more.", "The reason was not written down."]

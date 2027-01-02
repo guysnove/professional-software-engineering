@@ -2021,3 +2021,83 @@ how-many-tests:
     - {label: "1 in 100, and at most 5 percent red runs", add: 'Console.WriteLine(MaxTests(0.01, 0.05));', say: "only 5 tests", num: [5], hint: "0.99 to the power of 5 is 0.951, and to the power of 6 it is 0.941."}
     - {label: "1 in 1,000, and at most 5 percent", add: 'Console.WriteLine(MaxTests(0.001, 0.05));', say: "51 tests", num: [51], hint: "Ten times better tests, ten times as many."}
     - {label: "1 in 100, and at most half a percent", add: 'Console.WriteLine(MaxTests(0.01, 0.005));', say: "not a single one", num: [0], hint: "Even one test would be too many. Check before you count it."}
+parking-fee:
+  chapter: 19
+  title: The garage, round by round
+  task: "The first 30 minutes are free. After that, each started hour costs 2, counted from the beginning, and it is at most 12. Begin with the silly answer `0`, and make one test after the other green."
+  start: |
+    static int Fee(int minutes)
+    {
+        return 0;
+    }
+
+    Console.WriteLine(Fee(30));
+  hints:
+    - "Round 2: if it is more than 30 minutes, give back 2. Is this enough for the next test?"
+    - "Started hours: `(minutes + 59) / 60`. And at the end, `Math.Min(…, 12)`."
+  solution: 19/ParkingFee
+  tests:
+    - {label: "round 1: the first half hour", add: 'Console.WriteLine($"{Fee(0)} {Fee(30)}");', say: "0 0", lines: ["0 0"], hint: "Exactly 30 minutes are still free."}
+    - {label: "round 2: one minute more", add: 'Console.WriteLine($"{Fee(31)} {Fee(60)}");', say: "2 2", lines: ["2 2"], hint: "A full hour is one hour, and not two."}
+    - {label: "round 3: started hours", add: 'Console.WriteLine($"{Fee(61)} {Fee(121)}");', say: "4 6", lines: ["4 6"], hint: "Divide whole numbers, and round up: (minutes + 59) / 60."}
+    - {label: "round 4: the whole day", add: 'Console.WriteLine($"{Fee(360)} {Fee(361)} {Fee(1400)}");', say: "12 12 12", lines: ["12 12 12"], hint: "Math.Min(…, 12)"}
+raise-level:
+  chapter: 19
+  title: One level higher
+  task: "Write the rule of TaskFlow yourself. `dueIn` is the number of days until the date (`null`: no date, negative: overdue). Overdue tasks are `High`. Due in 0 or 1 day: one level higher (`Low`, `Medium`, `High`). Finished tasks, and all others, stay as chosen."
+  start: |
+    static string Level(string chosen, int? dueIn, bool done)
+    {
+        return chosen;
+    }
+
+    Console.WriteLine(Level("Low", 0, false));
+  hints:
+    - "First the cases in which nothing happens: `if (done || dueIn is null || dueIn > 1) return chosen;`"
+    - "After that, it is overdue, or due today or tomorrow. What is left for `Low`, and what for the others?"
+  solution: 19/Level
+  tests:
+    - {label: "round 1: without a date", add: 'Console.WriteLine($"{Level("Low", null, false)} {Level("High", null, false)}");', say: "as chosen", lines: ["Low High"], hint: "Nothing changes."}
+    - {label: "round 2: overdue", add: 'Console.WriteLine($"{Level("Low", -1, false)} {Level("Medium", -30, false)}");', say: "High, twice", lines: ["High High"], hint: "A negative number means overdue."}
+    - {label: "round 3: today, tomorrow, and the day after", add: 'Console.WriteLine($"{Level("Low", 0, false)} {Level("Medium", 1, false)} {Level("High", 1, false)} {Level("Low", 2, false)}");', say: "Medium High High Low", lines: ["Medium High High Low"], hint: "Two days are still far away. And nothing is above High."}
+    - {label: "round 4: finished", add: 'Console.WriteLine($"{Level("Low", -3, true)} {Level("Low", 0, true)}");', say: "as chosen", lines: ["Low Low"], hint: "Look at `done` first."}
+kill-them:
+  chapter: 19
+  title: Let no one get through
+  task: "In a quiz, each right answer gives 2 points, and each wrong one takes 1 away. The result is never below 0 and never above 10. `AllFine` tries some cases, and gives back `true` only if all are right. Choose cases that notice each of the six mutants."
+  start: |
+    static bool AllFine(Func<int, int, int> points)
+    {
+        return points(5, 0) == 10;
+    }
+
+    Console.WriteLine(AllFine((right, wrong) => Math.Clamp(right * 2 - wrong, 0, 10)));
+  hints:
+    - "You need a normal case with wrong answers (3 right, 2 wrong: 4), one that would be below 0, and one that would be above 10."
+    - "Is there a mutant that gives 10 for (5, 0), too? `(5, 1)` gives 9."
+  solution: 19/Kill
+  tests:
+    - {label: "the right program", add: 'Console.WriteLine(AllFine((r, w) => Math.Clamp(r * 2 - w, 0, 10)));', say: "passes: True", lines: ["True"], hint: "One of your expected numbers is wrong."}
+    - {label: "`-` became `+`, and the wrong answers are forgotten", add: 'Console.WriteLine($"{AllFine((r, w) => Math.Clamp(r * 2 + w, 0, 10))} {AllFine((r, w) => Math.Clamp(r * 2, 0, 10))}");', say: "both are noticed", lines: ["False False"], hint: "Test a case with wrong answers, whose result is between 0 and 10."}
+    - {label: "no lower limit, no upper limit", add: 'Console.WriteLine($"{AllFine((r, w) => Math.Min(r * 2 - w, 10))} {AllFine((r, w) => Math.Max(r * 2 - w, 0))}");', say: "both are noticed", lines: ["False False"], hint: "One case with many wrong answers, and one with many right ones."}
+    - {label: "the limits are 1 and 9", add: 'Console.WriteLine($"{AllFine((r, w) => Math.Clamp(r * 2 - w, 1, 10))} {AllFine((r, w) => Math.Clamp(r * 2 - w, 0, 9))}");', say: "both are noticed", lines: ["False False"], hint: "You need results of exactly 0 and exactly 10."}
+build-a-gate:
+  chapter: 19
+  title: Build a gate
+  task: "`Passes` decides whether a change may go through: `ran` of `all` lines ran, and it must be at least `floor` percent. Exactly the floor is enough. A project without any lines passes. Do not round: 74.9 percent is less than 75."
+  start: |
+    static bool Passes(int ran, int all, int floor)
+    {
+        return ran / all * 100 >= floor;
+    }
+
+    Console.WriteLine(Passes(75, 100, 75));
+  hints:
+    - "Dividing whole numbers cuts off everything after the point: 75 / 100 is 0. Multiply first."
+    - "`100L * ran >= (long)floor * all` needs no division at all. And look at `all == 0` first."
+  solution: 19/Gate
+  tests:
+    - {label: "above, and exactly at the floor", add: 'Console.WriteLine($"{Passes(80, 100, 75)} {Passes(3, 4, 75)}");', say: "True True", lines: ["True True"], hint: "75 / 100 is 0 for whole numbers."}
+    - {label: "just below", add: 'Console.WriteLine($"{Passes(749, 1000, 75)} {Passes(2, 3, 67)}");', say: "False False", lines: ["False False"], hint: "Do not round. Two of three are 66.67 percent."}
+    - {label: "nothing to test", add: 'Console.WriteLine(Passes(0, 0, 75));', say: "passes, and does not crash", lines: ["True"], hint: "Ask about `all == 0` before you divide."}
+    - {label: "a very large project", add: 'Console.WriteLine(Passes(30_000_000, 40_000_000, 75));', say: "True", lines: ["True"], hint: "100 times 30 million does not fit into an int. Calculate with long."}

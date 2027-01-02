@@ -99,3 +99,6 @@ twodoors: {run: 18/TwoDoors}
 twostores: {run: 18/TwoStores}
 shared: {run: 18/Shared}
 nowandthen: {run: 18/NowAndThen}
+parking: {run: 19/Parking}
+mutants: {run: 19/Mutants}
+rocket: {run: 19/Rocket}

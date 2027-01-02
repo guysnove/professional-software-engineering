@@ -605,3 +605,33 @@ ch18-10:
 ch18-11:
   - {question: "Why was the mirror polished into the wrong shape?", options: ["The measuring instrument itself was wrong", "Nobody had measured", "The glass was too thin"], right: 0, why: "It was polished until the wrong instrument was content."}
   - {question: "Two measurements disagree. What is right?", options: ["Take the more exact one", "Find out which one is wrong", "Take the average"], right: 1, why: "“More exact” does not mean “right”. Hubble has shown it."}
+ch19-1:
+  - {question: "What is the right order?", options: ["Green, red, tidy up", "Red, green, tidy up", "Tidy up, green, red"], right: 1, why: "First the test that fails, then the simplest code, and then the better one."}
+  - {question: "Something is red. May you tidy up now?", options: ["Yes, at any time", "Yes, if it is quick", "No, first it must be green"], right: 2, why: "Otherwise, you do not know whether the red comes from tidying up."}
+ch19-2:
+  - {question: "While you are working on one example, you think of another one. What do you do?", options: ["Write it on the list and go on", "Do it at once", "Forget it"], right: 0, why: "One thing at a time. The list does not forget it."}
+  - {question: "With which example do you begin?", options: ["With the most difficult one", "With the simplest one", "With all at once"], right: 1, why: "It shows first whether everything is connected."}
+ch19-3:
+  - {question: "A new test is green at once. What does this mean?", options: ["You are finished with the whole list", "The computer is quick", "You do not know yet"], right: 2, why: "Either the code can do it already, or the test checks nothing. Find out which."}
+  - {question: "When is the silly answer `return 0;` no longer enough?", options: ["When a second example needs another result", "When it is ugly", "After an hour"], right: 0, why: "Two points make a line, and force you to write the real rule."}
+ch19-4:
+  - {question: "You do not know yet how the thing should work. What helps?", options: ["Many tests", "A quick trial that you throw away", "Waiting"], right: 1, why: "You learn from it what you need. Then you begin properly."}
+  - {question: "What seems to help most, according to the study from 2016?", options: ["Long tests", "Writing the test on paper", "Small, even steps"], right: 2, why: "The order itself hardly made a difference."}
+ch19-5:
+  - {question: "Which number is the most important one?", options: ["Mistakes found by users", "Lines of code", "Number of tests"], right: 0, why: "It shows what has slipped through all the nets."}
+  - {question: "What happens if a number becomes a goal?", options: ["The software gets better", "The number gets better", "Nothing"], right: 1, why: "People find the shortest way to the number."}
+ch19-6:
+  - {question: "A mutant has survived. What does this mean?", options: ["The program is right", "The computer was too slow", "No test noticed the mistake"], right: 2, why: "Perhaps a test is missing. Or the change makes no difference."}
+  - {question: "Coverage is 100 percent. Can mutants survive?", options: ["Yes", "No", "Only on Mondays"], right: 0, why: "All lines ran, but perhaps nobody looked at the results."}
+ch19-7:
+  - {question: "What makes a gate useless?", options: ["It is quick", "It is red for no reason now and then", "It is automatic"], right: 1, why: "Then people learn to get around it, also when it is right."}
+  - {question: "Today, coverage is 79 percent. Why is the floor at 75?", options: ["75 is the best value", "Somebody has miscalculated", "It should only stop a clear decline"], right: 2, why: "It is a floor, and not a goal."}
+ch19-8:
+  - {question: "Why was the finished task raised at first?", options: ["The quick rule never asked whether it is done", "The date was wrong", "The test was wrong"], right: 0, why: "The fourth example on the list showed it."}
+  - {question: "Why did the old test with 240 pages stay green, although the order had changed?", options: ["It was switched off", "Its data did not contain such a case", "It is red only at night"], right: 1, why: "A test protects only what occurs in its data."}
+ch19-9:
+  - {question: "“A user could click the error away.” Which survivor showed this danger?", options: ["A changed name", "A longer pause", "`IsWarning` became `true`"], right: 2, why: "The error would have turned into a warning, and no small test noticed it."}
+  - {question: "Which survivor do you leave alone?", options: ["One that changes nothing for anybody", "One in a rule about money", "One in the filter"], right: 0, why: "No test can notice something that makes no difference."}
+ch19-10:
+  - {question: "Why did the program work for years, and not in Ariane 5?", options: ["It had been changed", "The conditions were different", "The computer was older"], right: 1, why: "The new rocket was faster, and the number became too large."}
+  - {question: "Why did the spare computer not help?", options: ["It was switched off", "Nobody had installed it", "It ran the same program"], right: 2, why: "So it made the same mistake at the same time."}

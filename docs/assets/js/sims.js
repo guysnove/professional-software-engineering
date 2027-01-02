@@ -1428,4 +1428,68 @@
       b.append(o, row(pick("You:", Object.entries(A).map(([k, x]) => [k, x[0]]), draw)), s); draw("main");
     } };
 
+  /* ---------- chapter 19 ---------- */
+  S.circle = { at: [19, 1], title: "Where are you?", intro: "You are in the middle of a round. What is the next step?",
+    run: sorter([["r", "Write a test"], ["g", "Write code"], ["t", "Tidy up"]], [
+      ["Everything is green. The code has two equal lines.", "t", "Now is the moment: with a net.", { r: "First remove the two equal lines. Otherwise, there will soon be four.", g: "Nothing is red. For what would you write code?" }],
+      ["A new test is red, for the right reason.", "g", "The simplest code that makes it green.", { r: "One red test is enough.", t: "Not while something is red." }],
+      ["Everything is green and tidy. The list still has two examples.", "r", "Take the simpler one of the two.", { g: "Without a red test, you do not know what is missing.", t: "It is tidy already." }],
+      ["Everything is green. You have an idea for something that nobody has asked for.", "r", "Put it on the list. And ask whether somebody needs it. If so, it begins with a test, too.", { g: "Then there is code without a test, and without a reason.", t: "A new ability is no tidying up." }]]) };
+
+  S.kata = { at: [19, 2], title: "The garage grows", intro: "Move the slider through the rounds. Each one begins with a red test.",
+    run(b) {
+      const R = [["30 minutes cost 0", "return 0;", "Silly, and right. It is all that the list has asked for so far."], ["31 minutes cost 2", "return minutes <= 30 ? 0 : 2;", "The second example forces a decision."], ["121 minutes cost 6", "return minutes <= 30 ? 0 : (minutes + 59) / 60 * 2;", "“Started” means: round up. This was a small jump."], ["60 minutes cost 2", "(nothing to do)", "Green at once! Is the test asleep? We write + 60 for a moment: red. Fine, it is awake."], ["10 hours cost 12", "return minutes <= 30 ? 0 : Math.Min((minutes + 59) / 60 * 2, 12);", "One more wrapping."], ["tidy up", "if (minutes <= Free) return 0;\nreturn Math.Min(StartedHours(minutes) * PerHour, PerDay);", "The numbers get names. No test was changed."]], pre = el("pre"), l = el("div", "pipe"), s = say(); const draw = v => { l.replaceChildren(...R.slice(0, 5).map(([t], i) => el("span", "step" + (i <= v ? " hot" : ""), t + (i < v || v === 5 ? ": green" : i === v ? ": red, then green" : ": still on the list")))); pre.textContent = R[v][1]; s.textContent = R[v][2]; };
+      b.append(range("Round:", 0, 5, 0, draw, v => String(v + 1)), l, pre, s); draw(0);
+    } };
+
+  S.stones = { at: [19, 3], title: "How big are your steps?", intro: "Choose how many lines you write before you run the tests, and how often you make a mistake.", tip: "A simple model: looking for a mistake takes half a minute for each line that is under suspicion.",
+    run(b) {
+      let n = 30, m = 5; const s = say(), out = el("p", "big"); const draw = () => { const wrong = 300 * m / 100, runs = 300 / n, find = wrong * n * 0.5, run = runs * 0.1; out.textContent = `300 lines: ${Math.round(run)} ${Math.round(run) === 1 ? "minute" : "minutes"} of running, ${Math.round(find)} ${Math.round(find) === 1 ? "minute" : "minutes"} of searching`; s.className = "say " + (n <= 10 ? "ok" : n > 40 ? "bad" : ""); s.textContent = n <= 10 ? "If something is red, you look at the last few lines, and see it." : n > 40 ? "If something is red, it may be anywhere. And often, it is two mistakes at once." : "In between. If you get stuck, take smaller steps."; };
+      b.append(range("Lines between two runs:", 2, 100, 30, v => { n = v; draw(); }), range("Mistakes in 100 lines:", 1, 10, 5, v => { m = v; draw(); }), out, s); draw();
+    } };
+
+  S.fits = { at: [19, 4], title: "Test-first, or not?", intro: "What would you do?",
+    run: sorter([["t", "Test first"], ["s", "Try it out first"], ["l", "Just look at it"]], [
+      ["When does a library card expire? The rule is written down.", "t", "A clear rule with edges. It hardly gets better than this.", { s: "What would you want to find out? The rule is known.", l: "You would have to wait until a card expires." }],
+      ["Can this strange old file format be read at all?", "s", "Nobody knows it yet. Try it out, learn, and throw it away.", { t: "What should you expect? You do not know it yet.", l: "There is nothing to look at yet." }],
+      ["The logo should be a little farther to the left.", "l", "Your eyes are the best tool here.", { t: "A test for three pixels helps nobody.", s: "There is not much to find out." }],
+      ["A customer reports: in February, the bill is wrong.", "t", "First a test with February that is red. Then repair it.", { s: "You know what should come out.", l: "You would look at it once, and next February, it might be back." }]]) };
+
+  S.scoreboard = { at: [19, 5], title: "Reach the number!", intro: "You are a programmer, and your boss measures you by one number. What is the easiest way to reach it?",
+    run(b) {
+      const N = { cov: ["90 percent coverage", "Call each method once, and check nothing.", "Mistakes found by users: the same as before."], bugs: ["few entries in the list of mistakes", "Do not write them down. “This is not a mistake, it is a wish.”", "The list is short, and the users are angry."], lines: ["many lines of code", "Copy in place of reusing.", "Each change now has to be made in five places."], tests: ["20 tests a week", "`Assert.Equal(4, 2 + 2);`", "The run takes longer, and nobody is any safer."], none: ["“How many mistakes did users find, and why?”", "There is no trick. You would have to make fewer mistakes, and talk about the causes.", "A question, and no goal. So it stays useful."] }, s = say(), q = el("p"); const draw = k => { q.textContent = "The easiest way: " + N[k][1]; s.className = "say " + (k === "none" ? "ok" : "bad"); s.textContent = N[k][2]; };
+      b.append(row(pick("The number:", Object.entries(N).map(([k, x]) => [k, x[0]]), draw)), q, s); draw("cov");
+    } };
+
+  S.watchman = { at: [19, 6], title: "Climb over the fence", intro: "The garage: up to 30 minutes free, then 2 for each started hour, at most 12. Choose the minutes that your tests try, and see who gets through.",
+    run(b) {
+      const F = m => m <= 30 ? 0 : Math.min(Math.floor((m + 59) / 60) * 2, 12), M = [["<= became <", m => m < 30 ? 0 : Math.min(Math.floor((m + 59) / 60) * 2, 12)], ["30 became 31", m => m <= 31 ? 0 : Math.min(Math.floor((m + 59) / 60) * 2, 12)], ["59 became 60", m => m <= 30 ? 0 : Math.min(Math.floor((m + 60) / 60) * 2, 12)], ["Min became Max", m => m <= 30 ? 0 : Math.max(Math.floor((m + 59) / 60) * 2, 12)], ["12 became 13", m => m <= 30 ? 0 : Math.min(Math.floor((m + 59) / 60) * 2, 13)]], on = { 10: true, 30: false, 31: false, 60: false, 121: false, 600: true }, o = el("div", "pipe"), s = say(); const draw = () => { const T = Object.keys(on).filter(k => on[k]).map(Number), L = M.map(([n, f]) => [n, T.some(m => f(m) !== F(m))]); o.replaceChildren(...L.map(([n, c]) => el("span", "step" + (c ? " hot" : ""), `${n}: ${c ? "noticed" : "got through"}`))); const k = L.filter(x => x[1]).length, cov = T.some(m => m <= 30) && T.some(m => m > 30); s.className = "say " + (k === 5 ? "ok" : "bad"); s.textContent = `${k} of 5 noticed. Coverage: ${cov ? "every line ran" : "not every line ran"}.${k === 5 ? ` With ${plural(T.length, "test")}. Can you do it with fewer?` : ""}`; };
+      b.append(...Object.keys(on).map(k => row(check(` ${k} minutes`, on[k], v => { on[k] = v; draw(); }))), o, s); draw();
+    } };
+
+  S.heightbar = { at: [19, 7], title: "How high do you hang the bar?", intro: "The coverage changes a little with each change. Today it is 79 percent. Choose the floor, and see ten changes.", tip: "The ten changes are invented.",
+    run(b) {
+      const C = [79, 78, 80, 79, 77, 79, 81, 78, 61, 79], g = svg(420, 130, "Coverage after ten changes, and the floor"), s = say(); const draw = f => { g.clear(); C.forEach((c, i) => g.add("rect", { x: 30 + i * 38, y: 110 - c, width: 28, height: c, class: c < f ? "badhead" : "stale" })); g.add("line", { x1: 24, x2: 414, y1: 110 - f, y2: 110 - f, class: "l2" }); g.add("text", { x: 30, y: 126, class: "soft" }, "change 1"); g.add("text", { x: 404, y: 126, "text-anchor": "end", class: "soft" }, "change 10"); const n = C.filter(c => c < f).length; s.className = "say " + (f > 61 && f <= 77 ? "ok" : "bad"); s.textContent = f <= 61 ? "Number 9 goes through: a large rule without a single test. The floor is too low to stop anybody." : f <= 77 ? "Only number 9 is stopped. This is exactly what it is for." : `${plural(n, "change")} of 10 ${n === 1 ? "is" : "are"} stopped, most of them for nothing. Soon, somebody writes tests that check nothing, only to get through.`; };
+      b.append(range("The floor:", 50, 90, 75, draw, v => v + "%"), g, s); draw(75);
+    } };
+
+  S.rounds = { at: [19, 8], title: "Which examples are on your list?", intro: "Two versions of the rule. Switch on examples, and see which version passes.",
+    run(b) {
+      const q = (c, d, done) => d !== null && d < 0 && !done ? "High" : d === 0 || d === 1 ? (c === "Low" ? "Medium" : "High") : c, r = (c, d, done) => done || d === null || d > 1 ? c : d < 0 || c !== "Low" ? "High" : "Medium", E = [["low, without a date", "Low", null, false, "Low"], ["low, overdue", "Low", -1, false, "High"], ["low, due today", "Low", 0, false, "Medium"], ["low, in two days", "Low", 2, false, "Low"], ["low, due today, finished", "Low", 0, true, "Low"]], on = [true, true, true, true, false], o = el("div", "cols"), s = say(); const draw = () => { const A = E.filter((e, i) => on[i]), f = fn => A.filter(e => fn(e[1], e[2], e[3]) !== e[4]), Q = f(q), R = f(r); o.replaceChildren(box(Q.length ? "bad" : "ok", "The quick version", ...A.map(e => P(`${e[0]}: ${q(e[1], e[2], e[3])}`, "small")), P(Q.length ? "RED" : "green")), box(R.length ? "bad" : "ok", "The version from the lesson", ...A.map(e => P(`${e[0]}: ${r(e[1], e[2], e[3])}`, "small")), P(R.length ? "RED" : "green"))); s.className = "say " + (Q.length ? "ok" : "bad"); s.textContent = Q.length ? "The example with the finished task tells the two apart." : "Both are green. You would not notice any difference, and would deliver the quick one."; };
+      b.append(...E.map((e, i) => row(check(` ${e[0]}: expects ${e[4]}`, on[i], v => { on[i] = v; draw(); }))), o, s); draw();
+    } };
+
+  S.survivors = { at: [19, 9], title: "Is a test missing?", intro: "These mistakes have survived. Decide for each one.",
+    run: sorter([["t", "Write a test"], ["n", "Leave it alone"]], [
+      ["“due < today” became “due <= today” in the rule for overdue tasks.", "t", "A user would notice it: today’s tasks would be red.", { n: "Somebody gets an alarm for a task that still has time until the evening." }],
+      ["In “High 0, Medium 1, all others 2”, the 2 became 3.", "n", "Only the order counts, and it is the same. No test can notice it.", { t: "What should this test look at? The list is exactly the same." }],
+      ["The text of an entry in the log has changed.", "n", "It is for people, and it may change. Unless a program reads it.", { t: "Then the test is red at each better wording." }],
+      ["In “project is none OR project is this one”, the OR became AND.", "t", "The filter shows nothing at all any more. Somebody would notice this within a minute.", { n: "Try it out in your head: all lists are empty." }]]) };
+
+  S.launch = { at: [19, 10], title: "Will it fit?", intro: "A number with 16 bits ends at 32,767. Choose the rocket, and how fast it gets.", tip: "The values are an example, and not the real ones.",
+    run(b) {
+      let v = 20, p = "off"; const g = svg(420, 70, "The value and the largest number that fits"), s = say(); const draw = () => { const x = v * 1000, ok = x <= 32767; g.clear(); g.add("rect", { x: 10, y: 20, width: x / 60000 * 400, height: 24, class: ok ? "stale" : "badhead" }); g.add("line", { x1: 10 + 32767 / 60000 * 400, x2: 10 + 32767 / 60000 * 400, y1: 8, y2: 52, class: "l2" }); g.add("text", { x: 10 + 32767 / 60000 * 400, y: 66, "text-anchor": "middle", class: "bold" }, "32,767"); s.className = "say " + (ok || p !== "off" ? "ok" : "bad"); s.textContent = ok ? `${x.toLocaleString("en-US")} fits. As long as no rocket is faster, nobody notices anything, for years.` : p === "off" ? "It does not fit. Both computers switch themselves off, for a calculation that nobody needs any more." : p === "cap" ? "It does not fit. The program takes the largest possible value, writes it down, and flies on." : "The test on the ground is red. Nobody has to fly for it."; };
+      b.append(range("The value:", 5, 55, 20, x => { v = x; draw(); }, x => (x * 1000).toLocaleString("en-US")), row(pick("If it does not fit:", [["off", "the computer switches off"], ["cap", "take the largest value and go on"], ["test", "a test with the new flight path exists"]], x => { p = x; draw(); })), g, s); draw();
+    } };
+
 })();

@@ -55,6 +55,7 @@ Other comments, such as “Chapter 25”, mean the chapters of the first book.
 | [16](chapters/ch16/10-the-click-of-four-seconds.md) | E-mails go out in the background, with a time limit, and background jobs can be stopped | 157 | [taskflow-ch16](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch16) |
 | [17](chapters/ch17/10-a-test-finds-a-mistake.md) | Small tests for rules that had none, a tool for coverage, and a mistake that they found | 180 | [taskflow-ch17](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch17) |
 | [18](chapters/ch18/9-the-journey-of-a-task.md) | Tests from the request to the database, one with a real browser, and two repaired mistakes | 189 | [taskflow-ch18](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch18) |
+| [19](chapters/ch19/8-priorities-test-first.md) | Priorities that rise when a date comes closer, written test-first, and a tool that tests the tests | 211 | [taskflow-ch19](https://github.com/guysnove/professional-software-engineering/tree/main/code/taskflow-ch19) |
 
 New lines in the code have a comment such as “Book 2, chapter 2”.
 

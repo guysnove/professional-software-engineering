@@ -252,3 +252,15 @@ screenshots
 webapplicationfactory
 isnullorwhitespace
 guid
+tdd
+ariane
+kourou
+kata
+nachiappan
+nagappan
+davide
+fucci
+iso
+iec
+int
+lions

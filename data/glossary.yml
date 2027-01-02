@@ -879,3 +879,27 @@
   name: locator
   chapter: 18
   meaning: A description with which a test finds something in a page, such as its label.
+- id: test-driven-development
+  name: test-driven development
+  chapter: 19
+  meaning: Writing the test first, then the simplest code for it, and then tidying up.
+- id: kata
+  name: kata
+  chapter: 19
+  meaning: A small exercise that you repeat in order to practice a way of working.
+- id: spike
+  name: spike
+  chapter: 19
+  meaning: A quick trial without tests, from which you learn something and which you then throw away.
+- id: mutation-testing
+  name: mutation testing
+  chapter: 19
+  meaning: Making small mistakes in the code on purpose to see whether the tests notice them.
+- id: quality-gate
+  name: quality gate
+  chapter: 19
+  meaning: An automatic check that stops a change if something is wrong.
+- id: definition-of-done
+  name: definition of done
+  chapter: 19
+  meaning: 'A list on which a team has agreed: when is something really finished?'

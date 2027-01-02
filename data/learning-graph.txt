@@ -333,3 +333,14 @@ flaky | Red Now and Then | 18/8 | own-data later-tests
 clean-first | Clean Up First | 18/9 | behind-answer two-doors
 look-yourself | Look at It Once | 18/10 | browser-test
 independent | On Another Way | 18/11 | behind-answer lying-tests
+@ TEST | Testing
+tdd | Red, Green, Tidy Up | 19/1 | three-parts small-steps
+example-list | A List of Examples | 19/2 | tdd edge-cases
+small-green | Simple, Even Silly | 19/3 | example-list
+tdd-when | When It Helps | 19/4 | small-green
+quality-numbers | Numbers Ask Questions | 19/5 | coverage complexity-number
+mutation | Mistakes on Purpose | 19/6 | coverage lying-tests
+gate | Gates and Floors | 19/7 | quality-numbers style-file
+rule-first | A Rule, Test-First | 19/8 | example-list look-yourself
+survivors | Survivors Are Questions | 19/9 | mutation rule-first
+old-conditions | It Has Always Worked | 19/10 | gate independent

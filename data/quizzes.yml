@@ -1151,3 +1151,67 @@
 - question: "Explain in one or two sentences why no small test could find the title with one letter."
   answer: "The check counted the characters correctly, and the repository cut off the spaces correctly. Only the order of the two was wrong, and this shows up only if both work together."
   read: [9-the-journey-of-a-task.md, "TaskFlow: the journey of a task"]
+19:
+- question: What comes first in TDD?
+  options: ["The documentation", "The finished code", "A test that fails", "Tidying up"]
+  right: 2
+  why: "It says what the next small step should achieve."
+  read: [1-red-green-tidy.md, "Red, green, tidy up"]
+- question: Which code do you write to get to green?
+  options: ["The simplest that works", "The most beautiful", "The quickest", "The most general"]
+  right: 0
+  why: "The better one comes in the third step, with a net."
+  read: [1-red-green-tidy.md, "Red, green, tidy up"]
+- question: What belongs onto the list before you start?
+  options: ["Names of files", "Only the good cases", "The time for each step", "Examples, edges, and open questions"]
+  right: 3
+  why: "Then you ask the questions before somebody else stumbles over them."
+  read: [2-a-list-of-examples.md, "A list of examples"]
+- question: The test is red with “The name 'Fee' does not exist”. What do you know?
+  options: ["The rule is wrong", "Only that there is nothing yet", "The test is wrong", "The garage is closed"]
+  right: 1
+  why: "Whether the test checks the rule, you see only at the next red."
+  read: [3-simple-even-silly.md, "Simple, even silly"]
+- question: What do you do with a spike in the end?
+  options: ["Throw it away", "Deliver it", "Write tests for it", "Give it to a colleague"]
+  right: 0
+  why: "It was there to learn something. Then you begin properly."
+  read: [4-when-it-helps.md, "When does it help?"]
+- question: How many paths does `if (a && b) …` have by the counting rule?
+  options: ["1", "2", "3", "4"]
+  right: 2
+  why: "One to begin with, one for the if, and one for &&."
+  read: [5-what-is-quality.md, "What is quality, and can you measure it?"]
+- question: What does mutation testing measure?
+  options: ["How quick the tests are", "How many lines there are", "Whether the code is beautiful", "Whether the tests notice mistakes"]
+  right: 3
+  why: "It climbs over the fence, and looks whether somebody shouts."
+  read: [6-who-tests-the-tests.md, "Who tests the tests?"]
+- question: Why does mutation testing need quick tests?
+  options: ["Slow ones are wrong", "They run once for each mistake", "It works only at night", "Otherwise, the mutants escape"]
+  right: 1
+  why: "With 200 mistakes and a minute for each run, you wait for more than three hours."
+  read: [6-who-tests-the-tests.md, "Who tests the tests?"]
+- question: What can a gate **not** check?
+  options: ["Whether the right problem was solved", "Whether all tests are green", "Whether there are warnings", "Whether the style is right"]
+  right: 0
+  why: "For this, you need a person who reads and asks."
+  read: [7-gates-and-floors.md, "Gates and floors"]
+- question: Why is the raised priority not stored in the database?
+  options: ["The database is full", "Priorities are secret", "It changes from day to day", "SQLite does not know priorities"]
+  right: 2
+  why: "It is calculated from the date and today, whenever it is shown."
+  read: [8-priorities-test-first.md, "TaskFlow: a rule, test-first"]
+- question: Which file of TaskFlow had no survivors at the first try?
+  options: ["`TaskListQuery`", "`NewTaskRules`", "`AccountService`", "`PriorityRules`"]
+  right: 3
+  why: "It was written test-first, so each line had a reason."
+  read: [9-eleven-survivors.md, "TaskFlow: eleven survivors"]
+- question: What was special about the calculation that failed in Ariane 5?
+  options: ["It was new", "It was no longer needed after the launch", "It was written by a computer", "It was tested too often"]
+  right: 1
+  why: "It had been taken over along with everything else, and nobody had removed it."
+  read: [10-forty-seconds.md, "Case study: forty seconds"]
+- question: "Explain in one or two sentences why 100 percent coverage does not prove that the tests are good."
+  answer: "Coverage only says that each line ran during the tests. Whether anybody looked at the results, and whether the tests would notice a mistake, shows up only if you make a mistake on purpose."
+  read: [6-who-tests-the-tests.md, "Who tests the tests?"]
