@@ -1727,3 +1727,67 @@
 - question: "Explain in one or two sentences why a program that is right with one copy can be wrong with two."
   answer: "What one copy keeps in its memory, such as a counter or a note, is not known to the other one. Each of them is right for itself, but together they give different answers, or count too little."
   read: [10-twice.md, "TaskFlow twice"]
+28:
+- question: How can a call over the network end that a method call cannot?
+  options: ["With an exception", "With a result", "With silence", "With null"]
+  right: 2
+  why: "Then you do not know whether the work has been done."
+  read: [1-silence.md, "Silence"]
+- question: Ten orders, six confirmed, eight reserved. How did the two extra ones come about?
+  options: ["The answer got lost", "The request got lost", "Somebody ordered twice", "The shop counted wrongly"]
+  right: 0
+  why: "The shop did the work, and the customer never heard of it."
+  read: [2-ten-chairs.md, "Ten chairs"]
+- question: Which of these may you repeat without a key?
+  options: ["Take off 20 dollars", "Set the title to “Pay rent”", "Add a comment", "Send an e-mail"]
+  right: 1
+  why: "Twice is the same as once: the title is “Pay rent”."
+  read: [2-ten-chairs.md, "Ten chairs"]
+- question: What do you do with the answer 429?
+  options: ["Never ask again", "Ask at once again", "Report an error to the user", "Ask again later"]
+  right: 3
+  why: "“Too many” means: yes, but more slowly. Often, it says when."
+  read: [3-again-or-not.md, "Again, or better not?"]
+- question: Why should a fuse jump out if a partner does not answer?
+  options: ["As a punishment", "To save electricity", "Waiting requests would block everything else", "So that somebody notices it"]
+  right: 2
+  why: "One unimportant part could otherwise bring everything to a standstill."
+  read: [4-the-fuse.md, "The fuse"]
+- question: What is a dead letter queue good for?
+  options: ["Messages that fail again and again are put aside", "For very old messages", "For messages to former users", "For secret messages"]
+  right: 0
+  why: "So a poisoned message does not hold up all the good ones behind it."
+  read: [5-the-letterbox.md, "The letterbox"]
+- question: When do you write down that a message is done, if the work is a change in the same database?
+  options: ["Before the work", "Together with it, in one transaction", "The next day", "Never"]
+  right: 1
+  why: "Then it is either both or neither, no matter when the plug is pulled."
+  read: [6-it-came-twice.md, "It came twice"]
+- question: Which name fits an event?
+  options: ["PleaseSendCoupon", "CouponService", "SendCoupon", "CustomerRegistered"]
+  right: 3
+  why: "It is in the past tense, and says what has happened in one’s own area."
+  read: [7-news-or-an-order.md, "News, or an order?"]
+- question: Who should decide how old a number on the page may be?
+  options: ["The database", "The network", "The people who use it", "The compiler"]
+  right: 2
+  why: "Only they know what an old number would cost."
+  read: [8-two-truths.md, "Two truths at the same time"]
+- question: How do two copies of TaskFlow avoid sending the same e-mail?
+  options: ["Each one takes the row with one statement, and only one succeeds", "They talk to each other on the phone", "One of them is always switched off", "They send it at different times of the day"]
+  right: 0
+  why: "The database lets one change after the other in. The second one finds the row taken."
+  read: [9-the-outbox.md, "TaskFlow: the outbox"]
+- question: What is a distributed monolith?
+  options: ["A very large computer", "Several services that cannot do without each other", "A program with clear modules", "A database on two disks"]
+  right: 1
+  why: "It has the disadvantages of both: everything hangs together, and there is a network in between."
+  read: [10-one-house-or-twelve.md, "One house, or twelve?"]
+- question: Which number is right for a payment of wages?
+  options: ["The number of the run", "A random number for each try", "The time of day", "Company, month and employee"]
+  right: 3
+  why: "It belongs to the payment, and is the same in each run."
+  read: [11-twice-at-christmas.md, "Case study: twice at Christmas"]
+- question: "Explain in one or two sentences why repeating alone is not enough if there was no answer."
+  answer: "Perhaps the work was done, and only the answer got lost. Then repeating does it a second time. With a key that stays the same, the other side recognizes the repetition."
+  read: [2-ten-chairs.md, "Ten chairs"]

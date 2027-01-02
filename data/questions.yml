@@ -893,3 +893,36 @@ ch27-10:
 ch27-11:
   - {question: "What did the helper at Facebook believe without saying so?", options: ["That the original is always right", "That nobody uses the cache", "That it is night"], right: 0, why: "On that day, the value in the database itself was the one that looked invalid."}
   - {question: "What was missing in the helper?", options: ["A nicer name", "A brake", "More servers"], right: 1, why: "It repeated its repair without end, and so caused the load itself."}
+ch28-1:
+  - {question: "You get no answer from another server. What do you know?", options: ["It did not work", "Nothing for sure", "The server is down"], right: 1, why: "The request or the answer may have been lost, or it is only slow."}
+  - {question: "What is a partial failure?", options: ["A small mistake in the code", "An error that only some people understand", "One part works and another one does not"], right: 2, why: "In a single program, everything usually stops together."}
+ch28-2:
+  - {question: "You repeat without a key. What can happen?", options: ["It is done twice", "It gets lost", "Nothing"], right: 0, why: "If only the answer was lost, the work had been done already."}
+  - {question: "When is the key made up?", options: ["For each try", "Once, before the first try", "By the server"], right: 1, why: "It names the order. With a new one each time, the other side would see different orders."}
+ch28-3:
+  - {question: "The answer is 400. Do you try again?", options: ["Yes, after a pause", "Yes, three times", "No"], right: 2, why: "The request itself is wrong, and will also be wrong the next time."}
+  - {question: "Three layers, and each one tries three times. How many requests reach the last one at most?", options: ["27", "9", "3"], right: 0, why: "3 times 3 times 3. So repeat in one place only."}
+ch28-4:
+  - {question: "What does a fuse (circuit breaker) do?", options: ["It repairs the partner", "It stops asking for a while", "It asks more often"], right: 1, why: "So nobody has to wait, and the partner can recover."}
+  - {question: "The recommendations do not come. What is a good second choice?", options: ["An error page", "Waiting for a minute", "Show the bestsellers"], right: 2, why: "The page goes on working, and hardly anybody notices it."}
+ch28-5:
+  - {question: "What is the advantage of a queue over a call?", options: ["The receiver may be away for a moment", "The answer comes more quickly", "It needs no memory"], right: 0, why: "The message waits for him, and the sender can go on."}
+  - {question: "When may a message be deleted from the queue?", options: ["As soon as somebody takes it", "When the work is done", "After a minute"], right: 1, why: "Otherwise, it is lost if the receiver falls over in the middle."}
+ch28-6:
+  - {question: "What do most queues promise?", options: ["Exactly once", "At most once", "At least once"], right: 2, why: "So nothing gets lost, but something may come twice."}
+  - {question: "How do you recognize a message that came twice?", options: ["By its number", "By its text", "By the time of day"], right: 0, why: "Two different messages may have the same text."}
+ch28-7:
+  - {question: "Which of these is news (an event)?", options: ["SendInvoice", "InvoicePaid", "CheckInvoice"], right: 1, why: "It says what has happened, and not what somebody should do."}
+  - {question: "What does the sender of an event know about the listeners?", options: ["Their names", "Their addresses", "Nothing"], right: 2, why: "So you can add a new one without changing the sender."}
+ch28-8:
+  - {question: "What does *eventual consistency* mean?", options: ["In the end, all see the same", "All see the same at once", "Perhaps it is right"], right: 0, why: "For a while, some still see the old value."}
+  - {question: "The line between two places is cut. Between what do you have to choose?", options: ["Fast and slow", "Answering and being sure", "Large and small"], right: 1, why: "Both at the same time are not possible until the line is there again."}
+ch28-9:
+  - {question: "Why is the e-mail written into the same database as the task?", options: ["To save space", "To read it later", "Both are saved together, or neither"], right: 2, why: "One transaction holds both, so the plug cannot be pulled in between."}
+  - {question: "TaskFlow is ended the hard way while e-mails are waiting. What happens?", options: ["They are sent after the next start", "They are lost", "They are sent at once"], right: 0, why: "They are rows in the database, and not in memory."}
+ch28-10:
+  - {question: "Which problem do microservices solve above all?", options: ["Messy code", "Many teams want to deliver independently", "Slow pages"], right: 1, why: "With a single team, you pay the price without getting the advantage."}
+  - {question: "How do you begin with a new program?", options: ["With twelve services", "With two databases", "With one program and clear borders"], right: 2, why: "Borders inside a program can still be moved easily."}
+ch28-11:
+  - {question: "What must a payment have so that a second run does no harm?", options: ["A number of its own that stays the same", "The time of the run", "A nice text"], right: 0, why: "Then the second run sees that it has been done already."}
+  - {question: "Which question is the better one for a job at night?", options: ["How do I prevent a second start?", "What happens if it runs twice?", "Who starts it?"], right: 1, why: "There are too many ways in which it can happen to prevent them all."}

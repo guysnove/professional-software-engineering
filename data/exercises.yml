@@ -2723,3 +2723,82 @@ full-fridge:
     - {label: "room for two", add: 'Console.WriteLine(Hits(["a", "b", "a", "c", "a", "b"], 2));', say: "2: both times it is a", lines: ["2"], hint: "When c comes, b has to go, because a was used more recently."}
     - {label: "enough room", add: 'Console.WriteLine(Hits(["a", "b", "a", "b", "a"], 5));', say: "3", lines: ["3"], hint: "Only the first a and the first b are missing."}
     - {label: "always one too few", add: 'Console.WriteLine(Hits(["a", "b", "c", "a", "b", "c", "a"], 2));', say: "0: exactly the one that is needed next has just gone", lines: ["0"], hint: "Here, a cache brings nothing at all."}
+what-now:
+  chapter: 28
+  title: Again, or not?
+  task: "You have called another service. `status` is its answer, or `null` for silence. `mayBeRepeated` says whether doing it twice would be harmless. Give back `\"done\"` for 200 to 299. `\"stop\"` for 400, 401, 403, 404 and 422: it would be the same again. For everything else, it may turn out differently next time: `\"again\"` if it may be repeated, and otherwise `\"ask\"` (a person has to look)."
+  start: |
+    static string WhatNow(int? status, bool mayBeRepeated)
+    {
+        return status == 200 ? "done" : "again";
+    }
+
+    Console.WriteLine(WhatNow(null, false));
+  hints:
+    - "`status is >= 200 and < 300`, and `status is 400 or 401 or …`. Both are false for `null`."
+    - "What is left are silence, 429, 500, 503 and so on. Only now ask about `mayBeRepeated`."
+  solution: 28/Retry
+  tests:
+    - {label: "clear answers", add: 'Console.WriteLine($"{WhatNow(200, true)} {WhatNow(204, false)} {WhatNow(404, true)} {WhatNow(422, true)}");', say: "done done stop stop", lines: ["done done stop stop"], hint: "204 is a success as well. And repeating does not help with 404."}
+    - {label: "silence", add: 'Console.WriteLine($"{WhatNow(null, true)} {WhatNow(null, false)}");', say: "again, and ask", lines: ["again ask"], hint: "Without a key, you could do it twice."}
+    - {label: "too many, and broken", add: 'Console.WriteLine($"{WhatNow(429, true)} {WhatNow(503, true)} {WhatNow(500, false)}");', say: "again again ask", lines: ["again again ask"], hint: "These can be different next time."}
+growing-pause:
+  chapter: 28
+  title: How long until the next try?
+  task: "After the failed try number `attempt` (beginning with 1), give back the pause in seconds: `first`, then twice as long each time, but at most `longest`. After try number `attempts`, it is over: `null`."
+  start: |
+    static double? PauseAfter(int attempt, double first, double longest, int attempts)
+    {
+        return first * attempt;
+    }
+
+    Console.WriteLine(string.Join(" ", Enumerable.Range(1, 5).Select(a => PauseAfter(a, 30, 300, 8))));
+  hints:
+    - "Doubling: `first * Math.Pow(2, attempt - 1)`."
+    - "`Math.Min(longest, …)` for the limit. And first of all: `if (attempt >= attempts) return null;`"
+  solution: 28/Pause
+  tests:
+    - {label: "doubling, with a limit", add: 'Console.WriteLine(string.Join(" ", Enumerable.Range(1, 5).Select(a => PauseAfter(a, 30, 300, 8))));', say: "30 60 120 240 300", lines: ["30 60 120 240 300"], hint: "480 would be too long, so 300."}
+    - {label: "the end", add: 'Console.WriteLine($"{PauseAfter(7, 1, 1000, 8)} {PauseAfter(8, 1, 1000, 8) is null}");', say: "64, and then it is over", lines: ["64 True"], hint: "After the eighth of eight tries, there is no further one."}
+    - {label: "only one try", add: 'Console.WriteLine(PauseAfter(1, 30, 300, 1) is null);', say: "True", lines: ["True"], hint: "Then there is no pause at all."}
+only-once:
+  chapter: 28
+  title: It came twice
+  task: "`deliveries` are messages as a queue hands them out: with a number and a text. Some come twice. `send` sends the text, and says whether it has worked. Give back the texts that were sent, each message **once**. If sending fails, the message may be tried again when it comes the next time."
+  start: |
+    static List<string> Handle((string Id, string Text)[] deliveries, Func<string, bool> send)
+    {
+        var sent = new List<string>();
+        foreach (var (id, text) in deliveries)
+            if (send(text)) sent.Add(text);
+        return sent;
+    }
+
+    Console.WriteLine(string.Join(", ", Handle([("1", "a"), ("2", "b"), ("1", "a")], _ => true)));
+  hints:
+    - "Remember the numbers that are done in a `HashSet`."
+    - "Write a number down only **after** sending has worked. Otherwise, a failed one would never be tried again."
+  solution: 28/Once
+  tests:
+    - {label: "one came twice", add: 'Console.WriteLine(string.Join(", ", Handle([("1", "a"), ("2", "b"), ("1", "a")], _ => true)));', say: "a, b", lines: ["a, b"], hint: "The second delivery of 1 is skipped."}
+    - {label: "the same text, but two messages", add: 'Console.WriteLine(string.Join(", ", Handle([("1", "hello"), ("2", "hello")], _ => true)));', say: "hello, hello", lines: ["hello, hello"], hint: "Compare the numbers, and not the texts."}
+    - {label: "failed at first", add: 'int n1 = 0; Console.WriteLine(string.Join(", ", Handle([("1", "a"), ("1", "a"), ("1", "a")], _ => ++n1 > 1))); Console.WriteLine(n1);', say: "sent once, with the second try, and not asked again", lines: ["a", "2"], hint: "Only a message that was sent is done."}
+blow-the-fuse:
+  chapter: 28
+  title: The fuse
+  task: "`calls` are requests to a partner: the second, and whether he would answer. After `limit` failures in a row, the fuse jumps out: for `pause` seconds, he is not asked at all. Give back for each call `\"ok\"`, `\"failed\"` or `\"skipped\"`. A success sets the counter back to 0. If the fuse jumps out at second 1 with a pause of 10, second 11 is asked again. If this also fails, it jumps out again at once."
+  start: |
+    static List<string> Calls((int Second, bool Works)[] calls, int limit, int pause)
+    {
+        return calls.Select(c => c.Works ? "ok" : "failed").ToList();
+    }
+
+    Console.WriteLine(string.Join(" ", Calls([(0, false), (1, false), (2, true), (11, true)], 2, 10)));
+  hints:
+    - "Two variables: the number of failures in a row, and the second until which the fuse is out."
+    - "First check `second < openUntil`. Do not set the counter back when the pause is over, only after a success: then a single new failure is enough."
+  solution: 28/Fuse
+  tests:
+    - {label: "out, and in again", add: 'Console.WriteLine(string.Join(" ", Calls([(0, false), (1, false), (2, true), (11, true)], 2, 10)));', say: "failed failed skipped ok", lines: ["failed failed skipped ok"], hint: "At second 2, he would answer, but nobody asks him."}
+    - {label: "one failure now and then", add: 'Console.WriteLine(string.Join(" ", Calls([(0, false), (1, true), (2, false), (3, true)], 2, 10)));', say: "the fuse stays in", lines: ["failed ok failed ok"], hint: "Only failures **in a row** count."}
+    - {label: "still broken after the pause", add: 'Console.WriteLine(string.Join(" ", Calls([(0, false), (1, false), (11, false), (12, true), (21, true)], 2, 10)));', say: "failed failed failed skipped ok", lines: ["failed failed failed skipped ok"], hint: "At second 11, one try. It fails, so it is out again until 21."}

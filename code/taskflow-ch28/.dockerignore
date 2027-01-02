@@ -1,0 +1,11 @@
+# What does not belong into the image, and is not even sent to Docker
+**/bin/
+**/obj/
+**/*.db*
+**/mail-outbox/
+.env
+.git/
+.github/
+docs/
+tools/
+TaskFlow.Tests/

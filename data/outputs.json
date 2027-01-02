@@ -111,5 +111,7 @@
  "journeys": "one for each   50 questions:   1.0 ms in the same program,  50.0 ms with a server next door,   1500 ms far away\none for all     1 questions:   0.0 ms in the same program,   1.0 ms with a server next door,     30 ms far away\nThe same result: True\n",
  "notes27": "the first time                     says 10, the truth is 10, questions so far: 1\nonce more                          says 10, the truth is 10, questions so far: 1\nthe price has changed              says 10, the truth is 12, questions so far: 1\na minute later                     says 12, the truth is 12, questions so far: 2\nchanged, and the note thrown away  says 15, the truth is 15, questions so far: 3\n",
  "twocopies": "each for itself: 1 1 2 2 3 3\none in common:   1 2 3 4 5 6\n",
- "crowd": "Each one asks:          100 questions\nOne asks, others wait:  1 question\n"
+ "crowd": "Each one asks:          100 questions\nOne asks, others wait:  1 question\n",
+ "chairs": "once                10 orders,  6 confirmed, 10 requests, 8 chairs reserved\nagain if no answer  10 orders, 10 confirmed, 17 requests, 13 chairs reserved\nagain, with a key   10 orders, 10 confirmed, 17 requests, 10 chairs reserved\n",
+ "breaker": "second  0: waited 5 seconds, no answer\nsecond  1: waited 5 seconds, no answer\nsecond  2: waited 5 seconds, no answer\nsecond  3: not even tried, the fuse is out\nsecond 10: not even tried, the fuse is out\nsecond 35: ok\nsecond 36: ok\n"
 }

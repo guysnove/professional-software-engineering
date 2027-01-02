@@ -1,0 +1,18 @@
+using TaskFlow.Notifications;
+using TaskFlow.Services;
+
+namespace TaskFlow.UseCases;
+
+// A use case: one thing that TaskFlow does for somebody. The form and the API both call it.
+public class CompleteTask(ITaskRepository tasks, TaskEvents events, IUnitOfWork together, ILogger<CompleteTask> logger)
+{
+    // false: there is no such task of yours.
+    // The task is done, AND everybody has heard of it. Or neither (book 2, chapter 28).
+    public Task<bool> RunAsync(int taskId) => together.RunAsync(async () =>
+    {
+        if (!await tasks.MarkDoneAsync(taskId)) return false;
+        logger.LogInformation("Task {TaskId} marked done", taskId);
+        await events.CompletedAsync(taskId);
+        return true;
+    });
+}

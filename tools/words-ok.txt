@@ -337,3 +337,16 @@ TTL
 CDN
 sharding
 autoscaling
+BBC
+Santander
+NBC
+RabbitMQ
+inbox
+ATM
+PleaseSendCoupon
+CouponService
+SendCoupon
+CustomerRegistered
+SendInvoice
+InvoicePaid
+CheckInvoice

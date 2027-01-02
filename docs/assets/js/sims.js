@@ -2047,4 +2047,74 @@
       b.append(...["Keep the old note if the new value looks wrong", "Wait longer after each try", "On each server, only one asks at a time"].map((t, i) => row(check(" " + t, false, v => { on[i] = v; draw(); }))), out, s, P("The numbers are invented. The real ones were “hundreds of thousands”.", "small")); draw();
     } };
 
+  /* ---------- chapter 28 ---------- */
+  S.mailbox = { at: [28, 1], title: "What has happened?", intro: "You have asked another server to reserve a chair. Choose what really happens, and look at it from your side.",
+    run(b) {
+      const W = { ok: ["all goes well", "“Reserved.”", "reserved", "ok", "You know that it has worked."], a: ["the request gets lost", "… silence", "not reserved", "", "Asking again would be right."], c: ["the answer gets lost", "… silence", "reserved", "", "Asking again would reserve a second one."], s: ["the server is slow", "… silence, and after 40 seconds “Reserved.”", "reserved, later", "", "You gave up after 10 seconds. It happened anyway."] }, o = el("div", "cols"), s = say(); const draw = k => { o.replaceChildren(box("", "You see", P(W[k][1], "small")), box(k === "ok" ? "ok" : "", "In truth", P(W[k][2], "small"))); s.className = "say " + W[k][3]; s.textContent = W[k][4] + (k === "ok" ? "" : " And you cannot tell it apart from the other two."); };
+      b.append(row(pick("In truth,", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("ok");
+    } };
+
+  S.chairs28 = { at: [28, 2], title: "Order ten chairs", intro: "Choose how bad the line is, and how you order. Then order.",
+    run(b) {
+      let l = 25, w = "one"; const o = el("div", "cols"), s = say(); const go = () => { let conf = 0, res = 0, req = 0; const known = new Set(); for (let i = 1; i <= 10; i++) { const tries = w === "one" ? 1 : 8; for (let t = 0; t < tries; t++) { req++; if (Math.random() * 100 < l) continue; if (w !== "key" || !known.has(i)) { res++; known.add(i); } if (Math.random() * 100 < l) continue; conf++; break; } } o.replaceChildren(box(conf === 10 ? "ok" : "bad", "Confirmed", P(`${conf} of 10`, "small")), box(res === 10 ? "ok" : "bad", "Reserved", P(String(res), "small")), box("", "Calls", P(String(req), "small"))); s.className = "say " + (conf === 10 && res === 10 ? "ok" : "bad"); s.textContent = conf === res && conf === 10 ? "Ten confirmed, ten reserved." : res > 10 ? `${res - 10} too many. The shop is pleased.` : res > conf ? `For ${res - conf}, you believe that it did not work. And they are reserved.` : "Some calls got lost, and nobody tried again."; };
+      b.append(range("Lost on the way:", 0, 60, 25, v => { l = v; go(); }, v => `${v}%`), row(pick("You order", [["one", "once"], ["rep", "again if there is no answer"], ["key", "again, with a key"]], v => { w = v; go(); })), row(btn("Order again from the beginning", go, "btn alt")), o, s); go();
+    } };
+
+  S.again28 = { at: [28, 3], title: "Pull again?", intro: "Decide for each situation.",
+    run: sorter([["y", "Try again"], ["n", "Stop"], ["l", "Look first"]], [
+      ["Reading a list. No answer after 2 seconds.", "y", "Reading does no harm, and next time it may work.", { n: "Silence can be over in a second.", l: "What should have happened twice?" }],
+      ["Creating a customer: “422, the e-mail address is missing”.", "n", "It will also be missing next time.", { y: "What would be different?", l: "The answer is clear." }],
+      ["Transferring 50 dollars, without a key. Silence.", "l", "Perhaps it was done. Look at the account, and next time send a key along.", { y: "And if only the answer got lost?", n: "Then perhaps it has not been done at all, and nobody notices it." }],
+      ["Transferring 50 dollars, with a key. Silence.", "y", "With the same key, the other side recognizes it.", { n: "With a key, you may.", l: "Not necessary. This is exactly what the key is for." }],
+      ["“429, Retry-After: 30”", "y", "After 30 seconds. It was even kind enough to tell you.", { n: "“Too many” does not mean “never”.", l: "It was refused, so nothing has happened." }]]) };
+
+  S.fuse28 = { at: [28, 4], title: "Put in the fuse", intro: "The mail server is gone. Each request waits 5 seconds for it. TaskFlow can hold 200 requests at the same time.",
+    run(b) {
+      let r = 30, f = false; const out = el("p", "big"), s = say(), g = svg(420, 46, "Places that are taken by waiting requests"); const draw = () => { const w = f ? 1 : r * 5, p = Math.min(1, w / 200); g.clear(); g.add("rect", { x: 10, y: 12, width: 400, height: 22, class: "axis", fill: "none" }); g.add("rect", { x: 10, y: 12, width: Math.max(2, 400 * p), height: 22, class: p >= 1 ? "badhead" : "stale" }); out.textContent = f ? "At most 1 is waiting" : `${w} are waiting`; s.className = "say " + (f ? "ok" : p >= 1 ? "bad" : ""); s.textContent = f ? "All others hear “not now” at once. The lists, the search and everything else go on working." : p >= 1 ? "All places are taken. Nobody gets in any more, not even those who have nothing to do with e-mails." : "It is still enough. But what if more people come?"; };
+      b.append(range("Requests in a second that send an e-mail:", 1, 100, 30, v => { r = v; draw(); }), row(check(" With a fuse", false, v => { f = v; draw(); })), g, out, s); draw();
+    } };
+
+  S.letterbox = { at: [28, 5], title: "How full does the box get?", intro: "In the first 5 minutes, many orders come, and then 50 in a minute. Choose how many, and how many receivers there are. Each one manages 100 in a minute.",
+    run(b) {
+      let p = 400, n = 1; const g = svg(420, 130, "How many messages are waiting"), s = say(); const draw = () => { const Q = []; let q = 0; for (let m = 0; m < 30; m++) { q = Math.max(0, q + (m < 5 ? p : 50) - n * 100); Q.push(q); } const mx = Math.max(...Q, 1), e = Q.findIndex((x, i) => i >= 5 && x === 0); g.clear(); Q.forEach((x, i) => g.add("rect", { x: 10 + i * 13.5, y: 118 - 104 * x / Math.max(mx, 500), width: 10, height: 104 * x / Math.max(mx, 500) + 1, class: "stale" })); s.className = "say " + (mx < 2 ? "ok" : e > 0 ? "ok" : "bad"); s.textContent = mx < 2 ? "Nothing piles up at all." : e > 0 ? `Up to ${Q.reduce((a, x) => Math.max(a, x))} are waiting, and after ${e} minutes, the box is empty. Nobody had to stand in line, and nothing got lost.` : "After half an hour, it still is not empty. Somebody should notice this. Put a second receiver next to it."; };
+      b.append(range("Orders in a minute at the beginning:", 50, 1000, 400, v => { p = v; draw(); }), range("Receivers:", 1, 5, 1, v => { n = v; draw(); }), g, s); draw();
+    } };
+
+  S.twice28 = { at: [28, 6], title: "When does he fall over?", intro: "A receiver sends an e-mail, and writes down the number of the message. In between, he falls over. Then the message comes again.",
+    run(b) {
+      let o = "after", c = "mid"; const out = el("p", "big"), s = say(); const draw = () => { const n = c === "no" ? 1 : o === "before" ? 0 : 2; out.textContent = n === 1 ? "One e-mail" : n === 0 ? "No e-mail, never" : "Two e-mails"; s.className = "say " + (n === 1 ? "ok" : n === 0 ? "bad" : ""); s.textContent = n === 1 ? "If nothing goes wrong, the order does not matter." : n === 0 ? "The number was written down already. The second time, he believes that it has been done. Nobody will ever notice it." : "It was sent, but not written down. So he sends it again. Annoying, but nobody has missed anything."; };
+      b.append(row(pick("He writes the number down", [["after", "after sending"], ["before", "before sending"]], v => { o = v; draw(); })), row(pick("He falls over", [["mid", "between the two"], ["no", "not at all"]], v => { c = v; draw(); })), out, s); draw();
+    } };
+
+  S.newsorder = { at: [28, 7], title: "Is this news, or an order?", intro: "Look at the names.",
+    run: sorter([["e", "News"], ["c", "Order"]], [
+      ["TaskCompleted", "e", "Past tense. Whoever likes may do something with it.", { c: "Who should do what?" }],
+      ["ResizePicture", "c", "Somebody is supposed to do exactly this.", { e: "Has anything happened yet?" }],
+      ["EmailMustBeSent", "c", "An order that has dressed up as news.", { e: "What has happened? And who is meant?" }],
+      ["AddressChanged", "e", "The warehouse, the accounting and the statistics may listen. The sender does not know them.", { c: "Nobody is told to do anything here." }]]) };
+
+  S.birthday = { at: [28, 8], title: "The line is cut", intro: "Two shops, one last chair. The line between them is broken, and in both, somebody wants to buy it. What do the shops do?",
+    run(b) {
+      const W = { sell: ["Both sell it", "2 customers are pleased, and one of them will get a call tomorrow.", "Answering was more important than being sure. For chairs, this is often a good choice.", ""], no: ["Both refuse", "Nobody gets it, and the chair stays.", "Being sure was more important. For a chair, this is strict. For the key of a safe, it would be right.", ""], one: ["Shop A may sell, and B has to refuse", "1 customer is pleased.", "A clever middle way: for each chair, one shop is responsible. But without the line, the customers of shop B get nothing, even if the chair is still there.", "ok"] }, o = el("div", "cols"), s = say(); const draw = k => { o.replaceChildren(box("", "What happens", P(W[k][1], "small"))); s.className = "say " + W[k][3]; s.textContent = W[k][2]; };
+      b.append(row(pick("Without a line:", Object.entries(W).map(([k, x]) => [k, x[0]]), draw)), o, s); draw("sell");
+    } };
+
+  S.outbox28 = { at: [28, 9], title: "Pull the plug", intro: "Ana finishes a task. Ben should get an e-mail. Choose how TaskFlow is built, and when the plug is pulled.",
+    run(b) {
+      let n = false, p = "1"; const o = el("div", "cols"), s = say(); const draw = () => { const done = n ? p !== "1" : true, mail = p === "4" ? 1 : n ? (p === "1" ? 0 : p === "3" ? 2 : 1) : 0; o.replaceChildren(box(done ? "ok" : "", "The task", P(done ? "done" : "still open", "small")), box(mail === 1 || (!done) ? "ok" : "bad", "Ben’s e-mail", P(mail === 0 ? "never comes" : mail === 1 ? (p === "2" && n ? "comes after the next start" : "comes") : "comes twice", "small"))); const good = mail === 1 || !done; s.className = "say " + (good ? "ok" : mail === 2 ? "" : "bad"); s.textContent = !n ? (p === "4" ? "If nothing happens, everything is fine. It was always like this in the tests." : p === "3" ? "It was sent, but nobody has written anything down. Whether Ben has it, TaskFlow does not know." : "The task is done, and nobody will ever hear about it. No error, no row, nothing.") : p === "1" ? "Nothing was saved, not even the task. Ana sees an error, and clicks again. This is fine." : p === "2" ? "The row is in the database. After the next start, somebody comes by and sends it." : p === "3" ? "Sent, but not written down yet. So it is sent again. Rather twice than never." : "As it should be."; if (!n && p === "3") o.lastChild.replaceWith(box("", "Ben’s e-mail", P("came, by luck", "small"))); };
+      b.append(row(check(" With an outbox", false, v => { n = v; draw(); })), row(pick("The plug is pulled", [["1", "while saving"], ["2", "after saving, before sending"], ["3", "right after sending"], ["4", "not at all"]], v => { p = v; draw(); })), o, s); draw();
+    } };
+
+  S.houses = { at: [28, 10], title: "How many houses?", intro: "Choose how many people you are, and how many services you have.", tip: "A rule of thumb, and no law of nature.",
+    run(b) {
+      let p = 5, n = 12; const out = el("p", "big"), s = say(); const draw = () => { const c = n * (n - 1) / 2, t = p / n; out.textContent = n === 1 ? "No connections over the network" : `Up to ${plural(c, "connection")} that can be silent`; s.className = "say " + (n === 1 ? (p > 60 ? "" : "ok") : t >= 4 ? "ok" : t >= 1.5 ? "" : "bad"); s.textContent = n === 1 ? (p > 60 ? "So many people in one program: are they often waiting for each other? Then a few houses would be worth a thought." : "One program, clear rooms. Everything can be said across the hall.") : t >= 4 ? "Each house has a family that looks after it." : t >= 1.5 ? "One or two people for each service. Who steps in when somebody is ill?" : `${p} people look after ${n} services. Most of the time, they are repairing connections.`; };
+      b.append(range("People:", 1, 120, 5, v => { p = v; draw(); }), range("Services:", 1, 30, 12, v => { n = v; draw(); }), out, s); draw();
+    } };
+
+  S.payroll = { at: [28, 11], title: "Run it twice", intro: "A job pays wages to 4 people. Choose which number each payment gets, and start the job as often as you like.",
+    run(b) {
+      let k = "none", r, paid, seen; const o = el("div", "cols"), s = say(), N = ["Ana", "Ben", "Cleo", "Dan"]; const start = () => { r = 0; paid = N.map(() => 0); seen = new Set(); draw(); }; const draw = () => { o.replaceChildren(...N.map((n, i) => box(paid[i] > 1 ? "bad" : paid[i] ? "ok" : "", n, P(paid[i] ? `paid ${plural(paid[i], "time")}` : "waiting", "small")))); const d = paid.some(x => x > 1); s.className = "say " + (d ? "bad" : r ? "ok" : ""); s.textContent = !r ? "It is the evening before Christmas." : d ? "Merry Christmas! " + (k === "run" ? "The number contained the time of the run. So each run had new ones." : "Nobody has written down that it has been done already.") : r === 1 ? "All have their money. Now start it once more." : `Run ${r}: “December, Ana: done already.” Nothing happens.`; }; const go = () => { r++; N.forEach((n, i) => { const id = k === "none" ? null : k === "run" ? `${r}-${n}` : `dec-${n}`; if (id && seen.has(id)) return; if (id) seen.add(id); paid[i]++; }); draw(); };
+      b.append(row(pick("The number:", [["none", "none"], ["run", "the time of the run, and the name"], ["pay", "the month, and the name"]], v => { k = v; start(); })), row(btn("Start the job", go, "btn"), btn("From the beginning", () => start(), "btn alt")), o, s); start();
+    } };
+
 })();

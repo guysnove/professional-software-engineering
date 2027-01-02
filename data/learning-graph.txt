@@ -438,3 +438,15 @@ envelope | How Many Chairs | 27/8 | up-or-out fair-measure
 by-turns | Measure Twice by Turns | 27/9 | forget-note fair-measure
 twice | Two Copies Are Another Program | 27/10 | stateless forget-note compose
 brake | A Helper Needs a Brake | 27/11 | stampede
+@ OPS | Running It
+silence | Silence | 28/1 | time-limit
+three-together | Limit, Repeat, Key | 28/2 | silence
+worth-again | Again, or Better Not? | 28/3 | three-together
+fuse | The Fuse | 28/4 | worth-again brake
+letterbox | The Letterbox | 28/5 | silence work-queue
+came-twice | It Came Twice | 28/6 | letterbox three-together
+news-order | News, or an Order? | 28/7 | letterbox observer
+two-truths | Two Truths | 28/8 | forget-note
+outbox | The Outbox | 28/9 | came-twice
+houses | One House or Twelve | 28/10 | silence
+own-number | “Done Already” Is Written Down | 28/11 | came-twice twice

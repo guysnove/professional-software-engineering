@@ -1235,3 +1235,51 @@
   name: partitioning
   chapter: 27
   meaning: Dividing the data among several databases.
+- id: distributed-system
+  name: distributed system
+  chapter: 28
+  meaning: Several programs on several computers that work together by sending messages.
+- id: partial-failure
+  name: partial failure
+  chapter: 28
+  meaning: One part of a system does not work, while the others go on.
+- id: circuit-breaker
+  name: circuit breaker
+  chapter: 28
+  meaning: 'A fuse: after several failures in a row, a partner is not asked for a while.'
+- id: bulkhead
+  name: bulkhead
+  chapter: 28
+  meaning: A limit for how many requests may wait for one partner at the same time.
+- id: fallback
+  name: fallback
+  chapter: 28
+  meaning: A second choice that is shown if the first one is not available.
+- id: message-queue
+  name: message queue
+  chapter: 28
+  meaning: Keeps messages between two programs until somebody has taken care of them.
+- id: at-least-once
+  name: at least once
+  chapter: 28
+  meaning: A message does not get lost, but it may come twice.
+- id: dead-letter-queue
+  name: dead letter queue
+  chapter: 28
+  meaning: The place for messages that have failed too often, so that a person looks at them.
+- id: command
+  name: command
+  chapter: 28
+  meaning: An order to exactly one receiver to do something.
+- id: eventual-consistency
+  name: eventual consistency
+  chapter: 28
+  meaning: For a while, some still see the old value, and in the end all see the same.
+- id: cap-theorem
+  name: CAP theorem
+  chapter: 28
+  meaning: If the line between two places is cut, you must choose between answering and being sure.
+- id: outbox
+  name: outbox
+  chapter: 28
+  meaning: Messages are saved together with the change in one’s own database, and sent afterward.

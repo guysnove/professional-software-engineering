@@ -857,3 +857,36 @@ ch27-10:
 ch27-11:
   question: "How did a safety mechanism bring Facebook down?"
   points: ["It deleted invalid notes and asked the database.", "The value in the database was the invalid one.", "So all asked again and again, without a pause.", "It also took errors for invalid values."]
+ch28-1:
+  question: "Why is no answer something other than “no”? Use the letter to the friend."
+  points: ["The letter can have been lost.", "She may have done it, and her reply was lost.", "She may still do it.", "From my side, all of this looks the same."]
+ch28-2:
+  question: "Explain the three rows with the ten chairs."
+  points: ["Once: some are reserved, and I do not know it.", "Again: all are confirmed, but some twice.", "With a key: the shop recognizes the repeated order.", "A time limit, repeating and a key belong together."]
+ch28-3:
+  question: "When do you try again, and when not?"
+  points: ["If it could turn out differently next time.", "Not if my request is wrong.", "Only if twice does no harm.", "With growing pauses, with an end, in one place."]
+ch28-4:
+  question: "What does a fuse protect, and how does it work?"
+  points: ["After several failures in a row, nobody asks any more.", "So nobody waits, and nothing piles up.", "After a pause, there is one try.", "The partner gets time to recover."]
+ch28-5:
+  question: "Compare a phone call with a letter, for two programs."
+  points: ["Call: both must be there, and I wait.", "Letter: he reads it when he has time.", "The queue keeps it until he says “done”.", "Good for everything for which nobody has to wait."]
+ch28-6:
+  question: "Why does a message sometimes come twice, and what do you do about it?"
+  points: ["The work was done, but the “done” got lost.", "The queue then hands it out again.", "Each message has a number.", "I write down which ones are done, and skip them."]
+ch28-7:
+  question: "What is the difference between an order and news?"
+  points: ["An order says: do this.", "News says: this has happened.", "The sender of news does not know who listens.", "But it gets harder to see what will happen."]
+ch28-8:
+  question: "When may two truths exist at the same time?"
+  points: ["If it does not hurt anybody for a while.", "The menu may be 30 seconds old.", "My own list may not.", "If the line is cut: answer, or be sure."]
+ch28-9:
+  question: "How does the outbox prevent that an e-mail gets lost?"
+  points: ["It is a row in the same database.", "It is saved together with the change.", "A job sends it later, and tries again.", "Rather twice than never."]
+ch28-10:
+  question: "When would you divide a program into several services?"
+  points: ["If several teams get in each other’s way.", "If one part needs something completely different.", "Not because the code is messy.", "First clear borders inside one program."]
+ch28-11:
+  question: "How can 75,000 payments be made twice, and how do you prevent it?"
+  points: ["A job that should run once ran twice.", "Nobody in the chain recognized the second time.", "Each payment needs a number that stays the same.", "And a job that sees something unusual should stop and ask."]
