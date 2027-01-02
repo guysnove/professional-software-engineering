@@ -1,0 +1,14 @@
+#!/bin/sh
+# Checks the first line of a commit message (see CONTRIBUTING.md).
+# Switch it on once:  git config core.hooksPath tools/hooks
+line=$(head -n 1 "$1")
+refuse() { echo "Commit refused: $1" >&2; echo "  $line" >&2; exit 1; }
+
+case "$line" in "Merge "*|"fixup! "*|"Revert "*) exit 0 ;; esac
+[ -n "$line" ]        || refuse "the first line is empty."
+[ ${#line} -le 72 ]   || refuse "the first line has ${#line} characters. 72 is the limit."
+case "$line" in
+  *.)                 refuse "no period at the end of the first line." ;;
+  [a-z]*)             refuse "begin with a capital letter." ;;
+  [Ff]ix|[Uu]pdate|WIP|[Cc]hanges) refuse "say what you have changed." ;;
+esac

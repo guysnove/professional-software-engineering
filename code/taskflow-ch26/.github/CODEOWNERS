@@ -1,0 +1,5 @@
+# Who must be asked if these files change? On GitHub, the last matching line counts.
+# (In this book, everything belongs to one person. In a team, write the names of the groups here.)
+*                                        @guysnove
+/docs/security/                          @guysnove
+/TaskFlow.Infrastructure/Migrations/     @guysnove

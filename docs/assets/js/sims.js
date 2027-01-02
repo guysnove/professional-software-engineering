@@ -1879,7 +1879,7 @@
 
   S.whowins = { at: [25, 5], title: "Who wins?", intro: "The name of the site can be set in several places. Switch them on and off.",
     run(b) {
-      const L = [["in the code", "TaskFlow"], ["in appsettings.json", "Our TaskFlow"], ["with ENV in the recipe", "TaskFlow in a box"], ["with -e when starting", "TaskFlow (trial)"]], on = [1, 1, 0, 0]; let typo = false; const out = el("p", "big"), s = say(); const draw = () => { let i = 3; while (i > 0 && (!on[i] || (i === 3 && typo))) i--; out.textContent = L[i][1]; s.className = "say " + (on[3] && typo ? "bad" : ""); s.textContent = on[3] && typo ? "TaskFlow_SiteName: nobody reads this variable, and nobody complains. You can look at it for a long time." : `This is what was set ${L[i][0]}. ` + (i === 3 ? "The last one has the last word." : "Nobody after it has said anything else."); };
+      const L = [["in the code", "My tasks"], ["in appsettings.json", "Our own list"], ["with ENV in the recipe", "TaskFlow in a box"], ["with -e when starting", "TaskFlow (trial)"]], on = [1, 1, 0, 0]; let typo = false; const out = el("p", "big"), s = say(); const draw = () => { let i = 3; while (i > 0 && (!on[i] || (i === 3 && typo))) i--; out.textContent = L[i][1]; s.className = "say " + (on[3] && typo ? "bad" : ""); s.textContent = on[3] && typo ? "TaskFlow_SiteName: nobody reads this variable, and nobody complains. You can look at it for a long time." : `This is what was set ${L[i][0]}. ` + (i === 3 ? "The last one has the last word." : "Nobody after it has said anything else."); };
       b.append(...L.map(([t, v], i) => row(check(` ${t}: “${v}”`, on[i], x => { on[i] = x; draw(); }))).slice(1), row(check(" with only one underscore in -e", false, v => { typo = v; draw(); })), out, s); draw();
     } };
 

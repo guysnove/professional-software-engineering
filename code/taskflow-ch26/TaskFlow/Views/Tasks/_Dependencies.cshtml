@@ -1,0 +1,52 @@
+@model TaskItem
+@inject IDependencyRepository Dependencies
+@* Book 2, chapter 4: what this task waits for. *@
+@{
+    var blockers = await Dependencies.GetBlockersAsync(Model.Id);
+    var choices = await Dependencies.GetChoicesAsync(Model.Id);
+    int waiting = blockers.Count(b => !b.Done);
+}
+
+<section id="blocked-by" aria-labelledby="blocked-by-heading" class="mb-4">
+    <h2 id="blocked-by-heading" class="h4">Blocked by</h2>
+
+    @if (TempData["DependencyError"] is string error)
+    {
+        <div class="alert alert-warning" role="alert">@error</div>
+    }
+
+    @if (blockers.Count == 0)
+    {
+        <p>Nothing. This task can start any time.</p>
+    }
+    else
+    {
+        <p class="text-muted">Waiting for @waiting of @blockers.Count.</p>
+        <ul class="list-unstyled">
+            @foreach (var blocker in blockers)
+            {
+                <li class="d-flex align-items-center gap-2 mb-1">
+                    <span aria-hidden="true">@(blocker.Done ? "✓" : "○")</span>
+                    <a asp-controller="Tasks" asp-action="Details" asp-route-id="@blocker.Id">@blocker.Title</a>
+                    <form asp-controller="Dependencies" asp-action="Delete" asp-route-taskId="@Model.Id" asp-route-blockerId="@blocker.Id" method="post" class="ms-auto">
+                        <button type="submit" class="btn btn-link btn-sm text-danger">Remove<span class="visually-hidden"> @blocker.Title</span></button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+
+    @if (choices.Count > 0)
+    {
+        <form asp-controller="Dependencies" asp-action="Add" asp-route-taskId="@Model.Id" method="post" class="d-flex gap-2">
+            <label for="blockerId" class="visually-hidden">This task waits for</label>
+            <select id="blockerId" name="blockerId" class="form-select">
+                @foreach (var choice in choices)
+                {
+                    <option value="@choice.Id">@choice.Title</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-outline-primary">Add</button>
+        </form>
+    }
+</section>
